@@ -59,9 +59,13 @@ if [[ -n "${DEMO_JUDGES:-}" ]]; then
 elif has_typesafe_key; then
     JUDGES=(jev stub scripted)
     JUDGE_NOTE="TYPESAFE_API_KEY found in .env"
+elif [[ -f .env ]] && grep -Eq '^[[:space:]]*OPENAI_API_KEY[[:space:]]*=[[:space:]]*[^[:space:]#]' .env \
+        && [[ -f eval/fitted_desk_openai.json ]]; then
+    JUDGES=(openai stub scripted)  # a real model, once its settings were fitted on the tune split
+    JUDGE_NOTE="OPENAI_API_KEY found in .env and fitted settings exist"
 else
     JUDGES=(stub scripted)
-    JUDGE_NOTE="no TYPESAFE_API_KEY in .env"
+    JUDGE_NOTE="no model key in .env"
 fi
 say "refresh started; judges in order: ${JUDGES[*]} ($JUDGE_NOTE)"
 
