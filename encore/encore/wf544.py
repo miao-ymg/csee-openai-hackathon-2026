@@ -7,6 +7,7 @@ evaluation ask exactly the same questions about exactly the same kind of state.
 from __future__ import annotations
 
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -149,17 +150,28 @@ def q_same_product() -> Question:
     )
 
 
+# Wordings of the per-excerpt question. The judge reads literally, so wording is the main lever
+# for its accuracy. Pick one with ENCORE_WORDING; `encore eval --build` bakes it into the rows.
+UNIT_WORDINGS = {
+    "v1": ('A customer review of this product reads: "{review}" Look only at this excerpt from it: "{excerpt}" '
+           "Would quoting this excerpt on the product page highlight positive customer feedback about the "
+           "product? Answer no if the excerpt is a complaint or a reservation, is neutral, says nothing "
+           "about the product itself, or cannot be understood on its own."),
+    "v2": ('Excerpt from a customer review: "{excerpt}" Is this excerpt, taken by itself, praise for the product?'),
+    "v3": ('Full customer review: "{review}" Excerpt: "{excerpt}" A shop wants to quote happy customers on the '
+           "product page. Is this excerpt a statement that the customer is happy with the product itself "
+           "(not with delivery, service or the listing), with no criticism inside the excerpt?"),
+}
+
+
+def wording() -> str:
+    name = os.getenv("ENCORE_WORDING", "v1")
+    return name if name in UNIT_WORDINGS else "v1"
+
+
 def q_unit(unit: dict[str, Any], review_text: str) -> Question:
-    return Question(
-        id=unit["id"], kind="noul", payload=unit,
-        instructions=(
-            f'A customer review of this product reads: "{review_text}" '
-            f'Look only at this excerpt from it: "{unit["quote"]}" '
-            "Would quoting this excerpt on the product page highlight positive customer feedback about the "
-            "product? Answer no if the excerpt is a complaint or a reservation, is neutral, says nothing "
-            "about the product itself, or cannot be understood on its own."
-        ),
-    )
+    return Question(id=unit["id"], kind="noul", payload=unit,
+                    instructions=UNIT_WORDINGS[wording()].format(review=review_text, excerpt=unit["quote"]))
 
 
 def q_next_step(checkpoint: str) -> Question | None:

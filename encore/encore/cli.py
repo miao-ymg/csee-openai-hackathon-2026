@@ -54,10 +54,11 @@ async def cmd_eval(args: argparse.Namespace) -> None:
     decisions = await evalset.judge_rows(judge, rows, cfg)
     if args.fit:
         cfg, thresholds, info = evalset.fit(rows, decisions)
-        decisions = {r.id: evalset.repool(decisions[r.id], r.question.kind, cfg.a, cfg.b) for r in rows}
+        decisions = evalset.repool_all(rows, decisions, cfg)
         fitted_path(judge.name).write_text(
             json.dumps({"pool": cfg.model_dump(), "thresholds": thresholds.model_dump(), "fit": info}, indent=2) + "\n")
-        print(f"fitted on tune split: pool a={cfg.a} b={cfg.b}, gate={thresholds.gate} include={thresholds.include} exclude={thresholds.exclude}")
+        print(f"fitted on tune split: pool a={cfg.a} b={cfg.b}, calibration scale={cfg.cal_scale} shift={cfg.cal_shift}, "
+              f"gate={thresholds.gate} include={thresholds.include} exclude={thresholds.exclude}")
 
     rep = evalset.report(rows, decisions, thresholds)
     print(evalset.format_report(judge.name, rep))
@@ -74,7 +75,8 @@ async def cmd_eval(args: argparse.Namespace) -> None:
     if args.ablate:
         variants = [
             ("full", cfg, []),
-            ("no prior from past runs", cfg.model_copy(update={"a": 0.0}), []),
+            ("no calibration", cfg.model_copy(update={"cal_scale": 1.0, "cal_shift": 0.0}), None),
+            ("no prior from past runs", cfg.model_copy(update={"a": 0.0}), None),
             ("no order averaging", cfg.model_copy(update={"order_average": False}), []),
             ("no recent actions", cfg, ["recent_actions"]),
             ("no visible request", cfg, ["request"]),
@@ -82,7 +84,12 @@ async def cmd_eval(args: argparse.Namespace) -> None:
         ]
         print(f"\n{'ablation':<26}{'top-1':>7}{'Brier':>8}{'logloss':>9}{'right':>7}{'wrong':>7}{'asks':>6}{'missed':>8}")
         for name, variant_cfg, drop in variants:
-            d = decisions if name == "full" else await evalset.judge_rows(judge, rows, variant_cfg, drop=drop)
+            if name == "full":
+                d = decisions
+            elif drop is None:  # only the arithmetic after the judge changes: no new model call
+                d = evalset.repool_all(rows, decisions, variant_cfg)
+            else:
+                d = await evalset.judge_rows(judge, rows, variant_cfg, drop=drop)
             m = evalset.probability_metrics(rows, d)["all"]
             p = evalset.policy_metrics(rows, d, thresholds)
             print(f"{name:<26}{m['top1']:>7.2f}{m['brier']:>8.3f}{m['log_loss']:>9.3f}{p['offers_right']:>7}{p['offers_wrong']:>7}{p['asks']:>6}{p['missed']:>8}")

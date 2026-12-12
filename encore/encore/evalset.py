@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 from encore import wf544
-from encore.judge import Judge, PoolConfig, decide, pool, top_and_margin
+from encore.judge import Judge, PoolConfig, decide, finalise, top_and_margin
 from encore.policy import UNIT, Thresholds, verdict
 from encore.schema import NO, YES, Case, Decision, DecisionPoint
 
@@ -149,13 +149,15 @@ async def judge_rows(
     return out
 
 
-def repool(decision: Decision, kind: str, a: float, b: float) -> Decision:
-    """Recompute the final distribution for other pooling weights without calling the judge again."""
-    if kind != "choice":
-        return decision
-    final = pool(decision.jev, decision.prior, a, b)
+def repool(row: DecisionPoint, decision: Decision, cfg: PoolConfig) -> Decision:
+    """Recompute the final distribution for other weights or calibration without calling the judge again."""
+    final = finalise(row.question, decision.jev, decision.prior, cfg)
     top, p_top, margin = top_and_margin(final)
     return decision.model_copy(update={"probabilities": final, "top": top, "p_top": p_top, "margin": margin})
+
+
+def repool_all(rows: list[DecisionPoint], decisions: dict[str, Decision], cfg: PoolConfig) -> dict[str, Decision]:
+    return {r.id: repool(r, decisions[r.id], cfg) for r in rows}
 
 
 # ---------------------------------------------------------------------- metrics
@@ -237,15 +239,23 @@ def policy_metrics(rows: list[DecisionPoint], decisions: dict[str, Decision], th
 
 
 def fit(rows: list[DecisionPoint], decisions: dict[str, Decision]) -> tuple[PoolConfig, Thresholds, dict[str, Any]]:
-    """Fit on the tune split: pooling weights by log loss on the choice questions, thresholds by utility."""
+    """Fit on the tune split: pooling weights and calibration by log loss, then thresholds by utility."""
     tune = [r for r in rows if r.split == "tune"]
-    scored = [r for r in tune if r.question.kind == "choice" and r.correct]
 
-    def loss(weights: tuple[float, float]) -> float:
-        pooled = {r.id: repool(decisions[r.id], "choice", *weights) for r in scored}
-        return sum(-math.log(max(sum(pooled[r.id].probabilities.get(c, 0.0) for c in r.correct), 1e-6)) for r in scored)
+    def loss(subset: list[DecisionPoint], cfg: PoolConfig) -> float:
+        total = 0.0
+        for r in subset:
+            mass = sum(repool(r, decisions[r.id], cfg).probabilities.get(c, 0.0) for c in r.correct)
+            total += -math.log(max(mass, 1e-6))
+        return total / max(len(subset), 1)
 
-    a, b = min(cartesian([0.0, 0.25, 0.5, 1.0], [0.5, 1.0, 1.5, 2.0]), key=loss)
+    choices = [r for r in tune if r.question.kind == "choice" and r.correct]
+    a, b = min(cartesian([0.0, 0.25, 0.5, 1.0], [0.5, 1.0, 1.5, 2.0]), key=lambda w: loss(choices, PoolConfig(a=w[0], b=w[1])))
+    excerpts = [r for r in tune if r.question.id.startswith(UNIT) and r.correct]
+    scale, shift = min(cartesian([0.5, 0.75, 1.0, 1.5, 2.0, 3.0], [-2.0, -1.5, -1.0, -0.5, 0.0, 0.5, 1.0, 1.5, 2.0]),
+                       key=lambda c: (loss(excerpts, PoolConfig(cal_scale=c[0], cal_shift=c[1])), abs(c[0] - 1) + abs(c[1])))
+    cfg = PoolConfig(a=a, b=b, cal_scale=scale, cal_shift=shift)
+    decisions = repool_all(tune, decisions, cfg)
     best: tuple[tuple[float, float, float], Thresholds] | None = None
     for gate, include, exclude in cartesian([0.5, 0.6, 0.7, 0.8], [0.5, 0.6, 0.7, 0.8, 0.9], [0.1, 0.2, 0.3, 0.4, 0.5]):
         if exclude > include:
@@ -256,7 +266,9 @@ def fit(rows: list[DecisionPoint], decisions: dict[str, Decision]) -> tuple[Pool
         if best is None or key > best[0]:
             best = (key, th)
     assert best is not None
-    return PoolConfig(a=a, b=b), best[1], {"tune_utility": best[0][0], "tune_choice_log_loss": loss((a, b))}
+    info = {"tune_utility": best[0][0], "tune_excerpt_log_loss_raw": loss(excerpts, PoolConfig()),
+            "tune_excerpt_log_loss_calibrated": loss(excerpts, cfg)}
+    return cfg, best[1], info
 
 
 def report(rows: list[DecisionPoint], decisions: dict[str, Decision], th: Thresholds) -> dict[str, Any]:

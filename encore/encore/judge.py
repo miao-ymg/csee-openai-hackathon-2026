@@ -41,6 +41,27 @@ class PoolConfig(BaseModel):
     b: float = 1.0  # weight of the judge
     smoothing: float = 1.0  # add-k smoothing on prior counts
     order_average: bool = True
+    # Calibration of the per-excerpt yes/no, fitted on the tune split: p' = sigmoid(scale * logit(p) + shift)
+    cal_scale: float = 1.0
+    cal_shift: float = 0.0
+
+
+UNIT = "unit:"
+
+
+def calibrate(p: float, scale: float, shift: float) -> float:
+    p = min(max(p, 1e-4), 1 - 1e-4)
+    return 1.0 / (1.0 + math.exp(-(scale * math.log(p / (1 - p)) + shift)))
+
+
+def finalise(question: Question, judged: Dist, prior: Dist, cfg: PoolConfig) -> Dist:
+    """From the judge's raw answer to the distribution the policy uses."""
+    if question.kind == "choice":
+        return pool(judged, prior, cfg.a, cfg.b)
+    if question.id.startswith(UNIT):
+        yes = calibrate(judged.get(YES, 0.0), cfg.cal_scale, cfg.cal_shift)
+        return {YES: yes, NO: 1.0 - yes}
+    return judged
 
 
 def normalise(d: Dist) -> Dist:
@@ -98,7 +119,7 @@ async def decide(
             rev = normalise({i: raw[q.id + REV].get(i, 0.0) for i in ids})
             judged = normalise({i: (judged[i] + rev[i]) / 2 for i in ids})
         prior = prior_from_counts(q, cfg.smoothing)
-        final = pool(judged, prior, cfg.a, cfg.b) if q.kind == "choice" else judged
+        final = finalise(q, judged, prior, cfg)
         top, p_top, margin = top_and_margin(final)
         out[q.id] = Decision(
             question_id=q.id, probabilities=final, top=top, p_top=p_top, margin=margin,

@@ -46,6 +46,19 @@ def test_pooling_moves_a_tie_toward_the_prior_and_weight_zero_ignores_it():
     assert math.isclose(pooled["a"], 0.8) and math.isclose(sum(pooled.values()), 1.0)
 
 
+def test_calibration_is_applied_to_excerpts_only_and_identity_by_default():
+    from encore.judge import calibrate, finalise
+
+    unit = Question(id="unit:1.1", kind="noul", instructions="?")
+    gate = Question(id="task", kind="noul", instructions="?")
+    raw = {YES: 0.6, NO: 0.4}
+    assert math.isclose(finalise(unit, raw, {}, PoolConfig())[YES], 0.6)
+    sharper = finalise(unit, raw, {}, PoolConfig(cal_scale=3.0))
+    assert sharper[YES] > 0.75 and math.isclose(sum(sharper.values()), 1.0)
+    assert finalise(gate, raw, {}, PoolConfig(cal_scale=3.0)) == raw
+    assert calibrate(0.5, 2.0, -1.0) < 0.5  # a negative shift lowers every probability
+
+
 def test_excerpts_are_exact_and_only_from_approved_reviews():
     reviews = [
         {"id": "1", "status": "Approved", "text": "Not my style but I was super cold and it did the job.  Great value."},

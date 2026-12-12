@@ -3,7 +3,9 @@
     "a": 1.0,
     "b": 0.5,
     "smoothing": 1.0,
-    "order_average": true
+    "order_average": true,
+    "cal_scale": 1.0,
+    "cal_shift": 0.0
   },
   "thresholds": {
     "gate": 0.8,
@@ -12,6 +14,7 @@
   },
   "fit": {
     "tune_utility": -3.0,
-    "tune_choice_log_loss": 7.053439978825425
+    "tune_excerpt_log_loss_raw": 0.5445057989602426,
+    "tune_excerpt_log_loss_calibrated": 0.5445057989602426
   }
 }
