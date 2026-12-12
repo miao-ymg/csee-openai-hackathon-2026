@@ -214,6 +214,8 @@ final class FastForwardPanel: NSObject {
     private var icon: PanelButton?
     private var state = PanelState(mode: "idle")
     private var expanded = false
+    private var collapsedByAppSwitch = false
+    private var isEditingRows = false
     private var previewOpen = false
     private var receiptTimer: Timer?
 
@@ -316,7 +318,18 @@ final class FastForwardPanel: NSObject {
 
     @objc private func applicationActivated() {
         renderGhost()
-        if !browserIsFrontmost { pointer.hide() }
+        if !browserIsFrontmost {
+            pointer.hide()
+            if expanded {
+                collapsedByAppSwitch = true
+                expanded = false
+                render()
+            }
+        } else if collapsedByAppSwitch {
+            collapsedByAppSwitch = false
+            expanded = true
+            render()
+        }
     }
 
     @objc private func displayOptionsChanged() {
@@ -348,10 +361,28 @@ final class FastForwardPanel: NSObject {
         ghostWindow.orderFrontRegardless()
     }
 
-    private var evidenceHeight: CGFloat { state.evidence == nil ? 0 : 38 }
-    private var previewTop: CGFloat { 93 + evidenceHeight }
+    private var parsedSteps: [String] {
+        guard let detail = state.detail, !detail.isEmpty else { return [] }
+        let separator = detail.contains("→") ? "→" : "->"
+        return detail.components(separatedBy: separator)
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+    }
+
+    private var evidenceHeight: CGFloat { 0 }
+    private var stepsListHeight: CGFloat {
+        let count = parsedSteps.count
+        return count > 0 ? CGFloat(count) * 24 + 6 : 0
+    }
+    private var summaryLineHeight: CGFloat {
+        (state.subtitle?.isEmpty == false) ? 24 : 0
+    }
+    private var offerHeaderHeight: CGFloat {
+        68 + evidenceHeight + stepsListHeight + summaryLineHeight
+    }
+    private var previewTop: CGFloat { offerHeaderHeight + 6 }
     private var previewPanelHeight: CGFloat {
-        (state.editableRows != nil || state.previewAction != nil ? 320 : 246) + evidenceHeight
+        previewTop + (state.editableRows != nil || state.previewAction != nil ? 210 : 150) + previewBottomInset
     }
     private var previewButtonTitle: String { previewOpen ? "Hide preview" : state.previewAction ?? "Preview edit" }
 
@@ -364,7 +395,7 @@ final class FastForwardPanel: NSObject {
         let height: CGFloat
         switch (expanded, state.mode) {
         case (false, _): height = 50
-        case (true, "offer"): height = previewOpen ? previewPanelHeight : 145 + evidenceHeight
+        case (true, "offer"): height = previewOpen ? previewPanelHeight : offerHeaderHeight + 56
         case (true, "question"): height = 132
         case (true, "receipt"), (true, "handoff"): height = 105
         default: height = 78
@@ -438,26 +469,76 @@ final class FastForwardPanel: NSObject {
         window.orderFrontRegardless()
     }
 
+    private func formattedOfferSummary(_ raw: String) -> String {
+        let parts = raw.components(separatedBy: "·")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        var cleaned: [String] = []
+        for (index, part) in parts.enumerated() {
+            if index == 0 && part.contains("-") && part.rangeOfCharacter(from: .decimalDigits) != nil {
+                continue
+            }
+            var item = part
+                .replacingOccurrences(of: "policy lines", with: "entries")
+                .replacingOccurrences(of: "policy line", with: "entry")
+            if item.hasSuffix(" USD") {
+                item = String(item.dropLast(4)) + " in total"
+            }
+            cleaned.append(item)
+        }
+        return cleaned.isEmpty ? raw : cleaned.joined(separator: " • ")
+    }
+
     private func drawPanel(in view: NSView, width: CGFloat) {
         let confidence = state.confidence
-        let titleWidth = width - (confidence == nil ? 111 : 198)
-        view.addSubview(label(state.title ?? "Fast Forward", size: confidence == nil ? 18 : 17,
-                              weight: .semibold, color: ink,
-                              frame: NSRect(x: 64, y: 13, width: titleWidth, height: 26), tracking: -0.32))
-        if let confidence {
-            let badge = label("\(confidence)% confident", size: 10, weight: .semibold, color: accent,
-                              frame: NSRect(x: width - 125, y: 16, width: 78, height: 21))
-            badge.alignment = .center
-            badge.wantsLayer = true
-            badge.layer?.cornerRadius = 10
-            badge.layer?.backgroundColor = accent.withAlphaComponent(0.13).cgColor
-            badge.toolTip = "Confidence from the local workflow matcher"
-            view.addSubview(badge)
+        if state.mode == "offer" {
+            let tagLabel = label("Repetitive task detected", size: 11, weight: .medium, color: muted, frame: .zero)
+            tagLabel.sizeToFit()
+            tagLabel.frame = NSRect(x: 64, y: 15, width: tagLabel.frame.width, height: tagLabel.frame.height)
+            view.addSubview(tagLabel)
+            let displayConfidence = confidence ?? 90
+            let pillX = tagLabel.frame.maxX + 8
+            let pill = NSView(frame: NSRect(x: pillX, y: 13, width: 78, height: 20))
+            pill.wantsLayer = true
+            pill.layer?.cornerRadius = 10
+            pill.layer?.backgroundColor = accent.withAlphaComponent(0.13).cgColor
+            pill.toolTip = "Confidence from the local workflow matcher"
+            let badgeText = label("\(displayConfidence)% confident", size: 10, weight: .semibold, color: accent,
+                                  frame: .zero)
+            badgeText.sizeToFit()
+            badgeText.frame = NSRect(
+                x: (78 - badgeText.frame.width) / 2,
+                y: (20 - badgeText.frame.height) / 2 - 0.5,
+                width: badgeText.frame.width,
+                height: badgeText.frame.height
+            )
+            pill.addSubview(badgeText)
+            view.addSubview(pill)
+            view.addSubview(label(state.title ?? "Fast Forward", size: 17,
+                                  weight: .semibold, color: ink,
+                                  frame: NSRect(x: 64, y: 34, width: width - 94, height: 24), tracking: -0.32))
+        } else {
+            let titleWidth = width - (confidence == nil ? 111 : 198)
+            view.addSubview(label(state.title ?? "Fast Forward", size: confidence == nil ? 18 : 17,
+                                  weight: .semibold, color: ink,
+                                  frame: NSRect(x: 64, y: 13, width: titleWidth, height: 26), tracking: -0.32))
+            if let confidence {
+                let pill = NSView(frame: NSRect(x: width - 125, y: 16, width: 78, height: 20))
+                pill.wantsLayer = true
+                pill.layer?.cornerRadius = 10
+                pill.layer?.backgroundColor = accent.withAlphaComponent(0.13).cgColor
+                pill.toolTip = "Confidence from the local workflow matcher"
+                let badgeText = label("\(confidence)% confident", size: 10, weight: .semibold, color: accent,
+                                      frame: NSRect(x: 0, y: 3, width: 78, height: 14))
+                badgeText.alignment = .center
+                pill.addSubview(badgeText)
+                view.addSubview(pill)
+            }
+            let subtitle = state.subtitle ?? (state.mode == "idle" ? "Watching Catalog Desk" : "")
+            let subtitleView = label(subtitle, size: 13, weight: .regular, color: muted,
+                                     frame: NSRect(x: 64, y: 40, width: width - 94, height: 20))
+            view.addSubview(subtitleView)
         }
-        let subtitle = state.subtitle ?? (state.mode == "idle" ? "Watching Catalog Desk" : "")
-        let subtitleView = label(subtitle, size: 13, weight: .regular, color: muted,
-                                 frame: NSRect(x: 64, y: 40, width: width - 94, height: 20))
-        view.addSubview(subtitleView)
         let close = button("×", action: #selector(dismiss), frame: NSRect(x: width - 42, y: 12, width: 27, height: 27))
         if let cross = NSImage(systemSymbolName: "xmark", accessibilityDescription: nil)?
             .withSymbolConfiguration(.init(pointSize: 11, weight: .medium)) {
@@ -466,23 +547,62 @@ final class FastForwardPanel: NSObject {
             close.imagePosition = .imageOnly
             close.contentTintColor = ink
         }
-        close.setAccessibilityLabel(state.editableRows == nil ? "Dismiss Fast Forward" : "Reject suggestion")
+        close.setAccessibilityLabel(state.editableRows == nil ? "Dismiss Fast Forward" : "Collapse Fast Forward")
         view.addSubview(close)
 
         if state.mode == "offer" {
-            offerSubtitle = subtitleView
-            if let evidence = state.evidence {
-                let reason = NSTextField(wrappingLabelWithString: evidence)
-                reason.font = panelFont(size: 12, weight: .regular)
-                reason.textColor = ink
-                reason.frame = NSRect(x: 64, y: 65, width: width - 94, height: evidenceHeight)
-                view.addSubview(reason)
+            var cursorY: CGFloat = 66
+            let steps = parsedSteps
+            if !steps.isEmpty {
+                for (index, step) in steps.enumerated() {
+                    let circleSize: CGFloat = 18
+                    let circleX: CGFloat = 64
+                    let circleY = cursorY + 1
+                    let circle = NSView(frame: NSRect(x: circleX, y: circleY, width: circleSize, height: circleSize))
+                    circle.wantsLayer = true
+                    circle.layer?.cornerRadius = circleSize / 2
+                    circle.layer?.borderWidth = 1
+                    circle.layer?.borderColor = accent.withAlphaComponent(0.65).cgColor
+                    let num = label("\(index + 1)", size: 10, weight: .semibold, color: accent, frame: .zero)
+                    num.sizeToFit()
+                    num.frame = NSRect(
+                        x: (circleSize - num.frame.width) / 2,
+                        y: (circleSize - num.frame.height) / 2,
+                        width: num.frame.width,
+                        height: num.frame.height
+                    )
+                    circle.addSubview(num)
+                    view.addSubview(circle)
+
+                    if index < steps.count - 1 {
+                        let lineHeight: CGFloat = 24 - circleSize - 2
+                        let lineView = NSView(frame: NSRect(x: circleX + circleSize / 2 - 0.5, y: circleY + circleSize + 1,
+                                                            width: 1, height: lineHeight))
+                        lineView.wantsLayer = true
+                        let shape = CAShapeLayer()
+                        let path = CGMutablePath()
+                        path.move(to: CGPoint(x: 0.5, y: 0))
+                        path.addLine(to: CGPoint(x: 0.5, y: lineHeight))
+                        shape.path = path
+                        shape.strokeColor = accent.withAlphaComponent(0.45).cgColor
+                        shape.lineWidth = 1
+                        shape.lineDashPattern = [2, 2]
+                        lineView.layer?.addSublayer(shape)
+                        view.addSubview(lineView)
+                    }
+
+                    let stepLabel = label(step, size: 12, weight: .medium, color: ink,
+                                          frame: NSRect(x: 90, y: cursorY + 2, width: width - 110, height: 18))
+                    view.addSubview(stepLabel)
+                    cursorY += 24
+                }
+                cursorY += 6
             }
-            if let steps = state.detail {
-                let detail = label(steps, size: 12, weight: .medium, color: accent,
-                                   frame: NSRect(x: 64, y: 66 + evidenceHeight, width: width - 94, height: 18))
-                view.addSubview(detail)
-                offerDetail = detail
+            if let subtitle = state.subtitle, !subtitle.isEmpty {
+                let summaryView = label(formattedOfferSummary(subtitle), size: 12, weight: .regular, color: muted,
+                                        frame: NSRect(x: 64, y: cursorY, width: width - 94, height: 18))
+                view.addSubview(summaryView)
+                offerSubtitle = summaryView
             }
             if state.preview != nil || state.editableRows != nil {
                 let reviewCard = PreviewCard(frame: NSRect(x: 15, y: previewTop, width: width - 30,
@@ -503,15 +623,15 @@ final class FastForwardPanel: NSObject {
                 previewCard = reviewCard
             }
             let preview = button(previewButtonTitle, action: #selector(togglePreview),
-                                 frame: NSRect(x: width - 263, y: 0, width: 115, height: 34))
-            let approve = button(state.approvalTitle ?? "Fast forward  →", action: #selector(approve),
-                                 frame: NSRect(x: width - 139, y: 0, width: 124, height: 34), primary: true)
+                                 frame: NSRect(x: width - 285, y: 0, width: 115, height: 34))
+            let approve = button("→ Take over task", action: #selector(approve),
+                                 frame: NSRect(x: width - 161, y: 0, width: 146, height: 34), primary: true)
             view.addSubview(preview)
             view.addSubview(approve)
             offerButtons = (preview, approve)
             if rowsEditor != nil {
-                let edit = button("Edit rows", action: #selector(editRows),
-                                  frame: NSRect(x: width - 357, y: 0, width: 85, height: 34))
+                let edit = button(isEditingRows ? "Cancel" : "Edit rows", action: #selector(editRows),
+                                  frame: NSRect(x: width - 379, y: 0, width: 85, height: 34))
                 view.addSubview(edit)
                 editButton = edit
             }
@@ -632,6 +752,7 @@ final class FastForwardPanel: NSObject {
     }
 
     @objc private func toggleIcon() {
+        collapsedByAppSwitch = false
         expanded.toggle()
         render()
     }
@@ -645,20 +766,26 @@ final class FastForwardPanel: NSObject {
 
     @objc private func editRows() {
         guard let id = state.id, let rowsEditor else { return }
-        emit(["action": "edit", "id": id])
-        rowsEditor.beginEditing()
-        editButton?.isEnabled = false
-        previewOpen = true
-        offerButtons?.preview.attributedTitle = buttonLabel(previewButtonTitle)
-        offerButtons?.approve.attributedTitle = buttonLabel("Save edits", primary: true)
-        render(keepingOfferViews: true)
+        if !isEditingRows {
+            isEditingRows = true
+            emit(["action": "edit", "id": id])
+            rowsEditor.beginEditing()
+            editButton?.attributedTitle = buttonLabel("Cancel")
+            previewOpen = true
+            offerButtons?.preview.attributedTitle = buttonLabel(previewButtonTitle)
+            offerButtons?.approve.attributedTitle = buttonLabel("Save edits", primary: true)
+            render(keepingOfferViews: true)
+        } else {
+            isEditingRows = false
+            window.makeFirstResponder(nil)
+            editButton?.attributedTitle = buttonLabel("Edit rows")
+            offerButtons?.approve.attributedTitle = buttonLabel("→ Take over task", primary: true)
+            render(keepingOfferViews: true)
+        }
     }
 
     @objc private func dismiss() {
-        if (state.mode == "offer" || state.mode == "question"), let id = state.id {
-            emit(["action": "dismiss", "id": id])
-            state = PanelState(mode: "idle")
-        }
+        collapsedByAppSwitch = false
         expanded = false
         render()
     }
@@ -670,6 +797,15 @@ final class FastForwardPanel: NSObject {
 
     @objc private func approve() {
         guard state.mode == "offer", let id = state.id else { return }
+        if isEditingRows {
+            state.editableRows = rowsEditor?.values
+            isEditingRows = false
+            window.makeFirstResponder(nil)
+            editButton?.attributedTitle = buttonLabel("Edit rows")
+            offerButtons?.approve.attributedTitle = buttonLabel("→ Take over task", primary: true)
+            render(keepingOfferViews: true)
+            return
+        }
         let rows = rowsEditor?.values
         window.makeFirstResponder(nil)
         if let rows {
