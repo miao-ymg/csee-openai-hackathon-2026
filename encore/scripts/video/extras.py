@@ -55,7 +55,7 @@ def slide_html(slide: dict[str, Any], lay: dict[str, Any], w: int, h: int, font:
             mark = line.get("mark", "")
             num = (f'<div style="flex:0 0 86px;font-weight:900;font-size:44px;color:{lay["accent"]};line-height:1.15">{e(mark)}</div>'
                    if mark else "")
-            text = (f'<div style="font-size:{int(slide.get("line_px", 42))}px;line-height:1.25;'
+            text = (f'<div style="font-size:{int(slide.get("line_px", 42))}px;line-height:1.25;text-wrap:pretty;'
                     f'font-weight:{line.get("weight", 400)}">{e(line["text"])}</div>')
             items.append(f'<div style="display:flex;gap:18px;margin-top:{int(slide.get("line_gap", 30))}px;'
                          f'opacity:{1 if visible else 0}">{num}<div style="flex:1">{text}{sub}</div></div>')

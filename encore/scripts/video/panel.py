@@ -112,6 +112,7 @@ def changes(events: list[dict[str, Any]], judge: str | None, clock: Callable[[fl
         text, changed = e["text"], False
         if text.startswith("clerk clicks "):
             click = text.removeprefix("clerk clicks ")
+            changed = belief is None  # before the first judged moment the panel says what is being judged
         elif text == "belief" and isinstance(e.get("belief"), dict):
             belief, moment, changed = e["belief"], moment + 1, True
         elif text.startswith("clerk presses Tab") or (text.startswith("mode -> running") and not phase):

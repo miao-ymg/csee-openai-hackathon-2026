@@ -717,7 +717,7 @@
       },
       "caption": "Each judged moment is a trace with what was on screen, what the model said, and whether it was right.",
       "seconds": 8,
-      "max_seconds": 12,
+      "max_seconds": 10,
       "kicker": "5 · Getting better"
     },
     {

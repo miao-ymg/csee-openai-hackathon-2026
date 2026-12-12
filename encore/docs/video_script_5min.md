@@ -127,4 +127,4 @@ uv run python scripts/record_manual.py                                   # only 
 uv run python scripts/make_video.py --shots docs/video_shots_5min.json --frames --insert langfuse=<clip.mp4>
 ```
 
-Without `--insert` the Langfuse slot stays a placeholder slide. With it, the clip is scaled into the frame under the title "Langfuse: traces filtered to wrong moments"; a clip longer than 12 s is sped up to fit, a shorter one plays at its own length, so the times above move by the difference. The part 5 slides are written by hand from loops 1, 2, 3, 5 and 6 of `docs/improvement_log.md` (the `fixes` shot in the shot list); `--from-log` builds rough slides straight from the log instead.
+Without `--insert` the Langfuse slot stays a placeholder slide. With it, the clip is scaled into the frame under the title "Langfuse: traces filtered to wrong moments"; a clip longer than 10 s is sped up to fit, a shorter one plays at its own length, so the times above move by the difference. The part 5 slides are written by hand from loops 1, 2, 3, 5 and 6 of `docs/improvement_log.md` (the `fixes` shot in the shot list); `--from-log` builds rough slides straight from the log instead.
