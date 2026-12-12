@@ -110,17 +110,17 @@
   .panel p { font-size: 24px; color: var(--muted); margin-top: 6px; }
   .panel svg { display: block; margin-top: 4px; }
   svg text { font-family: Lato, "Liberation Sans", Arial, sans-serif; }
-  .reading { position: absolute; left: 112px; right: 112px; bottom: 96px; font-size: 30px; line-height: 1.34; font-weight: 500; max-width: 1640px; }
+  .reading { position: absolute; left: 112px; right: 112px; bottom: 96px; font-size: 30px; line-height: 1.34; font-weight: 600; white-space: nowrap; }
 
   /* 5 diagram */
-  .flow { display: grid; grid-template-columns: 1fr 44px 1.16fr 44px 1fr 44px 1fr; margin-top: 48px; align-items: stretch; }
+  .flow { display: grid; grid-template-columns: 1fr 44px 1.16fr 44px 1fr 44px 1fr; margin-top: 40px; align-items: stretch; }
   .box { background: var(--card); border: 1px solid #cfccc4; border-radius: 14px; padding: 28px 30px 26px; display: flex; flex-direction: column; }
   .box.rule { border: 3px solid var(--accent); padding: 26px 28px 24px; }
   .box .step { font-size: 24px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
   .box h3 { font-size: 36px; line-height: 1.12; font-weight: 800; margin-top: 10px; }
   .box .how { font-size: 25px; color: var(--muted); margin-top: 6px; }
   .box ul { list-style: none; margin-top: 22px; }
-  .box li { font-size: 28px; line-height: 1.24; padding: 11px 0; border-top: 1px solid var(--line); }
+  .box li { font-size: 27px; line-height: 1.22; padding: 9px 0; border-top: 1px solid var(--line); }
   .box li b { font-weight: 800; }
   .box .past { margin-top: 14px; background: var(--tint); border-radius: 10px; padding: 16px 18px 18px; font-size: 25px; line-height: 1.3; }
   .box .past b { display: block; font-weight: 800; margin-bottom: 4px; }
@@ -151,7 +151,35 @@
   table.cmp tr.now td:first-child { padding-left: 18px; }
   table.cmp caption { caption-side: bottom; text-align: left; font-size: 24px; color: var(--muted); padding-top: 12px; }
 
-  /* 7 control */
+  /* 6 fresh */
+  .figcrop { margin-top: 30px; height: 418px; overflow: hidden; background: #fff; border-radius: 12px; border: 1px solid #cfccc4; }
+  .figcrop img { display: block; width: 100%; margin-top: -86px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 64px; margin-top: 40px; }
+  .stats > div { border-top: 3px solid var(--ink); padding-top: 18px; }
+  .stats .big { font-size: 84px; line-height: 1; font-weight: 900; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .stats .big.hero { color: var(--accent); }
+  .stats .big i { font-style: normal; color: #b4b0a6; font-weight: 400; margin: 0 6px; font-size: 64px; }
+  .stats .lab { font-size: 28px; line-height: 1.25; font-weight: 800; margin-top: 12px; }
+  .stats .sub { font-size: 24px; line-height: 1.3; color: var(--muted); margin-top: 6px; }
+  .note { position: absolute; left: 112px; right: 112px; bottom: 96px; font-size: 26px; line-height: 1.34; color: var(--muted); }
+  .note b { color: var(--ink); }
+
+  /* 7 Langfuse loop */
+  .loop { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 34px; margin-top: 56px; }
+  .loop .box h3 { font-size: 34px; }
+  .loop .box p { font-size: 27px; line-height: 1.32; margin-top: 16px; }
+  .loop .box p b { font-weight: 800; }
+  .loop .box .big { font-size: 72px; font-weight: 900; color: var(--accent); line-height: 1; margin-top: 18px; white-space: nowrap; }
+  .loop .box .big i { font-style: normal; color: #b4b0a6; font-weight: 400; font-size: 52px; margin: 0 6px; }
+
+  /* 8 robustness */
+  .stats.tall > div { padding-top: 22px; }
+  .stats.tall .big { font-size: 120px; }
+  .stats.tall .big i { font-size: 84px; }
+  .stats.tall .lab { font-size: 32px; margin-top: 18px; }
+  .stats.tall .sub { font-size: 26px; margin-top: 10px; }
+
+  /* 9 control */
   .ctl { display: grid; grid-template-columns: 1fr 424px; column-gap: 100px; }
   .ctl ol { list-style: none; margin-top: 44px; }
   .ctl li { display: grid; grid-template-columns: 150px 1fr; align-items: start; padding: 21px 0; border-top: 1px solid var(--line); }
@@ -165,7 +193,7 @@
   .panelshot .crop img { position: absolute; width: 1568px; left: -1133px; top: -10px; }
   .panelshot p { font-size: 24px; color: var(--muted); margin-top: 16px; line-height: 1.3; }
 
-  /* 8 under the hood */
+  /* 10 under the hood */
   .hood { display: grid; grid-template-columns: 1fr 1fr; column-gap: 72px; row-gap: 0; margin-top: 52px; }
   .hood div { border-top: 3px solid var(--ink); padding: 22px 0 42px; }
   .hood h3 { font-size: 24px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
@@ -265,7 +293,7 @@
       <div class="how">each answered as a probability</div>
       <ul>
         <li>Which of the {{n_processes_word}} processes is this?</li>
-        <li>Do the email and attachment point to exactly one process?</li>
+        <li>Do the email and attachment identify exactly one process this email needs?</li>
         <li>Which column holds which value?</li>
       </ul>
       <div class="past"><b>Past runs add</b>run counts ({{total_runs}} runs on record) and column headers seen before ({{n_headers}})</div>
@@ -275,7 +303,7 @@
       <div class="step">Offer rule</div>
       <h3>All three must hold</h3>
       <ul>
-        <li><b>Confident:</b> under way at {{gate}} or more, top process at {{include}} or more</li>
+        <li><b>Confident:</b> one process clear at {{gate}} or more, top process at {{include}} or more</li>
         <li><b>Clear lead:</b> {{margin}} ahead of the runner-up</li>
         <li><b>Worth it:</b> at least {{min_actions_word}} clicks or fields left</li>
       </ul>
@@ -299,37 +327,46 @@
 
 <!-- 6 -->
 <section class="slide">
-  <div class="kicker">Encore<span>How much is handed over at once</span></div>
-  <h1>What one approval takes over</h1>
-  <div class="split">Held-out split, {{h_traces}} traces {{source_tag}}
-    <span class="tune">Tune split, {{t_traces}} traces: <b>{{t_share}}</b> handed over · <b>{{t_actions}}</b> per handover · plan after <b>{{t_offer}}</b> clicks · <b>{{t_right}} / {{t_wrong}} / {{t_missed}}</b> of {{t_should}} due</span>
+  <div class="kicker">Encore<span>Results on cases nobody tuned on</span></div>
+  <h1>On {{f_cases}} fresh cases, keywords fall and the model holds</h1>
+  <div class="figcrop"><img src="{{img:out/figures/headline_splits.png}}" alt="Process top-1, handovers, work handed over and gate accuracy on the tune, dev and fresh splits"></div>
+  <div class="stats">
+    <div><div class="big">{{f_stub_dev_top1}}<i>→</i>{{f_stub_top1}}</div><div class="lab">keyword baseline, right process</div><div class="sub">dev cases, then fresh cases</div></div>
+    <div><div class="big hero">{{f_model_top1}}</div><div class="lab">OpenAI model, right process</div><div class="sub">{{f_moments}} fresh moments, settings frozen first</div></div>
+    <div><div class="big hero">{{f_right}}<i>of</i>{{f_should}}</div><div class="lab">handed over ({{f_share}} of the work)</div><div class="sub">keywords {{f_stub_right}} of {{f_should}} · model {{f_wrong}} wrong, {{f_missed}} missed</div></div>
   </div>
-  <div class="nums">
-    <div class="num hero">{{h_share}}</div>
-    <div class="lab">of the clicks and fields<br>handed over</div>
-    <div class="sub">mean of the {{h_should}} due; a miss counts as 0</div>
-
-    <div class="num">{{h_actions}}</div>
-    <div class="lab">clicks and fields<br>per handover</div>
-    <div class="sub">in the plan when offered</div>
-
-    <div class="num">{{h_offer}}</div>
-    <div class="lab">clicks by the clerk<br>before the plan appears</div>
-    <div class="sub">mean over the right handovers</div>
-
-    <div class="num">{{h_right}}<i>/</i>{{h_wrong}}<i>/</i>{{h_missed}}</div>
-    <div class="lab">right / wrong / missed,<br>of {{h_should}} due</div>
-    <div class="sub">{{h_quiet_line}}</div>
-  </div>
-  <table class="cmp">
-    <thead><tr><th>What the decision may use</th><th>Names the<br>right process</th><th>Finds the<br>right column</th><th>…when the<br>header is new</th><th>Right / wrong /<br>missed</th><th>Work<br>handed over</th></tr></thead>
-    <tbody>{{cmp_rows}}</tbody>
-    <caption>{{cmp_caption}}</caption>
-  </table>
+  <p class="note"><b>The one wrong offer:</b> right process, but the commission read from gross instead of net earnings. It should have asked.</p>
   <div class="foot"><span>Encore · Team Con-Fusion</span><span class="page"><b>6</b> / {{pages}}</span></div>
 </section>
 
 <!-- 7 -->
+<section class="slide">
+  <div class="kicker">Encore<span>What the traces taught us</span></div>
+  <h1>Langfuse showed us what the gate was really answering</h1>
+  <div class="loop">
+    <div class="box"><div class="step">1 · Traces</div><h3>The wrong question</h3><p>Every judged moment went to Langfuse. The misses showed the gate answering <b>“has the clerk started?”</b> instead of “is it clear which process?”.</p></div>
+    <div class="box"><div class="step">2 · Rewrites</div><h3>Guessing made it worse</h3><p>{{lf_worse_word}} rewrites written before we read the traces all scored below the first wording on the tuning cases.</p></div>
+    <div class="box rule"><div class="step">3 · Wording v5</div><h3>Written from the traces</h3><p>Calibration error of the gate on the tuning cases:</p><div class="big">{{lf_v1_ece}}<i>→</i>{{lf_v5_ece}}</div></div>
+    <div class="box"><div class="step">4 · Review</div><h3>Then we rebuilt the evidence</h3><p>A reviewer pointed out that we had read the old held-out cases while writing v5, and that “always yes” already scored {{lf_always_yes}}. So we wrote {{f_cases}} fresh cases and froze the settings first.</p></div>
+  </div>
+  <p class="note">On the fresh cases v5 stays calibrated (error {{lf_v5_fresh_ece}}), but at its threshold it is only level with “always yes”: {{f_gate}} against {{f_always_yes}}. Its edge is saying no when nothing is clear yet, {{f_spec}} times.</p>
+  <div class="foot"><span>Encore · Team Con-Fusion</span><span class="page"><b>7</b> / {{pages}}</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="kicker">Encore<span>Robustness and trust</span></div>
+  <h1>Reworded emails, refusals, and a field it should not fill</h1>
+  <div class="stats tall" style="margin-top:72px">
+    <div><div class="big hero">{{rb_model}}<i>vs</i>{{rb_rules}}</div><div class="lab">of {{rb_n}} reworded emails, right process chosen</div><div class="sub">OpenAI model against the team’s hand-written Cedarbridge rules, at the step where the process is chosen</div></div>
+    <div><div class="big hero">{{rb_ref_model}}<i>vs</i>{{rb_ref_rules}}</div><div class="lab">of {{rb_ref_n}} refusals read correctly</div><div class="sub">“We will not issue a refund.” The rules offered to act on {{rb_ref_false}} of them.</div></div>
+    <div><div class="big hero">{{rb_fills_before}}<i>→</i>{{rb_fills_after}}</div><div class="lab">wrong field fills on Elsa’s scenarios</div><div class="sub">The column question may now answer “none of these columns”. Cost: {{rb_asks_more}} more questions there, {{rb_desk_asks}} on our own desk.</div></div>
+  </div>
+  <p class="note">The rewrites are hand-written versions of Elsa’s scenarios. The full live path made no offer on them, so the first two numbers compare the choice of process, not handovers.</p>
+  <div class="foot"><span>Encore · Team Con-Fusion</span><span class="page"><b>8</b> / {{pages}}</span></div>
+</section>
+
+<!-- 9 -->
 <section class="slide">
   <div class="ctl">
     <div>
@@ -347,22 +384,22 @@
   <figure class="panelshot">
     <div class="shot crop"><img src="{{img:out/demo/desk_handover.png}}" alt="The plan panel"></div>
   </figure>
-  <div class="foot"><span>Encore · Team Con-Fusion</span><span class="page"><b>7</b> / {{pages}}</span></div>
+  <div class="foot"><span>Encore · Team Con-Fusion</span><span class="page"><b>9</b> / {{pages}}</span></div>
 </section>
 
-<!-- 8 -->
+<!-- 10 -->
 <section class="slide">
   <div class="kicker">Encore<span>Under the hood, and next</span></div>
   <h1>What it is built from, and what comes next</h1>
   <div class="hood">
     <div><h3>Corpus</h3><p><b>{{n_processes}}</b> documented processes, one JSON file each. Adding a process is adding a file.</p></div>
-    <div><h3>Evaluation</h3><p>Recorded traces of <b>{{n_cases}}</b> cases, <b>{{n_moments}}</b> judged moments, replayed through the same code as the live loop.</p></div>
+    <div><h3>Evaluation</h3><p><b>{{n_desk_cases}}</b> scripted cases for tuning and dev, <b>{{f_cases}}</b> fresh ones scored once, replayed through the same code as the live loop.</p></div>
     <div><h3>Second task</h3><p>The same core quotes customer reviews into a product description on the team’s catalog mockup (<b>{{n_544_cases}}</b> cases).</p></div>
     <div><h3>Traces</h3><p>Every judged moment and every handover goes to Langfuse: what was on screen, the probabilities, the decision and its reason.</p></div>
   </div>
   <div class="next"><h3>Next</h3><p>{{next_line}}</p></div>
   <p class="repo"><span>Repository</span>github.com/miao-ymg/csee-openai-hackathon-2026</p>
-  <div class="foot"><span>Encore · Team Con-Fusion</span><span class="page"><b>8</b> / {{pages}}</span></div>
+  <div class="foot"><span>Encore · Team Con-Fusion</span><span class="page"><b>10</b> / {{pages}}</span></div>
 </section>
 
 </body>

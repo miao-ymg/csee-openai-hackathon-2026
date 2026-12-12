@@ -30,8 +30,8 @@ Code: [encore/matcher.py](encore/matcher.py), [encore/sop.py](encore/sop.py), [c
 
 - **The corpus is given.** `corpus/*.json` holds one file per documented process: when it applies, how often it was carried out, which values it needs from the work item, and its steps as plain UI actions. Adding a process is adding a file; nothing in the code names a process.
 - **What the judge sees** is small on purpose: the open email, the open attachment (header lines, columns, first rows, total line) and the person's actions of the last minute.
-- **Two questions per moment**, both answered as probabilities by [Jev](https://docs.typesafe.ai), TypeSafe AI's decision model. "Which process is this?" is a choice over the corpus, pooled with the run counts as a prior: `p ∝ prior^a · judge^b`. "Has the person started a process, and is it already clear which one?" is a yes/no, because a forced choice cannot say "none of these".
-- **Then the columns.** For the matched process, one choice per value it needs: which column of this attachment holds it. Headers that past runs have seen give the prior; a header never seen before is the model's call, and a close call becomes one question to the person ("Which column is the commission?").
+- **Two questions per moment**, both answered as probabilities. The judge is built for [Jev](https://docs.typesafe.ai), TypeSafe AI's decision model. We had no Jev key this week, so every model number below comes from an OpenAI model (`gpt-6-luna`) whose answers are read from token log-probabilities; it stands in until there is a Jev key. "Which process is this?" is a choice over the corpus, pooled with the run counts as a prior: `p ∝ prior^a · judge^b`. "Do the open email and attachment identify exactly one documented process?" is a yes/no (gate wording v5), because a forced choice cannot say "none of these".
+- **Then the columns.** For the matched process, one choice per value it needs: which column of this attachment holds it. Headers that past runs have seen give the prior; a header never seen before is the model's call, and a close call becomes one question to the person ("Which column is the commission?"). The column question can also answer "none of these columns"; then the person is asked instead of a guess being typed.
 - **Everything else is code.** Dates, amounts, the sum check against the attachment's total line, how far the person already is, and the remaining steps are computed, not asked. The model never writes a value.
 - **Known weaknesses of the model are handled in code.** It leans toward the first option listed, so each choice is asked twice with the order reversed and averaged.
 
@@ -49,41 +49,80 @@ Offering earlier hands over more of the work but risks offering the wrong proces
 ## Evaluation
 
 ```sh
-uv run encore match --judge jev --build --fit
+uv run encore match --judge openai --build --fit                           # tune and dev
+uv run encore match --judge openai --split fresh                           # fresh, frozen settings
+python3 scripts/experiments.py                                             # figures and out/figures/summary.json
 ```
 
-`--build` has a scripted clerk carry out every case in `desk/data/` on the real page, recorded through the same capture and state builder as the live loop. Each click is one judged moment. The report gives:
+`--build` has a scripted clerk carry out every case in `desk/data/` on the real page, recorded through the same capture and state builder as the live loop. Each click is one judged moment. The report gives top-1, Brier score and log loss for the process question, the yes/no gate and the column questions, and per trace at which click the plan would have been offered, whether it was the right process with the right rows, how many questions it took and what share of the work it took over.
 
-- for the probabilities: top-1, Brier score and log loss of the process question, the yes/no, and the column questions (columns with a header never seen before are reported separately);
-- for the handover: per trace, at which action the plan would have been offered, whether it was the right process with the right rows, how many questions it took, and what share of the work it took over. Wrong offers cost three right ones when the thresholds are fitted.
+There are three splits:
 
-Cases are split into tune and held out; fitting uses the tune split only.
+- **tune**: 13 cases, 119 moments. The thresholds are fitted here and nowhere else.
+- **dev**: 8 cases, 73 moments. These used to be called held-out. We read their failures while writing gate wording v5, so they no longer count as a clean test.
+- **fresh**: 24 cases, 237 moments, written after v5 with new carriers, look-alike subjects, distractor emails and detours. They were scored once with settings frozen beforehand. This is the headline.
+
+The same companion also runs, unchanged, on the team's Cedarbridge ERP with Elsa's scenarios; see [On the team's Cedarbridge ERP](#on-the-teams-cedarbridge-erp) below.
+
+Full write-up: [docs/experiments.md](docs/experiments.md), [docs/robustness.md](docs/robustness.md), [docs/langfuse_findings.md](docs/langfuse_findings.md) and the short version in [docs/story.md](docs/story.md).
+
+### Fresh cases: the headline
+
+![Three splits](out/figures/headline_splits.png)
+
+On the fresh cases the keyword baseline falls from 0.96 process top-1 on dev to 0.69, and hands over 7 of the 18 cases that should be handed over. The OpenAI judge stays at 1.00 and hands over 15 of 18 with wording v5 (Wilson 95% interval 0.61 to 0.94), 16 of 18 with v1. Its one wrong offer has the right process: on a statement with both gross and net earnings it read the commission from the gross column with p = 0.9995 when the answer was net. It should have asked. Three repeat runs of v5 on fresh gave 15, 16 and 15 right, each with the same one wrong offer. v1 and v5 cannot be told apart on handovers; v5 is better on the gate.
 
 <!-- results:start -->
-21 cases, 192 judged moments (one per click of the scripted clerk). Held-out split, settings fitted on the tune split only.
+Handovers. When thresholds are fitted, a wrong offer costs as much as three right ones save.
 
-| Judge | Process top-1 | Brier | Under way and clear | Column | Column, header never seen |
-|---|---|---|---|---|---|
-| keyword baseline (no model) | 0.96 | 0.142 | 0.73 | 1.00 | 0.69 |
-| OpenAI fallback | 0.99 | 0.023 | 1.00 | 1.00 | 1.00 |
+| Judge | Split | Should hand over | Right | Wrong | Missed | Rightly quiet | Questions | Work handed over | Clicks and fields per handover |
+|---|---|---|---|---|---|---|---|---|---|
+| keyword baseline (no model) | fresh | 18 of 24 | 7 | 0 | 11 | 6 | 1 | 36% | 33.9 |
+| OpenAI judge, gate wording v1 | fresh | 18 of 24 | 16 | 1 | 1 | 6 | 0 | 76% | 25.3 |
+| OpenAI judge, gate wording v5 | fresh | 18 of 24 | 15 | 1 | 2 | 6 | 2 | 76% | 27.9 |
+| keyword baseline (no model) | tune | 10 of 13 | 4 | 0 | 6 | 3 | 0 | 38% | 36.5 |
+| keyword baseline (no model) | dev | 6 of 8 | 4 | 0 | 2 | 2 | 1 | 61% | 31.8 |
+| OpenAI judge, gate wording v5 | tune | 10 of 13 | 9 | 0 | 1 | 3 | 0 | 83% | 29.2 |
+| OpenAI judge, gate wording v5 | dev | 6 of 8 | 6 | 0 | 0 | 2 | 0 | 91% | 28.5 |
 
-| Judge | Split | Should hand over | Right | Wrong | Missed | Rightly quiet | Questions | Work handed over | Clicks and fields per handover | Offered after click no. |
-|---|---|---|---|---|---|---|---|---|---|---|
-| keyword baseline (no model) | tune | 10 of 13 | 4 | 0 | 6 | 3 | 0 | 38% | 36.5 | 2.0 |
-| keyword baseline (no model) | heldout | 6 of 8 | 4 | 0 | 2 | 2 | 1 | 61% | 31.8 | 2.0 |
-| OpenAI fallback | tune | 10 of 13 | 9 | 0 | 1 | 3 | 0 | 83% | 29.2 | 2.0 |
-| OpenAI fallback | heldout | 6 of 8 | 6 | 0 | 0 | 2 | 0 | 91% | 28.5 | 2.0 |
+Probabilities, per judged moment. "Clear" is the yes/no gate (does what is on screen point to exactly one process?), scored at p ≥ 0.5.
 
-What each source of evidence is worth (OpenAI fallback, held out, no extra judge calls):
-
-| Evidence used | Process top-1 | Column | Column, header never seen | Right | Wrong | Missed |
+| Judge | Split | Process top-1 | Process Brier | Clear | Column | Column, header never seen |
 |---|---|---|---|---|---|---|
-| past runs only (no judge) | 0.44 | 1.00 | 0.69 | 0 | 0 | 6 |
-| judge only (no past runs) | 0.99 | 1.00 | 1.00 | 6 | 0 | 0 |
-| judge and past runs, fitted | 0.99 | 1.00 | 1.00 | 6 | 0 | 0 |
-
-The Jev run is pending a key. The keyword baseline counts cue words and knows nothing about columns, so it is the floor a model has to beat, not a result.
+| keyword baseline (no model) | fresh | 0.69 | 0.454 | 0.50 | 0.99 | 0.69 |
+| OpenAI judge, gate wording v1 | fresh | 1.00 | 0.002 | 0.70 | 0.99 | 0.90 |
+| OpenAI judge, gate wording v5 | fresh | 1.00 | 0.001 | 0.97 | 0.99 | 0.90 |
+| keyword baseline (no model) | tune | 0.89 | 0.196 | 0.50 | 1.00 | 0.67 |
+| keyword baseline (no model) | dev | 0.96 | 0.142 | 0.73 | 1.00 | 0.69 |
+| OpenAI judge, gate wording v5 | tune | 1.00 | 0.008 | 0.97 | 1.00 | 1.00 |
+| OpenAI judge, gate wording v5 | dev | 0.99 | 0.023 | 1.00 | 1.00 | 1.00 |
 <!-- results:end -->
+
+### Are the probabilities honest?
+
+![Reliability](out/figures/reliability.png)
+
+With wording v5 the gate's stated confidence sits close to how often it is right: expected calibration error 0.030 on tune, 0.015 on dev and 0.032 on fresh. With v1 it is 0.240, 0.149 and 0.312, and the baseline is worse still. Both are under-confident: they say no on moments that are already clear. Process answers sit almost all in the top bin, so their curve rests on few points.
+
+### Reworded emails
+
+![Robustness](out/figures/robustness.png)
+
+We rewrote Elsa's 11 Cedarbridge scenarios into 40 versions by hand (paraphrases, number formats, typos, forwards, refusals). At the verdict step, where the process is chosen, the OpenAI judge got 34 of 40 right against 28 of 40 for the team's hand-written Cedarbridge rules. It read all 4 refusals such as "we will not issue a refund" correctly; the rules got 0 of 4 and offered to act on three of them. The full live path made no offer on any of these emails, so this compares the choice of process, not handovers.
+
+### "None of these columns"
+
+![None of these columns](out/figures/column_absent_tradeoff.png)
+
+Scoring Elsa's scenarios through the full live path showed that three offers would have typed the policyholder's name into the Agent field. The column question now has a "none of these columns" answer. On the scenarios that turned 3 wrong fills into 0, at the cost of 3 more questions to the clerk (strict score 4 of 11 before and after, once those fills count as wrong). On our own desk it costs one extra question on tune and nothing on dev.
+
+### Caveats
+
+- The scripted clerk fixes the timing. It opens the email, then the attachment, and a plan cannot appear before the attachment is open, so "offered at click 2" and the share of work handed over are partly a property of the script. Hiding the clerk's clicks from the model changed nothing. Smart timing from behaviour is not shown yet.
+- One wrong offer on fresh (gross vs net earnings, above), and one gate false yes at 1.00 on a look-alike subject that only the closed attachment stopped.
+- At its operating threshold of 0.9 the v5 gate is only level with a rule that always says yes (0.92 against 0.93 on fresh). Its edge is saying no on the moments that are not clear: 16 of 17 on fresh.
+- The numbers are small: 18 handovers due on fresh, 6 on dev. Intervals are 95% bootstraps over cases or Wilson intervals, and 6 of 6 is compatible with a true rate as low as 61%.
+- Each wording was run once on tune and dev; differences of one moment are noise.
 
 ## The same core on a second task
 

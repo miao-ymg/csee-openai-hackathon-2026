@@ -4,8 +4,8 @@ What to say over the demo video, on stage with the desk open, and when judges as
 
 Two rules hold for every section, from [demo_script.md](demo_script.md):
 
-1. Every take in the video carries a label at the top of the frame: "Keyword baseline take: no model" or, for scripted answers, "Rehearsal take". Never say the model picked anything in the video, and never read a number off the belief bars aloud.
-2. Live, the desk runs on the keyword baseline (no `ENCORE_JUDGE`, no `--judge`). The Jev run is still waiting on a key. Don't quote an accuracy for any model.
+1. Every take in the video carries a label at the top of the frame: "Keyword baseline take: no model" or, for scripted answers, "Rehearsal take". Most desk takes are still keyword baseline takes, so never say the model picked anything in a take with that label, and never read a number off the belief bars aloud.
+2. Live, the desk runs on the OpenAI judge (`--judge openai`): an OpenAI model whose answers are read from log-probabilities, standing in until we have a Jev key. Call it that, not Jev. Quote only numbers from [story.md](story.md) or [experiments.md](experiments.md), and say which split they come from. The fresh split is the one to lead with.
 
 ## 1. Voice-over for the video
 
@@ -90,16 +90,16 @@ Cue: on the first frame of the shot.
 On screen: the end card.
 Cue: as the card appears.
 
-> A keyword baseline made these calls. The model run is pending.
+> Keyword baseline in these takes. Model results come next.
 
 ## 2. Live walkthrough, about 3 minutes
 
 ### Before you go on
 
-1. Terminal on the left with a large font, browser on the right. Run `uv run encore desk --case recon-vague-pdf` with `ENCORE_JUDGE` unset, so it runs on the keyword baseline.
+1. Terminal on the left with a large font, browser on the right. Run `uv run encore desk --case recon-vague-pdf --judge openai`. Without a working key, leave out `--judge`, it runs on the keyword baseline, and you say so.
 2. The terminal prints one line per judged moment, for example `working 0.44 | <process> 0.17 vs <process> 0.17 -> QUIET (...)`. That line is what you point at when you talk about probabilities.
 3. Have `out/demo/final.mp4` open in a player, paused at the `plan` shot. That's the fallback.
-4. Rehearse it once today. On the keyword baseline the plan comes up as the attachment opens: the statement's headers single out one process, so the "under way" number jumps past its bar. If it does not, click Sheets and say "Going to Sheets settles it."
+4. Rehearse it once today. In the recorded run the plan comes up as the attachment opens: the statement's headers single out one process, so the "clear" number jumps past its bar. One model call can vary between runs, so if it does not, click Sheets and say "Going to Sheets settles it."
 5. Don't type anywhere while the plan is up. The first keystroke withdraws it for that email.
 
 ### 0:00 · Inbox, nothing clicked
@@ -110,13 +110,13 @@ Cue: as the card appears.
 
 [Point at the terminal.]
 
-> On the left is Encore's log, one line per judged moment. Live, it runs on a keyword baseline, because our Jev run is still waiting on a key.
+> On the left is Encore's log, one line per judged moment. The judge is an OpenAI model that answers with probabilities. It stands in until we have a Jev key.
 
 ### 0:35 · Open the vague email
 
 [Click the Brightwater Life email with the subject "October documents". Point at the subject, then at "Please find the monthly file attached."]
 
-> Here's a vague one. October documents, monthly file attached. That could be a commission statement, a premium invoice or a cancellation notice. In the log the top two are tied at 0.17, which is one in six. It has no idea, and it shows nothing.
+> Here's a vague one. October documents, monthly file attached. That could be a commission statement, a premium invoice or a cancellation notice. In the log the second number, whether it's clear which process this is, stays low. So it shows nothing.
 
 [Pause two seconds on the empty screen.]
 
@@ -162,7 +162,7 @@ Cue: as the card appears.
 
 ### 2:50 · Close
 
-> The desk is a mock, and the judging you just saw was the keyword baseline. The evaluation replays 21 recorded cases, 192 judged moments, through this same loop, and Jev goes through it once the key comes in.
+> The desk is a mock. We tested the same loop on 24 fresh cases that nobody tuned on, with settings frozen first. The model named the right process every time and handed over 15 of the 18 it should, with one wrong offer. A keyword baseline handed over 7.
 
 ### If there's time left
 
@@ -182,17 +182,17 @@ To show it staying quiet, close the panel with Esc after the run, then open the 
 
 ## 3. The 30-second version
 
-> Encore watches a finance clerk's last minute of work and keeps a probability for each of six look-alike processes. An email that only says October documents fits three, so it stays quiet. The attachment settles it, and Encore shows one plan. One key hands over 51 clicks and fields, each confirmed by the page, and Esc stops it. It runs on a keyword baseline today. The model run is pending.
+> Encore watches a finance clerk's last minute of work and keeps a probability for each of six look-alike processes. An email that only says October documents fits three, so it stays quiet. The attachment settles it, and Encore shows one plan. One key hands over 51 clicks and fields, each confirmed by the page, and Esc stops it. On 24 fresh cases nobody tuned on, it handed over 15 of the 18 it should, with one wrong offer, where a keyword baseline managed 7.
 
 ## 4. Questions judges will likely ask
 
 ### How does it know when to step in?
 
-> On every click it asks two things about the last minute of work: which of the six processes this is, and whether the person has started one at all. It shows a plan only when both clear 0.90 in the current fit, the top process is well ahead of the runner-up, and at least five clicks or fields are left to hand over. The second question is there because a choice between six can't say "none of these".
+> On every click it asks two things about what's on screen: which of the six processes this is, and whether the email and attachment point to exactly one of them. It shows a plan only when both clear 0.90 in the current fit, the top process is well ahead of the runner-up, and at least five clicks or fields are left to hand over. The second question is there because a choice between six can't say "none of these".
 
 ### What if it picks the wrong process?
 
-> Then the wrong name is at the top of the plan, next to columns and a reply that don't fit, and nothing has happened yet. Esc dismisses it, and if you just keep typing it withdraws on the first keystroke and stays away for that email. When we fit the thresholds, one wrong offer costs as much as three right ones, so it's tuned to keep quiet when it's unsure.
+> Then the wrong name is at the top of the plan, next to columns and a reply that don't fit, and nothing has happened yet. Esc dismisses it, and if you just keep typing it withdraws on the first keystroke and stays away for that email. When we fit the thresholds, one wrong offer costs as much as three right ones, so it's tuned to keep quiet when it's unsure. On the fresh cases it made one wrong offer: the right process, but it read the commission from the gross earnings column when it should have been net. It was very sure, and it should have asked. That's the next thing we fix.
 
 ### Why is one approval for 51 actions safe?
 
@@ -204,15 +204,19 @@ To show it staying quiet, close the panel with Esc after the run, then open the 
 
 ### Why a decision model and not a chat model?
 
-> We need a number we can put a threshold on. Jev answers each question as a probability over the options, so we can pool it with the run counts and use a fixed rule, fitted on labelled traces, to decide when to speak. A chat model hands you a sentence like "probably the statement", and there's nothing to fit a threshold to.
+> We need a number we can put a threshold on. A decision model like Jev answers each question as a probability over the options. Without a Jev key this week, we read the same probabilities from an OpenAI model's token log-probabilities, so we can pool it with the run counts and use a fixed rule, fitted on labelled traces, to decide when to speak. A chat model hands you a sentence like "probably the statement", and there's nothing to fit a threshold to.
 
 ### What's real and what's mocked?
 
-> The desk is a mock we generated, one page with Mail, Sheets and an ERP and invented data, so there's no real integration. The capture, the matching, the plan and the agent clicking and checking the page are the real code, and the evaluation replays traces through that same code. In the video the calls come from the keyword baseline, or from scripted answers where the label says so.
+> The desk is a mock we generated, one page with Mail, Sheets and an ERP and invented data, so there's no real integration. The capture, the matching, the plan and the agent clicking and checking the page are the real code, and the evaluation replays traces through that same code. In the video the calls come from the keyword baseline, or from scripted answers where the label says so. The same companion also runs, without changes, on the team's Cedarbridge ERP with Elsa's scenarios.
 
 ### How accurate is it?
 
-> We don't have a model number yet, and we won't quote one we haven't measured. The evaluation is ready: 21 recorded cases, 192 judged moments, replayed through the same code as the live loop, scoring wrong handovers first, then right ones, how much of the work got handed over and how early. The numbers on our slides come from a keyword baseline that counts cue words, so read them as the floor.
+> The number we trust most comes from 24 fresh cases we wrote after the last change and scored once, with settings frozen first. There the model named the right process on every judged moment and handed over 15 of the 18 cases it should, with one wrong offer and two misses. The keyword baseline dropped from 96% to 69% on process and handed over 7. Eighteen cases is small, so the interval on 15 of 18 runs from about 61% to 94%. On 40 reworded emails the model chose the right process 34 times, against 28 for the team's hand-written rules, and it got all four refusals right where the rules got none.
+
+### Is it really intelligent?
+
+> Partly, and we can say which part. Choosing the process comes from the model, and it holds on material it has never seen: the fresh cases and the reworded emails. Timing is not shown yet. Our scripted clerk opens the email and then the attachment, so when the plan appears is mostly set by the script, and hiding the clerk's clicks from the model changed nothing. The other pieces of our team's system decide with hand-written rules.
 
 ### Is that real computer use?
 

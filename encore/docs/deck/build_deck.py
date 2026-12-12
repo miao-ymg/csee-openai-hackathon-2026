@@ -9,7 +9,9 @@ out/deck/deck.html. --eval-dir reads match_<judge>.json from another folder, --o
 elsewhere; together they allow a trial build without touching out/.
 
 Every number on a slide is read at build time: from out/match_<judge>.json, from
-eval/fitted_desk_<judge>.json, from the corpus and case folders, or from the constants in
+eval/fitted_desk_<judge>.json, from the fresh match files (out/match_stub_fresh.json,
+out/match_openai_fresh_v5.json), from out/figures/summary.json (scripts/experiments.py), from
+out/robustness/summary.json, from the corpus and case folders, or from the constants in
 encore/matcher.py and encore/policy.py. The template holds wording and layout only.
 When the stub judge is the source, its numbers are tagged "keyword baseline, no model" and
 the model's row is "run pending".
@@ -133,7 +135,7 @@ def short_action(action: str) -> str:
         return "Open email"
     if re.match(r"Open .+\.\w{2,5}$", a):
         return "Open attachment"
-    return a if len(a) <= 20 else a[:19].rstrip() + "…"
+    return a if len(a) <= 16 else a[:15].rstrip() + "…"
 
 
 def label_runs(labels: list[str]) -> list[tuple[int, str]]:
@@ -247,11 +249,23 @@ def chart_legend(gate: float, include: float) -> str:
     items = [
         "<em>Probability of</em>",
         f"<span>{swatch(ACCENT, 4.5, 7)}the true process</span>",
-        f"<span>{swatch(GREY, 3, 5)}a process being under way</span>",
+        f"<span>{swatch(GREY, 3, 5)}exactly one process is clear</span>",
         f"<span>{dashed}{threshold}</span>",
         f"<span>{shade}left for the agent</span>",
     ]
     return "".join(items)
+
+
+def chart_caption(series: list[dict[str, Any]]) -> str:
+    """One line under the chart, built from the plotted values."""
+    a, b = series
+    subject = f"Both say “{a['subject']}”. " if a["subject"] and a["subject"] == b["subject"] else ""
+    if all(s["offer_at"] is not None and s["labels"][s["offer_at"]] == "Open attachment" for s in series):
+        quiet = all(s["working"][0] < 0.5 for s in series)
+        wait = "Nothing is offered on the email alone; the plan" if quiet else "The plan"
+        return f"{subject}{wait} comes with the attachment."
+    return subject + " ".join(
+        f"Plan at “{s['labels'][s['offer_at']]}”, {s['left']} left." if s["offer_at"] is not None else "No plan." for s in series)
 
 
 def chart_sentence(series: list[dict[str, Any]], names: list[str], gate: float, include: float, n_processes: int) -> str:
@@ -365,8 +379,6 @@ def evidence_rows(judge: str, match: dict[str, Any]) -> str:
             rows.append(evidence_row(label, fitted_cells(match), now=True))
         elif match_path(name).exists():
             rows.append(evidence_row(label, fitted_cells(read_json(match_path(name)))))
-        else:
-            rows.append(f'<tr><td>{esc(label)}</td><td class="pending" colspan="5"><span class="tag pending">run pending</span></td></tr>')
     return "".join(rows)
 
 
@@ -393,7 +405,7 @@ def build_values(judge: str, pages: int) -> dict[str, str]:
     gate, include = thresholds["gate"], thresholds["include"]
 
     corpus = {p["id"]: p for p in (read_json(f) for f in sorted((ROOT / "corpus").glob("*.json")))}
-    n_cases = len(list((ROOT / "desk" / "data").glob("*.json")))
+    n_cases = len([f for f in (ROOT / "desk" / "data").glob("*.json") if not f.name.startswith("fresh-")])
     cases_judged = len({m["case"] for m in match["moments"]})
     if cases_judged != n_cases:
         print(f"warning: {n_cases} case files but {cases_judged} cases in the evaluation output", file=sys.stderr)
@@ -418,12 +430,29 @@ def build_values(judge: str, pages: int) -> dict[str, str]:
     min_actions = source_constant("matcher.py", "MIN_ACTIONS")
     max_questions = source_constant("policy.py", "MAX_QUESTIONS")
 
-    note = f"Thresholds are fitted on the {tune['traces']} traces of the tune split."
+    note = f"Thresholds are fitted on the {tune['traces']} traces of the tune split, then frozen for the fresh cases."
     if stub:
         note += f' <span class="tag">{STUB_TAG}</span><span class="tag pending">{JUDGES["jev"]}: run pending</span>'
 
     next_line = (f"Run the same evaluation with the model. This deck rebuilds from its output; until then its evaluation numbers are the {STUB_TAG}."
-                 if stub else "More processes on the same desk. Each one is one more file in the corpus.")
+                 if stub else "Ask whenever two columns are near-synonyms, like gross and net earnings. Test timing with clerks "
+                              "who leave the script. Run Jev on the same frozen fresh cases.")
+
+    # fresh split, Langfuse loop, robustness: read from the stored evaluation files
+    fresh_stub = read_json(EVAL_DIR / "match_stub_fresh.json")
+    fresh_model = read_json(EVAL_DIR / "match_openai_fresh_v5.json")
+    stub_old = read_json(match_path("stub"))
+    summary = read_json(ROOT / "out" / "figures" / "summary.json")
+    robust = read_json(ROOT / "out" / "robustness" / "summary.json")
+    fs, fm = fresh_stub["handover"]["fresh"], fresh_model["handover"]["fresh"]
+    fpm = fresh_model["probabilities"]["fresh"]
+    gate_fresh = summary["fresh_gate"]["v5/fresh/gate_operating"]
+    always_yes = summary["fresh_gate"]["always yes/fresh"]["accuracy"]["p"]
+    wording = summary["wording"]
+    v1_acc = wording["v1/tune"]["gate_accuracy"]
+    worse = sum(1 for v in ("v2", "v3", "v4") if wording[f"{v}/tune"]["gate_accuracy"] < v1_acc)
+    cal = summary["calibration"]
+    absent = summary["column_absent"]
 
     arrow = (f'<svg width="44" height="44" viewBox="0 0 44 44"><path d="M6 22h28M24 11l11 11-11 11" fill="none" stroke="{INK}" '
              f'stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -436,7 +465,7 @@ def build_values(judge: str, pages: int) -> dict[str, str]:
         "chart_legend": chart_legend(gate, include),
         "chart_tags": f'<span class="tag">{STUB_TAG}</span><span class="tag pending">{JUDGES["jev"]}: run pending</span>' if stub else "",
         "chart_panels": panels,
-        "chart_sentence": esc(chart_sentence(series, names, gate, include, len(corpus))),
+        "chart_sentence": esc(chart_caption(series)),
         "arrow": arrow,
         "n_processes": str(len(corpus)),
         "n_processes_word": word(len(corpus)),
@@ -472,6 +501,40 @@ def build_values(judge: str, pages: int) -> dict[str, str]:
         "n_moments": str(len(match["moments"])),
         "n_544_cases": str(len(list((ROOT / "cases").glob("*.json")))),
         "next_line": esc(next_line),
+        "n_desk_cases": str(cases_judged),
+        "f_cases": str(fs["traces"]),
+        "f_moments": str(len(fresh_model["moments"])),
+        "f_should": str(fm["should_hand_over"]),
+        "f_stub_dev_top1": prob(stub_old["probabilities"]["heldout"]["process"]["top1"]),
+        "f_stub_top1": prob(fresh_stub["probabilities"]["fresh"]["process"]["top1"]),
+        "f_model_top1": prob(fpm["process"]["top1"]),
+        "f_stub_right": str(fs["right"]),
+        "f_right": str(fm["right"]),
+        "f_wrong": str(fm["wrong"]),
+        "f_missed": str(fm["missed"]),
+        "f_share": pct(fm["share"]),
+        "f_stub_share": pct(fs["share"]),
+        "f_gate": prob(gate_fresh["accuracy"]["p"]),
+        "f_always_yes": prob(always_yes),
+        "f_spec": f'{gate_fresh["specificity"]["k"]} of {gate_fresh["specificity"]["n"]}',
+        "lf_worse_word": word(worse).capitalize(),
+        "lf_v1_ece": prob(cal["v1/tune/gate"]["ece"]),
+        "lf_v5_ece": prob(cal["v5/tune/gate"]["ece"]),
+        "lf_v5_fresh_ece": prob(cal["v5/fresh/gate"]["ece"]) if "v5/fresh/gate" in cal else "n/a",
+        "lf_always_yes": pct(summary["gate_operating"]["always yes/heldout"]["accuracy"]["p"]),
+        "lf_live_right": str(absent["scenarios/after"]["right"]),
+        "lf_live_n": str(absent["scenarios/after"]["scenarios"]),
+        "rb_model": str(robust["openai_verdict"]["rewrites"]["right"]),
+        "rb_rules": str(robust["cedarbridge"]["rewrites"]["right"]),
+        "rb_n": str(robust["cedarbridge"]["rewrites"]["n"]),
+        "rb_ref_model": str(robust["openai_verdict"]["per_kind"]["negation"]["right"]),
+        "rb_ref_rules": str(robust["cedarbridge"]["per_kind"]["negation"]["right"]),
+        "rb_ref_n": str(robust["cedarbridge"]["per_kind"]["negation"]["n"]),
+        "rb_ref_false": str(robust["cedarbridge"]["per_kind"]["negation"]["false_offers"]),
+        "rb_fills_before": str(absent["scenarios/before"]["wrong_field_fills"]),
+        "rb_fills_after": str(absent["scenarios/after"]["wrong_field_fills"]),
+        "rb_asks_more": str(absent["scenarios/after"]["asks"] - absent["scenarios/before"]["asks"]),
+        "rb_desk_asks": str(absent["desk/after/tune"]["asks"] - absent["desk/before/tune"]["asks"]),
     }
 
 

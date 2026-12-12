@@ -24,7 +24,7 @@ To keep the video current without thinking about it, `bash scripts/watch_demo.sh
 
 Each desk take also writes `out/demo/desk_<scene>.json`, a timeline of what happened when, including every judged moment's probabilities, which the cut shows in the "What Encore believes" panel. The cut is made from that timeline and from `docs/video_shots.json`, which holds the shot order and the captions and is meant to be edited by hand.
 
-The timeline names the judge of the take. `rehearsal-script` means scripted answers and `stub` means the keyword baseline; the cut labels such takes on screen ("Rehearsal take" or "Keyword baseline take: no model"). Only a take with `jev` in its timeline may be presented as the model deciding.
+The timeline names the judge of the take. `rehearsal-script` means scripted answers and `stub` means the keyword baseline; the cut labels such takes on screen ("Rehearsal take" or "Keyword baseline take: no model"). Only a take with `jev` or `openai` in its timeline may be presented as the model deciding. `openai` is the OpenAI model read through log-probabilities (`gpt-6-luna`) that stands in until there is a Jev key; call it that, not Jev.
 
 ## The story in five sentences
 
@@ -42,11 +42,19 @@ Safe to claim:
 - The plan, the rows, the totals, the dates and the steps left are computed in code. The model only answers which process and which column.
 - One approval covers the whole plan (51 actions in the lead case). A step is ticked only when the page shows the expected status.
 - Esc stops the run where it is. Carrying on by hand withdraws the plan and it does not come back. At most two questions per work item. No offer when fewer than five actions are left.
-- The evaluation replays recorded traces of 21 cases, 192 judged moments, through the same code as the live loop.
+- The evaluation replays recorded traces through the same code as the live loop, on three splits: tune (13 cases, thresholds fitted here), dev (8 cases, formerly held-out, read while gate wording v5 was written) and fresh (24 cases written afterwards, scored once with frozen settings).
+- On fresh, the OpenAI judge named the right process on every judged moment and handed over 15 of 18, with one wrong offer and two misses. The keyword baseline fell from 0.96 to 0.69 on process and handed over 7 of 18.
+- On 40 reworded scenario emails, the model chose the right process 34 times against 28 for the team's hand-written rules, and read all 4 refusals correctly against 0.
+- Langfuse traces showed the gate answering "has the clerk started?". Gate wording v5, written from those traces, cut its calibration error on tune from 0.24 to 0.03, and it stayed at 0.03 on fresh.
+- The column question can answer "none of these columns". On Elsa's scenarios that turned 3 wrong field fills into questions.
 
 Do not claim:
 
-- Any accuracy of a model before the Jev run exists. The keyword baseline counts cue words; it is the floor, not a result.
+- Any number that is not in [story.md](story.md), [experiments.md](experiments.md) or [robustness.md](robustness.md). The keyword baseline counts cue words; it is the floor, not a result.
+- That Jev made any of these calls. The model numbers come from the OpenAI stand-in.
+- That the timing is smart. The scripted clerk fixes when a plan can appear, and hiding the clerk's clicks from the model changed nothing.
+- That the gate beats a rule that always says yes. At its threshold it is level with it (0.92 against 0.93 on fresh); its edge is saying no when nothing is clear yet.
+- Dev numbers as a clean test. Lead with fresh.
 - That a take shows the model deciding when its timeline says `rehearsal-script` or `stub`.
 - A real mail, sheet or ERP integration. The desk is a generated mock, as Felix suggested.
 - Recovery from mistakes of the agent beyond stopping and saying what is left.
@@ -54,15 +62,17 @@ Do not claim:
 
 ## Numbers
 
-All numbers on slides and in the README come from `out/match_<judge>.json`:
+All numbers on slides and in the README come from the stored evaluation files: `out/match_<judge>.json` for tune and dev, `out/match_*_fresh*.json` for fresh, `out/figures/summary.json` and `out/robustness/summary.json`:
 
 ```sh
-uv run encore match --judge jev --fit       # writes out/match_jev.json and eval/fitted_desk_jev.json
-uv run python scripts/readme_results.py     # fills the results block of the README
-uv run python docs/deck/build_deck.py       # rebuilds the deck from the same file
+uv run encore match --judge openai --build --fit        # tune and dev
+uv run encore match --judge openai --split fresh        # fresh, frozen settings
+python3 scripts/experiments.py                          # figures and out/figures/summary.json
+uv run python scripts/readme_results.py                 # fills the results block of the README
+uv run python docs/deck/build_deck.py --judge openai    # rebuilds the deck
 ```
 
-The headline numbers, in this order: wrong handovers (must be zero), right handovers out of those that should happen, share of the work handed over, after which action the plan is offered, and process top-1 with Brier score on the held-out split. Next to them, the ablation: past runs alone, the judge alone, both.
+The headline numbers, in this order, on the fresh split: process top-1 for the model and the baseline, right handovers out of those that should happen with the wrong ones and misses, share of the work handed over. Then calibration of the gate, the rewording test and the "none of these columns" trade. Give the interval with every count.
 
 ## Langfuse recording (bonus challenge, one minute)
 
