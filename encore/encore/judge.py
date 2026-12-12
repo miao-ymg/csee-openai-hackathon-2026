@@ -204,6 +204,27 @@ class OpenAIJudge:
         answers = await asyncio.gather(*(self._one(state, q) for q in questions))
         return {q.id: a for q, a in zip(questions, answers)}
 
+    # Request options from most to least informative. A model that rejects one set (for example
+    # no log-probabilities, or no way to switch reasoning off) is asked again with the next.
+    _OPTIONS = (
+        {"reasoning": {"effort": "none"}, "top_logprobs": 20, "include": ["message.output_text.logprobs"], "max_output_tokens": 16},
+        {"top_logprobs": 20, "include": ["message.output_text.logprobs"], "max_output_tokens": 16},
+        {"reasoning": {"effort": "low"}},
+        {},
+    )
+    _level = 0
+
+    async def _create(self, prompt: str):
+        from openai import BadRequestError
+
+        while True:
+            try:
+                return await self._get_client().responses.create(model=self.model, input=prompt, **self._OPTIONS[self._level])
+            except BadRequestError:
+                if self._level >= len(self._OPTIONS) - 1:
+                    raise
+                self._level += 1  # remembered for the rest of the run
+
     async def _one(self, state: dict[str, Any], q: Question) -> Dist:
         if q.kind == "noul":
             labelled = [("Y", YES, "Yes"), ("N", NO, "No")]
@@ -214,14 +235,7 @@ class OpenAIJudge:
             f"{q.instructions}\n\nContext (JSON):\n{json.dumps(state, ensure_ascii=False)}\n\n"
             f"Options:\n{lines}\n\nAnswer with the single letter of the best option and nothing else."
         )
-        response = await self._get_client().responses.create(
-            model=self.model,
-            input=prompt,
-            reasoning={"effort": "none"},
-            max_output_tokens=16,
-            top_logprobs=20,
-            include=["message.output_text.logprobs"],
-        )
+        response = await self._create(prompt)
         by_letter = _letter_probabilities(response.model_dump(), {letter for letter, _, _ in labelled})
         if not by_letter:
             self.calibrated = False
