@@ -1,0 +1,576 @@
+{
+  "case_id": "fresh-none-auto-reply",
+  "company": "Harbour Insurance Brokers",
+  "today": "2026-12-09",
+  "split": "fresh",
+  "carriers": [
+    {
+      "name": "Fernhollow Assurance",
+      "code": "FHA",
+      "email": "agency@fernhollow.example",
+      "rate": 11.5
+    },
+    {
+      "name": "Kestrel Point Mutual",
+      "code": "KPM",
+      "email": "intermediaries@kestrelpoint.example",
+      "rate": 12.0
+    },
+    {
+      "name": "Bramblecote General",
+      "code": "BCG",
+      "email": "brokers@bramblecote.example",
+      "rate": 10.5
+    },
+    {
+      "name": "Sablewood Life",
+      "code": "SWL",
+      "email": "finance.team@sablewoodlife.example",
+      "rate": 9.0
+    },
+    {
+      "name": "Duncliff Underwriting",
+      "code": "DCU",
+      "email": "ledger@duncliffuw.example",
+      "rate": 13.5
+    },
+    {
+      "name": "Merrow Bay Insurance",
+      "code": "MBI",
+      "email": "partners@merrowbay.example",
+      "rate": 12.5
+    },
+    {
+      "name": "Hollins Reach Casualty",
+      "code": "HRC",
+      "email": "accounts@hollinsreach.example",
+      "rate": 14.0
+    },
+    {
+      "name": "Westmere Life",
+      "code": "WML",
+      "email": "broker.support@westmerelife.example",
+      "rate": 10.0
+    },
+    {
+      "name": "Corriemoor Marine",
+      "code": "CMM",
+      "email": "billing@corriemoor.example",
+      "rate": 15.0
+    },
+    {
+      "name": "Linnet Vale Indemnity",
+      "code": "LVI",
+      "email": "returns@linnetvale.example",
+      "rate": 8.5
+    }
+  ],
+  "emails": [
+    {
+      "id": "msg-3122",
+      "from": "Underwriting Weekly",
+      "from_email": "news@underwritingweekly.example",
+      "subject": "Commission caps, invoice fraud and a cancellation surge",
+      "received": "2026-12-08 07:15",
+      "unread": true,
+      "body": "Underwriting Weekly\n\n1. Regulator floats a cap on commission for add-on cover.\n2. Fake invoice scams target broker payables teams before Christmas.\n3. Motor cancellations up 9% on the year.\n4. Diary: broker awards, 21 January.\n\nYou are receiving this because you signed up at underwritingweekly.example. Unsubscribe any time.",
+      "type": "newsletter",
+      "attachments": []
+    },
+    {
+      "id": "msg-3113",
+      "from": "Fernhollow Assurance",
+      "from_email": "agency@fernhollow.example",
+      "subject": "Following up on the cancellation notice",
+      "received": "2026-12-07 14:58",
+      "unread": true,
+      "body": "Hi there,\n\nAs promised, the file for November is attached.\n\nCheers,\nOwen Pryce\nFernhollow Assurance",
+      "type": "dispute_reply",
+      "attachments": [
+        {
+          "filename": "FHA_1126_check.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Fernhollow Assurance",
+            "Commission check",
+            "Month: November 2026"
+          ],
+          "columns": [
+            "Policy #",
+            "Harbour booked",
+            "Fernhollow figure",
+            "Diff."
+          ],
+          "rows": [
+            [
+              "FH/88-1904",
+              "410.55",
+              "357.00",
+              "53.55"
+            ],
+            [
+              "FH/88-1932",
+              "188.60",
+              "164.00",
+              "24.60"
+            ],
+            [
+              "FH/88-1958",
+              "527.85",
+              "459.00",
+              "68.85"
+            ],
+            [
+              "FH/88-1977",
+              "92.00",
+              "80.00",
+              "12.00"
+            ]
+          ],
+          "total_line": "Total diff.: 159.00"
+        }
+      ]
+    },
+    {
+      "id": "msg-3107",
+      "from": "Hollins Reach Casualty",
+      "from_email": "accounts@hollinsreach.example",
+      "subject": "Documents attached",
+      "received": "2026-12-07 09:02",
+      "unread": true,
+      "body": "Hi,\n\nThe November file is attached.\n\nThanks,\nMilo Hargreaves\nHollins Reach Casualty",
+      "type": "premium_invoice",
+      "attachments": [
+        {
+          "filename": "HRC_batch_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Invoice number",
+            "Insured",
+            "Sum owing",
+            "Due"
+          ],
+          "rows": [
+            [
+              "HRC-8841",
+              "Pemberton Cycles",
+              "2310.00",
+              "2026-12-21"
+            ],
+            [
+              "HRC-8842",
+              "Arkwright Storage",
+              "4075.80",
+              "2026-12-21"
+            ],
+            [
+              "HRC-8843",
+              "Caddick & Sons",
+              "1560.00",
+              "2026-12-21"
+            ],
+            [
+              "HRC-8844",
+              "Northgate Florist",
+              "2895.00",
+              "2026-12-28"
+            ],
+            [
+              "HRC-8845",
+              "Ilsley Builders",
+              "1218.40",
+              "2026-12-28"
+            ]
+          ],
+          "total_line": "Total: 12059.20"
+        }
+      ]
+    },
+    {
+      "id": "msg-3124",
+      "from": "Corriemoor Marine",
+      "from_email": "billing@corriemoor.example",
+      "subject": "Automatic reply: Commission statement November 2026",
+      "received": "2026-12-06 18:22",
+      "unread": true,
+      "body": "Thank you for your message. I am out of the office until 14 December with limited access to messages. For anything urgent please call our main line.\n\nFinlay Rourke\nCorriemoor Marine",
+      "type": "newsletter",
+      "attachments": []
+    },
+    {
+      "id": "msg-3110",
+      "from": "Bramblecote General",
+      "from_email": "brokers@bramblecote.example",
+      "subject": "Re: Re: November statement",
+      "received": "2026-12-05 13:37",
+      "unread": true,
+      "body": "Hi Lucia,\n\nOne more thing on November: three of the policies on that statement lapsed for non-payment before the first instalment, so the commission on them comes back to us. I have attached the list with the amounts we will net off next month.\n\nBest,\nTobias Wrenfield\nBramblecote General\n\n> From: Lucia Ferreira\n> Thanks Tobias, the November statement is booked on our side.\n>\n> From: Tobias Wrenfield\n> Hi Lucia, the November statement is attached.",
+      "type": "cancellation_notice",
+      "attachments": [
+        {
+          "filename": "bramblecote_lapses_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy #",
+            "Insured",
+            "Lapsed on",
+            "Commission paid",
+            "Return due"
+          ],
+          "rows": [
+            [
+              "BC-71-0093",
+              "Dorrit Bakehouse",
+              "2026-11-08",
+              "317.10",
+              "317.10"
+            ],
+            [
+              "BC-71-0118",
+              "Quayle Optics",
+              "2026-11-14",
+              "154.92",
+              "154.92"
+            ],
+            [
+              "BC-71-0126",
+              "Larkspur Lodge",
+              "2026-11-21",
+              "237.30",
+              "237.30"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-3101",
+      "from": "Kestrel Point Mutual",
+      "from_email": "intermediaries@kestrelpoint.example",
+      "subject": "Statement of commission, November 2026",
+      "received": "2026-12-03 09:14",
+      "unread": true,
+      "body": "Hi all,\n\nYour November 2026 commission statement is attached as a spreadsheet export. We will pay the total with the usual mid-month transfer.\n\nThanks,\nGreta Lindholm\nIntermediary Accounts, Kestrel Point Mutual",
+      "type": "commission_statement",
+      "attachments": [
+        {
+          "filename": "kestrel_point_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy #",
+            "Producer",
+            "Class",
+            "Written premium",
+            "Comm."
+          ],
+          "rows": [
+            [
+              "KP-603114",
+              "Rosalind Achebe",
+              "Household",
+              "1980.00",
+              "237.60"
+            ],
+            [
+              "KP-603187",
+              "Henrik Dahl",
+              "Commercial motor",
+              "2735.40",
+              "328.25"
+            ],
+            [
+              "KP-603202",
+              "Amara Singh",
+              "Household",
+              "860.00",
+              "103.20"
+            ],
+            [
+              "KP-603259",
+              "Kwame Thorsen",
+              "Shop and office",
+              "4120.00",
+              "494.40"
+            ],
+            [
+              "KP-603311",
+              "Rosalind Achebe",
+              "Travel",
+              "1545.75",
+              "185.49"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-3104",
+      "from": "Merrow Bay Insurance",
+      "from_email": "partners@merrowbay.example",
+      "subject": "Your November invoice pack",
+      "received": "2026-12-02 14:05",
+      "unread": true,
+      "body": "Dear Harbour,\n\nAttached is the November invoice pack. Please process it the usual way before the 15th and shout if any line looks wrong.\n\nKind regards,\nIsla Montrose\nMerrow Bay Insurance",
+      "type": "commission_statement",
+      "attachments": [
+        {
+          "filename": "MBI-PK-1126.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Merrow Bay Insurance",
+            "Producer commission summary",
+            "Period 2026-11"
+          ],
+          "columns": [
+            "PolicyID",
+            "Producer",
+            "Product",
+            "GWP",
+            "Comm amt"
+          ],
+          "rows": [
+            [
+              "MB-219904",
+              "Kwame Thorsen",
+              "Landlord",
+              "1,720.00",
+              "215.00"
+            ],
+            [
+              "MB-219931",
+              "Lucia Ferreira",
+              "Fleet",
+              "2,984.80",
+              "373.10"
+            ],
+            [
+              "MB-219960",
+              "Henrik Dahl",
+              "Landlord",
+              "640.00",
+              "80.00"
+            ],
+            [
+              "MB-219987",
+              "Amara Singh",
+              "Contractors",
+              "3,355.00",
+              "419.38"
+            ],
+            [
+              "MB-220015",
+              "Rosalind Achebe",
+              "Home",
+              "1,402.40",
+              "175.30"
+            ]
+          ],
+          "total_line": "Total comm amt: 1,262.78"
+        }
+      ]
+    },
+    {
+      "id": "msg-3119",
+      "from": "Duncliff Underwriting",
+      "from_email": "ledger@duncliffuw.example",
+      "subject": "Remittance address still current?",
+      "received": "2026-12-02 11:47",
+      "unread": true,
+      "body": "Hello Harbour,\n\nBefore we send the December remittance: can you confirm the remittance address and account we have on file for you are still the right ones?\n\nBest,\nPetra Vasko\nLedger Team, Duncliff Underwriting",
+      "type": "information_request",
+      "attachments": []
+    },
+    {
+      "id": "msg-3116",
+      "from": "Ashgrove Mutual",
+      "from_email": "agency.dev@ashgrovemutual.example",
+      "subject": "Ashgrove Mutual: welcome pack and set-up details",
+      "received": "2026-12-01 09:30",
+      "unread": true,
+      "body": "Dear colleagues,\n\nNow that the agency agreement is signed, here are the details you need to set Ashgrove Mutual up as a new carrier. Our first policies through you should start in January.\n\nWarm regards,\nCelia Marchetti\nAgency Development, Ashgrove Mutual",
+      "type": "onboarding",
+      "attachments": [
+        {
+          "filename": "ashgrove_setup_2026-11.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Ashgrove Mutual",
+            "New agency set-up form",
+            "Signed 2026-11-28"
+          ],
+          "columns": [
+            "Registered name",
+            "Carrier ID",
+            "Email",
+            "Agreed rate"
+          ],
+          "rows": [
+            [
+              "Ashgrove Mutual",
+              "AGM",
+              "statements@ashgrovemutual.example",
+              "11.0%"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    }
+  ],
+  "tracker_rows": [
+    {
+      "carrier": "Westmere Life",
+      "month": "2026-10",
+      "policy_no": "WL-309914",
+      "agent": "Amara Singh",
+      "premium": 2140.0,
+      "commission": 214.0
+    },
+    {
+      "carrier": "Westmere Life",
+      "month": "2026-10",
+      "policy_no": "WL-309962",
+      "agent": "Henrik Dahl",
+      "premium": 1385.0,
+      "commission": 138.5
+    },
+    {
+      "carrier": "Kestrel Point Mutual",
+      "month": "2026-10",
+      "policy_no": "KP-602840",
+      "agent": "Kwame Thorsen",
+      "premium": 2450.0,
+      "commission": 294.0
+    },
+    {
+      "carrier": "Kestrel Point Mutual",
+      "month": "2026-10",
+      "policy_no": "KP-602877",
+      "agent": "Lucia Ferreira",
+      "premium": 1310.0,
+      "commission": 157.2
+    },
+    {
+      "carrier": "Sablewood Life",
+      "month": "2026-10",
+      "policy_no": "SW-77120",
+      "agent": "Rosalind Achebe",
+      "premium": 2208.0,
+      "commission": 198.72
+    },
+    {
+      "carrier": "Sablewood Life",
+      "month": "2026-10",
+      "policy_no": "SW-77158",
+      "agent": "Amara Singh",
+      "premium": 2730.0,
+      "commission": 245.7
+    },
+    {
+      "carrier": "Bramblecote General",
+      "month": "2026-11",
+      "policy_no": "BC-71-0093",
+      "agent": "Lucia Ferreira",
+      "premium": 3020.0,
+      "commission": 317.1
+    },
+    {
+      "carrier": "Bramblecote General",
+      "month": "2026-11",
+      "policy_no": "BC-71-0118",
+      "agent": "Kwame Thorsen",
+      "premium": 1475.4,
+      "commission": 154.92
+    },
+    {
+      "carrier": "Bramblecote General",
+      "month": "2026-11",
+      "policy_no": "BC-71-0126",
+      "agent": "Henrik Dahl",
+      "premium": 2260.0,
+      "commission": 237.3
+    },
+    {
+      "carrier": "Linnet Vale Indemnity",
+      "month": "2026-10",
+      "policy_no": "LV-2290-11",
+      "agent": "Rosalind Achebe",
+      "premium": 2785.0,
+      "commission": 236.73
+    },
+    {
+      "carrier": "Merrow Bay Insurance",
+      "month": "2026-10",
+      "policy_no": "MB-219610",
+      "agent": "Henrik Dahl",
+      "premium": 2200.0,
+      "commission": 275.0
+    }
+  ],
+  "disputes": [
+    {
+      "carrier": "Duncliff Underwriting",
+      "month": "2026-10",
+      "policy_no": "DU-77-4102",
+      "issue": "Policy missing from statement",
+      "amount": 118.8
+    },
+    {
+      "carrier": "Corriemoor Marine",
+      "month": "2026-10",
+      "policy_no": "CM-4471",
+      "issue": "Commission paid twice",
+      "amount": 402.0
+    }
+  ],
+  "payables": [
+    {
+      "carrier": "Sablewood Life",
+      "invoice_no": "SW-INV-39870",
+      "amount": 2210.0,
+      "due_date": "2026-11-20",
+      "status": "Paid"
+    },
+    {
+      "carrier": "Corriemoor Marine",
+      "invoice_no": "CM-5391",
+      "amount": 5480.0,
+      "due_date": "2026-11-28",
+      "status": "Paid"
+    },
+    {
+      "carrier": "Hollins Reach Casualty",
+      "invoice_no": "HRC-8790",
+      "amount": 1945.0,
+      "due_date": "2026-12-14",
+      "status": "Scheduled"
+    },
+    {
+      "carrier": "Linnet Vale Indemnity",
+      "invoice_no": "LVI-1180",
+      "amount": 760.0,
+      "due_date": "2026-12-19",
+      "status": "Open"
+    }
+  ],
+  "scheduled_payments": [
+    {
+      "carrier": "Hollins Reach Casualty",
+      "invoice_no": "HRC-8790",
+      "amount": 1945.0,
+      "due_date": "2026-12-14",
+      "status": "Scheduled"
+    }
+  ],
+  "work_item": {
+    "email_id": "msg-3124",
+    "sop": "none",
+    "hard": false,
+    "expected": {}
+  }
+}
