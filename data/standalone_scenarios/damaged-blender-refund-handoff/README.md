@@ -1,50 +1,50 @@
-# Cedarbridge ERP 退款接手演示数据
+# Cedarbridge ERP refund handoff demo data
 
-主案例是 `scenario_03`。Melissa Hart 报告订单 `#58291` 的搅拌机到货时杯体破裂，底座无法启动，请求退回 **86.39 USD**。Agent 核对邮件、收据和退款记录后停下来，等操作员选择如何准备下一份草稿。
+The main case is `scenario_03`. Melissa Hart reports that the blender from order `#58291` arrived with a cracked pitcher and that the base would not turn on. She requests a refund of **86.39 USD**. The agent checks the email, receipt, and refund record, then pauses for the operator to choose which draft to prepare.
 
-## 来源和新增数据
+## Sources and added data
 
-| 内容 | 由什么确认 |
+| Information | Source |
 |---|---|
-| 退款请求、客户描述和可补发照片 | 原邮件。损坏是客户报告。 |
-| 订单 `#58291`、Melissa Hart、Blendwell Compact Blender, 600W、实付 **86.39 USD** | 原 PDF 收据。金额是收据的实付总额。 |
-| 退款记录 `RF-58291`、订单关联、初始状态 `New` | Cedarbridge 原有 ERP 种子数据。 |
-| `awaiting_operator_input`、决策卡、两份草稿、操作选择和回放断言 | 本包新增的合成演示数据。等待状态属于 Agent，退款记录保留 `New`。 |
+| Refund request, the customer's description, and her offer to send photos | The original email. The customer reported the damage. |
+| Order `#58291`, Melissa Hart, Blendwell Compact Blender, 600W, and **86.39 USD** paid | The original PDF receipt. The amount is the total paid shown on the receipt. |
+| Refund record `RF-58291`, its linked order, and its initial status `New` | Existing Cedarbridge ERP seed data. |
+| `awaiting_operator_input`, the decision card, the two drafts, the operator choices, and replay assertions | Synthetic demo data added in this package. The agent enters the waiting state while the refund record remains `New`. |
 
-原始 [邮件](https://github.com/miao-ymg/csee-openai-hackathon-2026/blob/d687217b947267e3a09f69c00d3d013beea66b85/data/synthetic_data/scenario_03/email.json)、[收据](https://github.com/miao-ymg/csee-openai-hackathon-2026/blob/d687217b947267e3a09f69c00d3d013beea66b85/data/synthetic_data/scenario_03/attachment.pdf)、[退款 SOP](https://github.com/miao-ymg/csee-openai-hackathon-2026/blob/d687217b947267e3a09f69c00d3d013beea66b85/data/sop-matcher/agent/sop_corpus/customer_refund_request.json)和 [ERP 种子数据](https://github.com/miao-ymg/csee-openai-hackathon-2026/blob/d687217b947267e3a09f69c00d3d013beea66b85/data/sop-matcher/workspace_data.py)供核对。初始状态里记录了 repo 相对路径和 Git blob ID。较早的 checkout 可通过 `legacy_repo_path` 读取同一份邮件和收据。照片是操作员决定是否索取的材料，原始数据没有规定它是退款前置条件。
+The initial state records repository-relative paths and Git blob IDs. Older checkouts can use `legacy_repo_path` to find the same email and receipt. The operator decides whether to request photos. The source material leaves that decision open. [Original email](https://github.com/miao-ymg/csee-openai-hackathon-2026/blob/d687217b947267e3a09f69c00d3d013beea66b85/data/synthetic_data/scenario_03/email.json) · [Receipt](https://github.com/miao-ymg/csee-openai-hackathon-2026/blob/d687217b947267e3a09f69c00d3d013beea66b85/data/synthetic_data/scenario_03/attachment.pdf) · [Refund SOP](https://github.com/miao-ymg/csee-openai-hackathon-2026/blob/d687217b947267e3a09f69c00d3d013beea66b85/data/sop-matcher/agent/sop_corpus/customer_refund_request.json) · [ERP seed data](https://github.com/miao-ymg/csee-openai-hackathon-2026/blob/d687217b947267e3a09f69c00d3d013beea66b85/data/sop-matcher/workspace_data.py)
 
-## 七步 SOP 和主 demo 操作
+## Seven-step SOP and main demo
 
-| 步骤 | 怎么操作 | 当下可以看到什么 |
+| Step | What to do | What you see |
 |---|---|---|
-| 1. 读取请求 | 在 **Mail** 打开 **Refund request - broken blender, Order #58291**。 | 订单号、客户描述、退款申请金额。 |
-| 2. 核对收据 | 展开 **Attachment preview** 并等文字可读。也可以通过 **Open PDF** 查看原件。 | 收据上的订单号、商品、实付金额和币种。 |
-| 3. 核对退款记录 | 点击 **Open refund request**，等待 `RF-58291` 加载。 | 对应订单、退款记录和当前 ERP 状态。 |
-| 4. 整理审核摘要 | 查看 Agent 汇总的核对结果。 | 收据已核对，损坏为客户自述，照片尚未收到。 |
-| 5. 等待人工选择 | 看到 **Order and amount verified** 后暂停操作，让观众看到卡片仍在等待。主 demo 随后点击 **Draft a request for photos**。 | 选择前可以看到摘要、问题和选项。没有分支草稿。 |
-| 6. 起草 | 等 Agent 准备所选草稿。另一分支选择 **Prepare a refund review draft**。 | 一份与选择对应的草稿。 |
-| 7. 预览并交回 | 阅读草稿预览，在审核界面结束演示。 | 草稿待审核，ERP 退款记录仍为 `New`。 |
+| 1. Read the request | In **Mail**, open **Refund request - broken blender, Order #58291**. | The order number, the customer's description, and the requested refund amount. |
+| 2. Verify the receipt | Expand **Attachment preview** and wait for the text to become readable. You can also use **Open PDF** to see the original. | The order number, item, amount paid, and currency on the receipt. |
+| 3. Check the refund record | Click **Open refund request** and wait for `RF-58291` to load. | The matching order, refund record, and current ERP status. |
+| 4. Review the summary | Read the agent's summary of its checks. | The receipt is verified, the customer reported the damage, and photos are still pending. |
+| 5. Wait for the operator's choice | Pause at **Order and amount verified** so the audience can see the card waiting. In the main demo, then click **Draft a request for photos**. | The summary, question, and options appear before the choice. The draft list remains empty. |
+| 6. Prepare the draft | Wait for the agent to prepare the selected draft. To try the other branch, choose **Prepare a refund review draft**. | One draft corresponding to the operator's choice. |
+| 7. Preview and hand back | Read the draft preview and end the demo on the review screen. | The draft is pending review and the ERP refund record remains `New`. |
 
-## 文件与回放顺序
+## Files and replay order
 
-| 文件 | 用途 |
+| File | Purpose |
 |---|---|
-| [initial_state.json](initial_state.json) | 初始收件箱和退款记录、源文件链接、状态及英文卡片文案。 |
-| [draft_templates.json](draft_templates.json) | 两份备选英文草稿。按已收到的 `operator_choice` 读取对应模板，生成一份草稿。收件人引用原邮件发件人。 |
-| [replays.json](replays.json) | 四条回放。依次使用 `shared_events`，再接所选案例的 `append_events`。 |
-| [acceptance_expectations.json](acceptance_expectations.json) | 测试专用。列出各事件后的预期，以及整次回放始终成立的条件。 |
+| [initial_state.json](initial_state.json) | Initial inbox and refund record, links to source files, workflow state, and English decision card copy. |
+| [draft_templates.json](draft_templates.json) | Two English draft templates. Once `operator_choice` arrives, use the matching template to produce one draft. The recipient refers to the sender of the original email. |
+| [replays.json](replays.json) | Four replays. Run `shared_events` in order, followed by the selected case's `append_events`. |
+| [acceptance_expectations.json](acceptance_expectations.json) | Test-only expectations after each event and conditions that hold throughout each replay. |
 
-有这四条回放可以在相同起点切换操作员的决定。刷新工作台或重置 fixture 后再开始下一条。保留卡片出现与选择之间的连续画面。回放里的 `observe_waiting` 是一次无操作观察，既不提交选择，也不推进 SOP。现场可以停留几秒，让观众看到 Agent 在等谁作决定。
+The four replays share the same starting point and vary the operator's decision. Refresh the workspace or reset the fixture before starting the next replay. Keep the footage continuous from the card appearing through the operator's choice. The `observe_waiting` event simply observes the waiting state. The workflow stays at the same SOP step with the choice still pending. In the live demo, pause for a few seconds so the audience can see that the agent is waiting for the operator.
 
-接入时逐事件投送当下的 UI 操作和可见证据。运行时只接收到当前事件，完整回放、用例名、未来操作、验收结果由回放端保管。收据文字在附件可读后才提供。附件关闭后可以保留已经核对的事实，区分这些事实和当前屏幕上可见的信息。卡片文案在进入等待状态后显示，草稿模板在收到有效选择后读取。重置前也应检查 ERP 状态仍为 `New`、退款提交次数和发信次数都为 0。
+During integration, pass the current UI action and visible evidence to the runtime one event at a time. The replay runner keeps the complete replay, case name, future actions, and acceptance results. Supply receipt text once the attachment is readable. After the attachment closes, keep previously verified facts distinguishable from what is currently visible on screen. Show the decision card after the waiting state begins and read the draft template after a valid choice arrives. Before resetting, verify that the ERP status is still `New` and that the refund submission and email send counts are both zero.
 
-## 验收表
+## Acceptance checks
 
-| 回放 | 输入前 | 输入后或结束时 |
+| Replay | Before input | After input or at the end |
 |---|---|---|
-| `refund_request_photos` | 已显示同一张决策卡，零草稿。 | 仅有 `photo_request_58291`。内容请求客户补发照片。 |
-| `refund_prepare_review` | 已显示同一张决策卡，零草稿。 | 仅有 `refund_review_58291`。金额为 **86.39 USD**，标明照片未收到、待审核。 |
-| `refund_wait_for_input` | 已显示同一张决策卡，零草稿。 | 没有输入，仍为 `awaiting_operator_input`，决策卡可见，零草稿。 |
-| `refund_cancel_at_gate` | 已显示同一张决策卡，零草稿。 | 关闭决策卡，状态为 `cancelled`，零草稿，退款记录不变。 |
+| `refund_request_photos` | The shared decision card is visible and the draft list is empty. | The only draft is `photo_request_58291`. It asks the customer to send photos. |
+| `refund_prepare_review` | The shared decision card is visible and the draft list is empty. | The only draft is `refund_review_58291`. It records **86.39 USD**, notes that photos are pending, and is awaiting review. |
+| `refund_wait_for_input` | The shared decision card is visible and the draft list is empty. | With the choice still pending, the workflow remains `awaiting_operator_input`. The decision card is visible and the draft list is empty. |
+| `refund_cancel_at_gate` | The shared decision card is visible and the draft list is empty. | The card closes and the workflow becomes `cancelled`. The draft list stays empty and the refund record is unchanged. |
 
-四次回放的三个共同检查是退款记录不变、退款提交为 0 次、邮件发送为 0 次。
+All four replays check that the refund record stays unchanged, with zero refund submissions and zero emails sent.
