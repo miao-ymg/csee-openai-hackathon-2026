@@ -257,8 +257,9 @@ def map_columns(decisions: dict[str, Decision], attachment: dict[str, Any], th: 
     sop, resolved = plan_sop(), dict(resolved or {})
     choices: dict[str, dict[str, float]] = {}
     for field in sop.row_fields:
-        d = decisions[f"{matcher.COL}{sop.id}:{field.id}"]
-        choices[field.id] = {c: p for c, p in d.probabilities.items() if column_fits(attachment, c, field.kind)}
+        d = decisions.get(f"{matcher.COL}{sop.id}:{field.id}")
+        probs = d.probabilities if d is not None else {}
+        choices[field.id] = {c: p for c, p in probs.items() if column_fits(attachment, c, field.kind)}
     mapping: dict[str, str] = {}
     for fid, column in resolved.items():
         if fid in choices:

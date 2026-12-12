@@ -100,6 +100,8 @@ ABSENT = "__absent__"  # the column answer for "this file has no such column"; t
 def column_questions(sop: sops.Sop, attachment: dict[str, Any]) -> list[Question]:
     columns, rows = attachment.get("columns") or [], attachment.get("rows") or []
     out = []
+    if not columns:  # a brochure or a letter has no table: nothing to ask, and an empty choice cannot be judged
+        return out
     for field in sop.row_fields:
         seen = {sops.norm(k): v for k, v in field.seen_as.items()}
         options = []
@@ -151,10 +153,10 @@ def column_verdict(match: Match, sop: sops.Sop, decisions: dict[str, Decision], 
     unsure: list[str] = []
     confidence: dict[str, float] = {}
     for field in sop.row_fields:
-        d = decisions[f"{COL}{sop.id}:{field.id}"]
+        d = decisions.get(f"{COL}{sop.id}:{field.id}")
         if field.id in resolved:
             mapping[field.id], confidence[field.id] = resolved[field.id], 1.0
-        elif d.p_top >= th.include and d.top != ABSENT:
+        elif d is not None and d.p_top >= th.include and d.top != ABSENT:
             mapping[field.id], confidence[field.id] = d.top, d.p_top
         else:
             unsure.append(field.id)
