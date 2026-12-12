@@ -25,7 +25,8 @@ built in parallel during the hackathon:
 
 What was deliberately **not** merged: Fast Forward's native macOS Swift companion (different
 platform/toolchain for marginal UI benefit over the existing inline card) and Encore's own
-corpus/desk pages (tied to a different, non-insurance SOP set and a different page's DOM).
+corpus/desk pages (an insurance broker's finance desk with six look-alike commission and carrier
+processes, built on a different page's DOM).
 Their ideas were ported; their code wasn't copy-pasted.
 
 ## Run it
@@ -86,7 +87,9 @@ synthetic_data/       the 10 labelled email/PDF scenarios (3 cross-SOP confusion
 - The calibrated judge (`use_calibrated_judge=True`, and `sop-match-v3-calibrated`) has never
   been run against a live key — it compiles and its building blocks are sanity-checked offline
   with a stub judge, but the real OpenAI call is untested. Run it once and check the numbers
-  are sane before it's in the pitch.
+  are sane before it's in the pitch. This is about the port in `decision/` only: the original
+  judge in `encore/` has been run against a live OpenAI key on 45 desk cases and these 11
+  scenarios, with results and caveats in `encore/README.md` and `encore/docs/experiments.md`.
 - The live demo path (`local_demo.py`) does not yet send Langfuse traces of its own; only
   `langfuse_eval/run_eval.py` does. If the pitch wants a live trace during the recorded demo,
   that still needs wiring.
