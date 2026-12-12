@@ -142,7 +142,8 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dic
     with tracing.moment("eval.moment", session=f"eval:{row['case']}", input=row["state"],
                         tags=[judge.name, "desk", "eval", row["split"],
                               f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v5')}"]  # to compare runs side by side
-                        + ([f"hide:{os.environ['ENCORE_HIDE']}", "ablation"] if os.getenv("ENCORE_HIDE") else []),
+                        + ([f"hide:{os.environ['ENCORE_HIDE']}", "ablation"] if os.getenv("ENCORE_HIDE") else [])
+                        + ([f"run:{os.environ['ENCORE_RUN_TAG']}", "ablation"] if os.getenv("ENCORE_RUN_TAG") else []),
                         metadata={"case": row["case"], "true_process": row["sop"], "action": row["k"],
                                   "hard": row["hard"], "evidence_clear": row["clear"]}) as trace:
         decisions = await decide(judge, row["state"], matcher.match_questions(corpus), cfg)
@@ -431,7 +432,8 @@ async def cmd_match(args: Any) -> None:
                "p_true": d[matcher.PROCESS].probabilities.get(r["sop"], 0.0), "top": d[matcher.PROCESS].top,
                "p_top": d[matcher.PROCESS].p_top, "p_working": d[matcher.WORKING].probabilities.get("yes", 0.0)}
               for r, d in zip(rows, judged)]
-    suffix = f"_hide-{hide.replace(',', '+')}" if hide else ""
+    suffix = (f"_hide-{hide.replace(',', '+')}" if hide else "") + (f"_{os.environ['ENCORE_RUN_TAG']}"
+                                                                    if os.getenv("ENCORE_RUN_TAG") else "")
     (ROOT / f"out/match_{judge.name}{suffix}.json").write_text(json.dumps(
         {"judge": judge.name, "pool": cfg.model_dump(), "pool_columns": cols.model_dump(), "thresholds": th.model_dump(),
          "probabilities": {s: probability_metrics(rows, judged, s) for s in ("tune", "heldout")}, "ablation": table,

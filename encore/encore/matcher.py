@@ -10,6 +10,7 @@ The remaining plan and every number in it are computed in code, never by the mod
 
 from __future__ import annotations
 
+import os
 import re
 from typing import Any
 
@@ -93,6 +94,9 @@ def match_questions(corpus: tuple[sops.Sop, ...]) -> list[Question]:
     return [q_process(corpus), q_working()]
 
 
+ABSENT = "__absent__"  # the column answer for "this file has no such column"; the clerk is asked instead
+
+
 def column_questions(sop: sops.Sop, attachment: dict[str, Any]) -> list[Question]:
     columns, rows = attachment.get("columns") or [], attachment.get("rows") or []
     out = []
@@ -103,6 +107,11 @@ def column_questions(sop: sops.Sop, attachment: dict[str, Any]) -> list[Question
             samples = ", ".join(str(r[i]) for r in rows[:3] if i < len(r))
             options.append(Option(id=header, label=header, prior=seen.get(sops.norm(header), 0),
                                   description=f"Column “{header}” with values such as {samples}"))
+        if os.getenv("ENCORE_COLUMN_ABSENT", "1") == "1":  # measured: see docs/experiments.md
+            # Without this the judge must pick some column even when the file has none for this field,
+            # and it then fills, say, the agent with the policyholder's name.
+            options.append(Option(id=ABSENT, label="None of these columns", prior=0,
+                                  description=f"The file has no column that holds the {field.label}"))
         out.append(Question(
             id=f"{COL}{sop.id}:{field.id}", kind="choice", options=options, payload={"field": field.id},
             instructions=(f"The person is carrying out this process: {sop.title}. Which column of the open attachment "
@@ -145,7 +154,7 @@ def column_verdict(match: Match, sop: sops.Sop, decisions: dict[str, Decision], 
         d = decisions[f"{COL}{sop.id}:{field.id}"]
         if field.id in resolved:
             mapping[field.id], confidence[field.id] = resolved[field.id], 1.0
-        elif d.p_top >= th.include:
+        elif d.p_top >= th.include and d.top != ABSENT:
             mapping[field.id], confidence[field.id] = d.top, d.p_top
         else:
             unsure.append(field.id)
