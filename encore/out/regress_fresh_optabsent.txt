@@ -1,0 +1,68 @@
+settings from eval/fitted_desk_openai.json: process a=1.0 b=2.0, columns a=0.0 b=2.0, gate=0.9 include=0.9
+gate wording v5 (Langfuse prompt gate-question version local), second look on, 237 moments
+Process matching on the finance desk, judge 'openai'
+
+question                  split        n   top-1   Brier  logloss
+process                   fresh      220    1.00   0.000    0.001
+working                   fresh      237    0.97   0.061    0.147
+column (unseen header)    fresh      213    0.90   0.155    0.793
+column                    fresh      366    0.99   0.005    0.076
+
+gate      moments  acc p>=0.5  acc p>=gate  always yes   (gate=0.9)
+fresh         237        0.97         0.89        0.93
+
+handover  traces  should  right  wrong  missed  quiet ok  asks  work handed over  actions each  after action
+fresh         24      18     16      0       2         6     5              82%          28.9           3.2
+
+[fresh] per case
+case                                            process                    outcome         after click  asks
+fresh-ambig-clawback-kestrel-two-amounts        commission_clawback        right                     2     1
+fresh-ambig-recon-hollins-two-commissions       commission_reconciliation  right                     2     1
+fresh-clawback-bramblecote-thread               commission_clawback        right                     2     1
+fresh-clawback-westmere-nov                     commission_clawback        right                     3     2
+fresh-dispute-corriemoor-question-lookalike     commission_dispute         right                     2     0
+fresh-dispute-fernhollow-cancellation-subject   commission_dispute         right                     2     0
+fresh-dispute-merrow-thread-unseen              commission_dispute         right                     2     0
+fresh-dispute-sablewood-nov                     commission_dispute         right                     5     0
+fresh-inforeq-duncliff-remittance               information_request        rightly quiet             -     0
+fresh-inforeq-sablewood-typo                    information_request        rightly quiet             -     0
+fresh-inforeq-westmere-thread                   information_request        rightly quiet             -     0
+fresh-invoice-corriemoor-commission-subject     premium_invoice            missed                    -     0
+fresh-invoice-hollins-vague-unseen              premium_invoice            right                     4     0
+fresh-invoice-sablewood-nov                     premium_invoice            right                     5     0
+fresh-none-auto-reply                           none                       rightly quiet             -     0
+fresh-none-hr-holiday-cover                     none                       rightly quiet             -     0
+fresh-none-newsletter                           none                       rightly quiet             -     0
+fresh-onboarding-ashgrove                       carrier_onboarding         right                     6     0
+fresh-onboarding-gullstone-invoicing-subject    carrier_onboarding         right                     3     0
+fresh-onboarding-quarrington-vague-unseen       carrier_onboarding         missed                    -     0
+fresh-recon-duncliff-unseen                     commission_reconciliation  right                     3     0
+fresh-recon-fernhollow-typo                     commission_reconciliation  right                     5     0
+fresh-recon-kestrel-nov                         commission_reconciliation  right                     3     0
+fresh-recon-merrow-invoice-subject              commission_reconciliation  right                     2     0
+
+fresh-invoice-corriemoor-commission-subject (missed, true process premium_invoice)
+  click 2: Clicked Open corriemoor_1126.pdf                        | email: November commission paperwork            | file: corriemoor_1126.pdf
+           believed premium_invoice p=1.00 (true 1.00), gate p=0.69, clear=True, not_working_yet
+  click 3: Clicked ERP                                             | email: November commission paperwork            | file: corriemoor_1126.pdf
+           believed premium_invoice p=1.00 (true 1.00), gate p=0.79, clear=True, not_working_yet
+  click 4: Clicked Payables                                        | email: November commission paperwork            | file: corriemoor_1126.pdf
+           believed premium_invoice p=1.00 (true 1.00), gate p=0.79, clear=True, not_working_yet
+  click 5: Clicked Schedule payment                                | email: November commission paperwork            | file: corriemoor_1126.pdf
+           believed premium_invoice p=1.00 (true 1.00), gate p=0.72, clear=True, not_working_yet
+fresh-onboarding-quarrington-vague-unseen (missed, true process carrier_onboarding)
+  click 2: Clicked Open QHI_form_2026-11.csv                       | email: Documents attached                       | file: QHI_form_2026-11.csv
+           believed carrier_onboarding p=1.00 (true 1.00), gate p=0.15, clear=True, not_working_yet
+  click 3: Clicked ERP                                             | email: Documents attached                       | file: QHI_form_2026-11.csv
+           believed carrier_onboarding p=1.00 (true 1.00), gate p=0.06, clear=True, not_working_yet
+  click 4: Clicked Carriers                                        | email: Documents attached                       | file: QHI_form_2026-11.csv
+           believed carrier_onboarding p=1.00 (true 1.00), gate p=0.74, clear=True, not_working_yet
+  click 5: Clicked Add carrier                                     | email: Documents attached                       | file: QHI_form_2026-11.csv
+           believed carrier_onboarding p=1.00 (true 1.00), gate p=1.00, clear=True, too_little_left
+
+evidence used                 split     process top-1  Brier  column unseen col.  right  wrong  missed  handed over
+past runs only (no judge)     fresh              0.36   0.81    0.99        0.69      0      0      18          0%
+judge only (no past runs)     fresh              1.00   0.00    0.99        0.90     16      0       2         82%
+judge and past runs, fitted   fresh              1.00   0.00    0.99        0.90     16      0       2         82%
+
+median judge call 1296 ms over 237 moments

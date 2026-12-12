@@ -1,0 +1,166 @@
+{
+  "scene": "stop",
+  "case": "scenario_07",
+  "judge": "openai",
+  "ok": true,
+  "events": [
+    {
+      "t": 0.0,
+      "text": "mode -> idle"
+    },
+    {
+      "t": 0.58,
+      "text": "page loaded"
+    },
+    {
+      "t": 3.68,
+      "text": "clerk clicks November 2026 | Producer compensation ledger export"
+    },
+    {
+      "t": 6.34,
+      "text": "belief",
+      "belief": {
+        "working": 1.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 1.0
+          },
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.0
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0
+          }
+        ],
+        "outcome": "quiet",
+        "reason": "attachment_not_open",
+        "process": "commission_reconciliation",
+        "left": 0
+      }
+    },
+    {
+      "t": 6.54,
+      "text": "clerk clicks Attachment preview"
+    },
+    {
+      "t": 12.76,
+      "text": "belief",
+      "belief": {
+        "working": 1.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 1.0
+          },
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.0
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0
+          }
+        ],
+        "outcome": "offer",
+        "reason": "matched",
+        "process": "commission_reconciliation",
+        "left": 49
+      }
+    },
+    {
+      "t": 12.78,
+      "text": "mode -> offer"
+    },
+    {
+      "t": 13.39,
+      "text": "card box",
+      "mode": "offer",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    },
+    {
+      "t": 15.99,
+      "text": "clerk presses Tab: 49 actions handed over"
+    },
+    {
+      "t": 16.01,
+      "text": "mode -> running"
+    },
+    {
+      "t": 16.13,
+      "text": "agent cursor",
+      "x": 616.1,
+      "y": 372.5
+    },
+    {
+      "t": 17.14,
+      "text": "agent cursor",
+      "x": 426.1,
+      "y": 209.7
+    },
+    {
+      "t": 17.71,
+      "text": "agent cursor",
+      "x": 333.8,
+      "y": 356.2
+    },
+    {
+      "t": 19.42,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 398.8
+    },
+    {
+      "t": 20.94,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 441.4
+    },
+    {
+      "t": 22.53,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 483.9
+    },
+    {
+      "t": 23.01,
+      "text": "clerk presses Esc"
+    },
+    {
+      "t": 23.11,
+      "text": "mode -> done"
+    },
+    {
+      "t": 23.72,
+      "text": "card box",
+      "mode": "done",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    },
+    {
+      "t": 27.11,
+      "text": "stopped with 3 steps left"
+    }
+  ]
+}

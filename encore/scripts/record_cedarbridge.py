@@ -38,17 +38,17 @@ from record_demo import POINTER_JS, Take
 from record_desk import CARD_MODES, DeskTake
 
 from encore import matcher, tracing
-from encore.cedarbridge import CedarbridgeBridge, CedarbridgeCompanion
+from encore.cedarbridge import SCENARIO_DATA, CedarbridgeBridge, CedarbridgeCompanion
 from encore.cli import load_env
 from encore.judge import make_judge
 from encore.matcheval import load_desk_fitted
 
 ROOT = Path(__file__).resolve().parents[1]
-CASES = json.loads((ROOT.parent / "data/synthetic_data/manifest.json").read_text())
+CASES = json.loads((SCENARIO_DATA / "manifest.json").read_text())
 
 
 def subject_of(case: str) -> str:
-    return json.loads((ROOT.parent / f"data/synthetic_data/{case}/email.json").read_text())["subject"]
+    return json.loads((SCENARIO_DATA / case / "email.json").read_text())["subject"]
 
 
 def belief_of(companion: CedarbridgeCompanion, result: dict[str, Any]) -> dict[str, Any]:
@@ -212,7 +212,37 @@ async def scene_stop(t: CedarbridgeTake) -> bool:
     return bool(end["problem"]) and bool(end["left"]) and record["revision"] == 0
 
 
+async def scene_closeout(t: CedarbridgeTake) -> bool:
+    """Two items in one email: the companion asks which one, the clerk picks, then it offers and does it."""
+    await t.open()
+    await t.open_work_item(read=3.0)
+    if not await t.card():
+        return False
+    t.say(f"card: {t.companion.mode}")
+    if t.companion.mode == "ask":
+        await t.answer_with("1")
+        if not await t.until(lambda: t.companion.mode in ("offer", "done"), 60):
+            return False
+    if t.companion.mode != "offer":
+        return False
+    left = t.companion.result["left"]
+    await t.pause(4.0)
+    await t.glide(28, 828, 0.6)
+    await t.page.keyboard.press("Tab")
+    t.say(f"clerk presses Tab: {left} actions handed over")
+    if not await t.until(lambda: t.companion.mode == "done", 180):
+        return False
+    await t.pause(4.0)
+    end = ended(t)
+    t.say(f"run ended: {end['problem'] or 'all steps confirmed'} in {end['agent_ms'] / 1000:.0f} s")
+    if end["checked"]:
+        t.say("page says: " + end["checked"]["text"])
+    return end["problem"] is None and not end["left"]
+
+
 SCENES = {
+    "simple": (scene_handover, "scenario_05"),
+    "closeout": (scene_closeout, "scenario_11"),
     "handover": (scene_handover, "scenario_04"),
     "inline": (scene_handover, "scenario_06"),
     "ask": (scene_ask, "scenario_09"),

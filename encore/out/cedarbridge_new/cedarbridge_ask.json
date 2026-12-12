@@ -1,0 +1,118 @@
+{
+  "scene": "ask",
+  "case": "scenario_09",
+  "judge": "openai",
+  "ok": true,
+  "events": [
+    {
+      "t": 0.0,
+      "text": "mode -> idle"
+    },
+    {
+      "t": 0.64,
+      "text": "page loaded"
+    },
+    {
+      "t": 3.89,
+      "text": "clerk clicks Policy Renewal Notice \u2014 Action Required"
+    },
+    {
+      "t": 7.42,
+      "text": "belief",
+      "belief": {
+        "working": 0.3392,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.5212
+          },
+          {
+            "id": "commission_clawback",
+            "title": "Log commission to return on cancelled policies",
+            "p": 0.4079
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0279
+          }
+        ],
+        "outcome": "quiet",
+        "reason": "not_working_yet",
+        "process": "premium_invoice",
+        "left": 0
+      }
+    },
+    {
+      "t": 8.32,
+      "text": "clerk clicks Attachment preview"
+    },
+    {
+      "t": 9.76,
+      "text": "belief",
+      "belief": {
+        "working": 0.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 0.5514
+          },
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.3453
+          },
+          {
+            "id": "carrier_onboarding",
+            "title": "Set up a new carrier",
+            "p": 0.0777
+          }
+        ],
+        "outcome": "ask",
+        "reason": "single_policy_notice",
+        "process": "commission_reconciliation",
+        "left": 0
+      }
+    },
+    {
+      "t": 9.82,
+      "text": "mode -> ask"
+    },
+    {
+      "t": 10.52,
+      "text": "card box",
+      "mode": "ask",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    },
+    {
+      "t": 13.57,
+      "text": "clerk answers 1"
+    },
+    {
+      "t": 13.58,
+      "text": "mode -> done"
+    },
+    {
+      "t": 14.18,
+      "text": "card box",
+      "mode": "done",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    }
+  ]
+}

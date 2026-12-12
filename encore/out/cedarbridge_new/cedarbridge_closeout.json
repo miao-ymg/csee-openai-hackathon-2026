@@ -1,0 +1,54 @@
+{
+  "scene": "closeout",
+  "case": "scenario_11",
+  "judge": "openai",
+  "ok": false,
+  "events": [
+    {
+      "t": 0.0,
+      "text": "mode -> idle"
+    },
+    {
+      "t": 0.62,
+      "text": "page loaded"
+    },
+    {
+      "t": 4.22,
+      "text": "clerk clicks November closeout \u2014 two items ready"
+    },
+    {
+      "t": 8.08,
+      "text": "belief",
+      "belief": {
+        "working": 0.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 1.0
+          },
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.0
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0
+          }
+        ],
+        "outcome": "quiet",
+        "reason": "not_working_yet",
+        "process": "commission_reconciliation",
+        "left": 0
+      }
+    },
+    {
+      "t": 52.36,
+      "text": "no card appeared"
+    }
+  ]
+}

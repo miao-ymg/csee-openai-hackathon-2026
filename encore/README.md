@@ -123,7 +123,16 @@ With wording v5 the gate's stated confidence sits close to how often it is right
 
 Elsa wrote 110 labelled scenarios on her own, each tagged with the confidence a person would expect: high (79), ambiguous (15) or none (16). We scored them once with frozen settings. Encore names the right process in 79 of 79, its confidence ranks the high cases above the rest with AUROC 0.94 (95% interval 0.88 to 0.98) and calibration error 0.08, and acting on that confidence alone gives the right outcome in 96 of 110, including silence on all 16 "none" cases. The keyword baseline gets ECE 0.20 and AUROC 0.90.
 
-Two results do not flatter us. The team's own matcher, which asks the model to write a confidence number, did as well or better here (ECE 0.01, AUROC 1.00), though it picks among her 3 processes, not our 8, and its prompt was written alongside her data. So we ran the fair test: same model, same state, our six look-alike processes, the same fresh and sealed moments, and only the source of the confidence changed. Log-probabilities and a written number came out level (sealed: top-1 117 and 118 of 121, ECE 0.02 and 0.02, AUROC 0.99 for both). We cannot claim log-probabilities are more honest than a written number; what we can claim is that the confidence, either way, is close to how often it is right. And the full desk path made no offers on her scenarios: 35 stopped to ask about column names it had not seen, 8 had no readable attachment, and her other two processes have no steps on our desk. Details in [docs/calibration.md](docs/calibration.md).
+Two results do not flatter us. The team's own matcher, which asks the model to write a confidence number, did as well or better here (ECE 0.01, AUROC 1.00), though it picks among her 3 processes, not our 8, and its prompt was written alongside her data. So we ran the fair test: same model, same state, our six look-alike processes, the same fresh and sealed moments, and only the source of the confidence changed. Log-probabilities and a written number came out level (sealed: top-1 117 and 118 of 121, ECE 0.02 and 0.02, AUROC 0.99 for both). We cannot claim log-probabilities are more honest than a written number; what we can claim is that the confidence, either way, is close to how often it is right. And the full desk path at first made no offers on her scenarios at all. We split her set in two (odd numbers to fix on, even numbers held back), found the causes on the first half, and scored the second half once:
+
+![Live path on Elsa's scenarios](out/figures/calibration_livepath_fix.png)
+
+| held-back half, 39 high cases and 16 "none" | right offers | wrong offers | asks | quiet on high | quiet on "none" |
+|---|---|---|---|---|---|
+| before | 0 | 0 | 16 | 23 | 16 of 16 |
+| after | 32 | 0 | 1 | 6 | 16 of 16 |
+
+The cause was not the confidence and not her column names. Every question was about the agent column, which none of her files has, so the companion kept asking for a value that does not exist; that field is now optional and left empty when the judge is sure it is absent. Her invoice and refund processes also had no steps on our desk, and a table pasted into the email body was not read. Scanned PDFs still get no offer, which is right. The same code on our own cases: fresh 15 right, 1 wrong, 2 missed became 16, 0, 2, and sealed stayed at 10 right, 5 wrong. Details in [docs/calibration.md](docs/calibration.md).
 
 ### Reworded emails
 

@@ -30,6 +30,7 @@
       "id": "agent",
       "label": "agent",
       "kind": "text",
+      "optional": true,
       "seen_as": {
         "Agent": 16,
         "Producer": 9,

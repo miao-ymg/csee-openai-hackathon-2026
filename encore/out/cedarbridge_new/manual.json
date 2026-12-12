@@ -1,0 +1,742 @@
+{
+  "scene": "manual",
+  "case": "scenario_05",
+  "judge": null,
+  "ok": true,
+  "events": [
+    {
+      "t": 0.87,
+      "text": "page loaded"
+    },
+    {
+      "t": 5.23,
+      "text": "clerk clicks comission report attached (sorry for delay)"
+    },
+    {
+      "t": 5.23,
+      "text": "count",
+      "clicks": 1,
+      "keys": 0
+    },
+    {
+      "t": 9.71,
+      "text": "clerk clicks Attachment preview"
+    },
+    {
+      "t": 9.71,
+      "text": "count",
+      "clicks": 2,
+      "keys": 0
+    },
+    {
+      "t": 19.9,
+      "text": "clerk clicks Open reconciliation"
+    },
+    {
+      "t": 19.9,
+      "text": "count",
+      "clicks": 3,
+      "keys": 0
+    },
+    {
+      "t": 24.2,
+      "text": "clerk clicks Policy Lines"
+    },
+    {
+      "t": 24.2,
+      "text": "count",
+      "clicks": 4,
+      "keys": 0
+    },
+    {
+      "t": 27.34,
+      "text": "clerk clicks Policy number, row 1"
+    },
+    {
+      "t": 27.34,
+      "text": "count",
+      "clicks": 5,
+      "keys": 0
+    },
+    {
+      "t": 28.89,
+      "text": "count",
+      "clicks": 5,
+      "keys": 9
+    },
+    {
+      "t": 30.31,
+      "text": "clerk clicks Insured person, row 1"
+    },
+    {
+      "t": 30.31,
+      "text": "count",
+      "clicks": 6,
+      "keys": 9
+    },
+    {
+      "t": 32.29,
+      "text": "count",
+      "clicks": 6,
+      "keys": 20
+    },
+    {
+      "t": 33.31,
+      "text": "clerk clicks Premium (USD), row 1"
+    },
+    {
+      "t": 33.31,
+      "text": "count",
+      "clicks": 7,
+      "keys": 20
+    },
+    {
+      "t": 34.34,
+      "text": "count",
+      "clicks": 7,
+      "keys": 26
+    },
+    {
+      "t": 35.37,
+      "text": "clerk clicks Rate (%), row 1"
+    },
+    {
+      "t": 35.37,
+      "text": "count",
+      "clicks": 8,
+      "keys": 26
+    },
+    {
+      "t": 35.71,
+      "text": "count",
+      "clicks": 8,
+      "keys": 28
+    },
+    {
+      "t": 36.71,
+      "text": "clerk clicks Commission (USD), row 1"
+    },
+    {
+      "t": 36.71,
+      "text": "count",
+      "clicks": 9,
+      "keys": 28
+    },
+    {
+      "t": 37.56,
+      "text": "count",
+      "clicks": 9,
+      "keys": 33
+    },
+    {
+      "t": 37.56,
+      "text": "row 1 of 8 typed"
+    },
+    {
+      "t": 39.83,
+      "text": "clerk clicks Policy number, row 2"
+    },
+    {
+      "t": 39.83,
+      "text": "count",
+      "clicks": 10,
+      "keys": 33
+    },
+    {
+      "t": 41.4,
+      "text": "count",
+      "clicks": 10,
+      "keys": 42
+    },
+    {
+      "t": 42.58,
+      "text": "clerk clicks Insured person, row 2"
+    },
+    {
+      "t": 42.58,
+      "text": "count",
+      "clicks": 11,
+      "keys": 42
+    },
+    {
+      "t": 44.63,
+      "text": "count",
+      "clicks": 11,
+      "keys": 54
+    },
+    {
+      "t": 45.66,
+      "text": "clerk clicks Premium (USD), row 2"
+    },
+    {
+      "t": 45.66,
+      "text": "count",
+      "clicks": 12,
+      "keys": 54
+    },
+    {
+      "t": 46.83,
+      "text": "count",
+      "clicks": 12,
+      "keys": 61
+    },
+    {
+      "t": 47.91,
+      "text": "clerk clicks Rate (%), row 2"
+    },
+    {
+      "t": 47.91,
+      "text": "count",
+      "clicks": 13,
+      "keys": 61
+    },
+    {
+      "t": 48.25,
+      "text": "count",
+      "clicks": 13,
+      "keys": 63
+    },
+    {
+      "t": 49.33,
+      "text": "clerk clicks Commission (USD), row 2"
+    },
+    {
+      "t": 49.33,
+      "text": "count",
+      "clicks": 14,
+      "keys": 63
+    },
+    {
+      "t": 50.35,
+      "text": "count",
+      "clicks": 14,
+      "keys": 69
+    },
+    {
+      "t": 50.35,
+      "text": "row 2 of 8 typed"
+    },
+    {
+      "t": 52.51,
+      "text": "clerk clicks Policy number, row 3"
+    },
+    {
+      "t": 52.51,
+      "text": "count",
+      "clicks": 15,
+      "keys": 69
+    },
+    {
+      "t": 54.02,
+      "text": "count",
+      "clicks": 15,
+      "keys": 78
+    },
+    {
+      "t": 54.86,
+      "text": "clerk clicks Insured person, row 3"
+    },
+    {
+      "t": 54.86,
+      "text": "count",
+      "clicks": 16,
+      "keys": 78
+    },
+    {
+      "t": 56.87,
+      "text": "count",
+      "clicks": 16,
+      "keys": 90
+    },
+    {
+      "t": 57.69,
+      "text": "clerk clicks Premium (USD), row 3"
+    },
+    {
+      "t": 57.69,
+      "text": "count",
+      "clicks": 17,
+      "keys": 90
+    },
+    {
+      "t": 58.7,
+      "text": "count",
+      "clicks": 17,
+      "keys": 96
+    },
+    {
+      "t": 59.56,
+      "text": "clerk clicks Rate (%), row 3"
+    },
+    {
+      "t": 59.56,
+      "text": "count",
+      "clicks": 18,
+      "keys": 96
+    },
+    {
+      "t": 59.9,
+      "text": "count",
+      "clicks": 18,
+      "keys": 98
+    },
+    {
+      "t": 60.73,
+      "text": "clerk clicks Commission (USD), row 3"
+    },
+    {
+      "t": 60.73,
+      "text": "count",
+      "clicks": 19,
+      "keys": 98
+    },
+    {
+      "t": 61.57,
+      "text": "count",
+      "clicks": 19,
+      "keys": 103
+    },
+    {
+      "t": 61.57,
+      "text": "row 3 of 8 typed"
+    },
+    {
+      "t": 63.4,
+      "text": "clerk clicks Policy number, row 4"
+    },
+    {
+      "t": 63.4,
+      "text": "count",
+      "clicks": 20,
+      "keys": 103
+    },
+    {
+      "t": 64.91,
+      "text": "count",
+      "clicks": 20,
+      "keys": 112
+    },
+    {
+      "t": 65.71,
+      "text": "clerk clicks Insured person, row 4"
+    },
+    {
+      "t": 65.71,
+      "text": "count",
+      "clicks": 21,
+      "keys": 112
+    },
+    {
+      "t": 67.55,
+      "text": "count",
+      "clicks": 21,
+      "keys": 123
+    },
+    {
+      "t": 68.47,
+      "text": "clerk clicks Premium (USD), row 4"
+    },
+    {
+      "t": 68.47,
+      "text": "count",
+      "clicks": 22,
+      "keys": 123
+    },
+    {
+      "t": 69.64,
+      "text": "count",
+      "clicks": 22,
+      "keys": 130
+    },
+    {
+      "t": 70.44,
+      "text": "clerk clicks Rate (%), row 4"
+    },
+    {
+      "t": 70.44,
+      "text": "count",
+      "clicks": 23,
+      "keys": 130
+    },
+    {
+      "t": 70.77,
+      "text": "count",
+      "clicks": 23,
+      "keys": 132
+    },
+    {
+      "t": 71.59,
+      "text": "clerk clicks Commission (USD), row 4"
+    },
+    {
+      "t": 71.59,
+      "text": "count",
+      "clicks": 24,
+      "keys": 132
+    },
+    {
+      "t": 72.6,
+      "text": "count",
+      "clicks": 24,
+      "keys": 138
+    },
+    {
+      "t": 72.6,
+      "text": "row 4 of 8 typed"
+    },
+    {
+      "t": 74.4,
+      "text": "clerk clicks Policy number, row 5"
+    },
+    {
+      "t": 74.4,
+      "text": "count",
+      "clicks": 25,
+      "keys": 138
+    },
+    {
+      "t": 75.91,
+      "text": "count",
+      "clicks": 25,
+      "keys": 147
+    },
+    {
+      "t": 76.73,
+      "text": "clerk clicks Insured person, row 5"
+    },
+    {
+      "t": 76.73,
+      "text": "count",
+      "clicks": 26,
+      "keys": 147
+    },
+    {
+      "t": 78.75,
+      "text": "count",
+      "clicks": 26,
+      "keys": 159
+    },
+    {
+      "t": 79.59,
+      "text": "clerk clicks Premium (USD), row 5"
+    },
+    {
+      "t": 79.59,
+      "text": "count",
+      "clicks": 27,
+      "keys": 159
+    },
+    {
+      "t": 80.77,
+      "text": "count",
+      "clicks": 27,
+      "keys": 166
+    },
+    {
+      "t": 81.63,
+      "text": "clerk clicks Rate (%), row 5"
+    },
+    {
+      "t": 81.63,
+      "text": "count",
+      "clicks": 28,
+      "keys": 166
+    },
+    {
+      "t": 81.97,
+      "text": "count",
+      "clicks": 28,
+      "keys": 168
+    },
+    {
+      "t": 82.79,
+      "text": "clerk clicks Commission (USD), row 5"
+    },
+    {
+      "t": 82.79,
+      "text": "count",
+      "clicks": 29,
+      "keys": 168
+    },
+    {
+      "t": 83.8,
+      "text": "count",
+      "clicks": 29,
+      "keys": 174
+    },
+    {
+      "t": 83.8,
+      "text": "row 5 of 8 typed"
+    },
+    {
+      "t": 85.67,
+      "text": "clerk clicks Policy number, row 6"
+    },
+    {
+      "t": 85.67,
+      "text": "count",
+      "clicks": 30,
+      "keys": 174
+    },
+    {
+      "t": 87.19,
+      "text": "count",
+      "clicks": 30,
+      "keys": 183
+    },
+    {
+      "t": 88.0,
+      "text": "clerk clicks Insured person, row 6"
+    },
+    {
+      "t": 88.0,
+      "text": "count",
+      "clicks": 31,
+      "keys": 183
+    },
+    {
+      "t": 89.85,
+      "text": "count",
+      "clicks": 31,
+      "keys": 194
+    },
+    {
+      "t": 90.68,
+      "text": "clerk clicks Premium (USD), row 6"
+    },
+    {
+      "t": 90.68,
+      "text": "count",
+      "clicks": 32,
+      "keys": 194
+    },
+    {
+      "t": 91.69,
+      "text": "count",
+      "clicks": 32,
+      "keys": 200
+    },
+    {
+      "t": 92.6,
+      "text": "clerk clicks Rate (%), row 6"
+    },
+    {
+      "t": 92.6,
+      "text": "count",
+      "clicks": 33,
+      "keys": 200
+    },
+    {
+      "t": 92.93,
+      "text": "count",
+      "clicks": 33,
+      "keys": 202
+    },
+    {
+      "t": 93.83,
+      "text": "clerk clicks Commission (USD), row 6"
+    },
+    {
+      "t": 93.83,
+      "text": "count",
+      "clicks": 34,
+      "keys": 202
+    },
+    {
+      "t": 94.69,
+      "text": "count",
+      "clicks": 34,
+      "keys": 207
+    },
+    {
+      "t": 94.69,
+      "text": "row 6 of 8 typed"
+    },
+    {
+      "t": 96.5,
+      "text": "clerk clicks Policy number, row 7"
+    },
+    {
+      "t": 96.5,
+      "text": "count",
+      "clicks": 35,
+      "keys": 207
+    },
+    {
+      "t": 98.06,
+      "text": "count",
+      "clicks": 35,
+      "keys": 216
+    },
+    {
+      "t": 98.92,
+      "text": "clerk clicks Insured person, row 7"
+    },
+    {
+      "t": 98.92,
+      "text": "count",
+      "clicks": 36,
+      "keys": 216
+    },
+    {
+      "t": 100.96,
+      "text": "count",
+      "clicks": 36,
+      "keys": 228
+    },
+    {
+      "t": 102.77,
+      "text": "clerk clicks Premium (USD), row 7"
+    },
+    {
+      "t": 102.77,
+      "text": "count",
+      "clicks": 37,
+      "keys": 228
+    },
+    {
+      "t": 104.05,
+      "text": "count",
+      "clicks": 37,
+      "keys": 235
+    },
+    {
+      "t": 105.3,
+      "text": "clerk clicks Rate (%), row 7"
+    },
+    {
+      "t": 105.3,
+      "text": "count",
+      "clicks": 38,
+      "keys": 235
+    },
+    {
+      "t": 105.65,
+      "text": "count",
+      "clicks": 38,
+      "keys": 237
+    },
+    {
+      "t": 106.63,
+      "text": "clerk clicks Commission (USD), row 7"
+    },
+    {
+      "t": 106.63,
+      "text": "count",
+      "clicks": 39,
+      "keys": 237
+    },
+    {
+      "t": 107.66,
+      "text": "count",
+      "clicks": 39,
+      "keys": 243
+    },
+    {
+      "t": 107.66,
+      "text": "row 7 of 8 typed"
+    },
+    {
+      "t": 109.47,
+      "text": "clerk clicks Policy number, row 8"
+    },
+    {
+      "t": 109.47,
+      "text": "count",
+      "clicks": 40,
+      "keys": 243
+    },
+    {
+      "t": 110.97,
+      "text": "count",
+      "clicks": 40,
+      "keys": 252
+    },
+    {
+      "t": 111.8,
+      "text": "clerk clicks Insured person, row 8"
+    },
+    {
+      "t": 111.8,
+      "text": "count",
+      "clicks": 41,
+      "keys": 252
+    },
+    {
+      "t": 113.53,
+      "text": "count",
+      "clicks": 41,
+      "keys": 262
+    },
+    {
+      "t": 114.44,
+      "text": "clerk clicks Premium (USD), row 8"
+    },
+    {
+      "t": 114.44,
+      "text": "count",
+      "clicks": 42,
+      "keys": 262
+    },
+    {
+      "t": 115.45,
+      "text": "count",
+      "clicks": 42,
+      "keys": 268
+    },
+    {
+      "t": 116.37,
+      "text": "clerk clicks Rate (%), row 8"
+    },
+    {
+      "t": 116.37,
+      "text": "count",
+      "clicks": 43,
+      "keys": 268
+    },
+    {
+      "t": 116.71,
+      "text": "count",
+      "clicks": 43,
+      "keys": 270
+    },
+    {
+      "t": 117.57,
+      "text": "clerk clicks Commission (USD), row 8"
+    },
+    {
+      "t": 117.57,
+      "text": "count",
+      "clicks": 44,
+      "keys": 270
+    },
+    {
+      "t": 118.41,
+      "text": "count",
+      "clicks": 44,
+      "keys": 275
+    },
+    {
+      "t": 118.41,
+      "text": "row 8 of 8 typed"
+    },
+    {
+      "t": 120.78,
+      "text": "clerk clicks Save statement"
+    },
+    {
+      "t": 120.78,
+      "text": "count",
+      "clicks": 45,
+      "keys": 275
+    },
+    {
+      "t": 120.84,
+      "text": "page says: Save acknowledged"
+    },
+    {
+      "t": 120.84,
+      "text": "by hand: 45 clicks, 275 keystrokes, 8 rows, 121 s"
+    }
+  ]
+}

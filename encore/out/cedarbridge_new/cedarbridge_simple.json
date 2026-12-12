@@ -1,0 +1,215 @@
+{
+  "scene": "simple",
+  "case": "scenario_05",
+  "judge": "openai",
+  "ok": true,
+  "events": [
+    {
+      "t": 0.0,
+      "text": "mode -> idle"
+    },
+    {
+      "t": 0.68,
+      "text": "page loaded"
+    },
+    {
+      "t": 4.7,
+      "text": "clerk clicks comission report attached (sorry for delay)"
+    },
+    {
+      "t": 8.33,
+      "text": "belief",
+      "belief": {
+        "working": 1.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 1.0
+          },
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.0
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0
+          }
+        ],
+        "outcome": "quiet",
+        "reason": "attachment_not_open",
+        "process": "commission_reconciliation",
+        "left": 0
+      }
+    },
+    {
+      "t": 11.17,
+      "text": "clerk clicks Attachment preview"
+    },
+    {
+      "t": 14.51,
+      "text": "belief",
+      "belief": {
+        "working": 1.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 1.0
+          },
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.0
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0
+          }
+        ],
+        "outcome": "offer",
+        "reason": "matched",
+        "process": "commission_reconciliation",
+        "left": 44
+      }
+    },
+    {
+      "t": 14.58,
+      "text": "mode -> offer"
+    },
+    {
+      "t": 15.4,
+      "text": "card box",
+      "mode": "offer",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    },
+    {
+      "t": 21.44,
+      "text": "mode -> running"
+    },
+    {
+      "t": 21.46,
+      "text": "clerk presses Tab: 44 actions handed over"
+    },
+    {
+      "t": 22.02,
+      "text": "agent cursor",
+      "x": 616.1,
+      "y": 372.5
+    },
+    {
+      "t": 22.07,
+      "text": "card box",
+      "mode": "running",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    },
+    {
+      "t": 23.51,
+      "text": "agent cursor",
+      "x": 426.1,
+      "y": 209.7
+    },
+    {
+      "t": 24.35,
+      "text": "agent cursor",
+      "x": 333.8,
+      "y": 356.2
+    },
+    {
+      "t": 27.25,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 398.8
+    },
+    {
+      "t": 29.99,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 441.4
+    },
+    {
+      "t": 32.83,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 483.9
+    },
+    {
+      "t": 35.36,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 526.5
+    },
+    {
+      "t": 41.95,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 569.1
+    },
+    {
+      "t": 45.35,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 611.7
+    },
+    {
+      "t": 48.52,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 654.2
+    },
+    {
+      "t": 51.78,
+      "text": "agent cursor",
+      "x": 791.6,
+      "y": 269.2
+    },
+    {
+      "t": 53.11,
+      "text": "page says: Save acknowledged"
+    },
+    {
+      "t": 53.11,
+      "text": "page says: STM-2026-11 revision 1: 8 policy lines match the source cell for cell, commission 1,008.32, status Saved"
+    },
+    {
+      "t": 53.16,
+      "text": "mode -> done"
+    },
+    {
+      "t": 53.77,
+      "text": "card box",
+      "mode": "done",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    },
+    {
+      "t": 57.16,
+      "text": "run ended: all steps confirmed in 32 s"
+    },
+    {
+      "t": 57.16,
+      "text": "page says: STM-2026-11 revision 1: 8 policy lines match the source cell for cell, commission 1,008.32, status Saved"
+    }
+  ]
+}
