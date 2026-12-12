@@ -1,0 +1,88 @@
+{
+  "scene": "quiet",
+  "case": "scenario_08",
+  "judge": "openai",
+  "ok": true,
+  "events": [
+    {
+      "t": 0.0,
+      "text": "mode -> idle"
+    },
+    {
+      "t": 0.59,
+      "text": "page loaded"
+    },
+    {
+      "t": 3.79,
+      "text": "clerk clicks New Partner Rewards Program \u2014 Learn More!"
+    },
+    {
+      "t": 6.9,
+      "text": "belief",
+      "belief": {
+        "working": 0.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "carrier_onboarding",
+            "title": "Set up a new carrier",
+            "p": 0.7244
+          },
+          {
+            "id": "vendor_invoice_processing",
+            "title": "Vendor Invoice Processing",
+            "p": 0.2188
+          },
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 0.0396
+          }
+        ],
+        "outcome": "quiet",
+        "reason": "not_working_yet",
+        "process": "carrier_onboarding",
+        "left": 0
+      }
+    },
+    {
+      "t": 8.58,
+      "text": "clerk clicks Attachment preview"
+    },
+    {
+      "t": 10.05,
+      "text": "belief",
+      "belief": {
+        "working": 0.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "carrier_onboarding",
+            "title": "Set up a new carrier",
+            "p": 0.875
+          },
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 0.1137
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0044
+          }
+        ],
+        "outcome": "quiet",
+        "reason": "not_working_yet",
+        "process": "carrier_onboarding",
+        "left": 0
+      }
+    },
+    {
+      "t": 17.24,
+      "text": "no card at any point"
+    }
+  ]
+}

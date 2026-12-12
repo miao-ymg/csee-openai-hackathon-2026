@@ -1,0 +1,228 @@
+{
+  "scene": "handover",
+  "case": "scenario_04",
+  "judge": "openai",
+  "ok": true,
+  "events": [
+    {
+      "t": 0.0,
+      "text": "mode -> idle"
+    },
+    {
+      "t": 0.59,
+      "text": "page loaded"
+    },
+    {
+      "t": 3.69,
+      "text": "clerk clicks Agency production and commission summary | Nov 2026"
+    },
+    {
+      "t": 7.35,
+      "text": "belief",
+      "belief": {
+        "working": 1.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 1.0
+          },
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.0
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0
+          }
+        ],
+        "outcome": "quiet",
+        "reason": "attachment_not_open",
+        "process": "commission_reconciliation",
+        "left": 0
+      }
+    },
+    {
+      "t": 8.22,
+      "text": "clerk clicks Attachment preview"
+    },
+    {
+      "t": 11.33,
+      "text": "belief",
+      "belief": {
+        "working": 1.0,
+        "gate": 0.9,
+        "include": 0.9,
+        "processes": [
+          {
+            "id": "commission_reconciliation",
+            "title": "Reconcile a carrier's commission statement",
+            "p": 1.0
+          },
+          {
+            "id": "premium_invoice",
+            "title": "Schedule payment of a carrier's premium invoices",
+            "p": 0.0
+          },
+          {
+            "id": "information_request",
+            "title": "Answer a carrier's question",
+            "p": 0.0
+          }
+        ],
+        "outcome": "offer",
+        "reason": "matched",
+        "process": "commission_reconciliation",
+        "left": 64
+      }
+    },
+    {
+      "t": 11.35,
+      "text": "mode -> offer"
+    },
+    {
+      "t": 11.96,
+      "text": "card box",
+      "mode": "offer",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    },
+    {
+      "t": 17.38,
+      "text": "clerk presses Tab: 64 actions handed over"
+    },
+    {
+      "t": 17.41,
+      "text": "mode -> running"
+    },
+    {
+      "t": 17.55,
+      "text": "agent cursor",
+      "x": 616.1,
+      "y": 372.5
+    },
+    {
+      "t": 18.65,
+      "text": "agent cursor",
+      "x": 426.1,
+      "y": 209.7
+    },
+    {
+      "t": 19.24,
+      "text": "agent cursor",
+      "x": 333.8,
+      "y": 356.2
+    },
+    {
+      "t": 20.94,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 398.8
+    },
+    {
+      "t": 22.54,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 441.4
+    },
+    {
+      "t": 24.36,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 483.9
+    },
+    {
+      "t": 25.97,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 526.5
+    },
+    {
+      "t": 27.74,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 569.1
+    },
+    {
+      "t": 29.48,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 611.7
+    },
+    {
+      "t": 31.06,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 654.2
+    },
+    {
+      "t": 32.72,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 696.8
+    },
+    {
+      "t": 34.3,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 739.4
+    },
+    {
+      "t": 35.9,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 782.0
+    },
+    {
+      "t": 37.66,
+      "text": "agent cursor",
+      "x": 327.8,
+      "y": 824.6
+    },
+    {
+      "t": 39.38,
+      "text": "agent cursor",
+      "x": 791.6,
+      "y": 269.2
+    },
+    {
+      "t": 40.01,
+      "text": "page says: Save acknowledged"
+    },
+    {
+      "t": 40.01,
+      "text": "page says: PP-113026-CB revision 1: 12 policy lines match the source cell for cell, commission 2,052.53, status Saved"
+    },
+    {
+      "t": 40.03,
+      "text": "mode -> done"
+    },
+    {
+      "t": 40.64,
+      "text": "card box",
+      "mode": "done",
+      "box": [
+        924,
+        8,
+        348,
+        844
+      ]
+    },
+    {
+      "t": 44.03,
+      "text": "run ended: all steps confirmed in 23 s"
+    },
+    {
+      "t": 44.03,
+      "text": "page says: PP-113026-CB revision 1: 12 policy lines match the source cell for cell, commission 2,052.53, status Saved"
+    }
+  ]
+}

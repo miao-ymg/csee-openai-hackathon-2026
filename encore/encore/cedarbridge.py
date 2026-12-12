@@ -21,6 +21,7 @@ from __future__ import annotations
 import asyncio
 import functools
 import json
+import os
 import re
 import sys
 import time
@@ -39,7 +40,9 @@ from encore.policy import MAX_QUESTIONS, Thresholds
 from encore.schema import Decision, PageEvent
 
 ROOT = Path(__file__).resolve().parents[1]
-SOP_MATCHER = ROOT.parent / "data/sop-matcher"
+# ENCORE_CEDARBRIDGE_DIR picks another copy of the workspace, e.g. final/sop-matcher (the newest UI).
+SOP_MATCHER = Path(os.environ.get("ENCORE_CEDARBRIDGE_DIR") or ROOT.parent / "data/sop-matcher").resolve()
+SCENARIO_DATA = SOP_MATCHER.parent / "synthetic_data"  # the emails that copy of the workspace seeds its inbox from
 LOG = ROOT / "out/cedarbridge.jsonl"
 RECON = "commission_reconciliation"
 DESK = "Cedarbridge ERP of an insurance agency: shared inbox, commission reconciliation, accounts payable, refund requests"

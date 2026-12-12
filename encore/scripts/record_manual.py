@@ -1,6 +1,6 @@
 """Record the clerk reconciling a commission statement on Cedarbridge by hand, with no companion.
 
-    uv run python scripts/record_manual.py              # case 04, the same statement as the handover take
+    uv run python scripts/record_manual.py              # case 05, the same statement as the simple agent take
     uv run python scripts/record_manual.py --headed
 
 The clerk opens the statement email, opens the PDF preview and reads it, opens the reconciliation,
@@ -30,16 +30,16 @@ from record_cedarbridge import CedarbridgeTake
 from record_demo import POINTER_JS
 
 from encore import scenarios
-from encore.cedarbridge import TABLE, CedarbridgeBridge
+from encore.cedarbridge import SCENARIO_DATA, TABLE, CedarbridgeBridge
 
 ROOT = Path(__file__).resolve().parents[1]
-CASE = "scenario_04"
+CASE = "scenario_05"  # "comission report attached (sorry for delay)", the same statement as the simple agent take
 CHAR_SECONDS = 0.16  # about 6 characters a second, a quick typist copying figures
 
 
 def statement_rows(case: str) -> list[list[str]]:
     """The rows as Cedarbridge wants them, read straight from the PDF the clerk is looking at."""
-    pdf = scenarios.read_pdf((ROOT.parent / f"data/synthetic_data/{case}/attachment.pdf").read_bytes())
+    pdf = scenarios.read_pdf((SCENARIO_DATA / case / "attachment.pdf").read_bytes())
     rows = []
     for cells in pdf["rows"]:
         number, name, premium, rate, commission = cells[:5]

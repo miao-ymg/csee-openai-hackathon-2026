@@ -41,6 +41,9 @@ Besides cards and takes (see scripts/video/extras.py):
     {"slide": {"kicker": ..., "title": ..., "lines": [...], "image": "out/figures/x.png", "caption": ...}, "seconds": 8}
         a still page; a line given as {"text": ..., "at": 2.5} appears 2.5 s into the slide
     {"insert": "langfuse", "title": ..., "caption": ..., "seconds": 8, "max_seconds": 20, "placeholder": {...}}
+    {"insert_or": "agent_simple", "max_seconds": 40, "shots": [...]}
+        with --insert agent_simple=clip.mp4 the clip plays (sped up to max_seconds if longer); without it
+        the listed shots play as they are. For recordings of the native orb made on a teammate's Mac.
         a slot for a screen recording made elsewhere. With --insert langfuse=path/to/clip.mp4 the clip
         is placed in it (sped up if longer than max_seconds); without, a placeholder slide is shown
     "counter": true on a take shot   the side panel counts clicks, keystrokes and time instead
@@ -714,6 +717,13 @@ def main() -> int:
             made = extras.log_slides(log, cfg.get("kicker", ""), int(cfg.get("max", 4)), ROOT) if auto and log.exists() else []
             print(f"{cfg['from_log']}: {len(made)} entries used" if made else f"{cfg['from_log']}: the slides written by hand are used")
             expanded += made or cfg.get("fallback", [])
+        elif "insert_or" in cfg:  # a clip recorded elsewhere when one is given, else the shots we recorded ourselves
+            if cfg["insert_or"] in spec["_inserts"]:
+                expanded.append({"id": cfg.get("id", cfg["insert_or"]), "insert": cfg["insert_or"],
+                                 "max_seconds": cfg.get("max_seconds", 30)})
+                print(f"--insert {cfg['insert_or']}: the given clip replaces {len(cfg.get('shots', []))} shots")
+            else:
+                expanded += cfg.get("shots", [])
         else:
             expanded.append(cfg)
     spec["shots"] = expanded
