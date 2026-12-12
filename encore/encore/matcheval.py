@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import math
 from pathlib import Path
 from typing import Any
@@ -139,7 +140,8 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dic
     """Everything the live loop could ask at this moment: the match, then the columns."""
     corpus = sops.corpus("finance")
     with tracing.moment("eval.moment", session=f"eval:{row['case']}", input=row["state"],
-                        tags=[judge.name, "desk", "eval", row["split"]],
+                        tags=[judge.name, "desk", "eval", row["split"],
+                              f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v1')}"],  # to compare runs side by side
                         metadata={"case": row["case"], "true_process": row["sop"], "action": row["k"],
                                   "hard": row["hard"], "evidence_clear": row["clear"]}) as trace:
         decisions = await decide(judge, row["state"], matcher.match_questions(corpus), cfg)
@@ -153,7 +155,11 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dic
                 if sop.row_fields:
                     decisions |= await decide(judge, row["state"], matcher.column_questions(sop, attachment), cols)
         process, working = decisions[matcher.PROCESS], decisions[matcher.WORKING].probabilities.get("yes", 0.0)
-        scores: dict[str, Any] = {"p_working": round(working, 4), "working_correct": (working >= 0.5) == row["clear"]}
+        # What the matcher believes at this moment against the label, so wrong moments can be filtered in Langfuse.
+        expected = row["sop"] if row["clear"] and row["sop"] != "none" else "quiet"
+        believed = process.top if working >= 0.5 else "quiet"
+        scores: dict[str, Any] = {"correct": believed == expected, "expected": expected, "believed": believed,
+                                  "p_working": round(working, 4), "working_correct": (working >= 0.5) == row["clear"]}
         if row["sop"] != "none" and row["clear"]:
             scores |= {"process_correct": process.top == row["sop"],
                        "p_true_process": round(process.probabilities.get(row["sop"], 0.0), 4)}

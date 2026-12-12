@@ -289,14 +289,15 @@ class DeskCompanion:
     async def run(self) -> None:
         """One approval, every remaining step. The card ticks the steps off as the page confirms them."""
         sop, values, steps = self.pending["sop"], self.pending["values"], self.pending["steps"]
+        handed, n_rows = self.pending["left"], len(self.pending["rows"])  # kept: the plan may be replaced meanwhile
         self.mode, self.executor.abort = "running", False
-        self.log("handed_over", sop=sop.id, steps=[s.id for s in steps if s.state == "todo"], actions=self.pending["left"])
+        self.log("handed_over", sop=sop.id, steps=[s.id for s in steps if s.state == "todo"], actions=handed)
         hands, started, confirmed = AgentHands(self.executor), time.perf_counter(), []
         await self.bridge.set_acting(True)
         problem = None
         trace = tracing.moment("desk.handover", session=self.session(), tags=[self.judge.name, "desk", "live"],
                                input={"process": sop.id, "steps": [s.say for s in steps if s.state == "todo"],
-                                      "actions": self.pending["left"], "rows": len(self.pending["rows"])})
+                                      "actions": handed, "rows": n_rows})
         trace.__enter__()
         try:
             for step in steps:
@@ -335,7 +336,8 @@ class DeskCompanion:
         self.agent_ms = (time.perf_counter() - started) * 1000
         left = [s.say for s in steps if s.state == "todo"]
         trace.done(output={"problem": problem, "left": left, "confirmed": [c["text"] for c in confirmed]},
-                   scores={"completed": problem is None, "steps_left": len(left), "agent_seconds": round(self.agent_ms / 1000, 1)},
+                   scores={"completed": problem is None, "actions": handed, "steps_left": len(left),
+                           "agent_seconds": round(self.agent_ms / 1000, 1)},
                    level="WARNING" if problem else None, status_message=problem)
         trace.__exit__(None, None, None)
         self.log("run_ended", sop=sop.id, problem=problem, left=left, agent_ms=round(self.agent_ms),
