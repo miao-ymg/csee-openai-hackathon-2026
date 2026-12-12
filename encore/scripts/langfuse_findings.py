@@ -85,7 +85,7 @@ def fetch_moments(client, judge: str, wording: str, with_calls: bool = False) ->
     for o in _pages(client.api.observations.get_many, name="eval.moment", is_root_observation=True,
                     fields="core,basic,io,metadata,trace_context", from_start_time=SINCE, limit=1000):
         tags = set(o.tags or [])
-        if judge not in tags or f"wording:{wording}" not in tags:
+        if judge not in tags or f"wording:{wording}" not in tags or "ablation" in tags:
             continue
         meta = o.metadata or {}
         key = (meta.get("case"), int(meta.get("action")))

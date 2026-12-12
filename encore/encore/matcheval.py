@@ -141,7 +141,8 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dic
     corpus = sops.corpus("finance")
     with tracing.moment("eval.moment", session=f"eval:{row['case']}", input=row["state"],
                         tags=[judge.name, "desk", "eval", row["split"],
-                              f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v5')}"],  # to compare runs side by side
+                              f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v5')}"]  # to compare runs side by side
+                        + ([f"hide:{os.environ['ENCORE_HIDE']}", "ablation"] if os.getenv("ENCORE_HIDE") else []),
                         metadata={"case": row["case"], "true_process": row["sop"], "action": row["k"],
                                   "hard": row["hard"], "evidence_clear": row["clear"]}) as trace:
         decisions = await decide(judge, row["state"], matcher.match_questions(corpus), cfg)
@@ -378,6 +379,25 @@ def format_ablation(table: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def hide_evidence(row: dict[str, Any], hide: set[str]) -> dict[str, Any]:
+    """The same moment with some evidence taken away, to measure what each part of the screen is worth.
+    attachment: the opened file; actions: the clerk's recent clicks and the tool in front;
+    body: the email text (sender and subject stay); email: the whole email."""
+    state = dict(row["state"])
+    context = dict(row["context"])
+    if "attachment" in hide:
+        state.pop("open_attachment", None)
+        context["mail"] = {**(context.get("mail") or {}), "attachment": None}
+    if "actions" in hide:
+        state.pop("actions_in_the_last_minute", None)
+        state.pop("tool_in_front", None)
+    if "body" in hide and state.get("open_email"):
+        state["open_email"] = {k: v for k, v in state["open_email"].items() if k != "body"}
+    if "email" in hide:
+        state.pop("open_email", None)
+    return {**row, "state": state, "context": context}
+
+
 async def cmd_match(args: Any) -> None:
     from encore.cli import fitted_path
     from encore.judge import make_judge
@@ -386,6 +406,9 @@ async def cmd_match(args: Any) -> None:
         rows = await build()
         print(f"recorded {len(rows)} moments from {len(load_cases())} desk cases -> {TRACES.relative_to(ROOT)}")
     rows = load()
+    hide = os.getenv("ENCORE_HIDE", "")  # evidence ablation, e.g. "attachment" or "actions,attachment"
+    if hide:
+        rows = [hide_evidence(r, set(hide.split(","))) for r in rows]
     judge = make_judge(args.judge)
     cfg, cols, th = load_desk_fitted(judge.name)
     judged = await judge_rows(judge, rows, cfg, cols)
@@ -404,11 +427,12 @@ async def cmd_match(args: Any) -> None:
     print(f"\nmedian judge call {latency[len(latency) // 2]:.0f} ms over {len(latency)} moments")
     (ROOT / "out").mkdir(exist_ok=True)
     detail = [{"case": r["case"], "split": r["split"], "sop": r["sop"], "hard": r["hard"], "k": r["k"],
-               "last_action": (r["state"]["actions_in_the_last_minute"] or [""])[-1], "left_true": r["left_true"],
+               "last_action": (r["state"].get("actions_in_the_last_minute") or [""])[-1], "left_true": r["left_true"],
                "p_true": d[matcher.PROCESS].probabilities.get(r["sop"], 0.0), "top": d[matcher.PROCESS].top,
                "p_top": d[matcher.PROCESS].p_top, "p_working": d[matcher.WORKING].probabilities.get("yes", 0.0)}
               for r, d in zip(rows, judged)]
-    (ROOT / f"out/match_{judge.name}.json").write_text(json.dumps(
+    suffix = f"_hide-{hide.replace(',', '+')}" if hide else ""
+    (ROOT / f"out/match_{judge.name}{suffix}.json").write_text(json.dumps(
         {"judge": judge.name, "pool": cfg.model_dump(), "pool_columns": cols.model_dump(), "thresholds": th.model_dump(),
          "probabilities": {s: probability_metrics(rows, judged, s) for s in ("tune", "heldout")}, "ablation": table,
          "moments": detail,
