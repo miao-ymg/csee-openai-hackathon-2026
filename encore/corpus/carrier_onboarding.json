@@ -1,0 +1,164 @@
+{
+  "id": "carrier_onboarding",
+  "title": "Set up a new carrier",
+  "when": "A carrier we have not worked with before sends its details sheet so that we can set it up: a single row with its registered name, its short carrier code and the contact email for statements, often with extras such as a licence number or the agreed commission rate. There are no policies, invoices or amounts to book. The carrier is added in the ERP under Carriers and gets a welcome reply.",
+  "cues": [
+    "new carrier",
+    "appointment",
+    "onboarding",
+    "set up",
+    "set-up",
+    "details sheet",
+    "carrier code",
+    "legal name",
+    "welcome"
+  ],
+  "desk": "finance",
+  "runs": 4,
+  "row_fields": [
+    {
+      "id": "name",
+      "label": "carrier name",
+      "kind": "text",
+      "seen_as": {
+        "Carrier name": 4,
+        "Legal name": 3,
+        "Company name": 3,
+        "Registered name": 3
+      }
+    },
+    {
+      "id": "code",
+      "label": "carrier code",
+      "kind": "text",
+      "seen_as": {
+        "Carrier code": 4,
+        "Code": 3,
+        "Short code": 3,
+        "Carrier ID": 3
+      }
+    },
+    {
+      "id": "contact_email",
+      "label": "contact email",
+      "kind": "text",
+      "seen_as": {
+        "Contact email": 4,
+        "Statements email": 3,
+        "Accounts email": 3,
+        "Email": 3
+      }
+    }
+  ],
+  "reply": "Hello, welcome to Harbour Insurance Brokers. {carrier} is now set up in our system, and statements and invoices can be sent to this address. Kind regards, Harbour Insurance Brokers, finance desk",
+  "steps": [
+    {
+      "id": "open_email",
+      "say": "Open the email from {carrier}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.email",
+      "do": [
+        [
+          "click",
+          "button",
+          "{email_name}"
+        ]
+      ]
+    },
+    {
+      "id": "open_attachment",
+      "say": "Open the details sheet {attachment}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.attachment",
+      "do": [
+        [
+          "click",
+          "button",
+          "Open {attachment}"
+        ]
+      ]
+    },
+    {
+      "id": "add_carrier",
+      "say": "ERP carriers: add the new carrier",
+      "at": [
+        "ERP",
+        "Carriers"
+      ],
+      "each": true,
+      "outward": true,
+      "skip_if_listed": [
+        "Carriers",
+        "{name}"
+      ],
+      "expect_status": "Carrier added",
+      "do": [
+        [
+          "fill",
+          "Carrier name",
+          "{name}"
+        ],
+        [
+          "fill",
+          "Carrier code",
+          "{code}"
+        ],
+        [
+          "fill",
+          "Contact email",
+          "{contact_email}"
+        ],
+        [
+          "click",
+          "button",
+          "Add carrier"
+        ]
+      ]
+    },
+    {
+      "id": "reply",
+      "say": "Reply to {carrier} that the set-up is done",
+      "at": [
+        "Mail"
+      ],
+      "outward": true,
+      "expect_status": "Reply sent to {carrier}",
+      "do": [
+        [
+          "click",
+          "button",
+          "Reply"
+        ],
+        [
+          "fill",
+          "Reply",
+          "{reply_text}"
+        ],
+        [
+          "click",
+          "button",
+          "Send"
+        ]
+      ]
+    },
+    {
+      "id": "archive",
+      "say": "Archive the email",
+      "at": [
+        "Mail"
+      ],
+      "expect_status": "Archived",
+      "do": [
+        [
+          "click",
+          "button",
+          "Archive"
+        ]
+      ]
+    }
+  ]
+}

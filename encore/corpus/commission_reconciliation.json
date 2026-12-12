@@ -1,0 +1,240 @@
+{
+  "id": "commission_reconciliation",
+  "title": "Reconcile a carrier's commission statement",
+  "when": "A carrier sends its monthly commission statement: a list of policies sold through our agents with the premium written and the commission the carrier owes us. The rows are entered into the Commission tracker, the month is exported as CSV and imported into the ERP, and the carrier gets a confirmation.",
+  "cues": [
+    "commission",
+    "statement",
+    "comm",
+    "producer",
+    "gwp",
+    "written premium",
+    "commission due"
+  ],
+  "desk": "finance",
+  "runs": 46,
+  "row_fields": [
+    {
+      "id": "policy_no",
+      "label": "policy number",
+      "kind": "text",
+      "seen_as": {
+        "Policy No": 14,
+        "Policy #": 11,
+        "Policy no.": 8,
+        "PolicyID": 6,
+        "Pol. number": 4
+      }
+    },
+    {
+      "id": "agent",
+      "label": "agent",
+      "kind": "text",
+      "seen_as": {
+        "Agent": 16,
+        "Producer": 9,
+        "Broker": 7,
+        "Sold by": 3
+      }
+    },
+    {
+      "id": "premium",
+      "label": "premium",
+      "kind": "money",
+      "seen_as": {
+        "Premium": 15,
+        "Written premium": 8,
+        "GWP": 6,
+        "Premium (USD)": 5
+      }
+    },
+    {
+      "id": "commission",
+      "label": "commission",
+      "kind": "money",
+      "seen_as": {
+        "Commission": 14,
+        "Comm.": 9,
+        "Commission due": 7,
+        "Comm amt": 5
+      }
+    }
+  ],
+  "reply": "Hello, thank you for the {month_name} commission statement. We have booked {n} policies with a total commission of {total}. Kind regards, Harbour Insurance Brokers, finance desk",
+  "steps": [
+    {
+      "id": "open_email",
+      "say": "Open the email from {carrier}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.email",
+      "do": [
+        [
+          "click",
+          "button",
+          "{email_name}"
+        ]
+      ]
+    },
+    {
+      "id": "open_attachment",
+      "say": "Open the statement {attachment}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.attachment",
+      "do": [
+        [
+          "click",
+          "button",
+          "Open {attachment}"
+        ]
+      ]
+    },
+    {
+      "id": "enter_rows",
+      "say": "Commission tracker: enter {left} of {n} rows",
+      "at": [
+        "Sheets",
+        "Commission tracker"
+      ],
+      "each": true,
+      "skip_if_listed": [
+        "Commission tracker",
+        "{carrier}",
+        "{month}",
+        "{policy_no}"
+      ],
+      "do": [
+        [
+          "fill",
+          "Carrier",
+          "{carrier}"
+        ],
+        [
+          "fill",
+          "Month",
+          "{month}"
+        ],
+        [
+          "fill",
+          "Policy no.",
+          "{policy_no}"
+        ],
+        [
+          "fill",
+          "Agent",
+          "{agent}"
+        ],
+        [
+          "fill",
+          "Premium",
+          "{premium}"
+        ],
+        [
+          "fill",
+          "Commission",
+          "{commission}"
+        ],
+        [
+          "click",
+          "button",
+          "Add row"
+        ]
+      ]
+    },
+    {
+      "id": "export",
+      "say": "Export {carrier}, {month} as CSV",
+      "at": [
+        "Sheets",
+        "Commission tracker"
+      ],
+      "learn": {
+        "csv": "sheets.exports.-1.file"
+      },
+      "expect_status": "Exported",
+      "do": [
+        [
+          "select",
+          "Export carrier",
+          "{carrier}"
+        ],
+        [
+          "select",
+          "Export month",
+          "{month}"
+        ],
+        [
+          "click",
+          "button",
+          "Export as CSV"
+        ]
+      ]
+    },
+    {
+      "id": "upload",
+      "say": "Import the CSV into the ERP",
+      "at": [
+        "ERP",
+        "Commission import"
+      ],
+      "outward": true,
+      "expect_status": "Imported {n} rows",
+      "do": [
+        [
+          "select",
+          "Export file",
+          "{csv}"
+        ],
+        [
+          "click",
+          "button",
+          "Upload"
+        ]
+      ]
+    },
+    {
+      "id": "reply",
+      "say": "Reply to {carrier} with the booked total",
+      "at": [
+        "Mail"
+      ],
+      "outward": true,
+      "expect_status": "Reply sent to {carrier}",
+      "do": [
+        [
+          "click",
+          "button",
+          "Reply"
+        ],
+        [
+          "fill",
+          "Reply",
+          "{reply_text}"
+        ],
+        [
+          "click",
+          "button",
+          "Send"
+        ]
+      ]
+    },
+    {
+      "id": "archive",
+      "say": "Archive the email",
+      "at": [
+        "Mail"
+      ],
+      "expect_status": "Archived",
+      "do": [
+        [
+          "click",
+          "button",
+          "Archive"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "information_request",
+  "title": "Answer a carrier's question",
+  "when": "A carrier asks a short question that only needs a written answer, for example whether our bank details, remittance address or contact person are unchanged. The email has no attachment and nothing is entered in Sheets or the ERP: the clerk replies with the answer and archives the email.",
+  "cues": [
+    "could you confirm",
+    "can you confirm",
+    "please confirm",
+    "question",
+    "unchanged",
+    "still valid",
+    "bank details",
+    "a reply is enough"
+  ],
+  "desk": "finance",
+  "runs": 12,
+  "needs_attachment": false,
+  "row_fields": [],
+  "reply": "Hello, thank you for your message. We confirm that the details you hold for Harbour Insurance Brokers are unchanged and still valid. Kind regards, Harbour Insurance Brokers, finance desk",
+  "steps": [
+    {
+      "id": "open_email",
+      "say": "Open the email from {carrier}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.email",
+      "do": [
+        [
+          "click",
+          "button",
+          "{email_name}"
+        ]
+      ]
+    },
+    {
+      "id": "reply",
+      "say": "Reply to {carrier} with the answer",
+      "at": [
+        "Mail"
+      ],
+      "outward": true,
+      "expect_status": "Reply sent to {carrier}",
+      "do": [
+        [
+          "click",
+          "button",
+          "Reply"
+        ],
+        [
+          "fill",
+          "Reply",
+          "{reply_text}"
+        ],
+        [
+          "click",
+          "button",
+          "Send"
+        ]
+      ]
+    },
+    {
+      "id": "archive",
+      "say": "Archive the email",
+      "at": [
+        "Mail"
+      ],
+      "expect_status": "Archived",
+      "do": [
+        [
+          "click",
+          "button",
+          "Archive"
+        ]
+      ]
+    }
+  ]
+}
