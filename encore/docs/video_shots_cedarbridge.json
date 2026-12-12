@@ -55,7 +55,7 @@
       "end": {"event": "clerk presses Tab", "offset": -0.25},
       "section": [
         {"at": 0, "name": "Timing", "words": "Speaks once one process is clear"},
-        {"at": 4.0, "name": "Trust", "words": "A plan to read before anything happens"}
+        {"at": 7.0, "name": "Trust", "words": "A plan to read before anything happens"}
       ],
       "camera": [
         {"at": 0, "to": "full", "ease": 1.0},
@@ -63,7 +63,7 @@
       ],
       "captions": [
         {"text": "The attachment settles it. Encore reads its columns and checks the rows against the PDF's own total."},
-        {"at": 4.0, "text": "One plan: open the statement, type the rows into Policy Lines, save, then read it back."}
+        {"at": 7.0, "text": "One plan: open the statement, type the rows into Policy Lines, save, then read it back."}
       ]
     },
     {

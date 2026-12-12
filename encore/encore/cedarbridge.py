@@ -616,7 +616,7 @@ class CedarbridgeCompanion:
         r, sop = self.result, plan_sop()
         attachment = (self.context.get("mail") or {}).get("attachment") or {}
         labels = {f.id: f.label for f in sop.row_fields}
-        read = ", ".join(f"{column} → {labels[fid]}" for fid, column in r["mapping"].items())
+        read = ", ".join(f"{r['mapping'][f.id]} → {f.label}" for f in sop.row_fields if f.id in r["mapping"])
         out = [{"label": f"Read from {r['source']}", "text": f"{len(r['rows'])} rows. {read}"}]
         if r.get("absent"):
             missing = " and ".join(labels[f] for f in r["absent"])

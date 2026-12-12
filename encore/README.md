@@ -105,6 +105,21 @@ uv run python scripts/make_video.py --shots docs/video_shots_cedarbridge.json
 - **Handover.** Tab opens the statement with **Open reconciliation**, goes to **Policy Lines**, types every row with the keyboard (blank where the source gives no premium or rate), presses **Save statement**, reloads and checks the revision, every cell and the status (Needs review when values are missing). Esc stops it where it is; nothing is saved before **Save statement**.
 
 <!-- cedarbridge:start -->
+Each email opened as a clerk would (open it, expand the attachment preview), handed over whenever there was an offer (`record_cedarbridge.py --sweep`). Model runs use the v5 gate wording.
+
+| Email | Keyword baseline (no model) | OpenAI judge |
+|---|---|---|
+| 01 commission statement, PDF | offer, saved and read back | offer, saved and read back |
+| 02 vendor invoice | quiet (unsure which process) | quiet (recognised, no plan here) |
+| 03 refund request | quiet (not under way) | quiet (recognised, no plan here) |
+| 04 commission summary, PDF | offer, saved and read back | offer, saved and read back |
+| 05 uneven PDF, typos | offer, saved and read back | offer, saved and read back |
+| 06 rows in the body, no premium or rate | quiet (not under way) | offer, saved with blanks, Needs review read back |
+| 07 ledger export, other column names | offer, saved and read back | offer, saved and read back |
+| 08 marketing brochure | quiet | quiet |
+| 09 renewal notice, one policy | ask | ask |
+| 10 HR reminder | quiet | quiet |
+| 11 closeout with a statement and an invoice | ask (two processes) | quiet (gate: fits several processes) |
 <!-- cedarbridge:end -->
 
 ## Traces
