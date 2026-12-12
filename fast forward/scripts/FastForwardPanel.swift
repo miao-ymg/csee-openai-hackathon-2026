@@ -33,11 +33,14 @@ struct PanelState: Decodable {
     var subtitle: String? = nil
     var detail: String? = nil
     var preview: String? = nil
+    var previewAction: String? = nil
+    var approvalTitle: String? = nil
     var elapsedMs: Int? = nil
     var traceURL: String? = nil
     var orbMode: OrbMode? = nil
     var ghost: GhostPreview? = nil
     var pointer: PointerCue? = nil
+    var surface: SurfacePreview? = nil
 }
 
 private final class Canvas: NSView {
@@ -247,6 +250,11 @@ final class FastForwardPanel: NSObject {
     }
 
     func update(_ next: PanelState) {
+        if next.mode == "surface" {
+            state.surface = next.surface
+            renderGhost()
+            return
+        }
         if next.mode == "pointer" {
             if browserIsFrontmost, let cue = next.pointer {
                 let orbInWindow = orb.convert(orb.bounds, to: nil)
@@ -295,6 +303,13 @@ final class FastForwardPanel: NSObject {
     }
 
     private func renderGhost() {
+        if expanded, browserIsFrontmost, let surface = state.surface, let viewport = surface.viewport,
+           let origin = viewport.desktopCoordinates(), let frame = surface.frame(in: origin) {
+            ghostWindow.contentView = SurfaceCanvas(frame: frame, preview: surface, location: origin)
+            ghostWindow.setFrame(frame, display: true)
+            ghostWindow.orderFrontRegardless()
+            return
+        }
         guard state.mode == "offer", browserIsFrontmost, let preview = state.ghost,
               let location = preview.viewport.desktopCoordinates() else {
             ghostWindow.orderOut(nil)
@@ -312,8 +327,8 @@ final class FastForwardPanel: NSObject {
         ghostWindow.orderFrontRegardless()
     }
 
-    private let previewPanelHeight: CGFloat = 246
-    private var previewButtonTitle: String { previewOpen ? "Hide preview" : "Preview edit" }
+    private var previewPanelHeight: CGFloat { state.previewAction == nil ? 246 : 320 }
+    private var previewButtonTitle: String { previewOpen ? "Hide preview" : state.previewAction ?? "Preview edit" }
 
     private func render(keepingOfferViews: Bool = false) {
         renderGhost()
@@ -325,7 +340,7 @@ final class FastForwardPanel: NSObject {
         switch (expanded, state.mode) {
         case (false, _): height = 50
         case (true, "offer"): height = previewOpen ? previewPanelHeight : 145
-        case (true, "receipt"): height = 105
+        case (true, "receipt"), (true, "handoff"): height = 105
         default: height = 78
         }
         let destination = NSRect(x: (frame.midX - width / 2).rounded(), y: frame.minY + 28, width: width, height: height)
@@ -431,19 +446,33 @@ final class FastForwardPanel: NSObject {
                 }
                 quotes.attributedStringValue = lines
                 let textWidth = reviewCard.content.bounds.width - 26
-                quotes.frame = NSRect(x: 13, y: 12, width: textWidth, height: 66)
-                reviewCard.content.addSubview(quotes)
+                if state.previewAction != nil {
+                    let scroll = NSScrollView(frame: reviewCard.content.bounds)
+                    scroll.drawsBackground = false
+                    scroll.scrollerKnobStyle = .light
+                    scroll.hasVerticalScroller = true
+                    scroll.autohidesScrollers = true
+                    let textHeight = quotes.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: textWidth, height: 1000)).height ?? 150
+                    let content = Canvas(frame: NSRect(x: 0, y: 0, width: reviewCard.content.bounds.width, height: textHeight + 24))
+                    quotes.frame = NSRect(x: 13, y: 12, width: textWidth, height: textHeight)
+                    content.addSubview(quotes)
+                    scroll.documentView = content
+                    reviewCard.content.addSubview(scroll)
+                } else {
+                    quotes.frame = NSRect(x: 13, y: 12, width: textWidth, height: 66)
+                    reviewCard.content.addSubview(quotes)
+                }
                 view.addSubview(reviewCard)
                 previewCard = reviewCard
             }
             let preview = button(previewButtonTitle, action: #selector(togglePreview),
                                  frame: NSRect(x: width - 263, y: 0, width: 115, height: 34))
-            let approve = button("Fast forward  →", action: #selector(approve),
+            let approve = button(state.approvalTitle ?? "Fast forward  →", action: #selector(approve),
                                  frame: NSRect(x: width - 139, y: 0, width: 124, height: 34), primary: true)
             view.addSubview(preview)
             view.addSubview(approve)
             offerButtons = (preview, approve)
-        } else if state.mode == "receipt" {
+        } else if state.mode == "receipt" || state.mode == "handoff" {
             let detailWidth = width - (state.traceURL != nil ? 168 : 89)
             if let elapsedMs = state.elapsedMs {
                 let checkmark = NSImageView(frame: NSRect(x: 64, y: 72, width: 15, height: 15))
@@ -547,6 +576,16 @@ final class FastForwardPanel: NSObject {
 @main
 struct FastForwardApp {
     @MainActor static func main() {
+        let args = CommandLine.arguments
+        if args.count == 3 && args[1] == "--read-pdf" {
+            do {
+                try FileHandle.standardOutput.write(contentsOf: CommissionPDF.read(path: args[2]))
+            } catch {
+                FileHandle.standardError.write(Data("Could not read the PDF.\n".utf8))
+                exit(1)
+            }
+            return
+        }
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         let browserPid = CommandLine.arguments.dropFirst().first.flatMap { Int32($0) }

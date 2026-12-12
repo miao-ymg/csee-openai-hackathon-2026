@@ -1,5 +1,11 @@
 # Fast Forward
 
+## Commission Desk
+
+Start the demo server and choose **Open commission desk** in the [Fast Forward launcher](http://127.0.0.1:8765/companion/index.html). Open the Smalltown Mutual email and its attachment. Fast Forward highlights the evidence and previews eight rows in the commission ledger. Select **Stage rows**, then use **Review ERP import** after the companion hands control back. The ledger persists in the current tab.
+
+The sample picker also includes commission figures in an email and a brochure. **Reset** clears the selected sample. With the demo server running, run `npm run replay:commission` to check the flows and the approval guard.
+
 ## Sam’s sample site
 
 Start the demo server from the `fast forward` directory, then choose **Open Sam’s sample site** in the [Fast Forward launcher](http://127.0.0.1:8765/companion/index.html). This opens the sibling `webapp-mockup` site in Chromium with the floating macOS companion.

@@ -52,7 +52,7 @@ struct BrowserViewport: Decodable {
 }
 
 struct PointerCue: Decodable {
-    enum Phase: String, Decodable { case approach, click, clear }
+    enum Phase: String, Decodable { case approach, click, typing, clear }
     let phase: Phase
     var viewport: BrowserViewport? = nil
     var x: CGFloat? = nil
@@ -93,9 +93,13 @@ private final class PointerCanvas: NSView {
 
     required init?(coder: NSCoder) { nil }
 
-    func point(animated: Bool) {
-        if animated { orb.setMode(.idle, animated: false) }
+    func point(animated: Bool, fromIdle: Bool = false) {
+        if fromIdle { orb.setMode(.idle, animated: false) }
         orb.setMode(.pointer, animated: animated)
+    }
+
+    func type() {
+        orb.setMode(.typing)
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -139,7 +143,7 @@ final class CompanionPointer {
             ripple.stop()
             canvas.pulse = nil
             let alreadyVisible = window.isVisible
-            if !alreadyVisible { canvas.point(animated: true) }
+            canvas.point(animated: true, fromIdle: !alreadyVisible)
             let start = alreadyVisible ? tip : anchor
             let arc = min(32, hypot(target.x - start.x, target.y - start.y) / 8)
             window.alphaValue = alreadyVisible ? 1 : 0
@@ -164,6 +168,16 @@ final class CompanionPointer {
                     self?.canvas.pulse = progress < 1 ? progress : nil
                 }
             }
+        case .typing:
+            guard let target = cue.screenPoint else { hide(); return }
+            movement.stop()
+            ripple.stop()
+            canvas.pulse = nil
+            canvas.type()
+            window.alphaValue = 1
+            // Align the center of the I-beam with the leading edge of the active cell.
+            place(at: NSPoint(x: target.x - 10, y: target.y + 13))
+            window.orderFrontRegardless()
         case .clear:
             guard window.isVisible else { return }
             movement.run(seconds: 0.30) { [weak self] progress in

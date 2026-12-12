@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commission Desk</title>
+  <link rel="stylesheet" href="desk.css">
+  <script src="desk.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand"><span class="mark" aria-hidden="true">C</span><span>Commission Desk</span></div>
+    <div class="demo-controls">
+      <label for="scenario">Sample</label>
+      <select id="scenario">
+        <option value="05">Commission statement</option>
+        <option value="06">Figures in email</option>
+        <option value="08">Marketing brochure</option>
+      </select>
+      <button id="reset" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <section class="pane mail" aria-labelledby="mail-heading">
+      <div class="pane-header"><h1 id="mail-heading">Mail</h1></div>
+      <button id="message-link" class="message-link" type="button" aria-expanded="false" aria-controls="message" disabled>
+        <span id="inbox-from"></span><strong id="inbox-subject">Loading inbox…</strong>
+      </button>
+      <div class="mail-content" id="mail-content">
+        <article id="message" hidden>
+          <h2 id="subject"></h2>
+          <p class="meta" id="sender"></p>
+          <p id="email-body"></p>
+          <div class="attachment-bar" id="attachment-bar" hidden>
+            <button type="button" id="attachment" aria-controls="document" aria-expanded="false">Open attachment</button>
+            <a id="original" download="attachment.pdf">Original PDF ↓</a>
+          </div>
+          <section id="document" aria-label="PDF attachment" hidden></section>
+        </article>
+      </div>
+    </section>
+
+    <section class="pane spreadsheet" aria-labelledby="sheet-heading">
+      <div class="pane-header sheet-header">
+        <div><h1 id="sheet-heading">Commission ledger</h1><p id="sheet-status" role="status">No rows staged</p></div>
+        <button type="button" id="erp" disabled>Review ERP import</button>
+      </div>
+      <div class="sheet-content">
+        <table aria-label="Commission staging sheet">
+          <thead><tr class="column-letters"><th aria-label="Row"></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+          <tr><th></th><th scope="col">Policy number</th><th scope="col">Policyholder</th><th scope="col">Premium</th><th scope="col">Rate</th><th scope="col">Commission</th></tr></thead>
+          <tbody id="ledger"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="import-review">
+    <form method="dialog">
+      <h2>Review ERP import</h2>
+      <p id="import-summary"></p>
+      <p class="meta">This workspace uses synthetic data. ERP review is shown here for the handoff.</p>
+      <button>Back to ledger</button>
+    </form>
+  </dialog>
+</body>
+</html>

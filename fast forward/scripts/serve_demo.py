@@ -2,7 +2,7 @@
 """Serve Fast Forward and send WB:544 observations from the browser to Langfuse."""
 
 import argparse
-from functools import partial
+from functools import lru_cache, partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import logging
@@ -16,6 +16,7 @@ from threading import Lock
 
 ROOT = Path(__file__).resolve().parents[1]
 SAM_SITE = ROOT.parent / "webapp-mockup"
+COMMISSION_DATA = ROOT.parent / "data/synthetic_data"
 RESEARCH = ROOT / "dataset_research/fast_forward_wonderbread"
 GRAPH = json.loads((RESEARCH / "sop_tree.json").read_text())
 REPLAY = json.loads((RESEARCH / "replay_cases.json").read_text())
@@ -26,6 +27,13 @@ TRACE_NAME = "wb544-fast-forward"
 TRACE_PATH = "/api/wb544/traces"
 COMPANION_PATH = "/api/wb544/companion"
 SAM_COMPANION_PATH = COMPANION_PATH + "/sam"
+COMMISSION_COMPANION_PATH = "/api/commission/companion"
+COMMISSION_SOURCE_PATH = re.compile(r"/api/commission/source/(05|06|08)/(email|document|pdf)")
+COMPANION_SURFACES = {
+    COMPANION_PATH: "catalog",
+    SAM_COMPANION_PATH: "sam",
+    COMMISSION_COMPANION_PATH: "commission",
+}
 OUTPUT = ROOT / ".langfuse/wb544-traces.jsonl"
 HEX_ID = re.compile(r"[0-9a-f]{32}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -282,6 +290,14 @@ class CompanionWindow:
             self.process.terminate()
 
 
+@lru_cache(maxsize=3)
+def commission_pdf_preview(path):
+    return subprocess.check_output(
+        ["node", str(ROOT / "scripts/wb544-companion.cjs"), "--read-pdf", str(path)],
+        cwd=ROOT, timeout=30,
+    )
+
+
 class DemoHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, sink, companion, **kwargs):
         self.sink = sink
@@ -296,8 +312,30 @@ class DemoHandler(SimpleHTTPRequestHandler):
             return str(SAM_SITE.joinpath(*parts[1:])) + suffix
         return translated
 
+    def do_GET(self):
+        source = COMMISSION_SOURCE_PATH.fullmatch(self.path)
+        if not source:
+            super().do_GET()
+            return
+        case, kind = source.groups()
+        folder = COMMISSION_DATA / f"scenario_{case}"
+        path = folder / ("email.json" if kind == "email" else "attachment.pdf")
+        if not path.is_file():
+            self.send_error(404)
+            return
+        try:
+            payload = commission_pdf_preview(path) if kind == "document" else path.read_bytes()
+        except (OSError, subprocess.SubprocessError):
+            self.send_error(500, "Could not read the statement")
+            return
+        self.send_response(200)
+        self.send_header("Content-Type", "application/pdf" if kind == "pdf" else "application/json")
+        self.send_header("Content-Length", str(len(payload)))
+        self.end_headers()
+        self.wfile.write(payload)
+
     def do_POST(self):
-        if self.path not in {TRACE_PATH, COMPANION_PATH, SAM_COMPANION_PATH}:
+        if self.path != TRACE_PATH and self.path not in COMPANION_SURFACES:
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
@@ -305,11 +343,11 @@ class DemoHandler(SimpleHTTPRequestHandler):
         if origin and origin not in {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}:
             self.send_error(403)
             return
-        if self.path in {COMPANION_PATH, SAM_COMPANION_PATH}:
+        if self.path in COMPANION_SURFACES:
             if not origin:
                 self.send_error(403)
                 return
-            surface = "sam" if self.path == SAM_COMPANION_PATH else "catalog"
+            surface = COMPANION_SURFACES[self.path]
             if surface == "sam" and not (SAM_SITE / "index.html").is_file():
                 self.send_error(404, "Sample website missing")
                 return

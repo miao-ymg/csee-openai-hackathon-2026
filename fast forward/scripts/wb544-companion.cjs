@@ -8,6 +8,7 @@ const { chromium } = require('playwright');
 const { graph, inspect, matchesTarget, tracePayload } = require('./wb544-workflow.cjs');
 const { previewInEditor } = require('./wb544-ghost.cjs');
 const { SAM_PATH, createSamSite } = require('./wb544-sam.cjs');
+const { COMMISSION_PATH, createCommissionCompanion } = require('./commission-companion.cjs');
 
 const { target } = graph;
 const listingDescription = target.display_name + ' · Short Description';
@@ -19,7 +20,8 @@ function quoteCount(plan) {
 }
 
 function catalogUrl(origin, surface = 'catalog') {
-  const url = new URL(surface === 'sam' ? SAM_PATH : '/catalog/index.html', origin);
+  const paths = { sam: SAM_PATH, commission: COMMISSION_PATH, catalog: '/catalog/index.html' };
+  const url = new URL(paths[surface] ?? paths.catalog, origin);
   if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(url.hostname)) {
     throw new Error('The WB:544 companion runs on the local demo sites.');
   }
@@ -297,7 +299,8 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
 
 function nativeExecutable() {
   const build = path.resolve(__dirname, '../.langfuse/native');
-  const sources = ['FastForwardPanel.swift', 'FastForwardMotion.swift', 'FastForwardOrb.swift'].map(name => path.join(__dirname, name));
+  const sources = ['FastForwardPanel.swift', 'FastForwardMotion.swift', 'FastForwardOrb.swift',
+    'FastForwardSurface.swift', 'CommissionPDF.swift'].map(name => path.join(__dirname, name));
   const binary = path.join(build, 'fast-forward-panel');
   mkdirSync(build, { recursive: true });
   if (!existsSync(binary) || sources.some(source => statSync(binary).mtimeMs < statSync(source).mtimeMs)) {
@@ -311,10 +314,16 @@ async function main() {
     nativeExecutable();
     return;
   }
+  if (process.argv[2] === '--read-pdf') {
+    process.stdout.write(execFileSync(nativeExecutable(), process.argv.slice(2), { maxBuffer: 8 * 1024 * 1024 }));
+    return;
+  }
   const surface = process.env.FAST_FORWARD_SURFACE;
   const url = catalogUrl(process.env.FAST_FORWARD_ORIGIN || 'http://127.0.0.1:8765', surface);
   const executable = nativeExecutable();
-  const browser = await chromium.launch({ headless: false, args: ['--disable-breakpad'] });
+  const browserArgs = ['--disable-breakpad'];
+  if (surface === 'commission') browserArgs.push('--window-size=1280,860');
+  const browser = await chromium.launch({ headless: false, args: browserArgs });
   const cdp = await browser.newBrowserCDPSession();
   const { processInfo } = await cdp.send('SystemInfo.getProcessInfo');
   await cdp.detach();
@@ -345,17 +354,21 @@ async function main() {
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     if (surface === 'sam') {
       await page.getByRole('textbox', { name: 'Short Description', exact: true }).waitFor({ timeout: 5000 });
+    } else if (surface === 'commission') {
+      await page.getByRole('table', { name: 'Commission staging sheet' }).waitFor({ timeout: 5000 });
     } else {
       await page.getByRole('button', { name: 'Open listing', exact: true }).waitFor({ timeout: 5000 });
     }
     await ready;
     const endpoint = new URL('/api/wb544/traces', url);
-    const companion = createCompanion(page, url, {
+    const makeCompanion = surface === 'commission' ? createCommissionCompanion : createCompanion;
+    const companion = makeCompanion(page, url, {
       paceMs: 260,
-      typingDelayMs: 8,
-      pointerTravelMs: 350,
+      typingDelayMs: surface === 'commission' ? 5 : 8,
+      pointerTravelMs: surface === 'commission' ? 260 : 350,
       render: state => overlay.stdin.write(JSON.stringify(state) + '\n'),
       renderPointer: pointer => overlay.stdin.write(JSON.stringify({ mode: 'pointer', pointer }) + '\n'),
+      renderSurface: surface => overlay.stdin.write(JSON.stringify({ mode: 'surface', surface }) + '\n'),
       async publish(payload) {
         const response = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
         if (!response.ok) throw new Error('Trace collector HTTP ' + response.status);
