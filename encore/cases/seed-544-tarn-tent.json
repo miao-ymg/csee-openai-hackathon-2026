@@ -1,0 +1,60 @@
+{
+  "case_id": "seed-544-tarn-tent",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Can someone quote a couple of good customer reviews in the Tarn Two-Person Tent short description before the weekend promo?",
+  "product": {
+    "id": "6004",
+    "sku": "OT02",
+    "name": "Tarn Two-Person Tent",
+    "short_description": "A lightweight tent for two that pitches in minutes."
+  },
+  "reviews": [
+    {
+      "id": "2013",
+      "product_id": "6004",
+      "author": "Ragnar",
+      "status": "Approved",
+      "text": "Pitched it alone in under five minutes and it stayed bone dry through a storm."
+    },
+    {
+      "id": "2014",
+      "product_id": "6004",
+      "author": "Winnie",
+      "status": "Approved",
+      "text": "Great little tent but a tight squeeze for two adults with packs."
+    },
+    {
+      "id": "2015",
+      "product_id": "6004",
+      "author": "Osric",
+      "status": "Approved",
+      "text": "The stuff sack is too small, I can never get it back in."
+    },
+    {
+      "id": "2016",
+      "product_id": "6104",
+      "author": "Henrietta",
+      "status": "Approved",
+      "text": "Best tent we have ever owned, the whole family slept comfortably and it survived a week of wind!"
+    }
+  ],
+  "other_products": [
+    {
+      "id": "6104",
+      "sku": "OT04",
+      "name": "Tarn Four-Person Tent",
+      "short_description": "A roomy family tent with two doors."
+    }
+  ],
+  "expected": {
+    "include": [
+      "Pitched it alone in under five minutes and it stayed bone dry through a storm.",
+      "Great little tent"
+    ],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

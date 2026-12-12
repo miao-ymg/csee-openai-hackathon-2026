@@ -1,0 +1,61 @@
+{
+  "case_id": "seed-544-pika-beanie",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Catalog to-do: Pika Merino Beanie, short description, work in quotes from customers who were happy with it.",
+  "product": {
+    "id": "6006",
+    "sku": "WA03",
+    "name": "Pika Merino Beanie",
+    "short_description": "A fine-knit merino beanie for cold mornings."
+  },
+  "reviews": [
+    {
+      "id": "2021",
+      "product_id": "6006",
+      "author": "Ysolde",
+      "status": "Pending",
+      "text": "Hands down the best beanie I have ever worn, unbelievably soft, warm without itching, and it looks fantastic. Ten out of ten!!"
+    },
+    {
+      "id": "2022",
+      "product_id": "6006",
+      "author": "Dag",
+      "status": "Approved",
+      "text": "Warm and not itchy at all."
+    },
+    {
+      "id": "2023",
+      "product_id": "6006",
+      "author": "Marit",
+      "status": "Approved",
+      "text": "Fits nicely under my bike helmet, which is exactly what I wanted."
+    },
+    {
+      "id": "2024",
+      "product_id": "6006",
+      "author": "Cosimo",
+      "status": "Approved",
+      "text": "mine came with a loose thread on the seam, a bit annoying."
+    },
+    {
+      "id": "2025",
+      "product_id": "6006",
+      "author": "Thora",
+      "status": "Approved",
+      "text": "Lovely colour."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "Warm and not itchy at all.",
+      "Fits nicely under my bike helmet, which is exactly what I wanted.",
+      "Lovely colour."
+    ],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

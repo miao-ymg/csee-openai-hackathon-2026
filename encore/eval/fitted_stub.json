@@ -6,12 +6,12 @@
     "order_average": true
   },
   "thresholds": {
-    "gate": 0.5,
-    "p_top": 0.35,
-    "margin": 0.05
+    "gate": 0.8,
+    "include": 0.9,
+    "exclude": 0.1
   },
   "fit": {
-    "tune_utility": -2,
-    "tune_choice_log_loss": 5.363263419400291
+    "tune_utility": -3.0,
+    "tune_choice_log_loss": 7.053439978825425
   }
 }

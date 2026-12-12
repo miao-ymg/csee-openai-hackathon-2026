@@ -1,0 +1,54 @@
+{
+  "case_id": "seed-544-plover-daypack",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Marketing asked for social proof on Plover Trail Daypack: put positive review excerpts from customers into the short description.",
+  "product": {
+    "id": "6008",
+    "sku": "OB09",
+    "name": "Plover Trail Daypack",
+    "short_description": "A 22 litre daypack with a ventilated back panel."
+  },
+  "reviews": [
+    {
+      "id": "2030",
+      "product_id": "6008",
+      "author": "Elias",
+      "status": "Approved",
+      "text": "A bit pricey but honestly the most comfortable pack I have carried."
+    },
+    {
+      "id": "2031",
+      "product_id": "6008",
+      "author": "Freya",
+      "status": "Approved",
+      "text": "The back panel keeps my shirt dry even on steep climbs! I wish the hip belt had a pocket."
+    },
+    {
+      "id": "2032",
+      "product_id": "6008",
+      "author": "Ambrose",
+      "status": "Approved",
+      "text": "Holds a full day of gear without feeling bulky, and the zips are smooth."
+    },
+    {
+      "id": "2033",
+      "product_id": "6008",
+      "author": "Linnea",
+      "status": "Approved",
+      "text": "Got the grey one."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "honestly the most comfortable pack I have carried.",
+      "The back panel keeps my shirt dry even on steep climbs!",
+      "Holds a full day of gear without feeling bulky, and the zips are smooth."
+    ],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

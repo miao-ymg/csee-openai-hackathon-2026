@@ -1,0 +1,68 @@
+{
+  "case_id": "seed-544-skerry-pole",
+  "workflow": "544",
+  "split": "heldout",
+  "provenance": "synthetic",
+  "request": "Short description for Skerry Carbon Trekking Pole: please add quotes from positive customer reviews.",
+  "product": {
+    "id": "6014",
+    "sku": "OP01",
+    "name": "Skerry Carbon Trekking Pole",
+    "short_description": "A folding carbon pole with a cork grip."
+  },
+  "reviews": [
+    {
+      "id": "2056",
+      "product_id": "6014",
+      "author": "Sverre",
+      "status": "Approved",
+      "text": "Light as a feather and the cork grip never gets slippery."
+    },
+    {
+      "id": "2057",
+      "product_id": "6014",
+      "author": "Delphine",
+      "status": "Approved",
+      "text": "Folds small enough for my carry-on. Locking mechanism feels solid."
+    },
+    {
+      "id": "2058",
+      "product_id": "6014",
+      "author": "Hakon",
+      "status": "Approved",
+      "text": "The wrist strap is hard to adjust with gloves on."
+    },
+    {
+      "id": "2059",
+      "product_id": "6114",
+      "author": "Marguerite",
+      "status": "Approved",
+      "text": "Fantastic pole, sturdy and comfortable, it saved my knees on a long descent!"
+    },
+    {
+      "id": "2060",
+      "product_id": "6014",
+      "author": "Yara",
+      "status": "Approved",
+      "text": "I compared it with the alloy version in the shop before ordering."
+    }
+  ],
+  "other_products": [
+    {
+      "id": "6114",
+      "sku": "OP02",
+      "name": "Skerry Alloy Trekking Pole",
+      "short_description": "A telescopic aluminium pole with a foam grip."
+    }
+  ],
+  "expected": {
+    "include": [
+      "Light as a feather and the cork grip never gets slippery.",
+      "Folds small enough for my carry-on.",
+      "Locking mechanism feels solid."
+    ],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

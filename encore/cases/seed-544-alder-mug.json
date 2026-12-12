@@ -1,0 +1,50 @@
+{
+  "case_id": "seed-544-alder-mug",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Ticket CAT-2291: add customer review quotes that show positive feedback to the short description for Alder Enamel Mug.",
+  "product": {
+    "id": "6002",
+    "sku": "HG14",
+    "name": "Alder Enamel Mug",
+    "short_description": "A speckled enamel mug for camp coffee."
+  },
+  "reviews": [
+    {
+      "id": "2005",
+      "product_id": "6002",
+      "author": "Petra",
+      "status": "Approved",
+      "text": "Shipping was super quick, came in two days and the box was packed really well!"
+    },
+    {
+      "id": "2006",
+      "product_id": "6002",
+      "author": "Ilario",
+      "status": "Approved",
+      "text": "The enamel chipped on the rim the first week and now theres a rust spot."
+    },
+    {
+      "id": "2007",
+      "product_id": "6002",
+      "author": "Maren",
+      "status": "Approved",
+      "text": "smaller than I expected. holds maybe one cup"
+    },
+    {
+      "id": "2008",
+      "product_id": "6002",
+      "author": "Doreen",
+      "status": "Approved",
+      "text": "The support team answered my email within an hour, very friendly people."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "seed-544-wren-blanket",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": null,
+  "product": {
+    "id": "6003",
+    "sku": "HB07",
+    "name": "Wren Wool Blanket",
+    "short_description": "A woven wool blanket for the sofa or the cabin."
+  },
+  "reviews": [
+    {
+      "id": "2009",
+      "product_id": "6003",
+      "author": "Agnes",
+      "status": "Approved",
+      "text": "Soft, heavy and beautifully made. Easily the nicest blanket we own."
+    },
+    {
+      "id": "2010",
+      "product_id": "6003",
+      "author": "Tibor",
+      "status": "Approved",
+      "text": "i was worried it would be scratchy but its super cosy and warm"
+    },
+    {
+      "id": "2011",
+      "product_id": "6003",
+      "author": "Lucinda",
+      "status": "Approved",
+      "text": "Colour is a bit darker than the pictures. Still a lovely blanket and it washes well."
+    },
+    {
+      "id": "2012",
+      "product_id": "6003",
+      "author": "Emeric",
+      "status": "Pending",
+      "text": "Fine I guess."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "Soft, heavy and beautifully made.",
+      "Easily the nicest blanket we own.",
+      "its super cosy and warm",
+      "Still a lovely blanket and it washes well."
+    ],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

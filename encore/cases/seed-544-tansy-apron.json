@@ -1,0 +1,54 @@
+{
+  "case_id": "seed-544-tansy-apron",
+  "workflow": "544",
+  "split": "heldout",
+  "provenance": "synthetic",
+  "request": "Could you make the Tansy Canvas Apron short description more convincing by quoting customers who liked it?",
+  "product": {
+    "id": "6015",
+    "sku": "HA05",
+    "name": "Tansy Canvas Apron",
+    "short_description": "A waxed canvas apron with deep front pockets."
+  },
+  "reviews": [
+    {
+      "id": "2061",
+      "product_id": "6015",
+      "author": "Isolde",
+      "status": "Approved",
+      "text": "The straps are fiddly to adjust but the canvas is tough and wipes clean easily."
+    },
+    {
+      "id": "2062",
+      "product_id": "6015",
+      "author": "Gideon",
+      "status": "Approved",
+      "text": "Deep pockets that actually hold my tools. Parcel came quickly and the packaging was plastic free, nice touch."
+    },
+    {
+      "id": "2063",
+      "product_id": "6015",
+      "author": "Mabel",
+      "status": "Approved",
+      "text": "looks even better with a bit of wear"
+    },
+    {
+      "id": "2064",
+      "product_id": "6015",
+      "author": "Cyprian",
+      "status": "Approved",
+      "text": "A little stiff when new."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "the canvas is tough and wipes clean easily.",
+      "Deep pockets that actually hold my tools.",
+      "looks even better with a bit of wear"
+    ],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

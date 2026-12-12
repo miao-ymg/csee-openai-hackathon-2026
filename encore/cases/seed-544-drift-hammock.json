@@ -1,0 +1,60 @@
+{
+  "case_id": "seed-544-drift-hammock",
+  "workflow": "544",
+  "split": "heldout",
+  "provenance": "synthetic",
+  "request": "Ticket 4417 - Drift Travel Hammack: quote positive customer reviews in the short description.",
+  "product": {
+    "id": "6016",
+    "sku": "OH03",
+    "name": "Drift Travel Hammock",
+    "short_description": "A packable hammock with tree-friendly straps."
+  },
+  "reviews": [
+    {
+      "id": "2065",
+      "product_id": "6016",
+      "author": "Zenobia",
+      "status": "Not Approved",
+      "text": "Incredible hammock, I slept in it for two weeks straight and it was more comfortable than my bed. Everyone should own one!"
+    },
+    {
+      "id": "2066",
+      "product_id": "6016",
+      "author": "Torben",
+      "status": "Approved",
+      "text": "Sets up in a minute and packs down tiny, but the straps could be longer for big trees."
+    },
+    {
+      "id": "2067",
+      "product_id": "6016",
+      "author": "Eulalie",
+      "status": "Approved",
+      "text": "Not sure about the colour."
+    },
+    {
+      "id": "2068",
+      "product_id": "6016",
+      "author": "Kaspar",
+      "status": "Approved",
+      "text": "Comfortable and the fabric feels strong."
+    },
+    {
+      "id": "2069",
+      "product_id": "6016",
+      "author": "Viggo",
+      "status": "Approved",
+      "text": "Used it twice on a canoe trip."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "Sets up in a minute and packs down tiny",
+      "Comfortable and the fabric feels strong."
+    ],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}
