@@ -396,7 +396,7 @@ final class FastForwardPanel: NSObject {
         switch (expanded, state.mode) {
         case (false, _): height = 50
         case (true, "offer"): height = previewOpen ? previewPanelHeight : offerHeaderHeight + 56
-        case (true, "question"): height = 132
+        case (true, "question"): height = 68 + CGFloat(max(state.choices?.count ?? 2, 1)) * 42 + 10
         case (true, "receipt"), (true, "handoff"): height = 105
         default: height = 78
         }
@@ -469,6 +469,24 @@ final class FastForwardPanel: NSObject {
         window.orderFrontRegardless()
     }
 
+    private func confidencePill(_ confidence: Int, x: CGFloat, y: CGFloat) -> NSView {
+        let pill = NSView(frame: NSRect(x: x, y: y, width: 78, height: 20))
+        pill.wantsLayer = true
+        pill.layer?.cornerRadius = 10
+        pill.layer?.backgroundColor = accent.withAlphaComponent(0.13).cgColor
+        pill.toolTip = "Confidence from the local workflow matcher"
+        let badgeText = label("\(confidence)% confident", size: 10, weight: .semibold, color: accent, frame: .zero)
+        badgeText.sizeToFit()
+        badgeText.frame = NSRect(
+            x: (78 - badgeText.frame.width) / 2,
+            y: (20 - badgeText.frame.height) / 2 - 0.5,
+            width: badgeText.frame.width,
+            height: badgeText.frame.height
+        )
+        pill.addSubview(badgeText)
+        return pill
+    }
+
     private func formattedOfferSummary(_ raw: String) -> String {
         let parts = raw.components(separatedBy: "·")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -519,25 +537,19 @@ final class FastForwardPanel: NSObject {
                                   frame: NSRect(x: 64, y: 34, width: width - 94, height: 24), tracking: -0.32))
         } else {
             let titleWidth = width - (confidence == nil ? 111 : 198)
+            let titleY: CGFloat = state.mode == "question" ? 23 : 13
             view.addSubview(label(state.title ?? "Fast Forward", size: confidence == nil ? 18 : 17,
                                   weight: .semibold, color: ink,
-                                  frame: NSRect(x: 64, y: 13, width: titleWidth, height: 26), tracking: -0.32))
+                                  frame: NSRect(x: 64, y: titleY, width: titleWidth, height: 26), tracking: -0.32))
             if let confidence {
-                let pill = NSView(frame: NSRect(x: width - 125, y: 16, width: 78, height: 20))
-                pill.wantsLayer = true
-                pill.layer?.cornerRadius = 10
-                pill.layer?.backgroundColor = accent.withAlphaComponent(0.13).cgColor
-                pill.toolTip = "Confidence from the local workflow matcher"
-                let badgeText = label("\(confidence)% confident", size: 10, weight: .semibold, color: accent,
-                                      frame: NSRect(x: 0, y: 3, width: 78, height: 14))
-                badgeText.alignment = .center
-                pill.addSubview(badgeText)
-                view.addSubview(pill)
+                view.addSubview(confidencePill(confidence, x: width - 125, y: 16))
             }
-            let subtitle = state.subtitle ?? (state.mode == "idle" ? "Watching Catalog Desk" : "")
-            let subtitleView = label(subtitle, size: 13, weight: .regular, color: muted,
-                                     frame: NSRect(x: 64, y: 40, width: width - 94, height: 20))
-            view.addSubview(subtitleView)
+            if state.mode != "question" {
+                let subtitle = state.subtitle ?? (state.mode == "idle" ? "Watching Catalog Desk" : "")
+                let subtitleView = label(subtitle, size: 13, weight: .regular, color: muted,
+                                         frame: NSRect(x: 64, y: 40, width: width - 94, height: 20))
+                view.addSubview(subtitleView)
+            }
         }
         let close = button("×", action: #selector(dismiss), frame: NSRect(x: width - 42, y: 12, width: 27, height: 27))
         if let cross = NSImage(systemSymbolName: "xmark", accessibilityDescription: nil)?
@@ -635,13 +647,16 @@ final class FastForwardPanel: NSObject {
                 view.addSubview(edit)
                 editButton = edit
             }
-        } else if state.mode == "question", let choices = state.choices, choices.count == 2 {
-            let buttonWidth = (width - 40) / 2
+        } else if state.mode == "question", let choices = state.choices, !choices.isEmpty {
+            let pillWidth: CGFloat = 78
+            let buttonWidth = width - 30 - pillWidth - 10
             for (index, choice) in choices.enumerated() {
-                let frame = NSRect(x: 15 + CGFloat(index) * (buttonWidth + 10), y: 82, width: buttonWidth, height: 34)
+                let rowY = 68 + CGFloat(index) * 42
+                let frame = NSRect(x: 15, y: rowY, width: buttonWidth, height: 34)
                 let control = button(choice.title, action: #selector(chooseWorkflow(_:)), frame: frame)
                 control.identifier = NSUserInterfaceItemIdentifier(choice.id)
                 view.addSubview(control)
+                view.addSubview(confidencePill(85, x: width - 15 - pillWidth, y: rowY + 7))
             }
         } else if state.mode == "receipt" || state.mode == "handoff" {
             let detailWidth = width - (state.traceURL != nil ? 168 : 89)
