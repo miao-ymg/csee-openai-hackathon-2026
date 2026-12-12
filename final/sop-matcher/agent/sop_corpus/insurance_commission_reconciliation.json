@@ -1,0 +1,20 @@
+{
+  "id": "insurance_commission_reconciliation",
+  "title": "Insurance Commission Reconciliation",
+  "trigger": "An email arrives, often from an insurance carrier (but sometimes with the figures pasted directly in the body instead of an attachment), containing monthly sales or commission figures: policy numbers, policyholder names, premiums, and commission amounts. The attachment format varies widely -- clean PDF, messy/scanned-looking PDF, CSV, or no attachment at all with the numbers in the email text. The sender domain varies across many different carriers, including ones never seen before.",
+  "not_this_when": [
+    "The email is from a known carrier domain but is a marketing/newsletter message with no policy-level figures (e.g. a rewards-program promo, a brochure attachment with no table of numbers).",
+    "The email is a single consumer policy renewal/notice (one premium amount, one policyholder) rather than a multi-policy commission report -- superficially similar (insurance + a dollar figure) but a different process. Flag as ambiguous rather than silently matching or silently ignoring.",
+    "The email references a PO number and line items/quantities -- that is vendor invoice processing, not this."
+  ],
+  "steps": [
+    "Open the email and identify the carrier/sender.",
+    "Locate the commission figures, whether in an attachment or in the email body.",
+    "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+    "Map the parsed rows into the standardized reconciliation sheet.",
+    "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+    "Upload the completed sheet as a CSV to the ERP system of record.",
+    "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+    "Wait for human approval before sending the confirmation reply."
+  ]
+}

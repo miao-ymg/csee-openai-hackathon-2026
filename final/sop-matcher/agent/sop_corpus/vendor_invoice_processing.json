@@ -1,0 +1,19 @@
+{
+  "id": "vendor_invoice_processing",
+  "title": "Vendor Invoice Processing",
+  "trigger": "An email from a vendor/supplier with an invoice attached, referencing a specific PO (purchase order) number, line items, quantities, unit prices, and a total due.",
+  "not_this_when": [
+    "The attachment contains policy numbers and commission amounts instead of a PO number and line items -- that is insurance commission reconciliation.",
+    "The email is from a customer about a broken/returned item -- that is a refund request, not a vendor bill."
+  ],
+  "steps": [
+    "Open the email and identify the vendor and the referenced PO number.",
+    "Verify the PO number exists and matches an open purchase order.",
+    "Parse the invoice line items, quantities, and total due.",
+    "Check the total against the PO's approved amount; flag a mismatch for human review.",
+    "Enter the invoice into the accounts-payable system against the matched PO.",
+    "Schedule payment per the vendor's stated terms.",
+    "Draft a brief acknowledgment reply to the vendor.",
+    "Wait for human approval before scheduling payment or sending the reply."
+  ]
+}
