@@ -52,10 +52,10 @@ Cue: on the Tab press.
 
 ### `done` · Fit · 5.0 s · 11 words
 
-On screen: the inbox with the email archived, the panel reading "All steps done in 34 s, each confirmed by the page".
+On screen: the inbox with the email archived, the panel reading "All steps done in ... s, each confirmed by the page" (about half a minute).
 Cue: when the panel turns to Done.
 
-> That took 34 seconds, and there are about fifty a month.
+> That took about half a minute, and there are about fifty a month.
 
 ### `lookalike` · Timing · 8.0 s · 18 words
 

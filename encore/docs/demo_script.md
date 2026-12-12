@@ -20,9 +20,11 @@ uv run python scripts/make_video.py                             # cuts out/demo/
 | `desk_quiet` | `none-newsletter` | A newsletter is read and archived; nothing is shown at any point |
 | `main` | `wb-544-selene-hoodie` | Task 544: a question on a close call, quotes typed into the description, saved after Enter |
 
-Each desk take also writes `out/demo/desk_<scene>.json`, a timeline of what happened when. The cut is made from that timeline and from `docs/video_shots.json`, which holds the shot order and the captions and is meant to be edited by hand.
+To keep the video current without thinking about it, `bash scripts/watch_demo.sh` checks every three minutes whether anything that changes what the video shows was edited, and then runs `bash scripts/refresh_demo.sh`: it re-records the scenes (with Jev once a key is in `.env`, otherwise the keyword baseline, scripted answers only as a last resort), keeps a take only if its scene passed, and rebuilds `out/demo/final.mp4`. The result is noted in `out/demo/REFRESHED.txt`. The voice-over and live script are in [walkthrough.md](walkthrough.md).
 
-The timeline names the judge of the take. `rehearsal-script` means scripted answers and `stub` means the keyword baseline; the cut labels such takes on screen. Only a take with `jev` in its timeline may be presented as the model deciding.
+Each desk take also writes `out/demo/desk_<scene>.json`, a timeline of what happened when, including every judged moment's probabilities, which the cut shows in the "What Encore believes" panel. The cut is made from that timeline and from `docs/video_shots.json`, which holds the shot order and the captions and is meant to be edited by hand.
+
+The timeline names the judge of the take. `rehearsal-script` means scripted answers and `stub` means the keyword baseline; the cut labels such takes on screen ("Rehearsal take" or "Keyword baseline take: no model"). Only a take with `jev` in its timeline may be presented as the model deciding.
 
 ## The story in five sentences
 
