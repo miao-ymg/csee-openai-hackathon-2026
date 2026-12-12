@@ -9,6 +9,7 @@ simpler and more accurate than building retrieval infrastructure.
 ## Setup
 
 ```sh
+cd data/sop-matcher
 pip install -r requirements.txt
 ```
 
@@ -33,11 +34,9 @@ agent/
                            # each has: trigger, not_this_when[], steps[]
   matcher.py               # match_and_plan(email) -> {matched_sop, confidence,
                            # reasoning, alternative, plan, tier}
-langfuse_eval/
-  manifest.json            # ground truth for the 10 synthetic test scenarios
-                           # (drop in the output from the separate data-gen session)
-  run_eval.py              # TODO: runs all scenarios through matcher, scores
-                           # against manifest, compares v1 (naive) vs v2 (careful) prompts
+../synthetic_data/
+  manifest.json            # expected outcomes for the 10 synthetic test scenarios
+  scenario_*/              # email and optional PDF attachment for each scenario
 app/
   (UI — inbox + ERP mock + handover overlay, not yet built)
 ```
@@ -51,7 +50,7 @@ app/
 - [ ] **Not yet run against a real API key** — needs `OPENAI_API_KEY` in `.env`,
       then: `python agent/matcher.py` runs 3 hand-written smoke-test cases
       (clear match / negative control / ambiguous) and prints the raw output
-- [ ] Drop in `manifest.json` + 10 scenarios from the separate data-gen session
+- [x] [Manifest and 10 synthetic scenarios](../synthetic_data/manifest.json)
 - [ ] `langfuse_eval/run_eval.py`
 - [ ] UI (inbox / ERP mock / handover overlay)
 - [ ] Playwright execution wiring
