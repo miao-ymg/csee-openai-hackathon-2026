@@ -28,7 +28,7 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from playwright.async_api import Browser, BrowserContext, Page, Playwright, async_playwright
+from playwright.async_api import Browser, BrowserContext, Page, Playwright, Video, async_playwright
 from playwright.async_api import Error as PlaywrightError
 from pydantic import BaseModel, ValidationError
 
@@ -102,9 +102,13 @@ def _read(path: Path) -> str:
 class Bridge:
     """One Chromium tab on a locally served directory, wired to Python."""
 
-    def __init__(self, root: Path, headless: bool = False, adapter: str | None = None) -> None:
+    def __init__(self, root: Path, headless: bool = False, adapter: str | None = None,
+                 record_dir: Path | None = None) -> None:
         self.root = Path(root).resolve()
         self.headless = headless
+        # When set, the tab is recorded as a video into this folder (see `video_path`).
+        self.record_dir = Path(record_dir).resolve() if record_dir is not None else None
+        self._video: Video | None = None  # kept after stop(), so the path can still be read
         # Optional script that tags a page that has no data-encore markup of its own.
         self._adapter_path = ADAPTER_DIR / f"{adapter}.js" if adapter else None
         if self._adapter_path is not None and not self._adapter_path.is_file():
@@ -134,11 +138,16 @@ class Bridge:
             if channel:
                 options["channel"] = channel
             self._browser = await self._playwright.chromium.launch(**options)
-            self._context = await self._browser.new_context(viewport=dict(VIEWPORT))
+            context_options: dict[str, Any] = {"viewport": dict(VIEWPORT)}
+            if self.record_dir is not None:
+                context_options["record_video_dir"] = str(self.record_dir)
+                context_options["record_video_size"] = dict(VIEWPORT)
+            self._context = await self._browser.new_context(**context_options)
             await self._context.expose_binding("__encoreSend", self._on_send)
             for script in self._init_scripts():
                 await self._context.add_init_script(script=script)
             self._page = await self._context.new_page()
+            self._video = self._page.video  # None unless recording is on
             self._page.on("pageerror", lambda error: log.warning("page error: %s", error))
         except BaseException:
             await self.stop()
@@ -228,6 +237,16 @@ class Bridge:
         if self._server is None:
             raise RuntimeError("Bridge is not started; call `await bridge.start()` first")
         return f"http://127.0.0.1:{self._server.server_address[1]}"
+
+    async def video_path(self) -> Path | None:
+        """Where the recording of the tab is, or None when recording is off.
+
+        Call this after `stop()`: Playwright only finishes writing the file when the
+        browser context closes. The file name is chosen by Playwright.
+        """
+        if self._video is None:
+            return None
+        return Path(await self._video.path())
 
     async def open(self, path: str = "/") -> Page:
         """Navigate to `base_url + path` and return the page once it has settled."""
