@@ -1,0 +1,791 @@
+{
+  "about": [
+    "The five-minute video, in the five parts of the team's plan: the problem, the job by hand, Encore on Cedarbridge,",
+    "how it decides when to step in, and how it gets better. Voice-over: docs/video_script_5min.md.",
+    "  uv run python scripts/record_manual.py                        # the by-hand take (out/cedarbridge/manual.*)",
+    "  uv run python scripts/make_video.py --shots docs/video_shots_5min.json --frames",
+    "  ... --insert langfuse=<clip.mp4>                               # the Langfuse screen recording into its slot",
+    "Part 5 is built from docs/improvement_log.md when it exists (the from_log shot), else from the fallback slides."
+  ],
+  "output": "out/video5/final.mp4",
+  "takes": "out/cedarbridge",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "target_seconds": [
+    270,
+    315
+  ],
+  "reading": {
+    "chars_per_second": 14,
+    "min_seconds": 2.5
+  },
+  "sync": {
+    "event": "clerk clicks",
+    "before": 1.0,
+    "after": 0.5,
+    "min_change": 0.02
+  },
+  "timeline_offset": -0.15,
+  "honesty": {
+    "rehearsal-script": "Rehearsal take: scripted answers, no model",
+    "stub": "Keyword baseline take: no model"
+  },
+  "layout": {
+    "regions": {
+      "card": [
+        925,
+        8,
+        345,
+        844
+      ],
+      "card_body": [
+        925,
+        8,
+        345,
+        712
+      ],
+      "card_done": [
+        925,
+        8,
+        345,
+        480
+      ],
+      "inbox": [
+        220,
+        60,
+        460,
+        600
+      ],
+      "email": [
+        380,
+        60,
+        540,
+        700
+      ],
+      "table": [
+        180,
+        160,
+        1100,
+        700
+      ]
+    }
+  },
+  "shots": [
+    {
+      "id": "title",
+      "card": {
+        "title": "Encore",
+        "line": "Autocomplete the task, not just the sentence.",
+        "small": "Team Con-Fusion · Marble track · CSEE × OpenAI Hackathon"
+      },
+      "seconds": 4
+    },
+    {
+      "id": "p_six",
+      "slide": {
+        "kicker": "1 · The problem",
+        "title": "One finance desk at an insurance broker. Six processes that look alike.",
+        "line_px": 38,
+        "line_gap": 14,
+        "lines": [
+          "Reconcile a carrier's commission statement",
+          "Schedule payment of a carrier's premium invoices",
+          "Log commission to return on cancelled policies",
+          "Log a carrier's dispute of booked commission",
+          "Set up a new carrier",
+          "Answer a carrier's question"
+        ],
+        "caption": "Every one of them starts the same way: an email from a carrier, often with a file attached."
+      },
+      "seconds": 11
+    },
+    {
+      "id": "p_same",
+      "slide": {
+        "kicker": "1 · The problem",
+        "title": "The same email can start different work",
+        "lines": [
+          {
+            "text": "Subject: “October documents”.  Body: “Please find attached.”",
+            "weight": 700
+          },
+          {
+            "text": "The PDF is a commission statement: reconcile it line by line",
+            "at": 2.5
+          },
+          {
+            "text": "The PDF is a premium invoice: schedule a payment",
+            "at": 4.5
+          },
+          {
+            "text": "It is the carrier's newsletter: there is nothing to do",
+            "at": 6.5
+          }
+        ],
+        "caption": "The subject does not tell you which. The attachment usually does."
+      },
+      "seconds": 11
+    },
+    {
+      "id": "p_brief",
+      "slide": {
+        "kicker": "1 · The problem",
+        "title": "Watch the last minute of work. Step in only when it is clear.",
+        "lines": [
+          {
+            "mark": "1",
+            "text": "Which process is this, and how sure are we?"
+          },
+          {
+            "mark": "2",
+            "text": "Is it clear yet, or is it better to wait?",
+            "at": 1.5
+          },
+          {
+            "mark": "3",
+            "text": "When it is clear: one plan for every step left. Tab approves it, Esc stops it.",
+            "at": 3.0
+          }
+        ],
+        "caption": "That is our reading of the brief: autocomplete the task, not just the sentence."
+      },
+      "seconds": 10
+    },
+    {
+      "id": "m_intro",
+      "slide": {
+        "kicker": "2 · The job by hand",
+        "title": "Reconciling one commission statement in Cedarbridge, the team's ERP",
+        "lines": [
+          {
+            "mark": "1",
+            "text": "Open the carrier's email and read the PDF"
+          },
+          {
+            "mark": "2",
+            "text": "Open the reconciliation and go to Policy Lines"
+          },
+          {
+            "mark": "3",
+            "text": "Type every line of the PDF: policy, name, premium, rate, commission"
+          },
+          {
+            "mark": "4",
+            "text": "Save"
+          }
+        ]
+      },
+      "seconds": 6
+    },
+    {
+      "id": "manual",
+      "take": "manual",
+      "start": {
+        "event": "page loaded"
+      },
+      "end": {
+        "event": "by hand:",
+        "offset": 1.5
+      },
+      "fit_seconds": 28,
+      "hold": "end",
+      "counter": true,
+      "section": [
+        "Fit",
+        "The clerk's own job, with no companion"
+      ],
+      "camera": [
+        {
+          "at": {
+            "event": "clerk clicks Policy Lines"
+          },
+          "to": "table",
+          "scale": 1.0,
+          "ease": 1.5
+        }
+      ],
+      "captions": [
+        {
+          "text": "The clerk opens the statement, reads the PDF, then copies it into Cedarbridge one cell at a time."
+        },
+        {
+          "at": {
+            "event": "row 6 of"
+          },
+          "text": "{clicks} clicks and {keys} keystrokes for one statement of twelve lines.",
+          "fill": {
+            "clicks": {
+              "event": "by hand:",
+              "pattern": "by hand: (\\d+) clicks",
+              "default": "65"
+            },
+            "keys": {
+              "event": "by hand:",
+              "pattern": "(\\d+) keystrokes",
+              "default": "435"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "d_intro",
+      "slide": {
+        "kicker": "3 · With Encore",
+        "title": "The same statement, with Encore running on an OpenAI model",
+        "lines": [
+          "The clerk's clicks are scripted so the takes can be repeated.",
+          "Every decision in them, to speak, ask or stay quiet, is the model's."
+        ]
+      },
+      "seconds": 6
+    },
+    {
+      "id": "inbox",
+      "take": "cedarbridge_handover",
+      "start": {
+        "event": "page loaded"
+      },
+      "end": {
+        "event": "clerk clicks Attachment preview",
+        "offset": -0.25
+      },
+      "hold": 1.2,
+      "section": [
+        "Timing",
+        "Quiet while the PDF is still closed"
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "to": "email",
+          "scale": 1.1,
+          "ease": 5
+        }
+      ],
+      "captions": [
+        {
+          "text": "A commission summary arrives with a PDF. The email alone is not enough to act on."
+        }
+      ]
+    },
+    {
+      "id": "plan",
+      "take": "cedarbridge_handover",
+      "start": {
+        "event": "clerk clicks Attachment preview",
+        "offset": -0.25
+      },
+      "end": {
+        "event": "clerk presses Tab",
+        "offset": -0.25
+      },
+      "section": [
+        {
+          "at": 0,
+          "name": "Timing",
+          "words": "Speaks once one process is clear"
+        },
+        {
+          "at": 7.0,
+          "name": "Trust",
+          "words": "A plan to read before anything happens"
+        }
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "to": "full",
+          "ease": 1.0
+        },
+        {
+          "at": 4.0,
+          "to": "card_body",
+          "align": "top",
+          "scale": 1.5,
+          "ease": 2.2
+        }
+      ],
+      "captions": [
+        {
+          "text": "The clerk opens the PDF. Encore reads its columns and checks the rows against the PDF's own total."
+        },
+        {
+          "at": 7.0,
+          "text": "One plan: open the statement, type the rows into Policy Lines, save, then read it back."
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "take": "cedarbridge_handover",
+      "start": {
+        "event": "clerk presses Tab",
+        "offset": -0.25
+      },
+      "end": {
+        "event": "mode -> done"
+      },
+      "fit_seconds": 14,
+      "section": [
+        "Depth",
+        "One approval, every remaining step"
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "to": "full",
+          "ease": 1.2
+        },
+        {
+          "at": 1.4,
+          "to": "cursor",
+          "scale": 1.2,
+          "ease": 1.4,
+          "smooth": 1.2,
+          "lean": [
+            1100,
+            0.5
+          ],
+          "until": {
+            "event": "mode -> done",
+            "offset": -4
+          }
+        },
+        {
+          "at": {
+            "event": "mode -> done",
+            "offset": -4
+          },
+          "to": "full",
+          "ease": 1.6
+        }
+      ],
+      "captions": [
+        {
+          "text": "One Tab hands over all {actions} clicks and fields, through Cedarbridge's own screens.",
+          "fill": {
+            "actions": {
+              "event": "clerk presses Tab",
+              "pattern": "(\\d+) actions handed over",
+              "default": "64"
+            }
+          }
+        },
+        {
+          "text": "Real pointer and keyboard input. Every value comes from the PDF, none from the model."
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "take": "cedarbridge_handover",
+      "start": {
+        "event": "mode -> done"
+      },
+      "end": {
+        "event": "mode -> done",
+        "offset": 4
+      },
+      "min_seconds": 6,
+      "section": [
+        "Depth",
+        "Saved, reloaded, read back"
+      ],
+      "camera": [
+        {
+          "at": 0.2,
+          "to": "card_done",
+          "align": "top",
+          "scale": 1.4,
+          "ease": 3.5
+        }
+      ],
+      "captions": [
+        {
+          "text": "After a reload: {check}.",
+          "fill": {
+            "check": {
+              "event": "page says: PP-",
+              "pattern": "page says: (.*)",
+              "default": "12 policy lines match the source"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "slide": {
+        "kicker": "3 · With Encore",
+        "title": "One statement, twelve lines",
+        "lines": [
+          {
+            "text": "By hand: 65 clicks and 435 keystrokes, 2 minutes 35 seconds",
+            "sub": "A steady typist who never stops to look anything up"
+          },
+          {
+            "text": "With Encore: one Tab, then 21 seconds of agent work, checked after a reload",
+            "at": 2.0,
+            "weight": 700
+          }
+        ]
+      },
+      "seconds": 8
+    },
+    {
+      "id": "ask",
+      "take": "cedarbridge_ask",
+      "start": {
+        "event": "clerk clicks Attachment preview",
+        "offset": -0.5
+      },
+      "end": "end",
+      "speed": 1.2,
+      "section": [
+        "Timing",
+        "A near miss gets one question"
+      ],
+      "camera": [
+        {
+          "at": {
+            "event": "mode -> ask",
+            "offset": 0.3
+          },
+          "to": "card_body",
+          "align": "top",
+          "scale": 1.4,
+          "ease": 2
+        }
+      ],
+      "captions": [
+        {
+          "text": "A renewal notice for one policy looks a little like a statement. Encore asks instead of guessing."
+        }
+      ]
+    },
+    {
+      "id": "quiet",
+      "take": "cedarbridge_quiet",
+      "start": {
+        "event": "clerk clicks"
+      },
+      "end": "end",
+      "speed": 1.4,
+      "section": [
+        "Timing",
+        "Nothing to hand over, nothing shown"
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "to": "email",
+          "scale": 1.08,
+          "ease": 6
+        }
+      ],
+      "captions": [
+        {
+          "text": "Same carrier, a marketing brochure. Nothing to hand over, so nothing is shown."
+        }
+      ]
+    },
+    {
+      "id": "stop",
+      "take": "cedarbridge_stop",
+      "start": {
+        "event": "clerk presses Esc",
+        "offset": -3
+      },
+      "end": "end",
+      "min_seconds": 6.5,
+      "section": [
+        "Trust",
+        "Esc stops it where it is"
+      ],
+      "camera": [
+        {
+          "at": {
+            "event": "mode -> done",
+            "offset": 0.4
+          },
+          "to": "card_body",
+          "align": "top",
+          "scale": 1.4,
+          "ease": 1.4
+        }
+      ],
+      "captions": [
+        {
+          "text": "Esc stops the agent mid-row. Nothing is saved, and the panel says how far it got."
+        }
+      ]
+    },
+    {
+      "id": "q_three",
+      "slide": {
+        "kicker": "4 · When to step in",
+        "title": "At every click, three questions, each answered as a probability",
+        "lines": [
+          {
+            "mark": "1",
+            "text": "Which documented process is this?",
+            "sub": "One probability for each of the six. One has to be far ahead of the rest."
+          },
+          {
+            "mark": "2",
+            "text": "Is it clear yet?",
+            "sub": "The gate. Below 90 % it stays quiet.",
+            "at": 2.0
+          },
+          {
+            "mark": "3",
+            "text": "Which column holds which value?",
+            "sub": "Every value it would type has to be read from the screen.",
+            "at": 4.0
+          }
+        ],
+        "caption": "All three clear: it offers a plan. A near miss: one question. Anything else: quiet."
+      },
+      "seconds": 12
+    },
+    {
+      "id": "q_belief",
+      "take": "cedarbridge_handover",
+      "start": {
+        "event": "clerk clicks Agency",
+        "offset": -0.6
+      },
+      "end": {
+        "event": "mode -> offer",
+        "offset": 2.5
+      },
+      "section": [
+        "Timing",
+        "The email alone, then the attachment"
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "to": "full",
+          "ease": 0.5
+        }
+      ],
+      "captions": [
+        {
+          "text": "The clerk opens the email."
+        },
+        {
+          "at": {
+            "event": "belief"
+          },
+          "text": "Sure of the process, but this one needs the PDF and the PDF is closed. Quiet."
+        },
+        {
+          "at": {
+            "event": "mode -> offer"
+          },
+          "text": "PDF open, every value on screen: now it offers the plan."
+        }
+      ],
+      "hold": 5.0,
+      "min_seconds": 15
+    },
+    {
+      "id": "q_ask",
+      "take": "cedarbridge_ask",
+      "start": {
+        "event": "clerk clicks Policy",
+        "offset": -0.6
+      },
+      "end": {
+        "event": "mode -> ask",
+        "offset": 2.5
+      },
+      "section": [
+        "Timing",
+        "Below the gate, then a near miss"
+      ],
+      "camera": [
+        {
+          "at": 0,
+          "to": "full",
+          "ease": 0.5
+        }
+      ],
+      "captions": [
+        {
+          "text": "A renewal notice."
+        },
+        {
+          "at": {
+            "event": "belief"
+          },
+          "text": "Far below the gate: it is not clear that any process has started. Quiet."
+        },
+        {
+          "at": {
+            "event": "mode -> ask"
+          },
+          "text": "With the notice open it leans to reconciliation, but one policy is not a statement. It asks."
+        }
+      ],
+      "hold": 4.0,
+      "min_seconds": 16.5
+    },
+    {
+      "id": "q_clicks",
+      "slide": {
+        "kicker": "4 · When to step in",
+        "title": "It usually knows the process by the first or second click",
+        "image": "out/figures/belief_over_clicks.png",
+        "image_height": 700,
+        "caption": "The gate rises with it, and the plan comes once the attachment is open."
+      },
+      "seconds": 9
+    },
+    {
+      "id": "q_fresh",
+      "slide": {
+        "kicker": "4 · When to step in",
+        "title": "On 24 new cases nobody tuned on",
+        "image": "out/figures/headline_splits.png",
+        "image_height": 560,
+        "caption": "Keywords fall from 96% to 69% on process. The model stays at 100% and hands over 15 of 18."
+      },
+      "seconds": 10
+    },
+    {
+      "id": "l_loop",
+      "slide": {
+        "kicker": "5 · Getting better",
+        "title": "Every model call is traced in Langfuse. We read the failures, change one thing, and measure again.",
+        "lines": [
+          {
+            "mark": "1",
+            "text": "Traces: every judged moment, scored right or wrong"
+          },
+          {
+            "mark": "2",
+            "text": "The failure: what the wrong moments have in common",
+            "at": 1.2
+          },
+          {
+            "mark": "3",
+            "text": "The fix: one change, written from those failures",
+            "at": 2.4
+          },
+          {
+            "mark": "4",
+            "text": "The measured change, on cases the fix was not written from",
+            "at": 3.6
+          }
+        ]
+      },
+      "seconds": 8
+    },
+    {
+      "id": "langfuse",
+      "insert": "langfuse",
+      "title": "Langfuse: traces filtered to wrong moments",
+      "slide_title": "Langfuse: traces filtered to wrong moments",
+      "placeholder": {
+        "text": "Langfuse screen recording goes here (6 to 10 s)",
+        "height": 560
+      },
+      "caption": "Each judged moment is a trace with what was on screen, what the model said, and whether it was right.",
+      "seconds": 8,
+      "max_seconds": 12
+    },
+    {
+      "id": "fixes",
+      "from_log": "docs/improvement_log.md",
+      "max": 4,
+      "kicker": "5 · Getting better",
+      "fallback": [
+        {
+          "id": "l_gate",
+          "slide": {
+            "kicker": "5 · Fix 1: the gate question",
+            "title": "The gate was answering “has the clerk started?” instead of “is it clear which process?”",
+            "title_px": 52,
+            "image": "out/figures/wording_v1_to_v5.png",
+            "image_height": 600,
+            "caption": "Three rewrites made it worse. A fifth, written from the traced failures, cut calibration error from 0.24 to 0.03."
+          },
+          "seconds": 11
+        },
+        {
+          "id": "l_live",
+          "slide": {
+            "kicker": "5 · Fix 2: score it the way it runs",
+            "title": "A strict referee said our 10 of 10 skipped the checks the live companion runs",
+            "title_px": 52,
+            "lines": [
+              {
+                "text": "Elsa's outside scenarios, scored by the eval: 10 of 10"
+              },
+              {
+                "text": "Through the full pipeline the companion runs: 7 of 11",
+                "at": 2.0
+              },
+              {
+                "text": "Three of those offers would have typed the policyholder's name into the Agent field: 4 of 11",
+                "at": 4.0,
+                "weight": 700
+              }
+            ],
+            "caption": "The honest number went down, and it showed us the next thing to fix."
+          },
+          "seconds": 11
+        },
+        {
+          "id": "l_absent",
+          "slide": {
+            "kicker": "5 · Fix 3: allow “none of these columns”",
+            "title": "The column question may now answer that the file has no such column",
+            "title_px": 52,
+            "image": "out/figures/column_absent_tradeoff.png",
+            "image_height": 520,
+            "caption": "The three wrong fills became questions for the clerk, at the cost of one extra question on our own desk."
+          },
+          "seconds": 10
+        }
+      ]
+    },
+    {
+      "id": "l_next",
+      "slide": {
+        "kicker": "5 · Getting better",
+        "title": "What we fix next",
+        "lines": [
+          {
+            "text": "Ask whenever two columns mean nearly the same thing, like gross and net earnings",
+            "sub": "Our one wrong offer on the new cases: 99.9% sure of the gross column when it should have asked"
+          },
+          {
+            "text": "Test timing with clerks who wander off the script",
+            "at": 1.5
+          },
+          {
+            "text": "A real Jev run against the same frozen new cases",
+            "at": 3.0
+          }
+        ]
+      },
+      "seconds": 9
+    },
+    {
+      "id": "end",
+      "card": {
+        "title": "Encore",
+        "line": "It speaks when the process is clear. Tab hands it over. Esc stops it.",
+        "small": "Team Con-Fusion · Marble track · CSEE × OpenAI Hackathon"
+      },
+      "seconds": 5
+    }
+  ]
+}
