@@ -35,7 +35,8 @@
   ],
   "other_products": [],
   "expected": {
-    "quote_spans": [],
+    "include": [],
+    "optional": [],
     "field": "short_description",
     "final_text_rule": "append"
   }

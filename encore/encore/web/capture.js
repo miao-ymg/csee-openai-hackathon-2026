@@ -14,6 +14,7 @@
   const MAX_WAIT_MS = 400;
   const LOAD_QUIET_MS = 120;
   const LOAD_MAX_WAIT_MS = 2000;
+  const SCROLL_SETTLE_MS = 350; // scrolling has stopped after this long without a scroll event
   const NAME_MAX = 80;
   const TEXT_MAX = 3000;
 
@@ -436,6 +437,37 @@
         enqueue(msg, QUIET_MS, MAX_WAIT_MS);
       } catch (err) { /* never break the page */ }
     }
+  }, true);
+
+  // One "scroll" event per scroll, sent once it has come to rest. It goes through the same
+  // queue as every other event, so its facts describe the page after the scroll.
+  let scrollTimer = null;
+  let scrollTarget = null; // the element that scrolled, or null for the page itself
+  let scrollActor = null;
+
+  function sendScroll() {
+    const el = scrollTarget;
+    const actor = scrollActor;
+    scrollTimer = null;
+    scrollTarget = null;
+    scrollActor = null;
+    try {
+      flushInputs();
+      const msg = describe('scroll', el, null);
+      msg.actor = actor || msg.actor; // who scrolled, not who is acting 350 ms later
+      if (!el) msg.role = 'document';
+      msg.value = String(Math.round(el ? el.scrollTop : window.scrollY));
+      enqueue(msg, QUIET_MS, MAX_WAIT_MS);
+    } catch (err) { /* never break the page */ }
+  }
+
+  document.addEventListener('scroll', (e) => {
+    const el = isEl(e.target) ? e.target : null;
+    if (el && (inOverlay(el) || isField(el))) return; // a text box moving its own text is not navigation
+    if (scrollActor !== 'agent') scrollActor = actorNow();
+    scrollTarget = el;
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(sendScroll, SCROLL_SETTLE_MS);
   }, true);
 
   // Nothing may be lost when the page goes away.

@@ -4,24 +4,70 @@
   "title": "Add a customer quote to Short Description",
   "source": "WONDERBREAD task 544 (intent template 251), five human demonstrations",
   "checkpoints": [
-    {"id": "request_only", "label": "Read the request"},
-    {"id": "product_open", "label": "Open the product"},
-    {"id": "reviews_open", "label": "Read its reviews"},
-    {"id": "prepared", "label": "Put the quote in Short Description"},
-    {"id": "saved", "label": "Save"},
-    {"id": "verified", "label": "Read back the saved text"}
+    {
+      "id": "request_only",
+      "label": "Read the request"
+    },
+    {
+      "id": "product_open",
+      "label": "Open the product"
+    },
+    {
+      "id": "reviews_open",
+      "label": "Read its reviews"
+    },
+    {
+      "id": "prepared",
+      "label": "Put the quotes in Short Description"
+    },
+    {
+      "id": "saved",
+      "label": "Save"
+    },
+    {
+      "id": "verified",
+      "label": "Read back the saved text"
+    }
   ],
   "next_step": {
     "product_open": [
-      {"id": "open_reviews", "description": "Open the customer reviews of this product", "count": 4,
-       "runs": ["2023-12-28", "2024-01-01", "2024-01-28", "2024-02-04"]},
-      {"id": "edit_short_description", "description": "Start typing in the Short Description field", "count": 0, "runs": []},
-      {"id": "edit_other_field", "description": "Edit a different field such as the name or the price", "count": 0, "runs": []},
-      {"id": "leave_product", "description": "Leave this product, for example to browse all reviews under Marketing", "count": 1,
-       "runs": ["2024-01-07"]}
+      {
+        "id": "open_reviews",
+        "description": "Open the customer reviews of this product",
+        "count": 4,
+        "runs": [
+          "2023-12-28",
+          "2024-01-01",
+          "2024-01-28",
+          "2024-02-04"
+        ]
+      },
+      {
+        "id": "edit_short_description",
+        "description": "Start typing in the Short Description field",
+        "count": 0,
+        "runs": []
+      },
+      {
+        "id": "edit_other_field",
+        "description": "Edit a different field such as the name or the price",
+        "count": 0,
+        "runs": []
+      },
+      {
+        "id": "leave_product",
+        "description": "Leave this product, for example to browse all reviews under Marketing",
+        "count": 1,
+        "runs": [
+          "2024-01-07"
+        ]
+      }
     ]
   },
-  "commit": {"control": "Save", "verify": "Short Description read back after saving contains the original text and the exact quote"},
+  "commit": {
+    "control": "Save",
+    "verify": "Short Description read back after saving contains the original text and the exact quote"
+  },
   "open_question": "How many quotes does the person want, and should a quote replace or follow the existing copy?",
   "note": "Counts come from Di's inspection of the five demonstrations and are to be confirmed against the traces."
 }

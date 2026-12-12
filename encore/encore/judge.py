@@ -251,9 +251,9 @@ class StubJudge:
         if q.kind == "noul":
             if base == "task":
                 p = 0.2 + (0.5 if state.get("request") else 0.0) + 0.1 * min(len(state.get("recent_actions") or []), 2)
-            elif base == "any_fit":
-                texts = [r.get("text", "") for r in (state.get("reviews") or [])]
-                p = 0.8 if any(_sentiment(t) > 0 for t in texts) else 0.2
+            elif base.startswith("unit:"):
+                score = _sentiment(q.payload.get("quote", ""))
+                p = 0.85 if score > 0 else (0.45 if score == 0 else 0.1)
             elif base == "same_product":
                 request = (state.get("request") or "").lower()
                 name = ((state.get("product_on_screen") or {}).get("name") or "").lower()
@@ -263,9 +263,6 @@ class StubJudge:
             else:
                 p = 0.5
             return {YES: p, NO: 1 - p}
-        if base == "quote":
-            scores = {o.id: _sentiment(o.label or o.description) for o in q.options}
-            return normalise({k: math.exp(v) for k, v in scores.items()})
         return {o.id: 1.0 / len(q.options) for o in q.options}
 
 

@@ -3,7 +3,7 @@
 Each case pack is expanded into the moments at which the companion would consult the judge:
 request only, product open, reviews open, and the reviews of another product. Scoring reports
 how good the judge's probabilities are (accuracy, Brier, log loss, calibration) and what the
-offer policy built on them would have done (right offers, wrong offers, moments missed).
+offer policy built on them would have done (right offers, wrong offers, questions, moments missed).
 """
 
 from __future__ import annotations
@@ -18,7 +18,7 @@ from typing import Any
 
 from encore import wf544
 from encore.judge import Judge, PoolConfig, decide, pool, top_and_margin
-from encore.policy import Thresholds, verdict
+from encore.policy import UNIT, Thresholds, verdict
 from encore.schema import NO, YES, Case, Decision, DecisionPoint
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,9 +38,14 @@ def load_cases(directory: Path | None = None) -> list[Case]:
     return cases
 
 
-def _correct_quote_ids(case: Case, options) -> list[str]:
-    spans = [s.strip() for s in case.expected.quote_spans if s.strip()]
-    return [o.id for o in options if any(s in o.label or o.label in s for s in spans)]
+def _unit_label(case: Case, quote: str) -> str:
+    """yes / no / optional for one excerpt, from the excerpts the case pack lists."""
+    def listed(spans: list[str]) -> bool:
+        return any(span.strip() and (span.strip() in quote or quote in span) for span in spans)
+
+    if listed(case.expected.include):
+        return "yes"
+    return "optional" if listed(case.expected.optional) else "no"
 
 
 def rows_from_case(case: Case) -> list[DecisionPoint]:
@@ -50,7 +55,8 @@ def rows_from_case(case: Case) -> list[DecisionPoint]:
     has_request = bool(case.request)
     own = [r.model_dump() for r in case.reviews if r.product_id == case.product.id]
 
-    def add(checkpoint: str, state: dict[str, Any], labels: dict[str, list[str]], should_act: bool) -> None:
+    def add(checkpoint: str, state: dict[str, Any], labels: dict[str, list[str]], should_act: bool,
+            optional: frozenset[str] = frozenset()) -> None:
         for q in wf544.questions_for(checkpoint.split("@")[0], state):
             if q.id not in labels:
                 continue
@@ -58,7 +64,7 @@ def rows_from_case(case: Case) -> list[DecisionPoint]:
                 DecisionPoint(
                     id=f"{case.case_id}/{checkpoint}/{q.id}", workflow="544", checkpoint=checkpoint,
                     split=case.split, source=case.provenance, state=state, question=q,
-                    correct=labels[q.id], should_act=should_act,
+                    correct=labels[q.id], should_act=should_act, optional=q.id in optional,
                 )
             )
 
@@ -78,12 +84,12 @@ def rows_from_case(case: Case) -> list[DecisionPoint]:
 
     state = wf544.build_state(request=case.request, product_on_screen=target, page="Product edit page, Product Reviews panel open",
                               recent_actions=opened + ["Opened Product Reviews"], reviews=own)
-    quote_q = wf544.q_quote(own)
-    correct = _correct_quote_ids(case, quote_q.options) if quote_q else []
-    labels = {"task": task, "any_fit": [YES] if correct else [NO], "quote": correct}
+    kinds = {u["id"]: _unit_label(case, u["quote"]) for u in wf544.quote_units(own)}
+    labels = {"task": task} | {k: {"yes": [YES], "no": [NO], "optional": []}[v] for k, v in kinds.items()}
     if has_request:
         labels["same_product"] = [YES]
-    add("reviews_open", state, labels, has_request and bool(correct))
+    add("reviews_open", state, labels, has_request and "yes" in kinds.values(),
+        optional=frozenset(k for k, v in kinds.items() if v == "optional"))
 
     # The person looks at the reviews of a different product while the request is about the target.
     for other in case.other_products:
@@ -159,8 +165,9 @@ def probability_metrics(rows: list[DecisionPoint], decisions: dict[str, Decision
     """Accuracy and calibration of the distributions, per question type and overall."""
     by_kind: dict[str, list[tuple[DecisionPoint, Decision]]] = defaultdict(list)
     for row in rows:
-        if row.correct:  # rows with no right option are scored by the policy numbers instead
-            by_kind[row.question.id].append((row, decisions[row.id]))
+        if row.correct:  # optional excerpts have no single right answer and are left out
+            kind = "excerpt" if row.question.id.startswith(UNIT) else row.question.id
+            by_kind[kind].append((row, decisions[row.id]))
             by_kind["all"].append((row, decisions[row.id]))
     out = {}
     for kind, pairs in by_kind.items():
@@ -188,6 +195,10 @@ def probability_metrics(rows: list[DecisionPoint], decisions: dict[str, Decision
     return out
 
 
+ASK_COST = 0.25  # a question costs a quarter of a right offer
+WRONG_COST = 3.0  # a wrong offer costs three right ones
+
+
 def policy_outcome(members: list[tuple[DecisionPoint, Decision]], th: Thresholds) -> str:
     """What the companion would do at one moment: offer, ask or quiet (same rule as the live policy)."""
     return verdict({r.question.id: d for r, d in members}, th).simple
@@ -201,45 +212,51 @@ def policy_metrics(rows: list[DecisionPoint], decisions: dict[str, Decision], th
     stats = {"moments": 0, "offers": 0, "offers_right": 0, "offers_wrong": 0, "asks": 0, "quiet": 0,
              "missed": 0, "should_act": 0}
     for members in groups.values():
-        choice = next(((r, d) for r, d in members if r.question.id == "quote"), None)
-        if choice is None:
+        units = [r for r, _ in members if r.question.id.startswith(UNIT)]
+        if not units:
             continue
-        row, d = choice
         should = all(r.should_act for r, _ in members)
-        outcome = policy_outcome(members, th)
+        v = verdict({r.question.id: d for r, d in members}, th)
         stats["moments"] += 1
         stats["should_act"] += should
-        if outcome == "offer":
+        if v.simple == "offer":
+            # Right means: every excerpt that should be quoted is in, and none that should not be.
+            must = {r.question.id for r in units if r.correct == [YES]}
+            never = {r.question.id for r in units if r.correct == [NO]}
+            right = should and must <= set(v.include) and not never & set(v.include)
             stats["offers"] += 1
-            right = should and d.top in row.correct
             stats["offers_right"] += right
             stats["offers_wrong"] += not right
-        elif outcome == "ask":
+        elif v.simple == "ask":
             stats["asks"] += 1
         else:
             stats["quiet"] += 1
-        if should and outcome == "quiet":
-            stats["missed"] += 1
-    stats["utility"] = stats["offers_right"] - 3 * stats["offers_wrong"] - stats["missed"]
+            stats["missed"] += should
+    stats["utility"] = stats["offers_right"] - WRONG_COST * stats["offers_wrong"] - stats["missed"] - ASK_COST * stats["asks"]
     return stats
 
 
 def fit(rows: list[DecisionPoint], decisions: dict[str, Decision]) -> tuple[PoolConfig, Thresholds, dict[str, Any]]:
-    """Grid-search pooling weights and thresholds on the tune split. A wrong offer costs three right ones."""
+    """Fit on the tune split: pooling weights by log loss on the choice questions, thresholds by utility."""
     tune = [r for r in rows if r.split == "tune"]
-    best: tuple[float, float, PoolConfig, Thresholds] | None = None
-    for a, b in cartesian([0.0, 0.25, 0.5, 1.0], [0.5, 1.0, 1.5, 2.0]):
-        pooled = {r.id: repool(decisions[r.id], r.question.kind, a, b) for r in tune}
-        scored = [r for r in tune if r.question.kind == "choice" and r.correct]
-        loss = sum(-math.log(max(sum(pooled[r.id].probabilities.get(c, 0.0) for c in r.correct), 1e-6)) for r in scored)
-        for gate, p_top, margin in cartesian([0.5, 0.6, 0.7, 0.8], [0.35, 0.5, 0.65, 0.8], [0.05, 0.15, 0.3]):
-            th = Thresholds(gate=gate, p_top=p_top, margin=margin)
-            utility = policy_metrics(tune, pooled, th)["utility"]
-            key = (utility, -loss)
-            if best is None or key > (best[0], best[1]):
-                best = (utility, -loss, PoolConfig(a=a, b=b), th)
+    scored = [r for r in tune if r.question.kind == "choice" and r.correct]
+
+    def loss(weights: tuple[float, float]) -> float:
+        pooled = {r.id: repool(decisions[r.id], "choice", *weights) for r in scored}
+        return sum(-math.log(max(sum(pooled[r.id].probabilities.get(c, 0.0) for c in r.correct), 1e-6)) for r in scored)
+
+    a, b = min(cartesian([0.0, 0.25, 0.5, 1.0], [0.5, 1.0, 1.5, 2.0]), key=loss)
+    best: tuple[tuple[float, float, float], Thresholds] | None = None
+    for gate, include, exclude in cartesian([0.5, 0.6, 0.7, 0.8], [0.5, 0.6, 0.7, 0.8, 0.9], [0.1, 0.2, 0.3, 0.4, 0.5]):
+        if exclude > include:
+            continue
+        th = Thresholds(gate=gate, include=include, exclude=exclude)
+        # Ties go to the wider close-call band and the stricter gate: the cautious choice on few examples.
+        key = (policy_metrics(tune, decisions, th)["utility"], include - exclude, gate)
+        if best is None or key > best[0]:
+            best = (key, th)
     assert best is not None
-    return best[2], best[3], {"tune_utility": best[0], "tune_choice_log_loss": -best[1]}
+    return PoolConfig(a=a, b=b), best[1], {"tune_utility": best[0][0], "tune_choice_log_loss": loss((a, b))}
 
 
 def report(rows: list[DecisionPoint], decisions: dict[str, Decision], th: Thresholds) -> dict[str, Any]:

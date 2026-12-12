@@ -35,9 +35,12 @@
   ],
   "other_products": [],
   "expected": {
-    "quote_spans": [
-      "This is my favorite tee for long runs."
+    "include": [
+      "Great fit and the fabric breathes well.",
+      "This is my favorite tee for long runs.",
+      "Love the cut."
     ],
+    "optional": [],
     "field": "short_description",
     "final_text_rule": "append"
   }

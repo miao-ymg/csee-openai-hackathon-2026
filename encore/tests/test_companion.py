@@ -19,22 +19,24 @@ class ScriptedJudge:
 
     name = "scripted"
 
-    def __init__(self, quote_top: float = 0.9, same_product: float = 0.95):
-        self.quote_top, self.same_product, self.calls = quote_top, same_product, 0
+    def __init__(self, excerpts: dict[str, float] | None = None, same_product: float = 0.95):
+        self.excerpts, self.same_product, self.calls = excerpts or {}, same_product, 0
 
     async def ask(self, state, questions):
         self.calls += 1
         out = {}
         for q in questions:
-            base = q.id.split("::")[0]
             if q.kind == "noul":
-                p = self.same_product if base == "same_product" else 0.95
+                p = self.same_product if q.id == "same_product" else self.excerpts.get(q.id, 0.95)
                 out[q.id] = {YES: p, NO: 1 - p}
             else:
                 ids = sorted(q.option_ids())  # same winner whatever the listed order
-                rest = (1 - self.quote_top) / max(len(ids) - 1, 1)
-                out[q.id] = {i: (self.quote_top if i == ids[0] else rest) for i in ids}
+                out[q.id] = {i: (0.9 if i == ids[0] else 0.1 / max(len(ids) - 1, 1)) for i in ids}
         return out
+
+
+def quoted(quotes):
+    return " ".join(f"“{q['quote']}”" for q in quotes)
 
 
 async def until(predicate, timeout=8.0):
@@ -68,12 +70,14 @@ async def test_offer_tab_enter_saves_and_reads_back(session):
     original = await field.input_value()
     await page.get_by_role("button", name="Reviews").click()
     await until(lambda: companion.mode == "offer")
-    quote = companion.pending["quote"]
+    quotes = companion.pending["quotes"]
+    # Both excerpts of the approved review were chosen and joined back into the customer's wording.
+    assert [q["quote"] for q in quotes] == ["I wear it to every class. It is the best hoodie ive ever owned."]
 
     await page.keyboard.press("Tab")
     await until(lambda: companion.mode == "confirm")
     prepared = await field.input_value()
-    assert prepared.startswith(original) and prepared.endswith(f"“{quote}”")
+    assert prepared == f"{original} {quoted(quotes)}"
     assert not any(h["kind"] == "saved" for h in companion.history)  # nothing saved before Enter
 
     await page.keyboard.press("Enter")
@@ -107,16 +111,23 @@ async def test_escape_silences_the_case(session):
     assert len([h for h in companion.history if h["kind"] == "decision"]) == judged
 
 
-async def test_close_call_asks_and_choice_two_is_used(session):
-    companion, page = await session(judge=ScriptedJudge(quote_top=0.5))
+async def test_close_call_asks_and_the_answer_is_used(session):
+    companion, page = await session(judge=ScriptedJudge(excerpts={"unit:197.1": 0.5}))
     await page.get_by_role("button", name="Reviews").click()
-    await until(lambda: companion.mode in ("ask", "offer"))
-    if companion.mode == "offer":
-        pytest.skip("fixture has a single quote candidate")
-    second = companion.options[1]["quote"]
-    await page.keyboard.press("2")
+    await until(lambda: companion.mode == "ask")
+    assert companion.ask_unit["quote"] == "I wear it to every class."
+    await page.keyboard.press("2")  # leave that one out
     await until(lambda: companion.mode == "confirm")
-    assert (await page.locator('[data-encore="short-description"]').input_value()).endswith(f"“{second}”")
+    text = await page.locator('[data-encore="short-description"]').input_value()
+    assert text.endswith("“It is the best hoodie ive ever owned.”") and "I wear it" not in text
+
+
+async def test_nothing_worth_quoting_stays_quiet(session):
+    companion, page = await session(judge=ScriptedJudge(excerpts={"unit:197.1": 0.05, "unit:197.2": 0.1}))
+    await page.get_by_role("button", name="Reviews").click()
+    await until(lambda: any(h["kind"] == "decision" and h["checkpoint"] == "reviews_open" for h in companion.history))
+    await asyncio.sleep(0.2)
+    assert companion.mode == "idle" and companion.history[-1]["reason"] == "no_fit"
 
 
 async def test_unsure_product_asks_first(session):

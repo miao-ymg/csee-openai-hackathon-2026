@@ -36,8 +36,11 @@
   ],
   "other_products": [],
   "expected": {
-    "quote_spans": [
-      "the best hoodie ive ever owned."
+    "include": [
+      "This is the best hoodie ive ever owned."
+    ],
+    "optional": [
+      "I really like the color and it feels soft."
     ],
     "field": "short_description",
     "final_text_rule": "append"

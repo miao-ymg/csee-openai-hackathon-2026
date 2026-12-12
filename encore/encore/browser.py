@@ -38,6 +38,7 @@ log = logging.getLogger(__name__)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WEB_DIR = Path(__file__).resolve().parent / "web"
+ADAPTER_DIR = WEB_DIR / "adapters"  # one script per page that lacks data-encore markup
 OVERLAY_DIR = REPO_ROOT / "overlay"  # the real overlay, used when its files are non-empty
 VIEWPORT = {"width": 1280, "height": 860}
 
@@ -101,9 +102,13 @@ def _read(path: Path) -> str:
 class Bridge:
     """One Chromium tab on a locally served directory, wired to Python."""
 
-    def __init__(self, root: Path, headless: bool = False) -> None:
+    def __init__(self, root: Path, headless: bool = False, adapter: str | None = None) -> None:
         self.root = Path(root).resolve()
         self.headless = headless
+        # Optional script that tags a page that has no data-encore markup of its own.
+        self._adapter_path = ADAPTER_DIR / f"{adapter}.js" if adapter else None
+        if self._adapter_path is not None and not self._adapter_path.is_file():
+            raise FileNotFoundError(f"missing adapter script: {self._adapter_path}")
         self._server: _QuietServer | None = None
         self._server_thread: threading.Thread | None = None
         self._playwright: Playwright | None = None
@@ -190,7 +195,7 @@ class Bridge:
         self._server_thread.start()
 
     def _init_scripts(self) -> list[str]:
-        """Styles first, then the real overlay (if any), the fallback, and capture."""
+        """Styles first, then the real overlay (if any), the fallback, the adapter (if any), and capture."""
         fallback_css = _read(WEB_DIR / "fallback_overlay.css")
         real_css = _read(OVERLAY_DIR / "overlay.css")
         real_js = _read(OVERLAY_DIR / "overlay.js")
@@ -200,10 +205,13 @@ class Bridge:
         scripts = [_CSS_INIT % json.dumps(css)]
         if real_js:
             scripts.append(real_js)
-        for name in ("fallback_overlay.js", "capture.js"):
-            source = _read(WEB_DIR / name)
+        paths = [WEB_DIR / "fallback_overlay.js", WEB_DIR / "capture.js"]
+        if self._adapter_path is not None:
+            paths.insert(1, self._adapter_path)  # the page is tagged before capture reads it
+        for path in paths:
+            source = _read(path)
             if not source:
-                raise FileNotFoundError(f"missing injected script: {WEB_DIR / name}")
+                raise FileNotFoundError(f"missing injected script: {path}")
             scripts.append(source)
         return scripts
 
