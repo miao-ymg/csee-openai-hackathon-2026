@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Selene Yoga Hoodie — Product Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-brand">
+        <img
+          class="brand-logo"
+          src="avatar.jpg"
+          alt="John Doe avatar"
+        />
+        <span class="brand-name">John Doe</span>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#dashboard" class="nav-item" data-nav="dashboard">Dashboard</a>
+        <a href="#sales" class="nav-item" data-nav="sales">Sales</a>
+        <a href="#catalog" class="nav-item active" aria-current="page" data-nav="catalog">Catalog</a>
+        <a href="#customers" class="nav-item" data-nav="customers">Customers</a>
+        <a href="#marketing" class="nav-item" data-nav="marketing">Marketing</a>
+        <a href="#content" class="nav-item" data-nav="content">Content</a>
+        <a href="#reports" class="nav-item" data-nav="reports">Reports</a>
+        <a href="#stores" class="nav-item" data-nav="stores">Stores</a>
+        <a href="#system" class="nav-item" data-nav="system">System</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-wrapper">
+      <!-- Top Header Bar -->
+      <header class="top-bar">
+        <span class="top-bar-title">Selene Yoga Hoodie</span>
+        <div class="top-bar-actions">
+          <button type="button" class="btn btn-primary" id="save-btn" data-testid="save-product-btn">Save</button>
+        </div>
+      </header>
+
+      <!-- Save Feedback Banner (hidden by default) -->
+      <div id="save-toast" class="save-toast" role="status" aria-live="polite" hidden>
+        Product changes saved.
+      </div>
+
+      <main class="content-grid">
+        <!-- Product Title & Description -->
+        <section class="card card-wide hero-description" aria-label="Product Description">
+          <h1 class="description-title">Selene Yoga Hoodie</h1>
+          <p class="description-body">
+            The Selene Yoga Hoodie gets you to and from the studio in semi form-fitted comfort. Snug, sleek contours add fashion to function in this free-moving yoga warm up sweatshirt.
+          </p>
+          <ul class="description-bullets">
+            <li>Ivory heather full zip 3/4 sleeve hoodie.</li>
+            <li>Zip pocket at arm for convenient storage.</li>
+            <li>24.0" body length.</li>
+            <li>89% Polyester / 11% Spandex.</li>
+          </ul>
+        </section>
+
+        <!-- Section 1: Content (Short Description) -->
+        <section class="card card-wide" aria-labelledby="section-content-title">
+          <div class="card-header">
+            <h2 id="section-content-title">Content</h2>
+          </div>
+
+          <div class="form-group">
+            <div class="editor-shell">
+              <div class="editor-toolbar" role="toolbar" aria-label="Text formatting">
+                <button type="button" class="tool-btn" title="Undo">↩</button>
+                <button type="button" class="tool-btn" title="Redo">↪</button>
+                <span class="tool-sep"></span>
+                <select class="tool-select" aria-label="Paragraph style">
+                  <option>Paragraph</option>
+                </select>
+                <select class="tool-select" aria-label="Font size">
+                  <option>14px</option>
+                </select>
+                <span class="tool-sep"></span>
+                <button type="button" class="tool-btn" title="Bold"><strong>B</strong></button>
+                <button type="button" class="tool-btn" title="Italic"><em>I</em></button>
+                <button type="button" class="tool-btn" title="Underline"><u>U</u></button>
+                <span class="tool-sep"></span>
+                <button type="button" class="tool-btn" title="Bullet list">• List</button>
+                <button type="button" class="tool-btn" title="Insert link">🔗</button>
+              </div>
+              <textarea
+                id="short-description"
+                name="short_description"
+                class="editor-textarea"
+                rows="6"
+                data-testid="short-description-input"
+                aria-label="Short Description"
+                placeholder="Write product highlights or customer review excerpts here..."
+              ></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 2: Product Details -->
+        <section class="card card-wide" aria-labelledby="section-details-title">
+          <div class="card-header">
+            <h2 id="section-details-title">Product Details</h2>
+          </div>
+
+          <div class="details-grid">
+            <div class="detail-row">
+              <span class="detail-label">Enable Product</span>
+              <span class="detail-value"><span class="toggle-pill on">Yes</span></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Attribute Set</span>
+              <span class="detail-value">Top</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Product Name</span>
+              <span class="detail-value">Selene Yoga Hoodie</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">SKU</span>
+              <span class="detail-value"><code>WH05</code></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Price</span>
+              <span class="detail-value muted">$ (Configured per variation)</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Tax Class</span>
+              <span class="detail-value">Taxable Goods</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Stock Status</span>
+              <span class="detail-value"><span class="status-pill approved">In Stock</span></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Categories</span>
+              <span class="detail-value"><span class="tag">Hoodies &amp; Sweatshirts</span></span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Visibility</span>
+              <span class="detail-value">Catalog, Search</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section 3: Configurations / Variations -->
+        <section class="card card-wide" aria-labelledby="section-config-title">
+          <div class="card-header">
+            <div>
+              <h2 id="section-config-title">Configurations</h2>
+              <p class="card-subtitle">Current Variations (Size &amp; Color)</p>
+            </div>
+            <div class="header-links">
+              <a href="#add-manual" class="table-link">Add Products Manually</a>
+              <a href="#edit-config" class="table-link">Edit Configurations</a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table compact" aria-label="Product Variations">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>SKU</th>
+                  <th>Price</th>
+                  <th>Qty</th>
+                  <th>Status</th>
+                  <th>Attributes</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="#var-xs-orange" class="table-link">Selene Yoga Hoodie-XS-Orange</a></td>
+                  <td>WH05-XS-Orange</td>
+                  <td>$42.00</td>
+                  <td>100</td>
+                  <td>Enabled</td>
+                  <td>Size: XS, Color: Orange</td>
+                  <td><a href="#select-1" class="table-link">Select ▾</a></td>
+                </tr>
+                <tr>
+                  <td><a href="#var-xs-purple" class="table-link">Selene Yoga Hoodie-XS-Purple</a></td>
+                  <td>WH05-XS-Purple</td>
+                  <td>$42.00</td>
+                  <td>100</td>
+                  <td>Enabled</td>
+                  <td>Size: XS, Color: Purple</td>
+                  <td><a href="#select-2" class="table-link">Select ▾</a></td>
+                </tr>
+                <tr>
+                  <td><a href="#var-xs-white" class="table-link">Selene Yoga Hoodie-XS-White</a></td>
+                  <td>WH05-XS-White</td>
+                  <td>$42.00</td>
+                  <td>100</td>
+                  <td>Enabled</td>
+                  <td>Size: XS, Color: White</td>
+                  <td><a href="#select-3" class="table-link">Select ▾</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Section 4: Product Reviews -->
+        <section class="card card-wide" aria-labelledby="section-reviews-title">
+          <div class="card-header">
+            <div>
+              <h2 id="section-reviews-title">Product Reviews</h2>
+              <p class="card-subtitle">3 records found</p>
+            </div>
+            <a href="#filters" class="table-link">Filters</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table" aria-label="Product Reviews">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Created</th>
+                  <th>Status</th>
+                  <th>Title</th>
+                  <th>Nickname</th>
+                  <th>Review</th>
+                  <th>Visibility</th>
+                  <th>Type</th>
+                  <th>SKU</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>197</td>
+                  <td>Apr 19, 2023<br /><span class="muted">12:15:15 PM</span></td>
+                  <td><span class="status-pill approved">Approved</span></td>
+                  <td>Kept me warm</td>
+                  <td>Jeanelle</td>
+                  <td class="review-text">So I borrowed this from my mom and I have to say it's not my style but I was super cold and it did the job.</td>
+                  <td>Main Website / Default Store View</td>
+                  <td>Guest</td>
+                  <td>WH05</td>
+                  <td><a href="#edit-197" class="table-link">Edit</a></td>
+                </tr>
+                <tr>
+                  <td>198</td>
+                  <td>Apr 19, 2023<br /><span class="muted">12:15:15 PM</span></td>
+                  <td><span class="status-pill approved">Approved</span></td>
+                  <td>Great value</td>
+                  <td>Oma</td>
+                  <td class="review-text">The sleeves are definitely thicker than you realize, which is a good thing! The photo is a little misleading because it makes the hoodie look thin but it's really quite substantial! Great value.</td>
+                  <td>Main Website / Default Store View</td>
+                  <td>Guest</td>
+                  <td>WH05</td>
+                  <td><a href="#edit-198" class="table-link">Edit</a></td>
+                </tr>
+                <tr>
+                  <td>199</td>
+                  <td>Apr 19, 2023<br /><span class="muted">12:15:15 PM</span></td>
+                  <td><span class="status-pill approved">Approved</span></td>
+                  <td>Best hoodies I've owned.</td>
+                  <td>Beatris</td>
+                  <td class="review-text">im planning on buying another one of these in another color, the best hoodie ive ever owned.</td>
+                  <td>Main Website / Default Store View</td>
+                  <td>Guest</td>
+                  <td>WH05</td>
+                  <td><a href="#edit-199" class="table-link">Edit</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
