@@ -1,14 +1,19 @@
 {
   "about": [
-    "The five-minute video, in the five parts of the team's plan: the problem, the job by hand, Encore on Cedarbridge,",
+    "The five-minute video, in the five parts of the team's plan: the problem, the job by hand, Encore on the team's ERP,",
     "how it decides when to step in, and how it gets better. Voice-over: docs/video_script_5min.md.",
-    "  uv run python scripts/record_manual.py                        # the by-hand take (out/cedarbridge/manual.*)",
+    "The takes are recorded on the newest copy of the workspace (final/sop-matcher, the Marble Corp. ERP look):",
+    "  export ENCORE_CEDARBRIDGE_DIR=$PWD/../final/sop-matcher",
+    "  uv run python scripts/record_manual.py --out out/cedarbridge_new                      # by hand, scenario_05",
+    "  uv run python scripts/record_cedarbridge.py --judge openai --scene simple --out out/cedarbridge_new   # same statement, agent",
+    "  (and --scene ask, quiet, stop the same way)",
     "  uv run python scripts/make_video.py --shots docs/video_shots_5min.json --frames",
-    "  ... --insert langfuse=<clip.mp4>                               # the Langfuse screen recording into its slot",
+    "  ... --insert agent_simple=<clip.mp4> --insert agent_ask=<clip.mp4>   # recordings of the native orb made on a Mac",
+    "       replace our own agent takes of the simple statement and of the question; without them our takes play.",
     "Part 5 is built from docs/improvement_log.md when it exists (the from_log shot), else from the fallback slides."
   ],
   "output": "out/video5/final.mp4",
-  "takes": "out/cedarbridge",
+  "takes": "out/cedarbridge_new",
   "video": {
     "width": 1920,
     "height": 1080,
@@ -100,7 +105,7 @@
         ],
         "caption": "Every one of them starts the same way: an email from a carrier, often with a file attached."
       },
-      "seconds": 10
+      "seconds": 9
     },
     {
       "id": "p_same",
@@ -158,7 +163,7 @@
       "id": "m_intro",
       "slide": {
         "kicker": "2 · The job by hand",
-        "title": "Reconciling one commission statement in Cedarbridge, the team's ERP",
+        "title": "One late commission report, done by hand in the team's ERP",
         "lines": [
           {
             "mark": "1",
@@ -190,7 +195,7 @@
         "event": "by hand:",
         "offset": 1.5
       },
-      "fit_seconds": 28,
+      "fit_seconds": 27,
       "hold": "end",
       "counter": true,
       "section": [
@@ -209,23 +214,23 @@
       ],
       "captions": [
         {
-          "text": "The clerk opens the statement, reads the PDF, then copies it into Cedarbridge one cell at a time."
+          "text": "“comission report attached (sorry for delay)”. The clerk reads the PDF, then copies it into the ERP one cell at a time."
         },
         {
           "at": {
-            "event": "row 11 of"
+            "event": "row 7 of"
           },
-          "text": "Saved at last: {clicks} clicks and {keys} keystrokes for one statement of twelve lines.",
+          "text": "Saved at last: {clicks} clicks and {keys} keystrokes for one statement of eight lines.",
           "fill": {
             "clicks": {
               "event": "by hand:",
               "pattern": "by hand: (\\d+) clicks",
-              "default": "65"
+              "default": "45"
             },
             "keys": {
               "event": "by hand:",
               "pattern": "(\\d+) keystrokes",
-              "default": "435"
+              "default": "275"
             }
           }
         }
@@ -235,7 +240,7 @@
       "id": "d_intro",
       "slide": {
         "kicker": "3 · With Encore",
-        "title": "The same statement, with Encore running on an OpenAI model",
+        "title": "The same email again, with Encore running on an OpenAI model",
         "lines": [
           "The clerk's clicks are scripted so the takes can be repeated.",
           "Every decision in them, to speak, ask or stay quiet, is the model's."
@@ -244,176 +249,183 @@
       "seconds": 6
     },
     {
-      "id": "inbox",
-      "take": "cedarbridge_handover",
-      "start": {
-        "event": "page loaded"
-      },
-      "end": {
-        "event": "clerk clicks Attachment preview",
-        "offset": -0.25
-      },
-      "hold": 1.2,
-      "section": [
-        "Timing",
-        "Quiet while the PDF is still closed"
-      ],
-      "camera": [
+      "id": "agent_simple",
+      "insert_or": "agent_simple",
+      "max_seconds": 40,
+      "shots": [
         {
-          "at": 0,
-          "to": "email",
-          "scale": 1.1,
-          "ease": 5
-        }
-      ],
-      "captions": [
-        {
-          "text": "A commission summary arrives with a PDF. The email alone is not enough to act on."
-        }
-      ]
-    },
-    {
-      "id": "plan",
-      "take": "cedarbridge_handover",
-      "start": {
-        "event": "clerk clicks Attachment preview",
-        "offset": -0.25
-      },
-      "end": {
-        "event": "clerk presses Tab",
-        "offset": -0.25
-      },
-      "section": [
-        {
-          "at": 0,
-          "name": "Timing",
-          "words": "Speaks once one process is clear"
-        },
-        {
-          "at": 7.0,
-          "name": "Trust",
-          "words": "A plan to read before anything happens"
-        }
-      ],
-      "camera": [
-        {
-          "at": 0,
-          "to": "full",
-          "ease": 1.0
-        },
-        {
-          "at": 4.0,
-          "to": "card_body",
-          "align": "top",
-          "scale": 1.5,
-          "ease": 2.2
-        }
-      ],
-      "captions": [
-        {
-          "text": "The clerk opens the PDF. Encore reads its columns and checks the rows against the PDF's own total."
-        },
-        {
-          "at": 7.0,
-          "text": "One plan: open the statement, type the rows into Policy Lines, save, then read it back."
-        }
-      ]
-    },
-    {
-      "id": "run",
-      "take": "cedarbridge_handover",
-      "start": {
-        "event": "clerk presses Tab",
-        "offset": -0.25
-      },
-      "end": {
-        "event": "mode -> done"
-      },
-      "fit_seconds": 14,
-      "section": [
-        "Depth",
-        "One approval, every remaining step"
-      ],
-      "camera": [
-        {
-          "at": 0,
-          "to": "full",
-          "ease": 1.2
-        },
-        {
-          "at": 1.4,
-          "to": "cursor",
-          "scale": 1.2,
-          "ease": 1.4,
-          "smooth": 1.2,
-          "lean": [
-            1100,
-            0.5
-          ],
-          "until": {
-            "event": "mode -> done",
-            "offset": -4
-          }
-        },
-        {
-          "at": {
-            "event": "mode -> done",
-            "offset": -4
+          "id": "inbox",
+          "take": "cedarbridge_simple",
+          "start": {
+            "event": "page loaded"
           },
-          "to": "full",
-          "ease": 1.6
-        }
-      ],
-      "captions": [
-        {
-          "text": "One Tab hands over all {actions} clicks and fields, through Cedarbridge's own screens.",
-          "fill": {
-            "actions": {
-              "event": "clerk presses Tab",
-              "pattern": "(\\d+) actions handed over",
-              "default": "64"
+          "end": {
+            "event": "clerk clicks Attachment preview",
+            "offset": -0.25
+          },
+          "hold": 1.2,
+          "section": [
+            "Timing",
+            "Quiet while the PDF is still closed"
+          ],
+          "camera": [
+            {
+              "at": 0,
+              "to": "email",
+              "scale": 1.1,
+              "ease": 5
             }
-          }
+          ],
+          "captions": [
+            {
+              "text": "The same late commission report. The email alone is not enough to act on, so Encore stays quiet."
+            }
+          ]
         },
         {
-          "text": "Real pointer and keyboard input. Every value comes from the PDF, none from the model."
-        }
-      ]
-    },
-    {
-      "id": "done",
-      "take": "cedarbridge_handover",
-      "start": {
-        "event": "mode -> done"
-      },
-      "end": {
-        "event": "mode -> done",
-        "offset": 4
-      },
-      "min_seconds": 6,
-      "section": [
-        "Depth",
-        "Saved, reloaded, read back"
-      ],
-      "camera": [
-        {
-          "at": 0.2,
-          "to": "card_done",
-          "align": "top",
-          "scale": 1.4,
-          "ease": 3.5
-        }
-      ],
-      "captions": [
-        {
-          "text": "After a reload: {check}.",
-          "fill": {
-            "check": {
-              "event": "page says: PP-",
-              "pattern": "page says: (.*)",
-              "default": "12 policy lines match the source"
+          "id": "plan",
+          "take": "cedarbridge_simple",
+          "start": {
+            "event": "clerk clicks Attachment preview",
+            "offset": -0.25
+          },
+          "end": {
+            "event": "clerk presses Tab",
+            "offset": -0.25
+          },
+          "section": [
+            {
+              "at": 0,
+              "name": "Timing",
+              "words": "Speaks once one process is clear"
+            },
+            {
+              "at": 6.0,
+              "name": "Trust",
+              "words": "A plan to read before anything happens"
             }
-          }
+          ],
+          "camera": [
+            {
+              "at": 0,
+              "to": "full",
+              "ease": 1.0
+            },
+            {
+              "at": 4.0,
+              "to": "card_body",
+              "align": "top",
+              "scale": 1.5,
+              "ease": 2.2
+            }
+          ],
+          "captions": [
+            {
+              "text": "The clerk opens the PDF. Encore reads its columns and checks the eight rows against the PDF's own total."
+            },
+            {
+              "at": 6.0,
+              "text": "One plan to read first: open the statement, type the rows into Policy Lines, save, then read it back."
+            }
+          ]
+        },
+        {
+          "id": "run",
+          "take": "cedarbridge_simple",
+          "start": {
+            "event": "clerk presses Tab",
+            "offset": -0.25
+          },
+          "end": {
+            "event": "mode -> done"
+          },
+          "fit_seconds": 14,
+          "section": [
+            "Depth",
+            "One approval, every remaining step"
+          ],
+          "camera": [
+            {
+              "at": 0,
+              "to": "full",
+              "ease": 1.2
+            },
+            {
+              "at": 1.4,
+              "to": "cursor",
+              "scale": 1.2,
+              "ease": 1.4,
+              "smooth": 1.2,
+              "lean": [
+                1100,
+                0.5
+              ],
+              "until": {
+                "event": "mode -> done",
+                "offset": -4
+              }
+            },
+            {
+              "at": {
+                "event": "mode -> done",
+                "offset": -4
+              },
+              "to": "full",
+              "ease": 1.6
+            }
+          ],
+          "captions": [
+            {
+              "text": "One Tab hands over all {actions} clicks and fields, through the ERP's own screens.",
+              "fill": {
+                "actions": {
+                  "event": "clerk presses Tab",
+                  "pattern": "(\\d+) actions handed over",
+                  "default": "44"
+                }
+              }
+            },
+            {
+              "text": "Real pointer and keyboard input. Every value comes from the PDF, none from the model."
+            }
+          ]
+        },
+        {
+          "id": "done",
+          "take": "cedarbridge_simple",
+          "start": {
+            "event": "mode -> done"
+          },
+          "end": {
+            "event": "mode -> done",
+            "offset": 4
+          },
+          "min_seconds": 6,
+          "section": [
+            "Depth",
+            "Saved, reloaded, read back"
+          ],
+          "camera": [
+            {
+              "at": 0.2,
+              "to": "card_done",
+              "align": "top",
+              "scale": 1.4,
+              "ease": 3.5
+            }
+          ],
+          "captions": [
+            {
+              "text": "After a reload: {check}.",
+              "fill": {
+                "check": {
+                  "event": "page says: STM",
+                  "pattern": "page says: (.*)",
+                  "default": "8 policy lines match the source cell for cell"
+                }
+              }
+            }
+          ]
         }
       ]
     },
@@ -421,14 +433,14 @@
       "id": "compare",
       "slide": {
         "kicker": "3 · With Encore",
-        "title": "One statement, twelve lines",
+        "title": "One statement, eight lines",
         "lines": [
           {
-            "text": "By hand: 65 clicks and 435 keystrokes, 2 minutes 35 seconds",
+            "text": "By hand: 45 clicks and 275 keystrokes, 2 minutes 1 second",
             "sub": "A steady typist who never stops to look anything up"
           },
           {
-            "text": "With Encore: one Tab, then 21 seconds of agent work, checked after a reload",
+            "text": "With Encore: one Tab, then 32 seconds of agent work, checked after a reload",
             "at": 2.0,
             "weight": 700
           }
@@ -437,33 +449,40 @@
       "seconds": 7
     },
     {
-      "id": "ask",
-      "take": "cedarbridge_ask",
-      "start": {
-        "event": "clerk clicks Attachment preview",
-        "offset": -0.5
-      },
-      "end": "end",
-      "speed": 1.2,
-      "section": [
-        "Timing",
-        "A near miss gets one question"
-      ],
-      "camera": [
+      "id": "agent_ask",
+      "insert_or": "agent_ask",
+      "max_seconds": 25,
+      "shots": [
         {
-          "at": {
-            "event": "mode -> ask",
-            "offset": 0.3
+          "id": "ask",
+          "take": "cedarbridge_ask",
+          "start": {
+            "event": "clerk clicks Attachment preview",
+            "offset": -0.5
           },
-          "to": "card_body",
-          "align": "top",
-          "scale": 1.4,
-          "ease": 2
-        }
-      ],
-      "captions": [
-        {
-          "text": "A renewal notice for one policy looks a little like a statement. Encore asks instead of guessing."
+          "end": "end",
+          "speed": 1.2,
+          "section": [
+            "Timing",
+            "A near miss gets one question"
+          ],
+          "camera": [
+            {
+              "at": {
+                "event": "mode -> ask",
+                "offset": 0.3
+              },
+              "to": "card_body",
+              "align": "top",
+              "scale": 1.4,
+              "ease": 2
+            }
+          ],
+          "captions": [
+            {
+              "text": "A renewal notice for one policy looks a little like a statement. Encore asks instead of guessing."
+            }
+          ]
         }
       ]
     },
@@ -474,7 +493,7 @@
         "event": "clerk clicks"
       },
       "end": "end",
-      "speed": 1.4,
+      "speed": 1.7,
       "section": [
         "Timing",
         "Nothing to hand over, nothing shown"
@@ -550,7 +569,7 @@
         ],
         "caption": "All three clear: it offers a plan. A near miss: one question. Anything else: quiet."
       },
-      "seconds": 14
+      "seconds": 13
     },
     {
       "id": "q_belief",
@@ -676,7 +695,7 @@
         "image_height": 560,
         "caption": "Keywords fall from 96% to 69% on process. The model stays at 100% and hands over 15 of 18."
       },
-      "seconds": 14
+      "seconds": 13
     },
     {
       "id": "l_loop",
