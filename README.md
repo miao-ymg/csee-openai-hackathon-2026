@@ -1,3 +1,9 @@
+LINK TO LANGFUSE PROJECT: https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d
+
+
+
+
+
 # Team Con-Fusion · Make It Hackathon
 
 This repository contains Team Con-Fusion’s browser-based task autocomplete
