@@ -242,7 +242,7 @@ export function proposal(email, record, recordHref) {
     card.dataset.approval = JSON.stringify(approval);
     for (const button of card.querySelectorAll('button')) button.disabled = true;
     for (const input of card.querySelectorAll('input')) input.readOnly = true;
-    show('Saving and verifying in Cedarbridge ERP…', 'info');
+    show('Saving and verifying the statement…', 'info');
     try {
       const receipt = await window.applyApprovedStatement(approval);
       show(receipt.message, receipt.outcome);

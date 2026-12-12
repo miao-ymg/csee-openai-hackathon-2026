@@ -33,6 +33,8 @@ class Workspace:
         self.records = {}
         self.lock = Lock()
         self.live = live
+        self.document_files = {}
+        self.refund_handoff = None
         for case, email in cases.items():
             decision = decide(assess(email, corpus), corpus)
             record = self.seed_record(case, email)
@@ -118,7 +120,8 @@ class Workspace:
             email = self.emails.get(case)
             if email is None:
                 return None, []
-            ids = [email["record"], *email.get("related_records", [])]
+            ids = [email["record"], *email.get("related_records", []),
+                   *(document["record"] for document in email.get("documents", []))]
             records = [self.records[record_id] for record_id in ids if record_id in self.records]
             if self.live and self.live.record_id in ids:
                 self.refresh_workbook()

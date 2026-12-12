@@ -81,3 +81,16 @@ def read_statement(statement: str) -> dict:
 def statement_summary(statement: str) -> dict:
     result = read_statement(statement)
     return {key: result[key] for key in ("rows", "total")}
+
+
+def verify_pdf_statement(text: str) -> dict:
+    if not re.search(r"^\s*policy(?:\s+(?:id|number|no\.?))?\b.*\bcommission\b", text, re.I | re.M):
+        raise ValueError("The PDF needs a text-based policy table with a commission column.")
+    sheet = read_statement(statement_csv({"attachment_summary": text, "body": ""}))
+    total = re.search(
+        rf"^(?:(?:grand\s+)?total(?:\s+commissions?)?|commission\s+total)"
+        rf"\s*:?\s+({MONEY})\s*(?:USD)?$", text, re.I | re.M,
+    )
+    if not total or Decimal(total[1].replace("$", "").replace(",", "")) != Decimal(sheet["total"].replace(",", "")):
+        raise ValueError("Extracted policy commissions must match the PDF's stated total.")
+    return sheet

@@ -8,13 +8,12 @@ import re
 
 from pypdf import PdfReader
 
-from commission import MONEY, read_statement, rows_csv, statement_csv
+from commission import read_statement, rows_csv, verify_pdf_statement
 from commission_workbook import CommissionWorkbook, ROW_LIMIT
 
 
 LIVE_CASE = "live_statement"
 EMPTY_SHEET = {"entries": [], "rows": 0, "total": "0.00", "missing": 0}
-TOTAL_LINE = re.compile(rf"^(?:grand\s+)?total(?:\s+commissions?)?\s*:?\s+({MONEY})\s*(?:USD)?$", re.I | re.M)
 PERIOD = re.compile(r"\b(January|February|March|April|May|June|July|August|September|October|November|December) +\d{4}\b", re.I)
 
 
@@ -28,12 +27,7 @@ def canonical_rows(rows):
 
 
 def verified_pdf_rows(text):
-    if not re.search(r"^\s*policy(?:\s+(?:id|number|no\.?))?\b.*\bcommission\b", text, re.I | re.M):
-        raise ValueError("The PDF needs a text-based policy table with a commission column.")
-    sheet = read_statement(statement_csv({"attachment_summary": text, "body": ""}))
-    total = TOTAL_LINE.search(text)
-    if not total or Decimal(total[1].replace("$", "").replace(",", "")) != Decimal(sheet["total"].replace(",", "")):
-        raise ValueError("Extracted policy commissions must match the PDF's stated total.")
+    sheet = verify_pdf_statement(text)
     if sheet["rows"] > ROW_LIMIT:
         raise ValueError(f"The sandbox workbook supports up to {ROW_LIMIT} policy rows.")
     sheet["entries"] = canonical_rows(sheet["entries"])

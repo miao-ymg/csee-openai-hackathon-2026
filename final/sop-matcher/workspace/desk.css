@@ -100,6 +100,17 @@ tfoot { background: #f6f8f6; }
 .attachment, .csv-import { border: 1px solid var(--line); border-radius: .4rem; margin-top: .75rem; padding: .6rem .7rem; }
 summary { cursor: pointer; font-weight: 660; }
 .attachment-link { display: inline-block; margin: .45rem 0 0; }
+.pdf-preview {
+  display: block;
+  width: 100%;
+  height: clamp(16rem, 55vh, 30rem);
+  margin: .5rem 0 0;
+  border: 1px solid var(--line);
+  border-radius: .3rem;
+  background: #fff;
+}
+.attachment-text { margin-top: .5rem; }
+.attachment-text summary { color: var(--muted); font-size: .84rem; }
 .attachment pre {
   margin: .5rem 0 0;
   padding: .55rem;
@@ -137,6 +148,15 @@ td.num input { text-align: right; font-variant-numeric: tabular-nums; }
 .activity-list li { display: flex; align-items: baseline; flex-wrap: wrap; gap: .45rem .8rem; padding: .65rem 0; border-top: 1px solid var(--line); }
 .activity-list time { color: var(--muted); margin-left: auto; }
 
+@media (width > 620px) {
+  .sidebar {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+}
 @media (max-width: 960px) {
   .shell { grid-template-columns: 182px minmax(0, 1fr); }
   .mail-layout { grid-template-columns: 1fr; }

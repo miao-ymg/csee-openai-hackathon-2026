@@ -5,12 +5,13 @@ import json
 from pathlib import Path
 import subprocess
 from time import monotonic
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 from uuid import uuid4
 
 from playwright.async_api import Error as BrowserError
 
 from commission import read_statement, rows_csv
+from standalone import amount, receipt_matches
 
 
 FAST_FORWARD = Path(__file__).resolve().parents[2] / "fast forward"
@@ -18,18 +19,28 @@ OFFER_DELAY = 0.75
 MAIL_CONTEXT = """() => {
     const message = document.querySelector('article.message');
     if (!message) return null;
-    const attachment = message.querySelector('details.attachment');
+    const attachment = message.querySelector('details.attachment:not([data-document])');
+    const doc = message.querySelector('details[data-document][open]');
+    const links = doc ? doc.querySelectorAll('a.primary') : message.querySelectorAll('.message-actions a.primary');
     return {
         url: location.href,
         visible: document.visibilityState === 'visible',
         subject: message.querySelector('h2').textContent,
         sender: message.querySelector('.facts dd').textContent,
-        source: attachment ? 'PDF attachment' : 'Email body',
+        source: doc?.dataset.document || (attachment ? 'PDF attachment' : 'Email body'),
         sourceVisible: !attachment || attachment.open,
-        actions: Array.from(message.querySelectorAll('.message-actions a.primary'),
-            link => ({ target: link.href, action: link.textContent })),
+        document: doc?.dataset.document || null,
+        actions: Array.from(links, link => ({ target: link.href, action: link.textContent })),
     };
 }"""
+RECORD_CONTEXT = """() => ({
+    visible: document.visibilityState === 'visible',
+    referrer: document.referrer,
+    id: document.querySelector('.page-heading h1')?.textContent,
+    status: document.querySelector('.page-heading .badge')?.textContent,
+    facts: Object.fromEntries(Array.from(document.querySelectorAll('.record-panel dl.facts > div'),
+        field => [field.querySelector('dt').textContent, field.querySelector('dd').textContent])),
+})"""
 TARGET_POINT = """element => {
     if (document.visibilityState !== 'visible') return null;
     const box = element.getBoundingClientRect();
@@ -64,6 +75,8 @@ class CedarbridgeCompanion:
         self.approving = False
         self.editing = False
         self.receipt_url = None
+        self.receipt_document = None
+        self.refund_draft = None
 
     def show(self, mode, **fields):
         state = {"mode": mode, **fields}
@@ -77,20 +90,39 @@ class CedarbridgeCompanion:
     async def current(self, *, require_visible=True):
         url = self.page.url
         address = urlsplit(url)
-        if f"{address.scheme}://{address.netloc}" != self.origin or not address.path.startswith("/mail/"):
+        if f"{address.scheme}://{address.netloc}" != self.origin:
             return None
+        if address.path.startswith(REVIEW_ROUTES["refund"]):
+            return await self.refund_context(url, address, require_visible)
+        if not address.path.startswith("/mail/"):
+            return None
+
+        case = unquote(address.path.removeprefix("/mail/").rstrip("/"))
+        email, records = self.workspace.message(case)
+        if not email or email.get("refund_handoff"):
+            return None
+
         observed = await self.page.evaluate(MAIL_CONTEXT)
-        if not observed or observed["url"] != url or not observed.pop("sourceVisible"):
+        if not observed or observed["url"] != url:
+            return None
+        if email["subject"] != observed["subject"] or email["from"] != observed["sender"]:
             return None
         visible = observed.pop("visible")
         if require_visible and not visible:
             return None
 
-        case = unquote(address.path.removeprefix("/mail/").rstrip("/"))
-        email, records = self.workspace.message(case)
-        if not email or email["subject"] != observed["subject"] or email["from"] != observed["sender"]:
+        if not observed.pop("sourceVisible"):
             return None
         actions = observed.pop("actions")
+        if "documents" in email:
+            document = next((item for item in email["documents"] if item["filename"] == observed["document"]), None)
+            if document is None:
+                return None
+            record = next(item for item in records if item["id"] == document["record"])
+            context = self.record_context(observed, actions, record)
+            if context and record["module"] == "payables":
+                context["purchase_order"] = record["reference"]
+            return context
         available = []
         for record in records:
             if email["decision"] == "ask" and record["module"] not in email["candidate_modules"]:
@@ -105,6 +137,33 @@ class CedarbridgeCompanion:
         if email["decision"] == "offer" and len(available) == 1:
             return available[0]
         return None
+
+    async def refund_context(self, url, address, require_visible):
+        case = parse_qs(address.query).get("receipt", [None])[0]
+        if not case or self.refund_draft is not None:
+            return None
+        email, records = self.workspace.message(case)
+        if not email or not email.get("refund_handoff") or len(records) != 1:
+            return None
+        record = records[0]
+        if unquote(address.path) != REVIEW_ROUTES["refund"] + record["id"]:
+            return None
+        observed = await self.page.evaluate(RECORD_CONTEXT)
+        if self.page.url != url or (require_visible and not observed["visible"]):
+            return None
+        referrer = urlsplit(observed["referrer"])
+        if (f"{referrer.scheme}://{referrer.netloc}" != self.origin or referrer.path != "/mail/" + case
+                or not receipt_matches(email["attachment_summary"], email["body"], record)):
+            return None
+        facts = observed["facts"]
+        if (observed["id"] != record["id"] or observed["status"] != "New"
+                or facts.get("Order number") != record["reference"]
+                or facts.get("Customer") != record["party"]
+                or facts.get("Requested amount") != f"${record['amount']} USD"):
+            return None
+        gate = self.workspace.refund_handoff
+        return {"url": url, "kind": "refund_handoff", "record": record["id"],
+                "detail": gate["body"], "choices": gate["options"]}
 
     def record_context(self, observed, actions, record):
         kind = {"reconciliation": "statement", "payables": "invoice", "refunds": "refund"}.get(record["module"])
@@ -135,8 +194,13 @@ class CedarbridgeCompanion:
         if self.approving:
             return
         if self.receipt_url == self.page.url:
-            return
+            if not self.receipt_document:
+                return
+            observed = await self.page.evaluate(MAIL_CONTEXT)
+            if observed and observed["document"] == self.receipt_document:
+                return
         self.receipt_url = None
+        self.receipt_document = None
         context = await self.current()
         if self.approving:
             return
@@ -144,12 +208,12 @@ class CedarbridgeCompanion:
         if not context or key in self.dismissed:
             self.offer = None
             self.editing = False
-            self.show("idle", subtitle="Watching Cedarbridge ERP")
+            self.show("idle", subtitle="Watching Marble Corp.")
             return
         if not self.offer or self.offer["key"] != key:
             self.editing = False
             self.offer = {"id": uuid4().hex, "key": key, "context": context, "ready": self.clock() + OFFER_DELAY}
-            self.show("idle", subtitle="Watching Cedarbridge ERP")
+            self.show("idle", subtitle="Watching Marble Corp.")
             return
         if self.clock() >= self.offer["ready"]:
             if self.tracing and "workbook_revision" in context and "trace" not in self.offer:
@@ -163,6 +227,10 @@ class CedarbridgeCompanion:
         if kind == "question":
             choices = [{"id": action["kind"], "title": CHOICE_TITLES[action["kind"]]} for action in context["choices"]]
             self.show("question", **common, title="Which task should I do?", subtitle=context["subject"], choices=choices)
+        elif kind == "refund_handoff":
+            self.show("question", **common, title=self.workspace.refund_handoff["title"],
+                      detail=context["detail"],
+                      choices=[{"id": item["id"], "title": item["label"]} for item in context["choices"]])
         elif kind == "statement":
             rows = context["rows"]
             try:
@@ -176,8 +244,13 @@ class CedarbridgeCompanion:
                       evidence=context.get("evidence") or f"Commission figures start with policy {rows[0][0]}.",
                       detail=offer.get("error") or context["source"] + " → Apply CSV → Save → Verify",
                       editableRows=rows, previewAction="Review rows", approvalTitle="Save statement")
+        elif context.get("purchase_order"):
+            self.show("offer", **common, title="Compare invoice with purchase order",
+                      subtitle=f"{context['record']} · {context['purchase_order']}",
+                      detail="Open invoice → Compare hours and rate → Report differences",
+                      preview=f"Invoice source: {context['source']}\nCompare the approved purchase order with the invoice.",
+                      previewAction="Review source", approvalTitle="Compare invoice")
         else:
-            title = REVIEW_TITLES[kind]
             self.show("offer", **common, title=context["action"] + "?",
                       subtitle=context["record"] + " · Linked from Mail",
                       detail="Open the record for your review.",
@@ -189,10 +262,10 @@ class CedarbridgeCompanion:
             self.dismissed.add(self.offer["key"])
             self.offer = None
             self.editing = False
-            self.show("idle", subtitle="Watching Cedarbridge ERP")
+            self.show("idle", subtitle="Watching Marble Corp.")
 
     async def click(self, control, title, *, validate=None, navigates=False):
-        self.show("working", title=title, subtitle="Cedarbridge ERP", orbMode="pointer")
+        self.show("working", title=title, subtitle="Marble Corp.", orbMode="pointer")
         await control.scroll_into_view_if_needed(timeout=4000)
         point = await control.evaluate(TARGET_POINT, timeout=4000)
         if point:
@@ -214,7 +287,7 @@ class CedarbridgeCompanion:
     async def enter_csv(self, field, csv):
         if not await self.click(field, "Moving to Statement CSV…"):
             raise BrowserError("The CSV field is no longer visible.")
-        self.show("working", title="Entering policy lines…", subtitle="Cedarbridge ERP", orbMode="typing")
+        self.show("working", title="Entering policy lines…", subtitle="Marble Corp.", orbMode="typing")
         self.pointer("clear")
         if not self.pointer_delay:
             await field.fill(csv)
@@ -229,6 +302,19 @@ class CedarbridgeCompanion:
     async def choose(self, offer_id, choice_id):
         offer = self.offer
         if not offer or offer["id"] != offer_id or "selected" in offer or self.clock() < offer["ready"]:
+            return
+        context = offer["context"]
+        if context["kind"] == "refund_handoff":
+            if choice_id not in {item["id"] for item in context["choices"]}:
+                return
+            if self.key(await self.current()) != offer["key"] or self.offer is not offer:
+                return
+            templates = json.loads(self.workspace.refund_handoff["templates"].read_text())["templates"]
+            draft = next(item for item in templates if item["operator_choice"] == choice_id)
+            title = draft.get("subject") or draft["title"]
+            self.refund_draft, self.offer, self.receipt_url = draft, None, context["url"]
+            self.show("handoff", title="Draft ready for review", subtitle=f"{context['record']} · Refund is New",
+                      preview=title + "\n\n" + draft["body"], orbMode="handoff")
             return
         selected = next((item for item in offer["context"].get("choices", []) if item["kind"] == choice_id), None)
         if selected is None or self.key(await self.current()) != offer["key"] or self.offer is not offer:
@@ -247,14 +333,14 @@ class CedarbridgeCompanion:
 
     def verify_statement(self):
         self.pointer("clear")
-        self.show("working", title="Reading back the saved revision…", subtitle="Cedarbridge ERP", orbMode="inspect")
+        self.show("working", title="Reading back the saved revision…", subtitle="Marble Corp.", orbMode="inspect")
 
     async def approve(self, offer_id, rows=None):
         offer = self.offer
         if self.approving or not offer or offer["id"] != offer_id or self.clock() < offer["ready"]:
             return
         context = offer.get("selected", offer["context"])
-        if context["kind"] == "question":
+        if context["kind"] in ("question", "refund_handoff"):
             return
         self.approving = True
 
@@ -265,7 +351,7 @@ class CedarbridgeCompanion:
             if self.key(await self.current()) != offer["key"]:
                 self.offer = None
                 self.show("receipt", title="Review the current statement" if context["kind"] == "statement"
-                          else "Review the current page", subtitle="Cedarbridge ERP",
+                          else "Review the current page", subtitle="Marble Corp.",
                           detail="The page or statement changed. Open the source to review it.")
                 return
 
@@ -285,7 +371,7 @@ class CedarbridgeCompanion:
                     return
 
                 self.offer = None
-                self.show("working", title="Opening the ERP statement…", subtitle="Cedarbridge ERP", orbMode="pointer")
+                self.show("working", title="Opening the ERP statement…", subtitle="Marble Corp.", orbMode="pointer")
                 approval = {"record": context["record"], "revision": context["revision"], "rows": approved["entries"]}
                 trace = offer.get("trace")
                 trace_args = {}
@@ -310,6 +396,7 @@ class CedarbridgeCompanion:
                         await self.publish_trace(trace, "failed")
                     raise
                 self.receipt_url = context["url"]
+                self.receipt_document = context["document"]
                 title = {"verified": "Saved and verified", "failed": "Save could not be verified"}.get(
                     result["outcome"], "Review the current statement"
                 )
@@ -319,22 +406,47 @@ class CedarbridgeCompanion:
                 return
 
             self.offer = None
-            control = self.page.locator(".message-actions").get_by_role("link", name=context["action"], exact=True)
+            container = "details[data-document][open]" if context["document"] else ".message-actions"
+            control = self.page.locator(container).get_by_role("link", name=context["action"], exact=True)
             if await self.click(control, context["action"] + "…", validate=unchanged, navigates=True):
                 await self.page.wait_for_url(context["target"], timeout=5000)
                 await self.page.get_by_role("heading", name=context["record"], exact=True).wait_for(timeout=5000)
                 self.receipt_url = self.page.url
-                self.show("receipt", title=REVIEW_TITLES[context["kind"]] + " opened",
-                          subtitle=context["record"], detail="Your turn to review the record.")
+                if context.get("purchase_order"):
+                    await self.compare_invoice(context)
+                else:
+                    self.show("receipt", title=REVIEW_TITLES[context["kind"]] + " opened",
+                              subtitle=context["record"], detail="Your turn to review the record.")
         except BrowserError:
             self.receipt_url = self.page.url
-            self.show("receipt", title="Review the current page", subtitle="Cedarbridge ERP",
+            self.show("receipt", title="Review the current page", subtitle="Marble Corp.",
                       detail="The browser action could not be confirmed.")
         finally:
             self.approving = False
             if not self.offer:
                 self.editing = False
             self.pointer("clear")
+
+    async def compare_invoice(self, context):
+        facts = (await self.page.evaluate(RECORD_CONTEXT))["facts"]
+        if facts.get("Purchase order") != context["purchase_order"]:
+            raise BrowserError("The purchase order could not be verified.")
+        try:
+            hours = int(facts["Invoice hours"]) - int(facts["Purchase order hours"])
+            rate = amount(facts["Invoice hourly rate"]) - amount(facts["Purchase order hourly rate"])
+            difference = amount(facts["Invoice total"]) - amount(facts["Purchase order total"])
+        except (KeyError, ValueError, InvalidOperation) as error:
+            raise BrowserError("The invoice and purchase order figures could not be verified.") from error
+        deltas = []
+        if hours:
+            deltas.append(f"{hours:+d} hours")
+        if rate:
+            deltas.append(f"${rate:+,.2f}/hr")
+        if difference:
+            position = "above" if difference > 0 else "below"
+            deltas.append(f"${abs(difference):,.2f} {position} PO")
+        self.show("receipt", title="Invoice compared with purchase order",
+                  subtitle=context["record"], detail=" · ".join(deltas) or "Invoice matches the purchase order.")
 
     async def publish_trace(self, trace, outcome):
         try:

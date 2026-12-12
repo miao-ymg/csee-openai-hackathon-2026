@@ -49,15 +49,24 @@ class WorkspaceHandler(BaseHTTPRequestHandler):
                 data["approval_surface"] = "orb"
             self.send_json(data)
         elif path.startswith("/attachments/") and path.endswith(".pdf"):
-            case = path.removeprefix("/attachments/").removesuffix(".pdf")
-            attachment = Path(DATA_DIR) / case / "attachment.pdf"
+            parts = path.removeprefix("/attachments/").split("/", 1)
+            if len(parts) == 2:
+                document = self.workspace.document_files.get(tuple(map(unquote, parts)))
+                if document is None:
+                    self.send_error(404)
+                else:
+                    self.send_content(document.read_bytes(), "application/pdf")
+                return
+            case = parts[0].removesuffix(".pdf")
+            email = self.workspace.emails.get(case)
+            attachment = Path(DATA_DIR) / email.get("attachment_case", case) / "attachment.pdf" if email else None
             live = self.workspace.live
             if live and case == live.email["id"]:
                 self.send_content(live.pdf, "application/pdf")
-            elif case not in self.workspace.emails or not attachment.is_file():
-                self.send_error(404)
-            else:
+            elif attachment and attachment.is_file():
                 self.send_content(attachment.read_bytes(), "application/pdf")
+            else:
+                self.send_error(404)
         elif path == "/erp":
             case = parse_qs(target.query).get("record", [""])[0]
             record_id = self.workspace.emails.get(case, {}).get("record")
@@ -322,8 +331,10 @@ async def run(browser_channel, mode, origin, workspace, message=None, *, tracing
 
                 await replay(desk, origin)
             elif mode == "replay-fast-forward":
-                from fast_forward_replay import replay
+                from fast_forward_replay import replay, replay_standalone
 
+                await replay_standalone(desk, origin, companion, recording)
+                await desk.goto(origin + "/")
                 await replay(desk, origin, companion, recording)
             elif mode == "replay-workbook":
                 from fast_forward_replay import replay_workbook
@@ -387,6 +398,10 @@ def main():
             parser.error(str(error))
         args.message = args.message or live.email["id"]
     workspace = Workspace(load_all_scenarios(include_envelope=True), load_corpus(), live=live)
+    if args.mode in ("fast-forward", "replay-fast-forward"):
+        from standalone import load_standalone
+
+        load_standalone(workspace)
     if args.message and args.message not in workspace.emails:
         parser.error("Unknown demo message")
     handler = partial(WorkspaceHandler, workspace=workspace, orb_owns_approval=args.mode in ("fast-forward", "replay-fast-forward", "replay-workbook"))
