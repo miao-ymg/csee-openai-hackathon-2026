@@ -117,6 +117,14 @@ The second look at columns and the clearer clawback and dispute descriptions car
 
 With wording v5 the gate's stated confidence sits close to how often it is right: expected calibration error 0.030 on tune, 0.015 on dev and 0.032 on fresh. With v1 it is 0.240, 0.149 and 0.312, and the baseline is worse still. Both are under-confident: they say no on moments that are already clear. Process answers sit almost all in the top bin, so their curve rests on few points.
 
+### Is the confidence honest on cases someone else wrote?
+
+![Confidence per tier](out/figures/calibration_tiers.png)
+
+Elsa wrote 110 labelled scenarios on her own, each tagged with the confidence a person would expect: high (79), ambiguous (15) or none (16). We scored them once with frozen settings. Encore names the right process in 79 of 79, its confidence ranks the high cases above the rest with AUROC 0.94 (95% interval 0.88 to 0.98) and calibration error 0.08, and acting on that confidence alone gives the right outcome in 96 of 110, including silence on all 16 "none" cases. The keyword baseline gets ECE 0.20 and AUROC 0.90.
+
+Two results do not flatter us. The team's own matcher, which asks the model to write a confidence number, did as well or better here (ECE 0.01, AUROC 1.00), though it picks among her 3 processes, not our 8, and its prompt was written alongside her data. So we ran the fair test: same model, same state, our six look-alike processes, the same fresh and sealed moments, and only the source of the confidence changed. Log-probabilities and a written number came out level (sealed: top-1 117 and 118 of 121, ECE 0.02 and 0.02, AUROC 0.99 for both). We cannot claim log-probabilities are more honest than a written number; what we can claim is that the confidence, either way, is close to how often it is right. And the full desk path made no offers on her scenarios: 35 stopped to ask about column names it had not seen, 8 had no readable attachment, and her other two processes have no steps on our desk. Details in [docs/calibration.md](docs/calibration.md).
+
 ### Reworded emails
 
 ![Robustness](out/figures/robustness.png)
