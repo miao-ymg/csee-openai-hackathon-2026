@@ -1,0 +1,56 @@
+{
+  "case_id": "seed-544-fjord-parka",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Note from Hanne (merch): please pull a line or two of real customer praise into the short description of the Fjord Down Parka.",
+  "product": {
+    "id": "6001",
+    "sku": "MJ21",
+    "name": "Fjord Down Parka",
+    "short_description": "An insulated parka for cold commutes."
+  },
+  "reviews": [
+    {
+      "id": "2001",
+      "product_id": "6001",
+      "author": "Leif",
+      "status": "Approved",
+      "text": "Really warm and the pockets are huge, but it runs a size small so order up."
+    },
+    {
+      "id": "2002",
+      "product_id": "6001",
+      "author": "Signe",
+      "status": "Approved",
+      "text": "kept me toasty at -10 waiting for the bus. worth every penny"
+    },
+    {
+      "id": "2003",
+      "product_id": "6001",
+      "author": "Odalys",
+      "status": "Approved",
+      "text": "The zip is stiff at first. I do like the colour, its a deep green and not as bright as the photo."
+    },
+    {
+      "id": "2004",
+      "product_id": "6001",
+      "author": "Corwin",
+      "status": "Approved",
+      "text": "Bought it for my dad's birthday."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "Really warm and the pockets are huge",
+      "kept me toasty at -10 waiting for the bus.",
+      "worth every penny"
+    ],
+    "optional": [
+      "I do like the colour"
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

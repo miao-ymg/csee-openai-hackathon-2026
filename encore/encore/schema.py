@@ -24,6 +24,7 @@ class Question(BaseModel):
     kind: Literal["choice", "noul"]
     instructions: str
     options: list[Option] = Field(default_factory=list)  # empty for noul
+    payload: dict[str, Any] = Field(default_factory=dict)  # what the question is about (for example one excerpt)
 
     def option_ids(self) -> list[str]:
         return [YES, NO] if self.kind == "noul" else [o.id for o in self.options]
@@ -54,6 +55,7 @@ class DecisionPoint(BaseModel):
     question: Question
     correct: list[str]
     should_act: bool
+    optional: bool = False  # either answer is acceptable, so the row is not scored
 
 
 class Review(BaseModel):
@@ -72,7 +74,8 @@ class Product(BaseModel):
 
 
 class Expected(BaseModel):
-    quote_spans: list[str] = Field(default_factory=list)
+    include: list[str] = Field(default_factory=list)  # excerpts that should be quoted
+    optional: list[str] = Field(default_factory=list)  # excerpts that may be quoted or left out
     field: str = "short_description"
     final_text_rule: str = "append"
 

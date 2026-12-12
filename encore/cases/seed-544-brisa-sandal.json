@@ -1,0 +1,55 @@
+{
+  "case_id": "seed-544-brisa-sandal",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Quote satisfied customers in the short description of the Brisa Trail Sandal (see reviews tab).",
+  "product": {
+    "id": "6010",
+    "sku": "WS06",
+    "name": "Brisa Trail Sandal",
+    "short_description": "A strappy sandal with a grippy outsole."
+  },
+  "reviews": [
+    {
+      "id": "2039",
+      "product_id": "6010",
+      "author": "Marisol",
+      "status": "Approved",
+      "text": "Took a week to break in but now they are the comfiest sandals I own."
+    },
+    {
+      "id": "2040",
+      "product_id": "6010",
+      "author": "Evander",
+      "status": "Approved",
+      "text": "Super grippy on wet boardwalks. One strap tore at the buckle after a month though."
+    },
+    {
+      "id": "2041",
+      "product_id": "6010",
+      "author": "Tamsin",
+      "status": "Approved",
+      "text": "Runs narrow, my usual size pinched."
+    },
+    {
+      "id": "2042",
+      "product_id": "6010",
+      "author": "Ottilie",
+      "status": "Approved",
+      "text": "My daughter wears hers every single day and they still look new."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "now they are the comfiest sandals I own.",
+      "My daughter wears hers every single day and they still look new."
+    ],
+    "optional": [
+      "Super grippy on wet boardwalks."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

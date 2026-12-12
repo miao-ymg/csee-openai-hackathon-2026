@@ -35,10 +35,11 @@
   ],
   "other_products": [],
   "expected": {
-    "quote_spans": [
+    "include": [
       "So light and comfortable, I bought a second pair.",
       "Perfect for travel days."
     ],
+    "optional": [],
     "field": "short_description",
     "final_text_rule": "append"
   }

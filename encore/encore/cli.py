@@ -54,10 +54,11 @@ async def cmd_eval(args: argparse.Namespace) -> None:
     decisions = await evalset.judge_rows(judge, rows, cfg)
     if args.fit:
         cfg, thresholds, info = evalset.fit(rows, decisions)
-        decisions = {r.id: evalset.repool(decisions[r.id], r.question.kind, cfg.a, cfg.b) for r in rows}
+        decisions = evalset.repool_all(rows, decisions, cfg)
         fitted_path(judge.name).write_text(
             json.dumps({"pool": cfg.model_dump(), "thresholds": thresholds.model_dump(), "fit": info}, indent=2) + "\n")
-        print(f"fitted on tune split: pool a={cfg.a} b={cfg.b}, gate={thresholds.gate} p_top={thresholds.p_top} margin={thresholds.margin}")
+        print(f"fitted on tune split: pool a={cfg.a} b={cfg.b}, calibration scale={cfg.cal_scale} shift={cfg.cal_shift}, "
+              f"gate={thresholds.gate} include={thresholds.include} exclude={thresholds.exclude}")
 
     rep = evalset.report(rows, decisions, thresholds)
     print(evalset.format_report(judge.name, rep))
@@ -74,18 +75,24 @@ async def cmd_eval(args: argparse.Namespace) -> None:
     if args.ablate:
         variants = [
             ("full", cfg, []),
-            ("no prior from past runs", cfg.model_copy(update={"a": 0.0}), []),
+            ("no calibration", cfg.model_copy(update={"cal_scale": 1.0, "cal_shift": 0.0}), None),
+            ("no prior from past runs", cfg.model_copy(update={"a": 0.0}), None),
             ("no order averaging", cfg.model_copy(update={"order_average": False}), []),
             ("no recent actions", cfg, ["recent_actions"]),
             ("no visible request", cfg, ["request"]),
             ("no request, no actions", cfg, ["request", "recent_actions"]),
         ]
-        print(f"\n{'ablation':<26}{'top-1':>7}{'Brier':>8}{'logloss':>9}{'right':>7}{'wrong':>7}{'missed':>8}")
+        print(f"\n{'ablation':<26}{'top-1':>7}{'Brier':>8}{'logloss':>9}{'right':>7}{'wrong':>7}{'asks':>6}{'missed':>8}")
         for name, variant_cfg, drop in variants:
-            d = decisions if name == "full" else await evalset.judge_rows(judge, rows, variant_cfg, drop=drop)
+            if name == "full":
+                d = decisions
+            elif drop is None:  # only the arithmetic after the judge changes: no new model call
+                d = evalset.repool_all(rows, decisions, variant_cfg)
+            else:
+                d = await evalset.judge_rows(judge, rows, variant_cfg, drop=drop)
             m = evalset.probability_metrics(rows, d)["all"]
             p = evalset.policy_metrics(rows, d, thresholds)
-            print(f"{name:<26}{m['top1']:>7.2f}{m['brier']:>8.3f}{m['log_loss']:>9.3f}{p['offers_right']:>7}{p['offers_wrong']:>7}{p['missed']:>8}")
+            print(f"{name:<26}{m['top1']:>7.2f}{m['brier']:>8.3f}{m['log_loss']:>9.3f}{p['offers_right']:>7}{p['offers_wrong']:>7}{p['asks']:>6}{p['missed']:>8}")
 
     aclose = getattr(judge, "aclose", None)
     if aclose:
@@ -109,6 +116,14 @@ def main() -> None:
     default_site = "/site/index.html" if (ROOT / "site/index.html").exists() else "/devsite/index.html"
     p_run.add_argument("--site", default=default_site)
     p_run.add_argument("--headless", action="store_true")
+    p_run.add_argument("--root", default=str(ROOT),
+                       help="directory to serve; --site is a path below it (default: the encore project)")
+    p_run.add_argument("--adapter", default=None,
+                       help="tag a page that has no data-encore markup, e.g. webapp_mockup (encore/web/adapters/)")
+
+    p_serve = sub.add_parser("serve", help="local decision endpoint for other companions (docs/contracts.md section 7)")
+    p_serve.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_serve.add_argument("--port", type=int, default=8770)
 
     sub.add_parser("stats", help="summarise the decision log of the last run")
 
@@ -119,6 +134,17 @@ def main() -> None:
         from encore.companion import run_companion
 
         asyncio.run(run_companion(args))
+    elif args.command == "serve":
+        from encore.judge import make_judge
+        from encore.serve import make_server
+
+        judge = make_judge(args.judge)
+        server = make_server(judge, *load_fitted(judge.name), port=args.port)
+        print(f"Encore decisions on http://127.0.0.1:{args.port}/decide with judge '{judge.name}'. Ctrl+C to stop.")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
     elif args.command == "stats":
         from encore.companion import print_stats
 

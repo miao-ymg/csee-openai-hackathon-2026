@@ -41,6 +41,27 @@ class PoolConfig(BaseModel):
     b: float = 1.0  # weight of the judge
     smoothing: float = 1.0  # add-k smoothing on prior counts
     order_average: bool = True
+    # Calibration of the per-excerpt yes/no, fitted on the tune split: p' = sigmoid(scale * logit(p) + shift)
+    cal_scale: float = 1.0
+    cal_shift: float = 0.0
+
+
+UNIT = "unit:"
+
+
+def calibrate(p: float, scale: float, shift: float) -> float:
+    p = min(max(p, 1e-4), 1 - 1e-4)
+    return 1.0 / (1.0 + math.exp(-(scale * math.log(p / (1 - p)) + shift)))
+
+
+def finalise(question: Question, judged: Dist, prior: Dist, cfg: PoolConfig) -> Dist:
+    """From the judge's raw answer to the distribution the policy uses."""
+    if question.kind == "choice":
+        return pool(judged, prior, cfg.a, cfg.b)
+    if question.id.startswith(UNIT):
+        yes = calibrate(judged.get(YES, 0.0), cfg.cal_scale, cfg.cal_shift)
+        return {YES: yes, NO: 1.0 - yes}
+    return judged
 
 
 def normalise(d: Dist) -> Dist:
@@ -98,7 +119,7 @@ async def decide(
             rev = normalise({i: raw[q.id + REV].get(i, 0.0) for i in ids})
             judged = normalise({i: (judged[i] + rev[i]) / 2 for i in ids})
         prior = prior_from_counts(q, cfg.smoothing)
-        final = pool(judged, prior, cfg.a, cfg.b) if q.kind == "choice" else judged
+        final = finalise(q, judged, prior, cfg)
         top, p_top, margin = top_and_margin(final)
         out[q.id] = Decision(
             question_id=q.id, probabilities=final, top=top, p_top=p_top, margin=margin,
@@ -183,6 +204,27 @@ class OpenAIJudge:
         answers = await asyncio.gather(*(self._one(state, q) for q in questions))
         return {q.id: a for q, a in zip(questions, answers)}
 
+    # Request options from most to least informative. A model that rejects one set (for example
+    # no log-probabilities, or no way to switch reasoning off) is asked again with the next.
+    _OPTIONS = (
+        {"reasoning": {"effort": "none"}, "top_logprobs": 20, "include": ["message.output_text.logprobs"], "max_output_tokens": 16},
+        {"top_logprobs": 20, "include": ["message.output_text.logprobs"], "max_output_tokens": 16},
+        {"reasoning": {"effort": "low"}},
+        {},
+    )
+    _level = 0
+
+    async def _create(self, prompt: str):
+        from openai import BadRequestError
+
+        while True:
+            try:
+                return await self._get_client().responses.create(model=self.model, input=prompt, **self._OPTIONS[self._level])
+            except BadRequestError:
+                if self._level >= len(self._OPTIONS) - 1:
+                    raise
+                self._level += 1  # remembered for the rest of the run
+
     async def _one(self, state: dict[str, Any], q: Question) -> Dist:
         if q.kind == "noul":
             labelled = [("Y", YES, "Yes"), ("N", NO, "No")]
@@ -193,14 +235,7 @@ class OpenAIJudge:
             f"{q.instructions}\n\nContext (JSON):\n{json.dumps(state, ensure_ascii=False)}\n\n"
             f"Options:\n{lines}\n\nAnswer with the single letter of the best option and nothing else."
         )
-        response = await self._get_client().responses.create(
-            model=self.model,
-            input=prompt,
-            reasoning={"effort": "none"},
-            max_output_tokens=16,
-            top_logprobs=20,
-            include=["message.output_text.logprobs"],
-        )
+        response = await self._create(prompt)
         by_letter = _letter_probabilities(response.model_dump(), {letter for letter, _, _ in labelled})
         if not by_letter:
             self.calibrated = False
@@ -251,9 +286,9 @@ class StubJudge:
         if q.kind == "noul":
             if base == "task":
                 p = 0.2 + (0.5 if state.get("request") else 0.0) + 0.1 * min(len(state.get("recent_actions") or []), 2)
-            elif base == "any_fit":
-                texts = [r.get("text", "") for r in (state.get("reviews") or [])]
-                p = 0.8 if any(_sentiment(t) > 0 for t in texts) else 0.2
+            elif base.startswith("unit:"):
+                score = _sentiment(q.payload.get("quote", ""))
+                p = 0.85 if score > 0 else (0.45 if score == 0 else 0.1)
             elif base == "same_product":
                 request = (state.get("request") or "").lower()
                 name = ((state.get("product_on_screen") or {}).get("name") or "").lower()
@@ -263,9 +298,6 @@ class StubJudge:
             else:
                 p = 0.5
             return {YES: p, NO: 1 - p}
-        if base == "quote":
-            scores = {o.id: _sentiment(o.label or o.description) for o in q.options}
-            return normalise({k: math.exp(v) for k, v in scores.items()})
         return {o.id: 1.0 / len(q.options) for o in q.options}
 
 

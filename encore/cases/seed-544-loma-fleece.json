@@ -1,0 +1,54 @@
+{
+  "case_id": "seed-544-loma-fleece",
+  "workflow": "544",
+  "split": "heldout",
+  "provenance": "synthetic",
+  "request": "Update the short description of the Loma Fleace Pullover to show positive customer feedback, quoting the reviews.",
+  "product": {
+    "id": "6011",
+    "sku": "MF04",
+    "name": "Loma Fleece Pullover",
+    "short_description": "A midweight fleece pullover with a half zip."
+  },
+  "reviews": [
+    {
+      "id": "2043",
+      "product_id": "6011",
+      "author": "Jorun",
+      "status": "Approved",
+      "text": "So cozy and it does not pill, but the sleeves are a little short on me."
+    },
+    {
+      "id": "2044",
+      "product_id": "6011",
+      "author": "Mattias",
+      "status": "Approved",
+      "text": "I was sceptical about the price but the quality is excellent."
+    },
+    {
+      "id": "2045",
+      "product_id": "6011",
+      "author": "Philippa",
+      "status": "Approved",
+      "text": "Still looks brand new after a dozen washes."
+    },
+    {
+      "id": "2046",
+      "product_id": "6011",
+      "author": "Ivo",
+      "status": "Approved",
+      "text": "ordered a medium"
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "So cozy and it does not pill",
+      "the quality is excellent.",
+      "Still looks brand new after a dozen washes."
+    ],
+    "optional": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

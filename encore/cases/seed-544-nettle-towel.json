@@ -1,0 +1,55 @@
+{
+  "case_id": "seed-544-nettle-towel",
+  "workflow": "544",
+  "split": "heldout",
+  "provenance": "synthetic",
+  "request": null,
+  "product": {
+    "id": "6013",
+    "sku": "HT03",
+    "name": "Nettle Linen Towel",
+    "short_description": "A stonewashed linen bath towel."
+  },
+  "reviews": [
+    {
+      "id": "2052",
+      "product_id": "6013",
+      "author": "Sunniva",
+      "status": "Approved",
+      "text": "Dries fast and gets softer with every wash."
+    },
+    {
+      "id": "2053",
+      "product_id": "6013",
+      "author": "Alaric",
+      "status": "Approved",
+      "text": "The texture is lovely, but the hanging loop ripped off the first time I used it."
+    },
+    {
+      "id": "2054",
+      "product_id": "6013",
+      "author": "Fenella",
+      "status": "Approved",
+      "text": "Its okay."
+    },
+    {
+      "id": "2055",
+      "product_id": "6013",
+      "author": "Rurik",
+      "status": "Approved",
+      "text": "Thinner than a normal towel, which took some getting used to."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "Dries fast and gets softer with every wash."
+    ],
+    "optional": [
+      "The texture is lovely",
+      "Its okay."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

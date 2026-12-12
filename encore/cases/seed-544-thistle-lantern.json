@@ -1,0 +1,55 @@
+{
+  "case_id": "seed-544-thistle-lantern",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "From Ines: the Thistle Camp Lantern page feels bare. Quote some positive customer comments in its short description.",
+  "product": {
+    "id": "6007",
+    "sku": "OL05",
+    "name": "Thistle Camp Lantern",
+    "short_description": "A rechargeable lantern with a warm dimmable light."
+  },
+  "reviews": [
+    {
+      "id": "2026",
+      "product_id": "6007",
+      "author": "Bertil",
+      "status": "Approved",
+      "text": "Bright enough to cook by and the battery lasted our whole weekend."
+    },
+    {
+      "id": "2027",
+      "product_id": "6007",
+      "author": "Nadine",
+      "status": "Approved",
+      "text": "The warm light setting is gorgeous. Unfortunately the charging port stopped working after three weeks. Customer service sent a replacement right away, which was great."
+    },
+    {
+      "id": "2028",
+      "product_id": "6007",
+      "author": "Jory",
+      "status": "Approved",
+      "text": "It is fine."
+    },
+    {
+      "id": "2029",
+      "product_id": "6007",
+      "author": "Pilar",
+      "status": "Approved",
+      "text": "delivery was fast and the driver was so polite"
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "Bright enough to cook by and the battery lasted our whole weekend."
+    ],
+    "optional": [
+      "The warm light setting is gorgeous.",
+      "It is fine."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

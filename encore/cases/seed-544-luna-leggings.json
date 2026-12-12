@@ -28,9 +28,11 @@
   ],
   "other_products": [],
   "expected": {
-    "quote_spans": [
-      "These leggings are incredibly comfortable and stay in place."
+    "include": [
+      "These leggings are incredibly comfortable and stay in place.",
+      "Good value for the price."
     ],
+    "optional": [],
     "field": "short_description",
     "final_text_rule": "append"
   }

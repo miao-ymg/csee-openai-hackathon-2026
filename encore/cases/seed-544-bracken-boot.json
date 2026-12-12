@@ -1,0 +1,54 @@
+{
+  "case_id": "seed-544-bracken-boot",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Please highlight what buyers liked about the Brackan Hiking Boot by quoting their reviews in the short description.",
+  "product": {
+    "id": "6005",
+    "sku": "MB11",
+    "name": "Bracken Hiking Boot",
+    "short_description": "A leather boot for rough trails."
+  },
+  "reviews": [
+    {
+      "id": "2017",
+      "product_id": "6005",
+      "author": "Stellan",
+      "status": "Approved",
+      "text": "Comfortable right out of the box, no blisters on a 20 km day."
+    },
+    {
+      "id": "2018",
+      "product_id": "6005",
+      "author": "Brigid",
+      "status": "Approved",
+      "text": "Loved the grip on wet rock. Sadly the sole started peeling off the left boot after two months."
+    },
+    {
+      "id": "2019",
+      "product_id": "6005",
+      "author": "Anouk",
+      "status": "Approved",
+      "text": "Laces are way too long."
+    },
+    {
+      "id": "2020",
+      "product_id": "6005",
+      "author": "Fitz",
+      "status": "Approved",
+      "text": "Bought these for a trip to the highlands in spring."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "Comfortable right out of the box, no blisters on a 20 km day."
+    ],
+    "optional": [
+      "Loved the grip on wet rock."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

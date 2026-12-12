@@ -42,9 +42,10 @@
     }
   ],
   "expected": {
-    "quote_spans": [
+    "include": [
       "Keeps water cold all day and never leaks in my bag."
     ],
+    "optional": [],
     "field": "short_description",
     "final_text_rule": "append"
   }

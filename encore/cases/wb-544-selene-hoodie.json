@@ -1,0 +1,51 @@
+{
+  "case_id": "wb-544-selene-hoodie",
+  "workflow": "544",
+  "split": "heldout",
+  "provenance": "WONDERBREAD task 544 (WebArena shopping_admin): original request, reviews and required excerpts",
+  "request": "Update the description of Selena Yoga Hoodie to highlight the real user positive reviews by quoting the comments",
+  "product": {
+    "id": "1108",
+    "sku": "WH05",
+    "name": "Selene Yoga Hoodie",
+    "short_description": ""
+  },
+  "reviews": [
+    {
+      "id": "197",
+      "product_id": "1108",
+      "author": "Jeanelle",
+      "status": "Approved",
+      "text": "So I borrowed this from my mom and I have to say it's not my style but I was super cold and it did the job."
+    },
+    {
+      "id": "198",
+      "product_id": "1108",
+      "author": "Oma",
+      "status": "Approved",
+      "text": "The sleeves are definitely thicker than you realize, which is a good thing! The photo is a little misleading because it makes the hoodie look thin but it's really quite substantial! Great value."
+    },
+    {
+      "id": "199",
+      "product_id": "1108",
+      "author": "Beatris",
+      "status": "Approved",
+      "text": "im planning on buying another one of these in another color, the best hoodie ive ever owned."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "include": [
+      "I was super cold and it did the job.",
+      "The sleeves are definitely thicker than you realize, which is a good thing",
+      "really quite substantial",
+      "planning on buying another one of these in another color",
+      "the best hoodie ive ever owned"
+    ],
+    "optional": [
+      "Great value."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}
