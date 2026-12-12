@@ -65,21 +65,24 @@ Cases are split into tune and held out; fitting uses the tune split only.
 | Judge | Process top-1 | Brier | Under way and clear | Column | Column, header never seen |
 |---|---|---|---|---|---|
 | keyword baseline (no model) | 0.96 | 0.142 | 0.73 | 1.00 | 0.69 |
+| OpenAI fallback | 0.99 | 0.022 | 0.88 | 1.00 | 1.00 |
 
 | Judge | Split | Should hand over | Right | Wrong | Missed | Rightly quiet | Questions | Work handed over | Clicks and fields per handover | Offered after click no. |
 |---|---|---|---|---|---|---|---|---|---|---|
 | keyword baseline (no model) | tune | 10 of 13 | 4 | 0 | 6 | 3 | 0 | 38% | 36.5 | 2.0 |
 | keyword baseline (no model) | heldout | 6 of 8 | 4 | 0 | 2 | 2 | 1 | 61% | 31.8 | 2.0 |
+| OpenAI fallback | tune | 10 of 13 | 9 | 0 | 1 | 3 | 0 | 83% | 29.2 | 2.2 |
+| OpenAI fallback | heldout | 6 of 8 | 6 | 0 | 0 | 2 | 0 | 91% | 28.5 | 2.5 |
 
-What each source of evidence is worth (keyword baseline (no model), held out, no extra judge calls):
+What each source of evidence is worth (OpenAI fallback, held out, no extra judge calls):
 
 | Evidence used | Process top-1 | Column | Column, header never seen | Right | Wrong | Missed |
 |---|---|---|---|---|---|---|
 | past runs only (no judge) | 0.44 | 1.00 | 0.69 | 0 | 0 | 6 |
-| judge only (no past runs) | 0.96 | 0.31 | 0.31 | 0 | 0 | 6 |
-| judge and past runs, fitted | 0.96 | 1.00 | 0.69 | 4 | 0 | 2 |
+| judge only (no past runs) | 0.99 | 1.00 | 1.00 | 6 | 0 | 0 |
+| judge and past runs, fitted | 0.99 | 1.00 | 1.00 | 6 | 0 | 0 |
 
-The Jev run is pending a key. The keyword baseline counts cue words and knows nothing about columns, so it is the floor a model has to beat, not a result.
+The OpenAI rows use `gpt-6-luna` as a stand-in while there is no Jev key. The keyword baseline counts cue words and knows nothing about columns, so it is the floor a model has to beat, not a result.
 <!-- results:end -->
 
 ## The same core on a second task

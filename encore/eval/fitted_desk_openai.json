@@ -1,0 +1,250 @@
+{
+  "pool": {
+    "a": 1.0,
+    "b": 2.0,
+    "smoothing": 1.0,
+    "order_average": true,
+    "cal_scale": 1.0,
+    "cal_shift": 0.0
+  },
+  "pool_columns": {
+    "a": 0.0,
+    "b": 2.0,
+    "smoothing": 1.0,
+    "order_average": true,
+    "cal_scale": 1.0,
+    "cal_shift": 0.0
+  },
+  "thresholds": {
+    "gate": 0.7,
+    "include": 0.9,
+    "exclude": 0.3
+  },
+  "sweep": [
+    {
+      "gate": 0.5,
+      "include": 0.5,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.5,
+      "include": 0.6,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.5,
+      "include": 0.7,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.5,
+      "include": 0.8,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.5,
+      "include": 0.9,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.6,
+      "include": 0.5,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.6,
+      "include": 0.6,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.6,
+      "include": 0.7,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.6,
+      "include": 0.8,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.6,
+      "include": 0.9,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.7,
+      "include": 0.5,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.7,
+      "include": 0.6,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.7,
+      "include": 0.7,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.7,
+      "include": 0.8,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.7,
+      "include": 0.9,
+      "right": 9,
+      "wrong": 0,
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
+    },
+    {
+      "gate": 0.8,
+      "include": 0.5,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.8,
+      "include": 0.6,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.8,
+      "include": 0.7,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.8,
+      "include": 0.8,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.8,
+      "include": 0.9,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.9,
+      "include": 0.5,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.9,
+      "include": 0.6,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.9,
+      "include": 0.7,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.9,
+      "include": 0.8,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    },
+    {
+      "gate": 0.9,
+      "include": 0.9,
+      "right": 8,
+      "wrong": 0,
+      "missed": 2,
+      "share": 0.709,
+      "utility": 7.092
+    }
+  ]
+}

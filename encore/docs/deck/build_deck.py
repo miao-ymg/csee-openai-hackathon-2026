@@ -36,7 +36,7 @@ OUT_DIR = ROOT / "out" / "deck"
 PLATFORM_ENV = "PLAYWRIGHT_HOST_PLATFORM_OVERRIDE"
 PLATFORM_FALLBACK = "ubuntu24.04-x64"
 
-JUDGES = {"stub": "Keyword baseline, no model", "jev": "Jev model"}
+JUDGES = {"stub": "Keyword baseline, no model", "jev": "Jev model", "openai": "OpenAI model"}
 JUDGE_NOUN = {"stub": "Keyword baseline", "jev": "Jev model"}  # as it reads in a table row
 STUB_TAG = "keyword baseline, no model"
 
