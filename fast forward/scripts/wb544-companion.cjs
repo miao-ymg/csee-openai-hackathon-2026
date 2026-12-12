@@ -227,17 +227,20 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
       if (!initial || inspect(initial).fingerprint !== plan.fingerprint) return;
 
       run.advance('approval_and_context_current');
-      show({ mode: 'working', title: 'Adding review quotes…', subtitle: listingDescription });
+      show({ mode: 'working', title: 'Moving to Short Description…', subtitle: listingDescription, orbMode: 'pointer' });
       if (paceMs) await delay(paceMs);
       if (!await clickControl(editor, async () => {
         const beforeTyping = await snapshot();
         return beforeTyping && inspect(beforeTyping).fingerprint === plan.fingerprint;
       })) return;
+      show({ mode: 'working', title: 'Adding review quotes…', subtitle: listingDescription, orbMode: 'typing' });
       if (!await typeDescription(plan)) return;
       actions.push('type_description');
 
-      show({ mode: 'working', title: 'Saving the description…', subtitle: listingDescription });
-      if (sam) await sam.revealSave();
+      if (sam) await sam.revealSave(() => {
+        show({ mode: 'working', title: 'Scrolling to Save…', subtitle: listingDescription, orbMode: 'scroll' });
+      });
+      show({ mode: 'working', title: 'Saving the description…', subtitle: listingDescription, orbMode: 'pointer' });
       const save = sam?.save ?? targetListing.getByRole('button', { name: 'Save description', exact: true });
       if (!await clickControl(save, async () => {
         // Check the original approval after the pointer arrives at Save.
@@ -250,7 +253,7 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
       })) return;
       actions.push('click_save');
 
-      show({ mode: 'working', title: 'Verifying the saved edit…', subtitle: listingDescription });
+      show({ mode: 'working', title: 'Verifying the saved edit…', subtitle: listingDescription, orbMode: 'inspect' });
       if (paceMs) await delay(paceMs);
       if (sam) {
         if (!matchesTarget((await snapshot())?.listing)) return;
@@ -294,7 +297,7 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
 
 function nativeExecutable() {
   const build = path.resolve(__dirname, '../.langfuse/native');
-  const sources = ['FastForwardPanel.swift', 'FastForwardMotion.swift'].map(name => path.join(__dirname, name));
+  const sources = ['FastForwardPanel.swift', 'FastForwardMotion.swift', 'FastForwardOrb.swift'].map(name => path.join(__dirname, name));
   const binary = path.join(build, 'fast-forward-panel');
   mkdirSync(build, { recursive: true });
   if (!existsSync(binary) || sources.some(source => statSync(binary).mtimeMs < statSync(source).mtimeMs)) {

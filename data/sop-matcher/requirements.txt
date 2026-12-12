@@ -3,3 +3,4 @@ langfuse
 openinference-instrumentation-openai-agents
 openai-agents
 playwright
+pypdf

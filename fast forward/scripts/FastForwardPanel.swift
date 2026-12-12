@@ -35,12 +35,38 @@ struct PanelState: Decodable {
     var preview: String? = nil
     var elapsedMs: Int? = nil
     var traceURL: String? = nil
+    var orbMode: OrbMode? = nil
     var ghost: GhostPreview? = nil
     var pointer: PointerCue? = nil
 }
 
 private final class Canvas: NSView {
     override var isFlipped: Bool { true }
+}
+
+private final class PreviewCard: NSView {
+    let content: Canvas
+
+    override init(frame: NSRect) {
+        content = Canvas(frame: NSRect(origin: .zero, size: frame.size))
+        super.init(frame: frame)
+        wantsLayer = true
+        layer?.masksToBounds = true
+        addSubview(content)
+        reveal(height: 0)
+    }
+
+    required init?(coder: NSCoder) { nil }
+    override var isFlipped: Bool { true }
+
+    func reveal(height: CGFloat) {
+        let visibleHeight = max(0, min(height, content.bounds.height))
+        let progress = visibleHeight / content.bounds.height
+        frame.size.height = visibleHeight
+        isHidden = visibleHeight == 0
+        alphaValue = progress * progress * (3 - 2 * progress)
+        content.frame.origin.y = 6 * (1 - progress)
+    }
 }
 
 private final class GhostCanvas: NSView {
@@ -90,6 +116,50 @@ private final class PanelButton: NSButton {
     override func resetCursorRects() { addCursorRect(bounds, cursor: .pointingHand) }
 }
 
+private final class MarbleBackdrop: NSView {
+    private let shade: NSGradient?
+    private var timer: Timer?
+
+    override init(frame: NSRect) {
+        let midnight = NSColor(srgbRed: 0.07, green: 0.09, blue: 0.19, alpha: 1)
+        shade = NSGradient(colors: [0.76, 0.70, 0.54].map { midnight.withAlphaComponent($0) },
+                           atLocations: [0, 0.80, 1], colorSpace: .sRGB)
+        super.init(frame: frame)
+        wantsLayer = true
+    }
+
+    required init?(coder: NSCoder) { nil }
+    override var isFlipped: Bool { true }
+
+    func layout(in bounds: CGRect, reveal: CGFloat) {
+        frame = bounds
+        alphaValue = reveal
+        updateMotion()
+    }
+
+    func updateMotion() {
+        if alphaValue == 0 || Motion.reduced {
+            timer?.invalidate()
+            timer = nil
+            needsDisplay = alphaValue > 0
+        } else if timer == nil {
+            needsDisplay = true
+            let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
+                MainActor.assumeIsolated {
+                    self?.needsDisplay = true
+                }
+            }
+            self.timer = timer
+            RunLoop.main.add(timer, forMode: .common)
+        }
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        MarbleField.draw(in: bounds, time: MarbleField.time, mirrored: true)
+        shade?.draw(in: bounds, angle: 0)
+    }
+}
+
 @MainActor
 final class FastForwardPanel: NSObject {
     private let window = NSPanel(
@@ -105,17 +175,22 @@ final class FastForwardPanel: NSObject {
         defer: false
     )
     private let browserPid: pid_t?
-    private let ink = NSColor(srgbRed: 0.067, green: 0.071, blue: 0.10, alpha: 1)
-    private let muted = NSColor(srgbRed: 0.35, green: 0.37, blue: 0.43, alpha: 1)
-    private let cobalt = NSColor(srgbRed: 0.23, green: 0.31, blue: 0.61, alpha: 1)
-    private let cloud = NSColor(srgbRed: 0.983, green: 0.982, blue: 0.996, alpha: 1)
+    private let ink = NSColor(srgbRed: 0.99, green: 0.98, blue: 0.97, alpha: 1)
+    private let muted = NSColor(srgbRed: 0.85, green: 0.87, blue: 0.95, alpha: 1)
+    private let accent = NSColor(srgbRed: 0.85, green: 0.89, blue: 1, alpha: 1)
+    private let buttonInk = NSColor(srgbRed: 0.12, green: 0.14, blue: 0.25, alpha: 1)
     private let root = Canvas(frame: .zero)
-    private let shell = CAGradientLayer()
+    private let backdrop = MarbleBackdrop(frame: .zero)
     private let orb = MarbleOrb(frame: .zero)
     private let transition = Motion()
     private let pointer = CompanionPointer()
     private let body = Canvas(frame: .zero)
-    private var bodySize = NSSize.zero
+    private let previewTop: CGFloat = 93
+    private let previewBottomInset: CGFloat = 64
+    private let offerButtonInset: CGFloat = 51
+    private var bodyWidth: CGFloat = 0
+    private var previewCard: PreviewCard?
+    private var offerButtons: (preview: PanelButton, approve: PanelButton)?
     private var orbProgress: CGFloat = 0
     private var icon: PanelButton?
     private var state = PanelState(mode: "idle")
@@ -137,11 +212,7 @@ final class FastForwardPanel: NSObject {
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
         root.wantsLayer = true
         root.layer?.masksToBounds = true
-        shell.colors = [NSColor(srgbRed: 0.94, green: 0.94, blue: 1, alpha: 1).cgColor, cloud.cgColor, NSColor.white.cgColor]
-        shell.locations = [0, 0.34, 1]
-        shell.startPoint = CGPoint(x: 0, y: 0.8)
-        shell.endPoint = CGPoint(x: 1, y: 0.2)
-        root.layer?.addSublayer(shell)
+        root.addSubview(backdrop)
         body.wantsLayer = true
         body.alphaValue = 0
         root.addSubview(body)
@@ -169,13 +240,18 @@ final class FastForwardPanel: NSObject {
         NSWorkspace.shared.notificationCenter.addObserver(
             self, selector: #selector(applicationActivated), name: NSWorkspace.didActivateApplicationNotification, object: nil
         )
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(displayOptionsChanged), name: NSWorkspace.accessibilityDisplayOptionsDidChangeNotification, object: nil
+        )
         render()
     }
 
     func update(_ next: PanelState) {
         if next.mode == "pointer" {
             if browserIsFrontmost, let cue = next.pointer {
-                pointer.update(cue, from: NSPoint(x: window.frame.midX, y: window.frame.maxY))
+                let orbInWindow = orb.convert(orb.bounds, to: nil)
+                let anchor = window.convertPoint(toScreen: NSPoint(x: orbInWindow.midX, y: orbInWindow.midY))
+                pointer.update(cue, from: anchor)
             } else {
                 pointer.hide()
             }
@@ -214,6 +290,10 @@ final class FastForwardPanel: NSObject {
         if !browserIsFrontmost { pointer.hide() }
     }
 
+    @objc private func displayOptionsChanged() {
+        backdrop.updateMotion()
+    }
+
     private func renderGhost() {
         guard state.mode == "offer", browserIsFrontmost, let preview = state.ghost,
               let location = preview.viewport.desktopCoordinates() else {
@@ -232,15 +312,19 @@ final class FastForwardPanel: NSObject {
         ghostWindow.orderFrontRegardless()
     }
 
-    private func render() {
+    private let previewPanelHeight: CGFloat = 246
+    private var previewButtonTitle: String { previewOpen ? "Hide preview" : "Preview edit" }
+
+    private func render(keepingOfferViews: Bool = false) {
         renderGhost()
+        orb.setMode(expanded ? (state.orbMode ?? (state.mode == "receipt" ? .handoff : .idle)) : .idle)
         let screen = NSScreen.screens.first { $0.frame.contains(NSEvent.mouseLocation) } ?? NSScreen.main
         guard let frame = screen?.visibleFrame else { return }
         let width = expanded ? min(446, frame.width - 32) : 50
         let height: CGFloat
         switch (expanded, state.mode) {
         case (false, _): height = 50
-        case (true, "offer"): height = previewOpen ? 246 : 145
+        case (true, "offer"): height = previewOpen ? previewPanelHeight : 145
         case (true, "receipt"): height = 105
         default: height = 78
         }
@@ -248,10 +332,12 @@ final class FastForwardPanel: NSObject {
         let previous = window.isVisible ? window.frame : destination
         let initialAlpha = body.alphaValue
         let initialOrb = orbProgress
-        if expanded {
+        if expanded && (!keepingOfferViews || bodyWidth != width) {
             body.subviews.forEach { $0.removeFromSuperview() }
-            bodySize = destination.size
-            drawPanel(in: body, width: width, height: height)
+            previewCard = nil
+            offerButtons = nil
+            bodyWidth = width
+            drawPanel(in: body, width: width)
         }
         icon?.isHidden = expanded
         body.isHidden = initialAlpha == 0 && !expanded
@@ -264,26 +350,32 @@ final class FastForwardPanel: NSObject {
                                   y: start.minY + (destination.minY - start.minY) * eased,
                                   width: start.width + (width - start.width) * eased,
                                   height: start.height + (height - start.height) * eased)
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
             window.setFrame(position, display: false)
             let orbEase = min(1, eased + sin(.pi * eased) * 0.16)
             orbProgress = initialOrb + ((expanded ? 1 : 0) - initialOrb) * orbEase
             let radius = 25 - orbProgress * 5
-            let orbSize = 46 - orbProgress * 8
+            let orbSize = 50 - orbProgress * 12
+            orb.rimScale = orbProgress
             let contentFade = expanded ? max(0, min(1, (progress - 0.36) / 0.5)) : min(1, progress * 2.8)
             body.alphaValue = initialAlpha + ((expanded ? 1 : 0) - initialAlpha) * contentFade
-            body.frame = NSRect(x: (position.width - bodySize.width) / 2, y: 0, width: bodySize.width, height: bodySize.height)
+            body.frame = NSRect(x: (position.width - bodyWidth) / 2, y: 0, width: bodyWidth, height: position.height)
+            previewCard?.reveal(height: position.height - previewTop - previewBottomInset)
+            if let offerButtons {
+                let buttonY = position.height - offerButtonInset
+                offerButtons.preview.frame.origin.y = buttonY
+                offerButtons.approve.frame.origin.y = buttonY
+            }
             orb.frame = NSRect(x: (position.width - orbSize) / 2 * (1 - orbProgress) + 15 * orbProgress,
                                y: (position.height - orbSize) / 2 * (1 - orbProgress) + 16 * orbProgress,
                                width: orbSize, height: orbSize)
             icon?.frame = root.bounds
 
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
             root.layer?.cornerRadius = radius
-            root.layer?.borderWidth = 0.8
-            root.layer?.borderColor = ink.withAlphaComponent(0.13).cgColor
-            shell.frame = root.bounds
-            shell.opacity = Float(0.85 + orbProgress * 0.15)
+            root.layer?.borderWidth = 0.8 * orbProgress
+            root.layer?.borderColor = ink.withAlphaComponent(0.22).cgColor
+            backdrop.layout(in: root.bounds, reveal: orbProgress)
             CATransaction.commit()
             if progress == 1 {
                 body.isHidden = !expanded
@@ -295,57 +387,71 @@ final class FastForwardPanel: NSObject {
             transition.stop()
             layout(1)
         } else {
-            transition.run(seconds: expanded ? 0.44 : 0.39, update: layout)
+            transition.run(seconds: keepingOfferViews ? 0.34 : expanded ? 0.44 : 0.39, update: layout)
         }
         window.orderFrontRegardless()
     }
 
-    private func drawPanel(in view: NSView, width: CGFloat, height: CGFloat) {
-        view.addSubview(label(state.title ?? "Fast Forward", size: 16, weight: .semibold, color: ink,
-                              frame: NSRect(x: 64, y: 15, width: width - 111, height: 22)))
+    private func drawPanel(in view: NSView, width: CGFloat) {
+        view.addSubview(label(state.title ?? "Fast Forward", size: 18, weight: .semibold, color: ink,
+                              frame: NSRect(x: 64, y: 13, width: width - 111, height: 26), tracking: -0.32))
         let subtitle = state.subtitle ?? (state.mode == "idle" ? "Watching Catalog Desk" : "")
-        view.addSubview(label(subtitle, size: 12, weight: .regular, color: muted,
+        view.addSubview(label(subtitle, size: 13, weight: .regular, color: muted,
                               frame: NSRect(x: 64, y: 40, width: width - 94, height: 20)))
         let close = button("×", action: #selector(dismiss), frame: NSRect(x: width - 42, y: 12, width: 27, height: 27))
+        if let cross = NSImage(systemSymbolName: "xmark", accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: 11, weight: .medium)) {
+            close.title = ""
+            close.image = cross
+            close.imagePosition = .imageOnly
+            close.contentTintColor = ink
+        }
         close.setAccessibilityLabel("Dismiss Fast Forward")
         view.addSubview(close)
 
         if state.mode == "offer" {
             if let steps = state.detail {
-                view.addSubview(label(steps, size: 12, weight: .medium, color: cobalt,
+                view.addSubview(label(steps, size: 12, weight: .medium, color: accent,
                                       frame: NSRect(x: 64, y: 66, width: width - 94, height: 18)))
             }
-            if previewOpen, let preview = state.preview {
-                let reviewCard = Canvas(frame: NSRect(x: 15, y: 93, width: width - 30, height: 90))
-                reviewCard.wantsLayer = true
+            if let preview = state.preview {
+                let reviewCard = PreviewCard(frame: NSRect(x: 15, y: previewTop, width: width - 30,
+                                                           height: previewPanelHeight - previewTop - previewBottomInset))
                 reviewCard.layer?.cornerRadius = 11
-                reviewCard.layer?.backgroundColor = ink.withAlphaComponent(0.035).cgColor
+                reviewCard.layer?.backgroundColor = buttonInk.withAlphaComponent(0.58).cgColor
+                reviewCard.layer?.borderWidth = 0.75
+                reviewCard.layer?.borderColor = ink.withAlphaComponent(0.18).cgColor
                 let quotes = NSTextField(wrappingLabelWithString: preview)
                 let lines = NSMutableAttributedString(string: preview, attributes: [
-                    .font: NSFont.systemFont(ofSize: 12), .foregroundColor: ink
+                    .font: panelFont(size: 12, weight: .regular), .foregroundColor: ink
                 ])
                 if let heading = preview.split(separator: "\n").first {
-                    lines.addAttribute(.font, value: NSFont.systemFont(ofSize: 12, weight: .semibold),
+                    lines.addAttribute(.font, value: panelFont(size: 12, weight: .semibold),
                                        range: NSRange(location: 0, length: heading.utf16.count))
                 }
                 quotes.attributedStringValue = lines
-                quotes.frame = NSRect(x: 13, y: 12, width: reviewCard.frame.width - 26, height: 66)
-                reviewCard.addSubview(quotes)
+                let textWidth = reviewCard.content.bounds.width - 26
+                quotes.frame = NSRect(x: 13, y: 12, width: textWidth, height: 66)
+                reviewCard.content.addSubview(quotes)
                 view.addSubview(reviewCard)
+                previewCard = reviewCard
             }
-            view.addSubview(button(previewOpen ? "Hide preview" : "Preview edit", action: #selector(togglePreview),
-                                   frame: NSRect(x: width - 263, y: height - 51, width: 115, height: 34)))
-            view.addSubview(button("Fast forward  →", action: #selector(approve),
-                                   frame: NSRect(x: width - 139, y: height - 51, width: 124, height: 34), primary: true))
+            let preview = button(previewButtonTitle, action: #selector(togglePreview),
+                                 frame: NSRect(x: width - 263, y: 0, width: 115, height: 34))
+            let approve = button("Fast forward  →", action: #selector(approve),
+                                 frame: NSRect(x: width - 139, y: 0, width: 124, height: 34), primary: true)
+            view.addSubview(preview)
+            view.addSubview(approve)
+            offerButtons = (preview, approve)
         } else if state.mode == "receipt" {
             let detailWidth = width - (state.traceURL != nil ? 168 : 89)
             if let elapsedMs = state.elapsedMs {
                 let checkmark = NSImageView(frame: NSRect(x: 64, y: 72, width: 15, height: 15))
                 checkmark.image = NSImage(systemSymbolName: "checkmark.circle.fill", accessibilityDescription: nil)
-                checkmark.contentTintColor = cobalt
+                checkmark.contentTintColor = accent
                 view.addSubview(checkmark)
                 let duration = elapsedMs < 100 ? "under 0.1 s" : String(format: "%.1f s", Double(elapsedMs) / 1000)
-                view.addSubview(label("Saved and verified in \(duration)", size: 12, weight: .medium, color: cobalt,
+                view.addSubview(label("Saved and verified in \(duration)", size: 12, weight: .medium, color: accent,
                                       frame: NSRect(x: 86, y: 71, width: detailWidth - 22, height: 19)))
             } else if let detail = state.detail {
                 view.addSubview(label(detail, size: 12, weight: .regular, color: muted,
@@ -362,21 +468,36 @@ final class FastForwardPanel: NSObject {
         view.frame = frame
         view.isBordered = false
         view.wantsLayer = true
-        view.fill = primary ? ink : title.isEmpty ? .clear : ink.withAlphaComponent(0.045)
-        view.hoverFill = primary ? NSColor(srgbRed: 0.20, green: 0.26, blue: 0.52, alpha: 1) : ink.withAlphaComponent(0.10)
+        view.fill = primary ? ink : title.isEmpty ? .clear : ink.withAlphaComponent(0.12)
+        view.hoverFill = primary ? accent : title.isEmpty ? .clear : ink.withAlphaComponent(0.21)
         view.layer?.cornerRadius = min(17, frame.height / 2)
         view.layer?.backgroundColor = view.fill.cgColor
-        view.attributedTitle = NSAttributedString(string: title, attributes: [
-            .foregroundColor: primary ? .white : ink,
-            .font: NSFont.systemFont(ofSize: title == "×" ? 17 : 12, weight: primary ? .semibold : .medium)
-        ])
+        if !primary && !title.isEmpty {
+            view.layer?.borderWidth = 0.75
+            view.layer?.borderColor = ink.withAlphaComponent(0.24).cgColor
+        }
+        view.attributedTitle = buttonLabel(title, primary: primary)
         return view
     }
 
-    private func label(_ text: String, size: CGFloat, weight: NSFont.Weight, color: NSColor, frame: NSRect) -> NSTextField {
+    private func buttonLabel(_ title: String, primary: Bool = false) -> NSAttributedString {
+        NSAttributedString(string: title, attributes: [
+            .foregroundColor: primary ? buttonInk : ink,
+            .font: panelFont(size: title == "×" ? 16 : 12.5, weight: .semibold)
+        ])
+    }
+
+    private func panelFont(size: CGFloat, weight: NSFont.Weight) -> NSFont {
+        let name = weight == .semibold ? "AvenirNext-DemiBold" : weight == .medium ? "AvenirNext-Medium" : "AvenirNext-Regular"
+        return NSFont(name: name, size: size) ?? .systemFont(ofSize: size, weight: weight)
+    }
+
+    private func label(_ text: String, size: CGFloat, weight: NSFont.Weight, color: NSColor, frame: NSRect,
+                       tracking: CGFloat = 0) -> NSTextField {
         let view = NSTextField(labelWithString: text)
-        view.font = .systemFont(ofSize: size, weight: weight)
-        view.textColor = color
+        view.attributedStringValue = NSAttributedString(string: text, attributes: [
+            .font: panelFont(size: size, weight: weight), .foregroundColor: color, .kern: tracking
+        ])
         view.lineBreakMode = .byTruncatingTail
         view.frame = frame
         return view
@@ -389,7 +510,8 @@ final class FastForwardPanel: NSObject {
 
     @objc private func togglePreview() {
         previewOpen.toggle()
-        render()
+        offerButtons?.preview.attributedTitle = buttonLabel(previewButtonTitle)
+        render(keepingOfferViews: true)
     }
 
     @objc private func dismiss() {

@@ -1,65 +1,102 @@
-# SOP Matcher — insurance commission reconciliation detection demo
+# Cedarbridge ERP
 
-Detects which known business process ("SOP") a live incoming email belongs
-to, scores confidence, and (when confident enough) proposes a concrete plan
-for human approval. No training, no embeddings — the SOP corpus is small
-(3 processes) so a single LLM call reasoning over explicit trigger text is
-simpler and more accurate than building retrieval infrastructure.
+This local practice ERP links a shared inbox with commission reconciliation,
+accounts payable and refund requests. The offline matcher uses the synthetic
+email and attachment evidence to offer a commission plan, ask a question or
+stay quiet.
 
-## Setup
+## Start the workspace
+
+Use Python 3.10 or later and an installed copy of Google Chrome. Run the
+following commands from the repository root.
 
 ```sh
-cd data/sop-matcher
-pip install -r requirements.txt
+python3 -m pip install pypdf playwright
+python3 -B data/sop-matcher/local_demo.py
 ```
 
-Create a `.env` file (not committed) in this directory with:
+The launcher opens My Work in a fresh Chrome session. Records share a local
+server for the duration of the run. Reloading a page reads the saved revision.
+Restarting the launcher reseeds the practice data.
 
+| Workspace | Route | What to try |
+|---|---|---|
+| My Work | `/` | Open the unread mail, draft statement or exception queue. |
+| Mail | `/mail` | Search by subject or sender, change read status, preview a PDF, or open a linked record. |
+| Commission Reconciliation | `/finance/reconciliation` | Filter by carrier, period or status, then open a statement. |
+| Accounts Payable | `/finance/payables` | Browse the invoice queue, open `INV-88213`, and follow its source email. |
+| Refund Requests | `/service/refunds` | Browse the refund queue, open `RF-58291`, and follow its source email. |
+
+For **manual entry**, open **November 2026 Commission Statement** in Mail,
+choose **Open reconciliation**, and go to **Policy Lines**. Edit a row or use
+**CSV import**, then choose **Save statement**. Reload to check the saved
+values. **Activity** records the operator's save and **Source Email** takes
+you back to the original message.
+
+For **assisted entry**, open an unsaved statement email, such as **Agency
+production and commission summary | Nov 2026**. Review the proposed rows
+in Mail, then choose **Accept**, **Edit** and confirm, or **Reject**. Playwright
+uses the same import and save controls as an operator, then checks the
+revision and policy rows in a freshly opened statement. A concurrent change
+stops the save. The renewal notice asks for clarification and the marketing
+brochure stays quiet.
+
+Run the browser checks headlessly from the repository root.
+
+```sh
+python3 -B data/sop-matcher/local_demo.py --replay
 ```
-OPENAI_API_KEY=sk-...
-MATCHER_MODEL=gpt-4.1
-LANGFUSE_PUBLIC_KEY=pk-lf-...
-LANGFUSE_SECRET_KEY=sk-lf-...
-LANGFUSE_BASE_URL=https://cloud.langfuse.com
+
+The replay covers cross-module navigation, retained list filters and selection,
+manual and assisted edits, rejection, stale approval and a save acknowledgement
+without a persisted revision. The demo and browser replay use the offline
+matcher without API or observability credentials.
+
+## Run the offline regression replay
+
+Run the matcher checks from the repository root after installing the PDF reader.
+
+```sh
+python3 -m pip install pypdf
+python3 -B data/sop-matcher/langfuse_eval/run_eval.py --offline
+python3 -B -m unittest discover -s data/sop-matcher/agent
 ```
 
-Then load it before running anything: `set -a; source .env; set +a`
+Offline replay applies deterministic evidence rules to the actual fixture emails
+and PDFs. Both policies receive the same candidates. The evaluator reads expected
+labels from the [scenario manifest](../synthetic_data/manifest.json).
+The updated policy asks whether a
+commission statement was intended for the single-policy renewal
+(`scenario_09`). The legacy policy stayed quiet on this case. The replay exits
+with an error if SOP recognition or intervention disagrees with the manifest.
 
-## Structure
+## Optional hosted matcher comparison
 
+Set `OPENAI_API_KEY`, `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` in your
+environment. Set `MATCHER_MODEL` or `LANGFUSE_BASE_URL` if you use a different
+model or Langfuse deployment.
+
+```sh
+python3 -m pip install -r data/sop-matcher/requirements.txt
+python3 -B data/sop-matcher/langfuse_eval/run_eval.py
 ```
-agent/
-  sop_corpus/              # 3 SOPs: insurance_commission_reconciliation,
-                           # vendor_invoice_processing, customer_refund_request
-                           # each has: trigger, not_this_when[], steps[]
-  matcher.py               # match_and_plan(email) -> {matched_sop, confidence,
-                           # reasoning, alternative, plan, tier}
-../synthetic_data/
-  manifest.json            # expected outcomes for the 10 synthetic test scenarios
-  scenario_*/              # email and optional PDF attachment for each scenario
-app/
-  (UI — inbox + ERP mock + handover overlay, not yet built)
-```
 
-## Status
+This runs the naive prompt and legacy policy against the updated prompt and
+policy. Both runs use the same cases and model. Metrics cover SOP recognition,
+intervention decisions, false offers, missed offers and false asks. The offline
+comparison isolates the policy, while the hosted experiment measures the
+combined prompt and policy change.
 
-- [x] SOP corpus written (3 processes)
-- [x] `matcher.py` — single-call match+plan, with ambiguity-gap detection
-      (`AMBIGUOUS_GAP_THRESHOLD=15`) and a low-confidence floor
-      (`LOW_CONFIDENCE_FLOOR=40`) so it can say "none" rather than guess
-- [ ] **Not yet run against a real API key** — needs `OPENAI_API_KEY` in `.env`,
-      then: `python agent/matcher.py` runs 3 hand-written smoke-test cases
-      (clear match / negative control / ambiguous) and prints the raw output
-- [x] [Manifest and 10 synthetic scenarios](../synthetic_data/manifest.json)
-- [ ] `langfuse_eval/run_eval.py`
-- [ ] UI (inbox / ERP mock / handover overlay)
-- [ ] Playwright execution wiring
-- [ ] Langfuse tracing in the live (non-eval) path
+## Decision contract
 
-## Tuning notes
+- `offer` carries a matched SOP and a concrete plan. A clear candidate without a
+  usable plan stays quiet.
+- `ask` carries a question and no executable plan. This covers close candidates
+  and near misses that the SOP explicitly flags for clarification.
+- `quiet` carries neither a question nor a plan.
+- `recognized_sop` can identify a clear candidate even when the policy withholds
+  an offer. Scores are internal signals. The evaluator reads its reference labels
+  separately from the input given to the matcher.
 
-If real scenarios come back wrong, the fix is almost always in
-`matcher.py`'s `SYSTEM_PROMPT` or in a SOP's `not_this_when` list — not in
-the matching logic itself. The negative-control and ambiguous cases are the
-ones most likely to need prompt iteration; the clear-match cases should work
-on the first try.
+The Langfuse command covers the matcher experiments. Live browser trace export
+remains separate from this local demo.
