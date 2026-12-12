@@ -136,6 +136,10 @@ def main() -> None:
     p_match.add_argument("--build", action="store_true", help="re-record eval/traces.jsonl by running every desk case")
     p_match.add_argument("--fit", action="store_true", help="fit pooling weights and thresholds on the tune split")
 
+    p_scen = sub.add_parser("scenarios", help="outside test: the matcher on the teammate's synthetic scenarios")
+    p_scen.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_scen.add_argument("--data", default=None, help="scenario folder, default ../data/synthetic_data")
+
     sub.add_parser("stats", help="summarise the decision log of the last run")
 
     args = parser.parse_args()
@@ -153,6 +157,10 @@ def main() -> None:
         from encore.matcheval import cmd_match
 
         asyncio.run(cmd_match(args))
+    elif args.command == "scenarios":
+        from encore.scenarios import cmd_scenarios
+
+        cmd_scenarios(args)  # runs its own event loop
     elif args.command == "serve":
         from encore.judge import make_judge
         from encore.serve import make_server
