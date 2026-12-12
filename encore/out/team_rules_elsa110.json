@@ -1,0 +1,2798 @@
+{
+  "scenario_01": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 15 policy rows, starting with LM-80421761.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember 2026 Commission Statement\u201d from reports@libertymutual-partners.com.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_02": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55210.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cInvoice INV-88213 for PO-55210\u201d from billing@northstar-supplies.com.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_03": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58291.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRefund request - broken blender, Order #58291\u201d from melissa.hart82@gmail.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_04": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 12 policy rows, starting with PP-A716304.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cAgency production and commission summary | Nov 2026\u201d from data@progressive-partners.net.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_05": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 8 policy rows, starting with STM-61083.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201ccomission report attached (sorry for delay)\u201d from accounting@smalltown-mutual.com.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_06": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 5 policy rows, starting with HI-407183.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cOct commission figures\u201d from ops@heritage-insurance.com.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_07": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 9 policy rows, starting with NG-26-03017.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember 2026 | Producer compensation ledger export\u201d from finance@novaguard-insurance.io.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_08": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_09": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_10": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_11": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 6 policy rows, starting with LMP-011001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cStatement for your records\u201d from reports@libertymutual-partners.com.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_12": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55312.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cInvoice INV-88084 for PO-55312\u201d from billing@northstarsupplies.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_13": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58169.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRefund request - espresso machine, Order #58169\u201d from avery.shaw13@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_14": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 7 policy rows, starting with PP-014001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember producer compensation\u201d from accounting@progressive-partners.net.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_15": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55315.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember statement enclosed\u201d from billing@pinecrestofficegoods.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_16": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58208.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember purchase statement\u201d from zoe.miller16@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_17": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 8 policy rows, starting with SM-017001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cPayment detail - November\u201d from finance@smalltown-mutual.com.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_18": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55318.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cPayment detail - INV-88126\u201d from billing@atlasfacilitysupply.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_19": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_20": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 9 policy rows, starting with HI-020001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cCedarbridge monthly activity\u201d from ops@heritage-insurance.com.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_21": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55321.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cCedarbridge monthly activity\u201d from billing@rivetbeamtools.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_22": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58286.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cCedarbridge monthly activity\u201d from arjun.brooks22@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_23": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 10 policy rows, starting with NI-023001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember settlement file\u201d from reports@novaguard-insurance.io.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_24": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55324.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cBilling document for November\u201d from billing@clearwaterlabsupply.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_25": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58325.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cProblem with order #58325\u201d from priya.nguyen25@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_26": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 11 policy rows, starting with CHA-026001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRe: amounts posted last month\u201d from accounting@cobaltharborassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_27": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55327.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRe: amounts posted last month\u201d from billing@westfieldpackaging.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_28": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_29": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 12 policy rows, starting with PLM-029001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cAgency earnings - Nov close\u201d from finance@prairielanternmutual.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_30": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55330.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cAccounts payable - PO-55330\u201d from billing@cedarpeakelectronics.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_31": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58403.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cPurchase receipt enclosed\u201d from morgan.hall31@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_32": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 6 policy rows, starting with JRI-032001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cMonthly account statement\u201d from ops@juniperridgeinsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_33": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55333.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cMonthly account statement\u201d from billing@brooklineprintworks.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_34": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58442.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cOrder issue - receipt attached\u201d from hannah.lopez34@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_35": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 7 policy rows, starting with MFA-035001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember transaction detail\u201d from reports@meridianfinchassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_36": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55336.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember transaction detail\u201d from billing@brightlinesafety.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_37": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_38": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 8 policy rows, starting with EQU-038001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cProducer ledger extract\u201d from accounting@evergreenquayunderwriters.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_39": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55339.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cBilling system export\u201d from billing@granitedeskworks.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_40": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58520.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cOnline order receipt\u201d from tessa.morris40@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_41": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 9 policy rows, starting with SBM-041001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cFwd: November carrier figures\u201d from finance@silverbasinmutual.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_42": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55342.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cFwd: November supplier figures\u201d from billing@hearthsidecateringsupply.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_43": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58559.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cFwd: receipt for damaged item\u201d from grace.hall43@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_44": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 10 policy rows, starting with BAI-044001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember statement (revised)\u201d from ops@bluealderinsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_45": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55345.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRevised invoice INV-88315\u201d from billing@oakwellindustrial.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_46": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58598.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRefund follow-up\u201d from zoe.evans46@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_47": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 11 policy rows, starting with RCA-047001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cMonth-end remittance detail\u201d from reports@redwoodcompassassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_48": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55348.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cMonth-end remittance detail\u201d from billing@mintrivertextiles.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_49": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58637.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cReceipt for returned purchase\u201d from elliot.reyes49@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_50": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 12 policy rows, starting with HC-050001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cBroker compensation schedule\u201d from accounting@harborstonecasualty.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_51": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55351.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cPayment schedule enclosed\u201d from billing@sundialnetworksupply.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_52": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58676.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRequest for reimbursement\u201d from owen.patel52@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_53": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 6 policy rows, starting with CVM-053001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember earned commissions\u201d from finance@crescentvalemutual.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_54": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55354.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember balance due\u201d from billing@foxglovefurniture.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_55": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_56": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 7 policy rows, starting with MCI-056001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cAccounting document enclosed\u201d from ops@maplecircuitinsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_57": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-55357.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cAccounting document enclosed\u201d from billing@willowbaymaintenance.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_58": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #58754.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cAccounting document enclosed\u201d from samira.singh58@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_59": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 5 policy rows, starting with OGA-059001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember commission report\u201d from finance@orchardgateassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_60": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 6 policy rows, starting with PLM-060001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201ccomish numbers nov - sry\u201d from producer.accounting@prairielanternmutual.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_61": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 7 policy rows, starting with JRI-061001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNov amounts (no file)\u201d from operations@juniperridgeinsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_62": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 8 policy rows, starting with MFA-062001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember reversals and earnings\u201d from finance@meridianfinchassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_63": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 9 policy rows, starting with EQU-063001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cAgency producer ledger\u201d from producer.accounting@evergreenquayunderwriters.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_64": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_65": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 5 policy rows, starting with BAI-065001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRe: month end close\u201d from finance@bluealderinsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_66": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 6 policy rows, starting with SWI-066001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember carrier account extract\u201d from producer.accounting@summitwreninsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_67": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 7 policy rows, starting with HC-067001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cCorrected October statement\u201d from operations@harborstonecasualty.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_68": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 8 policy rows, starting with CVM-068001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cnov payout detail\u201d from finance@crescentvalemutual.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_69": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 9 policy rows, starting with MCI-069001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cPolicy-level payment breakdown\u201d from producer.accounting@maplecircuitinsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_70": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 10 policy rows, starting with OGA-070001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cBroker remuneration advice\u201d from operations@orchardgateassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_71": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_72": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 6 policy rows, starting with CHA-072001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cAmounts for Nov close\u201d from producer.accounting@cobaltharborassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_73": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 7 policy rows, starting with PLM-073001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cProduction and agency share\u201d from operations@prairielanternmutual.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_74": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 3 policy rows, starting with JRI-074001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cReconciliation file - short month\u201d from finance@juniperridgeinsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_75": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 9 policy rows, starting with MFA-075001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201csory missed last email\u201d from producer.accounting@meridianfinchassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_76": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 10 policy rows, starting with EQU-076001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cNovember close: manual entry\u201d from operations@evergreenquayunderwriters.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_77": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 5 policy rows, starting with SBM-077001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cStatement of agency compensation\u201d from finance@silverbasinmutual.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_78": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_79": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 7 policy rows, starting with RCA-079001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cPolicy production summary\u201d from operations@redwoodcompassassurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_80": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 8 policy rows, starting with HC-080001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cFwd: commissions from carrier finance\u201d from finance@harborstonecasualty.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_81": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 9 policy rows, starting with CVM-081001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cOctober adjustment run\u201d from producer.accounting@crescentvalemutual.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_82": {
+    "recognized_sop": "insurance_commission_reconciliation",
+    "matched_sop": "insurance_commission_reconciliation",
+    "confidence": 85,
+    "reasoning": "Commission figures include 15 policy rows, starting with MCI-082001.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "insurance_commission_reconciliation",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cFinal November producer earnings\u201d from operations@maplecircuitinsurance.example.",
+      "Locate the commission figures, whether in an attachment or in the email body.",
+      "Parse each policy row: policy number, policyholder, premium, commission rate, commission amount.",
+      "Map the parsed rows into the standardized reconciliation sheet.",
+      "Flag any row that looks malformed or incomplete for human review rather than guessing.",
+      "Upload the completed sheet as a CSV to the ERP system of record.",
+      "Draft a confirmation reply to the sender acknowledging receipt and the period covered.",
+      "Wait for human approval before sending the confirmation reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_83": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_84": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_85": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-56102.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cPricing for PO-56102\u201d from billing@northstar-supplies.com.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_86": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_87": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_88": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_89": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_90": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_91": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_92": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_93": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_94": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_95": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_96": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_97": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_98": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_99": {
+    "recognized_sop": "customer_refund_request",
+    "matched_sop": "customer_refund_request",
+    "confidence": 85,
+    "reasoning": "The email requests a refund for order #64011.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "customer_refund_request",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cRefund or replacement? Order #64011\u201d from nina.cole@example.com.",
+      "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+      "Check the refund policy window for this item/order.",
+      "Draft a refund response referencing the order number, the issue, and the refund amount.",
+      "Do not submit or process the refund yet -- this requires explicit human approval.",
+      "Present the draft to the human for approval, edit, or rejection.",
+      "On approval, submit the refund and send the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_100": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_101": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_102": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_103": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_104": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_105": {
+    "recognized_sop": "vendor_invoice_processing",
+    "matched_sop": "vendor_invoice_processing",
+    "confidence": 85,
+    "reasoning": "Invoice refers to purchase order PO-56681.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [
+      {
+        "sop_id": "vendor_invoice_processing",
+        "confidence": 85
+      }
+    ],
+    "plan": [
+      "Review \u201cDelivery note for PO-56681\u201d from billing@clearwaterlabsupply.example.",
+      "Verify the PO number exists and matches an open purchase order.",
+      "Parse the invoice line items, quantities, and total due.",
+      "Check the total against the PO's approved amount; flag a mismatch for human review.",
+      "Enter the invoice into the accounts-payable system against the matched PO.",
+      "Schedule payment per the vendor's stated terms.",
+      "Draft a brief acknowledgment reply to the vendor.",
+      "Wait for human approval before scheduling payment or sending the reply."
+    ],
+    "clarification_question": null,
+    "decision": "offer",
+    "tier": "high",
+    "ambiguous_gap": false
+  },
+  "scenario_106": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_107": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_108": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_109": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  },
+  "scenario_110": {
+    "recognized_sop": null,
+    "matched_sop": null,
+    "confidence": 0,
+    "reasoning": "The email lacks the business evidence required by the known SOPs.",
+    "alternative": {
+      "sop_id": null,
+      "confidence": 0
+    },
+    "candidates": [],
+    "plan": null,
+    "clarification_question": null,
+    "decision": "quiet",
+    "tier": "none",
+    "ambiguous_gap": false
+  }
+}

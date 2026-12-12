@@ -461,7 +461,8 @@ async def run(judge_name: str | None, data_dir: Path | None = None, mode: str = 
         expected = sc["expected"]
         context, state = sc["context"], sc["state"]
         recent = state["actions_in_the_last_minute"]
-        with tracing.moment("scenario", session="scenarios", input=state, tags=[judge.name, "scenarios"],
+        split = [f"split:{os.environ['ENCORE_RUN_TAG']}"] if os.getenv("ENCORE_RUN_TAG") else []
+        with tracing.moment("scenario", session="scenarios", input=state, tags=[judge.name, "scenarios", *split],
                             metadata={"scenario": sc["id"], "expected": expected, "tier": sc["tier"],
                                       "notes": sc["notes"], "pdf_error": sc["pdf_error"]}) as trace:
             decisions = await decide(judge, state, questions, cfg)
