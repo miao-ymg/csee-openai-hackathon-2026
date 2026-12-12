@@ -33,10 +33,16 @@ async def manual_work(page, origin):
     await page.get_by_label("Messages", exact=True).select_option(value="")
     await page.get_by_role("searchbox", name="Search subject or sender").fill("libertymutual-partners.com")
     await email(page, SAMPLE_EMAIL)
+    viewer = page.locator(".attachment iframe")
+    await expect(viewer).to_have_count(1)
+    assert await viewer.get_attribute("src") is None
     await page.get_by_text("Attachment preview", exact=True).click()
     await expect(page.get_by_role("link", name="Open PDF")).to_be_visible()
-    await expect(page.get_by_text("Policy Number Policyholder Name", exact=False)).to_be_visible()
     pdf_url = await page.get_by_role("link", name="Open PDF").get_attribute("href")
+    await expect(viewer).to_be_visible()
+    await expect(viewer).to_have_attribute("src", re.compile(re.escape(pdf_url) + r"(?:#.*)?$"))
+    await page.get_by_text("Extracted text", exact=True).click()
+    await expect(page.get_by_text("Policy Number Policyholder Name", exact=False)).to_be_visible()
     pdf = await page.request.get(origin + pdf_url)
     assert pdf.status == 200 and pdf.headers["content-type"] == "application/pdf"
 
@@ -198,6 +204,7 @@ async def scroll_long_email(page, origin):
         await page.set_viewport_size({"width": width, "height": 620})
         await page.goto(origin + "/mail/scenario_01")
         await page.get_by_text("Attachment preview", exact=True).click()
+        await page.get_by_text("Extracted text", exact=True).click()
         await page.get_by_text("Review proposed policy lines", exact=True).click()
 
         for selector in (".mail-results", ".attachment pre", "#preview-lines"):
@@ -219,6 +226,9 @@ async def scroll_long_email(page, origin):
         await page.wait_for_function("before => window.scrollY > before", arg=before)
         await page.mouse.wheel(0, 3200)
         await expect(page.get_by_role("button", name="Accept", exact=True)).to_be_in_viewport()
+        if width == 1200:
+            for name in ("My Work", "Refund Requests"):
+                await expect(navigation(page).get_by_role("link", name=name, exact=True)).to_be_in_viewport(ratio=1)
         if width == 390:
             await page.get_by_role("link", name="Back to inbox").click()
             await expect(page.get_by_role("searchbox", name="Search subject or sender")).to_be_in_viewport()

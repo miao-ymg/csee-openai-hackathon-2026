@@ -1,4 +1,4 @@
-# Cedarbridge ERP
+# Marble Corp. ERP
 
 This local practice ERP links a shared inbox with commission reconciliation,
 accounts payable and refund requests. The offline matcher uses the synthetic
@@ -12,7 +12,7 @@ following commands from the repository root.
 
 ```sh
 python3 -m pip install pypdf playwright
-python3 -B data/sop-matcher/local_demo.py
+python3 -B final/sop-matcher/local_demo.py
 ```
 
 The launcher opens My Work in a fresh Chrome session. Records share a local
@@ -26,29 +26,38 @@ launch the same practice workspace with the native orb.
 
 ```sh
 npm ci --prefix 'fast forward'
-python3 -B data/sop-matcher/local_demo.py --fast-forward
+python3 -B final/sop-matcher/local_demo.py --fast-forward
 ```
 
 In the Chrome window opened by the launcher, open a message and expand
-**Attachment preview**. For figures in the email body, opening the message is
-enough. The orb shows the matcher’s confidence when available, the source
-evidence, and the proposed statement total. Use **Review rows**, **Edit rows**,
-or **Save statement** in the orb.
-Choose **×** to reject the proposal. Cedarbridge records the save and verifies
-the revision and policy lines in a fresh view. The renewal notice and brochure
-stay quiet.
+**Attachment preview** to read the PDF inline. For figures in the email body,
+opening the message is enough. The orb shows the source evidence and the
+proposed statement total. Use **Review rows**, **Edit rows**, or
+**Take over task** in the orb. The down chevron collapses the panel.
+The workspace records the save and verifies the revision and policy lines in
+a fresh view. The renewal notice and brochure stay quiet.
 
 Use `--message scenario_11` to start on **November closeout — two items ready**.
 The orb offers **Reconcile commissions** and **Review invoice**. The first opens
 the proposed policy rows for approval. The second opens the linked invoice for
 review. Use `--message scenario_06` for the inline October statement alone.
 
+Use `--message scenario_12` for **Harborline Three-Document Closeout**. Expand
+one named attachment to get an offer for that document. Each commission PDF
+saves to a separate statement. The invoice is compared with a synthetic
+purchase order on its Accounts Payable record.
+
+Use `--message scenario_13` for **Damaged Blender Refund Handoff**. Expand the
+receipt preview, then select **Open refund request**. After checking the order
+and amount, the orb asks which draft to prepare. The draft stays in the orb
+for review and the refund record remains **New**.
+
 Open the source email for **INV-88213** or **RF-58291** to see a handoff to the
 linked Accounts Payable or Refund Requests record. The companion opens the
 record for the operator to review. The companion session keeps approvals in
 the orb. The standard Cedarbridge launcher offers its in-page approval flow.
 
-Run `python3 -B data/sop-matcher/local_demo.py --replay-fast-forward` to replay
+Run `python3 -B final/sop-matcher/local_demo.py --replay-fast-forward` to replay
 the companion’s offers, browser actions and verification checks headlessly.
 
 ## Workspace routes
@@ -97,7 +106,7 @@ stops the save. The orb handles the two-choice closeout example.
 Run the browser checks headlessly from the repository root.
 
 ```sh
-python3 -B data/sop-matcher/local_demo.py --replay
+python3 -B final/sop-matcher/local_demo.py --replay
 ```
 
 The replay covers reaching the tenth unread email after a refresh, scrolling
@@ -113,8 +122,8 @@ Run the matcher checks from the repository root after installing the PDF reader.
 
 ```sh
 python3 -m pip install pypdf
-python3 -B data/sop-matcher/langfuse_eval/run_eval.py --offline
-python3 -B -m unittest discover -s data/sop-matcher/agent
+python3 -B final/sop-matcher/langfuse_eval/run_eval.py --offline
+python3 -B -m unittest discover -s final/sop-matcher/agent
 ```
 
 Offline replay applies deterministic evidence rules to the actual fixture emails
@@ -131,8 +140,8 @@ environment. Set `MATCHER_MODEL` or `LANGFUSE_BASE_URL` if you use a different
 model or Langfuse deployment.
 
 ```sh
-python3 -m pip install -r data/sop-matcher/requirements.txt
-python3 -B data/sop-matcher/langfuse_eval/run_eval.py
+python3 -m pip install -r final/sop-matcher/requirements.txt
+python3 -B final/sop-matcher/langfuse_eval/run_eval.py
 ```
 
 This runs the naive prompt and legacy policy against the updated prompt and
@@ -157,7 +166,7 @@ combined prompt and policy change.
 Install `requirements.txt` and use the macOS orb with Chrome.
 
 ```sh
-python3 -B data/sop-matcher/local_demo.py --fast-forward \
+python3 -B final/sop-matcher/local_demo.py --fast-forward \
   --statement-pdf /path/to/statement.pdf \
   --workbook /path/to/sandbox-ledger.xlsx \
   --env-file /path/to/.env

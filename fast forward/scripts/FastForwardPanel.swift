@@ -37,7 +37,6 @@ struct PanelState: Decodable {
     var title: String? = nil
     var subtitle: String? = nil
     var detail: String? = nil
-    var confidence: Int? = nil
     var evidence: String? = nil
     var preview: String? = nil
     var previewAction: String? = nil
@@ -384,6 +383,7 @@ final class FastForwardPanel: NSObject {
     private var previewPanelHeight: CGFloat {
         previewTop + (state.editableRows != nil || state.previewAction != nil ? 210 : 150) + previewBottomInset
     }
+    private var questionDetailHeight: CGFloat { state.detail == nil ? 0 : 56 }
     private var previewButtonTitle: String { previewOpen ? "Hide preview" : state.previewAction ?? "Preview edit" }
 
     private func render(keepingOfferViews: Bool = false) {
@@ -396,7 +396,8 @@ final class FastForwardPanel: NSObject {
         switch (expanded, state.mode) {
         case (false, _): height = 50
         case (true, "offer"): height = previewOpen ? previewPanelHeight : offerHeaderHeight + 56
-        case (true, "question"): height = 68 + CGFloat(max(state.choices?.count ?? 2, 1)) * 42 + 10
+        case (true, "question"): height = 78 + questionDetailHeight + CGFloat(max(state.choices?.count ?? 2, 1)) * 42
+        case (true, "handoff") where state.preview != nil: height = 263
         case (true, "receipt"), (true, "handoff"): height = 105
         default: height = 78
         }
@@ -469,24 +470,6 @@ final class FastForwardPanel: NSObject {
         window.orderFrontRegardless()
     }
 
-    private func confidencePill(_ confidence: Int, x: CGFloat, y: CGFloat) -> NSView {
-        let pill = NSView(frame: NSRect(x: x, y: y, width: 78, height: 20))
-        pill.wantsLayer = true
-        pill.layer?.cornerRadius = 10
-        pill.layer?.backgroundColor = accent.withAlphaComponent(0.13).cgColor
-        pill.toolTip = "Confidence from the local workflow matcher"
-        let badgeText = label("\(confidence)% confident", size: 10, weight: .semibold, color: accent, frame: .zero)
-        badgeText.sizeToFit()
-        badgeText.frame = NSRect(
-            x: (78 - badgeText.frame.width) / 2,
-            y: (20 - badgeText.frame.height) / 2 - 0.5,
-            width: badgeText.frame.width,
-            height: badgeText.frame.height
-        )
-        pill.addSubview(badgeText)
-        return pill
-    }
-
     private func formattedOfferSummary(_ raw: String) -> String {
         let parts = raw.components(separatedBy: "·")
             .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
@@ -508,34 +491,15 @@ final class FastForwardPanel: NSObject {
     }
 
     private func drawPanel(in view: NSView, width: CGFloat) {
-        let confidence = state.confidence
         if state.mode == "offer" {
             let tagLabel = label("Repetitive task detected", size: 11, weight: .medium, color: muted, frame: .zero)
             tagLabel.sizeToFit()
             tagLabel.frame = NSRect(x: 64, y: 15, width: tagLabel.frame.width, height: tagLabel.frame.height)
             view.addSubview(tagLabel)
-            let displayConfidence = confidence ?? 90
-            let pillX = tagLabel.frame.maxX + 8
-            let pill = NSView(frame: NSRect(x: pillX, y: 13, width: 78, height: 20))
-            pill.wantsLayer = true
-            pill.layer?.cornerRadius = 10
-            pill.layer?.backgroundColor = accent.withAlphaComponent(0.13).cgColor
-            pill.toolTip = "Confidence from the local workflow matcher"
-            let badgeText = label("\(displayConfidence)% confident", size: 10, weight: .semibold, color: accent,
-                                  frame: .zero)
-            badgeText.sizeToFit()
-            badgeText.frame = NSRect(
-                x: (78 - badgeText.frame.width) / 2,
-                y: (20 - badgeText.frame.height) / 2 - 0.5,
-                width: badgeText.frame.width,
-                height: badgeText.frame.height
-            )
-            pill.addSubview(badgeText)
-            view.addSubview(pill)
             view.addSubview(label(state.title ?? "Fast Forward", size: 17,
                                   weight: .semibold, color: ink,
                                   frame: NSRect(x: 64, y: 34, width: width - 94, height: 24), tracking: -0.32))
-        } else if state.mode == "receipt" || state.mode == "handoff" {
+        } else if state.mode == "receipt" && (state.title == "Saved and verified" || state.elapsedMs != nil) {
             let heading = label("Finished task", size: 17, weight: .semibold, color: ink, frame: .zero, tracking: -0.32)
             heading.sizeToFit()
             heading.frame = NSRect(x: 64, y: 14, width: heading.frame.width, height: heading.frame.height)
@@ -553,14 +517,10 @@ final class FastForwardPanel: NSObject {
             view.addSubview(label(displaySub, size: 13, weight: .regular, color: muted,
                                   frame: NSRect(x: 64, y: 40, width: width - 94, height: 20)))
         } else {
-            let titleWidth = width - (confidence == nil ? 111 : 198)
             let titleY: CGFloat = state.mode == "question" ? 23 : 13
-            view.addSubview(label(state.title ?? "Fast Forward", size: confidence == nil ? 18 : 17,
+            view.addSubview(label(state.title ?? "Fast Forward", size: 18,
                                   weight: .semibold, color: ink,
-                                  frame: NSRect(x: 64, y: titleY, width: titleWidth, height: 26), tracking: -0.32))
-            if let confidence {
-                view.addSubview(confidencePill(confidence, x: width - 125, y: 16))
-            }
+                                  frame: NSRect(x: 64, y: titleY, width: width - 111, height: 26), tracking: -0.32))
             if state.mode != "question" {
                 let subtitle = state.subtitle ?? (state.mode == "idle" ? "Watching Catalog Desk" : "")
                 let subtitleView = label(subtitle, size: 13, weight: .regular, color: muted,
@@ -568,16 +528,17 @@ final class FastForwardPanel: NSObject {
                 view.addSubview(subtitleView)
             }
         }
-        let close = button("×", action: #selector(dismiss), frame: NSRect(x: width - 42, y: 12, width: 27, height: 27))
-        if let cross = NSImage(systemSymbolName: "xmark", accessibilityDescription: nil)?
+        let minimizeButton = button("⌄", action: #selector(minimize), frame: NSRect(x: width - 42, y: 12, width: 27, height: 27))
+        if let chevron = NSImage(systemSymbolName: "chevron.down", accessibilityDescription: nil)?
             .withSymbolConfiguration(.init(pointSize: 11, weight: .medium)) {
-            close.title = ""
-            close.image = cross
-            close.imagePosition = .imageOnly
-            close.contentTintColor = ink
+            minimizeButton.title = ""
+            minimizeButton.image = chevron
+            minimizeButton.imagePosition = .imageOnly
+            minimizeButton.contentTintColor = ink
         }
-        close.setAccessibilityLabel(state.editableRows == nil ? "Dismiss Fast Forward" : "Collapse Fast Forward")
-        view.addSubview(close)
+        minimizeButton.setAccessibilityLabel("Minimize Fast Forward")
+        minimizeButton.toolTip = "Minimize Fast Forward"
+        view.addSubview(minimizeButton)
 
         if state.mode == "offer" {
             var cursorY: CGFloat = 66
@@ -665,16 +626,27 @@ final class FastForwardPanel: NSObject {
                 editButton = edit
             }
         } else if state.mode == "question", let choices = state.choices, !choices.isEmpty {
-            let pillWidth: CGFloat = 78
-            let buttonWidth = width - 30 - pillWidth - 10
+            if let detail = state.detail {
+                let summary = NSTextField(wrappingLabelWithString: detail)
+                summary.font = panelFont(size: 12, weight: .regular)
+                summary.textColor = muted
+                summary.frame = NSRect(x: 64, y: 58, width: width - 94, height: questionDetailHeight)
+                view.addSubview(summary)
+            }
             for (index, choice) in choices.enumerated() {
-                let rowY = 68 + CGFloat(index) * 42
-                let frame = NSRect(x: 15, y: rowY, width: buttonWidth, height: 34)
+                let rowY = 68 + questionDetailHeight + CGFloat(index) * 42
+                let frame = NSRect(x: 15, y: rowY, width: width - 30, height: 34)
                 let control = button(choice.title, action: #selector(chooseWorkflow(_:)), frame: frame)
                 control.identifier = NSUserInterfaceItemIdentifier(choice.id)
                 view.addSubview(control)
-                view.addSubview(confidencePill(85, x: width - 15 - pillWidth, y: rowY + 7))
             }
+        } else if state.mode == "handoff", let preview = state.preview {
+            let draft = Canvas(frame: NSRect(x: 15, y: 65, width: width - 30, height: 183))
+            draft.wantsLayer = true
+            draft.layer?.cornerRadius = 11
+            draft.layer?.backgroundColor = buttonInk.withAlphaComponent(0.58).cgColor
+            addTextPreview(preview, to: draft)
+            view.addSubview(draft)
         } else if state.mode == "receipt" || state.mode == "handoff" {
             let detailWidth = width - (state.traceURL != nil ? 168 : 89)
             if let detail = state.detail, !detail.isEmpty {
@@ -701,7 +673,7 @@ final class FastForwardPanel: NSObject {
         }
         label.attributedStringValue = lines
         let textWidth = view.bounds.width - 26
-        if state.previewAction != nil {
+        if state.previewAction != nil || state.mode == "handoff" {
             let scroll = NSScrollView(frame: view.bounds)
             scroll.drawsBackground = false
             scroll.scrollerKnobStyle = .light
@@ -758,7 +730,7 @@ final class FastForwardPanel: NSObject {
     private func buttonLabel(_ title: String, primary: Bool = false) -> NSAttributedString {
         NSAttributedString(string: title, attributes: [
             .foregroundColor: primary ? buttonInk : ink,
-            .font: panelFont(size: title == "×" ? 16 : 12.5, weight: .semibold)
+            .font: panelFont(size: title == "⌄" ? 16 : 12.5, weight: .semibold)
         ])
     }
 
@@ -811,7 +783,7 @@ final class FastForwardPanel: NSObject {
         }
     }
 
-    @objc private func dismiss() {
+    @objc private func minimize() {
         collapsedByAppSwitch = false
         expanded = false
         render()

@@ -80,7 +80,7 @@ function updateNavigation() {
 }
 
 function home(data) {
-  const unread = data.emails.filter(email => !read.has(email.id)).length;
+  const unread = data.emails.filter(email => !email.hidden_from_inbox && !read.has(email.id)).length;
   const statements = data.records.filter(record => record.module === 'reconciliation');
   const metrics = [
     ['Unread mail', unread, href('mail', null, new URLSearchParams({ read: 'unread' })), 'Shared inbox'],
@@ -101,13 +101,35 @@ function home(data) {
   ];
 }
 
+function pdfAttachment(title, url, text, attributes = {}, action = null) {
+  const viewer = el('iframe', { class: 'pdf-preview', title: 'PDF preview' });
+  const attachment = el('details', { class: 'attachment', ...attributes },
+    el('summary', {}, title),
+    el('a', { href: url, class: 'attachment-link', target: '_blank', rel: 'noopener' }, 'Open PDF'),
+    viewer,
+    text && el('details', { class: 'attachment-text' },
+      el('summary', {}, 'Extracted text'), el('pre', {}, text)),
+    action);
+  attachment.addEventListener('toggle', () => {
+    if (attachment.open && !viewer.hasAttribute('src')) viewer.src = url + '#view=FitH&navpanes=0';
+  });
+  return attachment;
+}
+
 function attachment(email) {
   if (email.attachment_summary === null) return null;
-  return el('details', { class: 'attachment' },
-    el('summary', {}, 'Attachment preview'),
-    el('a', { href: '/attachments/' + encodeURIComponent(email.id) + '.pdf',
-      class: 'attachment-link', target: '_blank', rel: 'noopener' }, 'Open PDF'),
-    el('pre', {}, email.attachment_summary || 'Open the PDF to view the original attachment.'));
+  return pdfAttachment('Attachment preview', '/attachments/' + encodeURIComponent(email.id) + '.pdf',
+    email.attachment_summary);
+}
+
+function documentPreviews(email, records, labels) {
+  return (email.documents || []).map(document => {
+    const record = records.find(item => item.id === document.record);
+    const file = encodeURIComponent(document.filename);
+    return pdfAttachment(document.filename, '/attachments/' + encodeURIComponent(email.id) + '/' + file,
+      document.summary, { name: 'document-previews', 'data-document': document.filename },
+      record && link(labels[record.module], href(record.module, record.id), 'button primary'));
+  });
 }
 
 function mail(data) {
@@ -123,7 +145,8 @@ function mail(data) {
     const q = (filters.get('q') || '').toLowerCase().trim();
     const mode = filters.get('read');
     const matches = data.emails
-      .filter(item => (item.subject + ' ' + item.from).toLowerCase().includes(q) &&
+      .filter(item => (!item.hidden_from_inbox || item.id === recordId) &&
+        (item.subject + ' ' + item.from).toLowerCase().includes(q) &&
         (!mode || (mode === 'read') === read.has(item.id) || item.id === recordId))
       .sort((left, right) => (Date.parse(right.date) || 0) - (Date.parse(left.date) || 0));
     items.replaceChildren(...matches.map(item => {
@@ -157,6 +180,19 @@ function mail(data) {
     const linked = [record, ...(email.related_records || []).map(id => data.records.find(item => item.id === id))].filter(Boolean);
     const recordHref = record && href(record.module, record.id);
     const labels = { reconciliation: 'Open reconciliation', payables: 'Open invoice', refunds: 'Open refund request' };
+    const preview = attachment(email);
+    const actions = linked.map(item => {
+      const url = href(item.module, item.id);
+      const control = link(labels[item.module], url, 'button primary');
+      if (email.refund_handoff && item.module === 'refunds' && preview) {
+        control.addEventListener('click', () => {
+          const target = new URL(url, location.origin);
+          if (preview.open) target.searchParams.set('receipt', email.id);
+          control.href = target.href;
+        });
+      }
+      return control;
+    });
     const mark = el('button', { type: 'button' }, 'Mark as unread');
     mark.onclick = () => {
       readEmail(email.id, !read.has(email.id));
@@ -167,10 +203,10 @@ function mail(data) {
       link('Back to inbox', '#inbox', 'inbox-link'),
       el('header', {}, el('h2', {}, email.subject),
         facts([['From', email.from], ['To', email.to || 'Shared inbox'], ['Received', dateLabel(email.date, true)]])),
-      el('div', { class: 'actions message-actions' },
-        linked.map(item => link(labels[item.module], href(item.module, item.id), 'button primary')), mark),
+      el('div', { class: 'actions message-actions' }, actions, mark),
       el('p', { class: 'message-body' }, email.body),
-      attachment(email), data.approval_surface !== 'orb' && proposal(email, record, recordHref));
+      preview, documentPreviews(email, data.records, labels),
+      data.approval_surface !== 'orb' && proposal(email, record, recordHref));
   }
 
   return [pageHeading('Mail', 'Shared operations inbox'), el('div', { class: 'mail-layout' }, queue, reader)];
@@ -280,6 +316,13 @@ function business(data) {
         [payable ? 'Description' : 'Reason', record.description],
         ...(payable ? [['Due date', record.due]] : []),
       ])),
+    record.po_amount && el('section', { class: 'panel record-panel', 'aria-label': 'Invoice and purchase order' },
+      el('h2', {}, 'Invoice and purchase order'),
+      facts([
+        ['Invoice hours', String(record.invoice_hours)], ['Invoice hourly rate', money(record.invoice_rate) + ' USD'],
+        ['Purchase order hours', String(record.po_hours)], ['Purchase order hourly rate', money(record.po_rate) + ' USD'],
+        ['Purchase order total', money(record.po_amount) + ' USD'],
+      ])),
     sourceEmail(email, sourceHref),
   ];
 }
@@ -290,7 +333,7 @@ window.addEventListener('pageshow', event => {
 
 try {
   const data = await request('/api/workspace');
-  document.title = (config?.title || 'Workspace') + ' · Cedarbridge ERP';
+  document.title = (config?.title || 'Workspace') + ' · Marble Corp.';
   const view = section === 'home' ? home(data) : section === 'mail' ? mail(data) :
     config ? business(data) : [pageHeading('Page not found'), link('Return to My Work', '/')];
   updateNavigation();
