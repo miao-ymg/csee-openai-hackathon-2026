@@ -1,5 +1,12 @@
 # Fast Forward
 
+## Cedarbridge ERP
+
+Launch with `python3 -B data/sop-matcher/local_demo.py --fast-forward` from the
+repository root to use the native orb in Cedarbridge. See the [Cedarbridge ERP
+guide](../data/sop-matcher/README.md#use-the-fast-forward-companion) for setup
+and replay commands.
+
 ## Commission Desk
 
 Start the demo server and choose **Open commission desk** in the [Fast Forward launcher](http://127.0.0.1:8765/companion/index.html). Open the Smalltown Mutual email and its attachment. Fast Forward highlights the evidence and previews eight rows in the commission ledger. Select **Stage rows**, then use **Review ERP import** after the companion hands control back. The ledger persists in the current tab.

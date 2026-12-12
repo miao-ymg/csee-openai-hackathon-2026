@@ -26,15 +26,24 @@ struct GhostPreview: Decodable {
     }
 }
 
+struct WorkflowChoice: Decodable {
+    let id: String
+    let title: String
+}
+
 struct PanelState: Decodable {
     let mode: String
     var id: String? = nil
     var title: String? = nil
     var subtitle: String? = nil
     var detail: String? = nil
+    var confidence: Int? = nil
+    var evidence: String? = nil
     var preview: String? = nil
     var previewAction: String? = nil
     var approvalTitle: String? = nil
+    var choices: [WorkflowChoice]? = nil
+    var editableRows: [[String]]? = nil
     var elapsedMs: Int? = nil
     var traceURL: String? = nil
     var orbMode: OrbMode? = nil
@@ -45,6 +54,10 @@ struct PanelState: Decodable {
 
 private final class Canvas: NSView {
     override var isFlipped: Bool { true }
+}
+
+private final class CompanionWindow: NSPanel {
+    override var canBecomeKey: Bool { true }
 }
 
 private final class PreviewCard: NSView {
@@ -165,7 +178,7 @@ private final class MarbleBackdrop: NSView {
 
 @MainActor
 final class FastForwardPanel: NSObject {
-    private let window = NSPanel(
+    private let window = CompanionWindow(
         contentRect: .zero,
         styleMask: [.borderless, .nonactivatingPanel],
         backing: .buffered,
@@ -188,12 +201,15 @@ final class FastForwardPanel: NSObject {
     private let transition = Motion()
     private let pointer = CompanionPointer()
     private let body = Canvas(frame: .zero)
-    private let previewTop: CGFloat = 93
     private let previewBottomInset: CGFloat = 64
     private let offerButtonInset: CGFloat = 51
     private var bodyWidth: CGFloat = 0
     private var previewCard: PreviewCard?
+    private var rowsEditor: PolicyRowsEditor?
+    private var offerSubtitle: NSTextField?
+    private var offerDetail: NSTextField?
     private var offerButtons: (preview: PanelButton, approve: PanelButton)?
+    private var editButton: PanelButton?
     private var orbProgress: CGFloat = 0
     private var icon: PanelButton?
     private var state = PanelState(mode: "idle")
@@ -267,8 +283,13 @@ final class FastForwardPanel: NSObject {
         }
         let sameOffer = state.mode == "offer" && next.mode == "offer" && state.id == next.id
         let sameReceipt = state.mode == "receipt" && next.mode == "receipt" && state.title == next.title
+        let previousDetail = state.detail
         state = next
         if sameOffer {
+            if previousDetail != next.detail, let offerDetail, let detail = next.detail {
+                replaceText(of: offerDetail, with: detail)
+                offerDetail.toolTip = detail
+            }
             renderGhost()
             return
         }
@@ -327,7 +348,11 @@ final class FastForwardPanel: NSObject {
         ghostWindow.orderFrontRegardless()
     }
 
-    private var previewPanelHeight: CGFloat { state.previewAction == nil ? 246 : 320 }
+    private var evidenceHeight: CGFloat { state.evidence == nil ? 0 : 38 }
+    private var previewTop: CGFloat { 93 + evidenceHeight }
+    private var previewPanelHeight: CGFloat {
+        (state.editableRows != nil || state.previewAction != nil ? 320 : 246) + evidenceHeight
+    }
     private var previewButtonTitle: String { previewOpen ? "Hide preview" : state.previewAction ?? "Preview edit" }
 
     private func render(keepingOfferViews: Bool = false) {
@@ -339,7 +364,8 @@ final class FastForwardPanel: NSObject {
         let height: CGFloat
         switch (expanded, state.mode) {
         case (false, _): height = 50
-        case (true, "offer"): height = previewOpen ? previewPanelHeight : 145
+        case (true, "offer"): height = previewOpen ? previewPanelHeight : 145 + evidenceHeight
+        case (true, "question"): height = 132
         case (true, "receipt"), (true, "handoff"): height = 105
         default: height = 78
         }
@@ -350,7 +376,11 @@ final class FastForwardPanel: NSObject {
         if expanded && (!keepingOfferViews || bodyWidth != width) {
             body.subviews.forEach { $0.removeFromSuperview() }
             previewCard = nil
+            rowsEditor = nil
+            offerSubtitle = nil
+            offerDetail = nil
             offerButtons = nil
+            editButton = nil
             bodyWidth = width
             drawPanel(in: body, width: width)
         }
@@ -381,6 +411,7 @@ final class FastForwardPanel: NSObject {
                 let buttonY = position.height - offerButtonInset
                 offerButtons.preview.frame.origin.y = buttonY
                 offerButtons.approve.frame.origin.y = buttonY
+                editButton?.frame.origin.y = buttonY
             }
             orb.frame = NSRect(x: (position.width - orbSize) / 2 * (1 - orbProgress) + 15 * orbProgress,
                                y: (position.height - orbSize) / 2 * (1 - orbProgress) + 16 * orbProgress,
@@ -408,11 +439,25 @@ final class FastForwardPanel: NSObject {
     }
 
     private func drawPanel(in view: NSView, width: CGFloat) {
-        view.addSubview(label(state.title ?? "Fast Forward", size: 18, weight: .semibold, color: ink,
-                              frame: NSRect(x: 64, y: 13, width: width - 111, height: 26), tracking: -0.32))
+        let confidence = state.confidence
+        let titleWidth = width - (confidence == nil ? 111 : 198)
+        view.addSubview(label(state.title ?? "Fast Forward", size: confidence == nil ? 18 : 17,
+                              weight: .semibold, color: ink,
+                              frame: NSRect(x: 64, y: 13, width: titleWidth, height: 26), tracking: -0.32))
+        if let confidence {
+            let badge = label("\(confidence)% confident", size: 10, weight: .semibold, color: accent,
+                              frame: NSRect(x: width - 125, y: 16, width: 78, height: 21))
+            badge.alignment = .center
+            badge.wantsLayer = true
+            badge.layer?.cornerRadius = 10
+            badge.layer?.backgroundColor = accent.withAlphaComponent(0.13).cgColor
+            badge.toolTip = "Confidence from the local workflow matcher"
+            view.addSubview(badge)
+        }
         let subtitle = state.subtitle ?? (state.mode == "idle" ? "Watching Catalog Desk" : "")
-        view.addSubview(label(subtitle, size: 13, weight: .regular, color: muted,
-                              frame: NSRect(x: 64, y: 40, width: width - 94, height: 20)))
+        let subtitleView = label(subtitle, size: 13, weight: .regular, color: muted,
+                                 frame: NSRect(x: 64, y: 40, width: width - 94, height: 20))
+        view.addSubview(subtitleView)
         let close = button("×", action: #selector(dismiss), frame: NSRect(x: width - 42, y: 12, width: 27, height: 27))
         if let cross = NSImage(systemSymbolName: "xmark", accessibilityDescription: nil)?
             .withSymbolConfiguration(.init(pointSize: 11, weight: .medium)) {
@@ -421,46 +466,38 @@ final class FastForwardPanel: NSObject {
             close.imagePosition = .imageOnly
             close.contentTintColor = ink
         }
-        close.setAccessibilityLabel("Dismiss Fast Forward")
+        close.setAccessibilityLabel(state.editableRows == nil ? "Dismiss Fast Forward" : "Reject suggestion")
         view.addSubview(close)
 
         if state.mode == "offer" {
-            if let steps = state.detail {
-                view.addSubview(label(steps, size: 12, weight: .medium, color: accent,
-                                      frame: NSRect(x: 64, y: 66, width: width - 94, height: 18)))
+            offerSubtitle = subtitleView
+            if let evidence = state.evidence {
+                let reason = NSTextField(wrappingLabelWithString: evidence)
+                reason.font = panelFont(size: 12, weight: .regular)
+                reason.textColor = ink
+                reason.frame = NSRect(x: 64, y: 65, width: width - 94, height: evidenceHeight)
+                view.addSubview(reason)
             }
-            if let preview = state.preview {
+            if let steps = state.detail {
+                let detail = label(steps, size: 12, weight: .medium, color: accent,
+                                   frame: NSRect(x: 64, y: 66 + evidenceHeight, width: width - 94, height: 18))
+                view.addSubview(detail)
+                offerDetail = detail
+            }
+            if state.preview != nil || state.editableRows != nil {
                 let reviewCard = PreviewCard(frame: NSRect(x: 15, y: previewTop, width: width - 30,
                                                            height: previewPanelHeight - previewTop - previewBottomInset))
                 reviewCard.layer?.cornerRadius = 11
                 reviewCard.layer?.backgroundColor = buttonInk.withAlphaComponent(0.58).cgColor
                 reviewCard.layer?.borderWidth = 0.75
                 reviewCard.layer?.borderColor = ink.withAlphaComponent(0.18).cgColor
-                let quotes = NSTextField(wrappingLabelWithString: preview)
-                let lines = NSMutableAttributedString(string: preview, attributes: [
-                    .font: panelFont(size: 12, weight: .regular), .foregroundColor: ink
-                ])
-                if let heading = preview.split(separator: "\n").first {
-                    lines.addAttribute(.font, value: panelFont(size: 12, weight: .semibold),
-                                       range: NSRange(location: 0, length: heading.utf16.count))
-                }
-                quotes.attributedStringValue = lines
-                let textWidth = reviewCard.content.bounds.width - 26
-                if state.previewAction != nil {
-                    let scroll = NSScrollView(frame: reviewCard.content.bounds)
-                    scroll.drawsBackground = false
-                    scroll.scrollerKnobStyle = .light
-                    scroll.hasVerticalScroller = true
-                    scroll.autohidesScrollers = true
-                    let textHeight = quotes.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: textWidth, height: 1000)).height ?? 150
-                    let content = Canvas(frame: NSRect(x: 0, y: 0, width: reviewCard.content.bounds.width, height: textHeight + 24))
-                    quotes.frame = NSRect(x: 13, y: 12, width: textWidth, height: textHeight)
-                    content.addSubview(quotes)
-                    scroll.documentView = content
-                    reviewCard.content.addSubview(scroll)
-                } else {
-                    quotes.frame = NSRect(x: 13, y: 12, width: textWidth, height: 66)
-                    reviewCard.content.addSubview(quotes)
+                if let rows = state.editableRows {
+                    let editor = PolicyRowsEditor(frame: reviewCard.content.bounds, entries: rows)
+                    editor.onChange = { [weak self] in self?.updateRowsSummary() }
+                    reviewCard.content.addSubview(editor)
+                    rowsEditor = editor
+                } else if let preview = state.preview {
+                    addTextPreview(preview, to: reviewCard.content)
                 }
                 view.addSubview(reviewCard)
                 previewCard = reviewCard
@@ -472,6 +509,20 @@ final class FastForwardPanel: NSObject {
             view.addSubview(preview)
             view.addSubview(approve)
             offerButtons = (preview, approve)
+            if rowsEditor != nil {
+                let edit = button("Edit rows", action: #selector(editRows),
+                                  frame: NSRect(x: width - 357, y: 0, width: 85, height: 34))
+                view.addSubview(edit)
+                editButton = edit
+            }
+        } else if state.mode == "question", let choices = state.choices, choices.count == 2 {
+            let buttonWidth = (width - 40) / 2
+            for (index, choice) in choices.enumerated() {
+                let frame = NSRect(x: 15 + CGFloat(index) * (buttonWidth + 10), y: 82, width: buttonWidth, height: 34)
+                let control = button(choice.title, action: #selector(chooseWorkflow(_:)), frame: frame)
+                control.identifier = NSUserInterfaceItemIdentifier(choice.id)
+                view.addSubview(control)
+            }
         } else if state.mode == "receipt" || state.mode == "handoff" {
             let detailWidth = width - (state.traceURL != nil ? 168 : 89)
             if let elapsedMs = state.elapsedMs {
@@ -490,6 +541,54 @@ final class FastForwardPanel: NSObject {
                 view.addSubview(button("Trace ↗", action: #selector(openTrace), frame: NSRect(x: width - 83, y: 67, width: 68, height: 26)))
             }
         }
+    }
+
+    private func addTextPreview(_ preview: String, to view: Canvas) {
+        let label = NSTextField(wrappingLabelWithString: preview)
+        let lines = NSMutableAttributedString(string: preview, attributes: [
+            .font: panelFont(size: 12, weight: .regular), .foregroundColor: ink
+        ])
+        if let heading = preview.split(separator: "\n").first {
+            lines.addAttribute(.font, value: panelFont(size: 12, weight: .semibold),
+                               range: NSRange(location: 0, length: heading.utf16.count))
+        }
+        label.attributedStringValue = lines
+        let textWidth = view.bounds.width - 26
+        if state.previewAction != nil {
+            let scroll = NSScrollView(frame: view.bounds)
+            scroll.drawsBackground = false
+            scroll.scrollerKnobStyle = .light
+            scroll.hasVerticalScroller = true
+            scroll.autohidesScrollers = true
+            let textHeight = label.cell?.cellSize(forBounds: NSRect(x: 0, y: 0, width: textWidth, height: 1000)).height ?? 150
+            let content = Canvas(frame: NSRect(x: 0, y: 0, width: view.bounds.width, height: textHeight + 24))
+            label.frame = NSRect(x: 13, y: 12, width: textWidth, height: textHeight)
+            content.addSubview(label)
+            scroll.documentView = content
+            view.addSubview(scroll)
+        } else {
+            label.frame = NSRect(x: 13, y: 12, width: textWidth, height: 66)
+            view.addSubview(label)
+        }
+    }
+
+    private func replaceText(of label: NSTextField, with text: String) {
+        let style = label.attributedStringValue.length == 0 ? [:] :
+            label.attributedStringValue.attributes(at: 0, effectiveRange: nil)
+        label.attributedStringValue = NSAttributedString(string: text, attributes: style)
+    }
+
+    private func updateRowsSummary() {
+        guard let rowsEditor, let offerSubtitle, let record = state.subtitle?.components(separatedBy: " · ").first else { return }
+        let rows = rowsEditor.values
+        let amounts = rows.compactMap { Decimal(string: $0[4], locale: Locale(identifier: "en_US")) }
+        let currency = NumberFormatter()
+        currency.locale = Locale(identifier: "en_US")
+        currency.numberStyle = .currency
+        let total = NSDecimalNumber(decimal: amounts.reduce(.zero, +))
+        let formatted = amounts.count == rows.count ? currency.string(from: total) : nil
+        let amount = formatted.map { "\($0) USD" } ?? "Check amounts"
+        replaceText(of: offerSubtitle, with: "\(record) · \(rows.count) policy lines · \(amount)")
     }
 
     private func button(_ title: String, action: Selector, frame: NSRect, primary: Bool = false) -> PanelButton {
@@ -538,13 +637,25 @@ final class FastForwardPanel: NSObject {
     }
 
     @objc private func togglePreview() {
+        window.makeFirstResponder(nil)
         previewOpen.toggle()
         offerButtons?.preview.attributedTitle = buttonLabel(previewButtonTitle)
         render(keepingOfferViews: true)
     }
 
+    @objc private func editRows() {
+        guard let id = state.id, let rowsEditor else { return }
+        emit(["action": "edit", "id": id])
+        rowsEditor.beginEditing()
+        editButton?.isEnabled = false
+        previewOpen = true
+        offerButtons?.preview.attributedTitle = buttonLabel(previewButtonTitle)
+        offerButtons?.approve.attributedTitle = buttonLabel("Save edits", primary: true)
+        render(keepingOfferViews: true)
+    }
+
     @objc private func dismiss() {
-        if state.mode == "offer", let id = state.id {
+        if (state.mode == "offer" || state.mode == "question"), let id = state.id {
             emit(["action": "dismiss", "id": id])
             state = PanelState(mode: "idle")
         }
@@ -552,9 +663,20 @@ final class FastForwardPanel: NSObject {
         render()
     }
 
+    @objc private func chooseWorkflow(_ sender: NSButton) {
+        guard state.mode == "question", let id = state.id, let choice = sender.identifier?.rawValue else { return }
+        emit(["action": "choose", "id": id, "choice": choice])
+    }
+
     @objc private func approve() {
         guard state.mode == "offer", let id = state.id else { return }
-        emit(["action": "approve", "id": id])
+        let rows = rowsEditor?.values
+        window.makeFirstResponder(nil)
+        if let rows {
+            emit(["action": "approve", "id": id, "rows": rows])
+        } else {
+            emit(["action": "approve", "id": id])
+        }
     }
 
     @objc private func openTrace() {
@@ -567,7 +689,7 @@ final class FastForwardPanel: NSObject {
         emit(["action": "quit"])
     }
 
-    private func emit(_ event: [String: String]) {
+    private func emit(_ event: [String: Any]) {
         guard let line = try? JSONSerialization.data(withJSONObject: event) else { return }
         FileHandle.standardOutput.write(line + Data([10]))
     }
@@ -589,6 +711,9 @@ struct FastForwardApp {
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         let browserPid = CommandLine.arguments.dropFirst().first.flatMap { Int32($0) }
+        if CommandLine.arguments.contains("--activate-browser"), let browserPid {
+            NSRunningApplication(processIdentifier: browserPid)?.activate(options: [])
+        }
         let panel = FastForwardPanel(browserPid: browserPid)
         DispatchQueue.global(qos: .userInitiated).async {
             let decoder = JSONDecoder()

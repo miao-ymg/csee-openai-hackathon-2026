@@ -1,5 +1,9 @@
 # Cedarbridge ERP — merged build
 
+To use the native Fast Forward orb with the Cedarbridge data and offer details,
+see the [native companion launcher](../data/sop-matcher/README.md#use-the-fast-forward-companion).
+The commands below launch the standalone inline version.
+
 This folder is the single, merged submission build, combining the three tracks the team
 built in parallel during the hackathon:
 

@@ -29,6 +29,11 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual([item["sop_id"] for item in result["candidates"]], [COMMISSION, INVOICE])
         self.assertIn("Vendor Invoice Processing", result["clarification_question"])
 
+    def test_question_without_two_workflows_stays_quiet(self):
+        result = matcher.decide({"matched_sop": None, "clarification_question": "Do you have a statement?"}, self.corpus)
+        self.assertEqual(result["decision"], "quiet")
+        self.assertIsNone(result["clarification_question"])
+
     def test_weak_candidates_stay_quiet(self):
         result = matcher.decide({
             **self.candidate,
