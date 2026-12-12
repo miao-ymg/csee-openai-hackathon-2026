@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "fixture_id": "refund_handover_scenario_03",
+  "source_scenario_id": "scenario_03",
+  "synthetic_overlay": true,
+  "sources": {
+    "email": {
+      "repo_path": "data/synthetic_data/scenario_03/email.json",
+      "legacy_repo_path": "synthetic_data/scenario_03/email.json",
+      "git_blob": "b870b77343b2ced77022af0e2a6f6743a39053d9"
+    },
+    "receipt": {
+      "repo_path": "data/synthetic_data/scenario_03/attachment.pdf",
+      "legacy_repo_path": "synthetic_data/scenario_03/attachment.pdf",
+      "git_blob": "fd59711447c3502a4f2dca502e316bfb2ebfa797"
+    },
+    "refund_record": {
+      "repo_path": "data/sop-matcher/workspace_data.py",
+      "git_blob": "d655cf0a5d9021f87e79050c4c5d1d45f8884396"
+    }
+  },
+  "links": {
+    "email_id": "scenario_03",
+    "attachment_id": "refund_receipt_58291",
+    "order_id": "58291",
+    "refund_request_id": "RF-58291"
+  },
+  "inbox_state": {
+    "active_view": "mail_list",
+    "selected_email_id": null,
+    "visible_attachment_id": null,
+    "active_refund_request_id": null
+  },
+  "refund_record": {
+    "id": "RF-58291",
+    "source_email_id": "scenario_03",
+    "order_id": "58291",
+    "customer": "Melissa Hart",
+    "requested_refund": {
+      "amount": "86.39",
+      "currency": "USD"
+    },
+    "erp_status": "New"
+  },
+  "demo_state": {
+    "workflow_state": "idle",
+    "verified_purchase": null,
+    "customer_reported_damage": null,
+    "damage_photos": "not_received",
+    "operator_choice": null,
+    "drafts": [],
+    "refund_submitted": false,
+    "email_sent": false
+  },
+  "gate": {
+    "id": "refund_handling_choice",
+    "state": "awaiting_operator_input",
+    "title": "Order and amount verified",
+    "body": "I matched order #58291 and the $86.39 receipt. The customer reported damage and offered to send photos. How would you like to proceed?",
+    "options": [
+      {
+        "id": "request_photos",
+        "label": "Draft a request for photos"
+      },
+      {
+        "id": "prepare_review_draft",
+        "label": "Prepare a refund review draft"
+      }
+    ]
+  }
+}
