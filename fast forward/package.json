@@ -4,7 +4,8 @@
   "scripts": {
     "test": "node --test",
     "companion:wb544": "node scripts/wb544-companion.cjs",
-    "replay:wb544": "node scripts/replay-wb544.cjs"
+    "replay:wb544": "node scripts/replay-wb544.cjs",
+    "replay:wb544:sam": "node scripts/replay-wb544-sam.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

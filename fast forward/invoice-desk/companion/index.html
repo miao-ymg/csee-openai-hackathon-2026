@@ -9,26 +9,30 @@
 <body>
   <main class="panel" style="max-width: 430px; margin: 12vh auto 0; padding: 22px">
     <h1>Fast Forward</h1>
-    <p class="muted" style="margin: 8px 0 16px">Open Catalog Desk with the floating macOS companion.</p>
-    <button class="primary" type="button" id="open">Open browser companion</button>
+    <p class="muted" style="margin: 8px 0 16px">Add customer review highlights with the floating macOS companion.</p>
+    <div style="display: flex; flex-wrap: wrap; gap: 8px">
+      <button class="primary" type="button" data-launch="/api/wb544/companion/sam">Open Sam’s sample site</button>
+      <button type="button" data-launch="/api/wb544/companion">Open Catalog Desk</button>
+    </div>
     <p id="status" role="status" style="margin-top: 10px"></p>
   </main>
   <script>
-    const button = document.getElementById('open');
+    const buttons = [...document.querySelectorAll('[data-launch]')];
     const status = document.getElementById('status');
-    button.addEventListener('click', async () => {
-      button.disabled = true;
+    async function launch(endpoint) {
+      buttons.forEach(button => { button.disabled = true; });
       status.textContent = 'Opening Fast Forward…';
       try {
-        const response = await fetch('/api/wb544/companion', { method: 'POST' });
+        const response = await fetch(endpoint, { method: 'POST' });
         if (!response.ok) throw new Error();
         status.textContent = 'Look for the small Fast Forward icon near the bottom of the screen.';
       } catch {
         status.textContent = 'The companion could not open. Check that Chromium and the macOS command-line tools are installed.';
       } finally {
-        button.disabled = false;
+        buttons.forEach(button => { button.disabled = false; });
       }
-    });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => launch(button.dataset.launch)));
   </script>
 </body>
 </html>

@@ -1,8 +1,18 @@
 # Fast Forward
 
+## Sam’s sample site
+
+Start the demo server from the `fast forward` directory, then choose **Open Sam’s sample site** in the [Fast Forward launcher](http://127.0.0.1:8765/companion/index.html). This opens the sibling `webapp-mockup` site in Chromium with the floating macOS companion.
+
+1. Scroll to **Product Reviews**. After a short pause, Fast Forward offers the grounded WB:544 excerpts from the actual review table.
+2. Choose **Preview edit** to read the exact addition. Scroll back to **Short Description** to see it in place.
+3. Choose **Fast forward**. Playwright moves to the editor, types the addition, and clicks the site's Save button. The sample stores the description in the demo browser, and Fast Forward checks the saved text in a fresh tab before showing a verified receipt.
+
+Close the demo browser and relaunch the sample to start over. Run `npm run replay:wb544:sam` against the local demo server to check a successful save, a stale approval, and a save toast that did not persist anything. This sample workflow uses the existing WB:544 rules and runs without a model key.
+
 ## Catalog Desk
 
-Open the [Fast Forward launcher](http://127.0.0.1:8765/companion/index.html) and choose **Open browser companion**. A small icon floats near the bottom of the screen over Catalog Desk. You can also launch it with `npm run companion:wb544` while the demo server is running.
+Open the [Fast Forward launcher](http://127.0.0.1:8765/companion/index.html) and choose **Open Catalog Desk**. A small icon floats near the bottom of the screen over Catalog Desk. You can also launch it with `npm run companion:wb544` while the demo server is running.
 
 1. Choose **Open listing** on the **Add review highlights** work item.
 2. Expand **Product reviews**. The suggestion names the product and shows the steps Fast Forward will take. The visible portion of the addition appears in gray inside **Short Description**. Choose **Preview edit** to read the full text or **×** to dismiss.
