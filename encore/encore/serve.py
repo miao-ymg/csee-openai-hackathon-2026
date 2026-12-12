@@ -88,7 +88,7 @@ async def match_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, th: Thre
     sop = sops.by_id(match.sop_id) if match.sop_id else None
     attachment = (context.get("mail") or {}).get("attachment")
     if sop and sop.row_fields and attachment and match.outcome == "offer":
-        decisions |= await decide(judge, state, matcher.column_questions(sop, attachment), cols)
+        decisions |= await matcher.judge_columns(judge, state, sop, attachment, cols, th)
         match = matcher.column_verdict(match, sop, decisions, th, resolved)
     match, pending = matcher.settle(match, context, recent)
     ask = None

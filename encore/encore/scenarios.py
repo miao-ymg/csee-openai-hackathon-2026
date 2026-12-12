@@ -407,14 +407,13 @@ async def live_moment(judge: Any, state: dict[str, Any], context: dict[str, Any]
     processes, and the process and working answers are passed in, so all modes share one judging.
     Column answers are cached per process for the same reason. No column was chosen by the person yet.
     """
-    from encore.judge import decide
 
     match = matcher.match_verdict(decisions, th)
     sop = corpus.get(match.sop_id) if match.sop_id else None
     attachment = (context.get("mail") or {}).get("attachment")
     if sop and sop.row_fields and attachment and match.outcome == "offer":
         if sop.id not in column_cache:
-            column_cache[sop.id] = await decide(judge, state, matcher.column_questions(sop, attachment), cols)
+            column_cache[sop.id] = await matcher.judge_columns(judge, state, sop, attachment, cols, th)
         match = matcher.column_verdict(match, sop, decisions | column_cache[sop.id], th, {})
     with _looked_up_in(corpus):
         match, pending = matcher.settle(match, context, recent[-10:])

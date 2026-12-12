@@ -174,7 +174,7 @@ class DeskCompanion:
                     match = matcher.match_verdict(decisions, self.th)
                     sop = sops.by_id(match.sop_id) if match.sop_id else None
                     if sop and sop.row_fields and attachment and match.outcome == "offer":
-                        decisions |= await decide(self.judge, state, matcher.column_questions(sop, attachment), self.cfg_columns)
+                        decisions |= await matcher.judge_columns(self.judge, state, sop, attachment, self.cfg_columns, self.th)
                         match = matcher.column_verdict(match, sop, decisions, self.th, self.resolved)
                 except Exception as error:  # a failed judge call must never surprise the person
                     self.log("judge_error", error=repr(error))
