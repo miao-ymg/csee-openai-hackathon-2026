@@ -10,6 +10,7 @@ The remaining plan and every number in it are computed in code, never by the mod
 
 from __future__ import annotations
 
+import os
 import re
 from typing import Any
 
@@ -65,6 +66,12 @@ WORKING_WORDINGS = {
     "v3": ("Does what is on screen show beyond reasonable doubt which documented process the person is carrying "
            "out on this work item?"),
     "v4": "Is it clear which one of the organisation's documented processes the person is carrying out on this work item?",
+    "v5": ("Look at the open email and, if one is open, the open attachment. Do they identify exactly one of the "
+           "organisation's documented processes as the work this email needs? It does not matter whether the person "
+           "has started yet, has only opened the email or the attachment, or is already in Sheets or the ERP doing "
+           "the work. Answer yes when the subject, the text or the attachment's columns point to one process. Answer "
+           "no only if no email is open, the email asks for nothing (for example a newsletter), or what is visible "
+           "still fits several processes, for example a vague subject with the attachment not opened yet."),
 }
 # For wordings that describe the two answers instead of packing everything into the question.
 WORKING_OUTCOMES = {
@@ -78,7 +85,7 @@ WORKING_OUTCOMES = {
 def q_working() -> Question:
     import os
 
-    wording = os.getenv("ENCORE_WORKING_WORDING", "v1")
+    wording = os.getenv("ENCORE_WORKING_WORDING", "v5")
     return Question(id=WORKING, kind="noul", instructions=WORKING_WORDINGS.get(wording, WORKING_WORDINGS["v1"]),
                     payload=WORKING_OUTCOMES.get(wording, {}))
 
@@ -87,9 +94,14 @@ def match_questions(corpus: tuple[sops.Sop, ...]) -> list[Question]:
     return [q_process(corpus), q_working()]
 
 
+ABSENT = "__absent__"  # the column answer for "this file has no such column"; the clerk is asked instead
+
+
 def column_questions(sop: sops.Sop, attachment: dict[str, Any]) -> list[Question]:
     columns, rows = attachment.get("columns") or [], attachment.get("rows") or []
     out = []
+    if not columns:  # a brochure or a letter has no table: nothing to ask, and an empty choice cannot be judged
+        return out
     for field in sop.row_fields:
         seen = {sops.norm(k): v for k, v in field.seen_as.items()}
         options = []
@@ -97,6 +109,11 @@ def column_questions(sop: sops.Sop, attachment: dict[str, Any]) -> list[Question
             samples = ", ".join(str(r[i]) for r in rows[:3] if i < len(r))
             options.append(Option(id=header, label=header, prior=seen.get(sops.norm(header), 0),
                                   description=f"Column “{header}” with values such as {samples}"))
+        if os.getenv("ENCORE_COLUMN_ABSENT", "1") == "1":  # measured: see docs/experiments.md
+            # Without this the judge must pick some column even when the file has none for this field,
+            # and it then fills, say, the agent with the policyholder's name.
+            options.append(Option(id=ABSENT, label="None of these columns", prior=0,
+                                  description=f"The file has no column that holds the {field.label}"))
         out.append(Question(
             id=f"{COL}{sop.id}:{field.id}", kind="choice", options=options, payload={"field": field.id},
             instructions=(f"The person is carrying out this process: {sop.title}. Which column of the open attachment "
@@ -136,10 +153,10 @@ def column_verdict(match: Match, sop: sops.Sop, decisions: dict[str, Decision], 
     unsure: list[str] = []
     confidence: dict[str, float] = {}
     for field in sop.row_fields:
-        d = decisions[f"{COL}{sop.id}:{field.id}"]
+        d = decisions.get(f"{COL}{sop.id}:{field.id}")
         if field.id in resolved:
             mapping[field.id], confidence[field.id] = resolved[field.id], 1.0
-        elif d.p_top >= th.include:
+        elif d is not None and d.p_top >= th.include and d.top != ABSENT:
             mapping[field.id], confidence[field.id] = d.top, d.p_top
         else:
             unsure.append(field.id)

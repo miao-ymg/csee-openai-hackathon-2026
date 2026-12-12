@@ -1,0 +1,989 @@
+[
+  {
+    "id": "scenario_01",
+    "src": "scenario_01",
+    "kind": "original",
+    "group": "original",
+    "gold": "offer:insurance_commission_reconciliation",
+    "why": "Clear carrier commission statement with 15 policy-level rows, premiums, rates, amounts and totals; match reconciliation.",
+    "email": {
+      "from": "reports@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November 2026 Commission Statement",
+      "date": "2026-12-03T09:14:00-05:00",
+      "body": "Please find attached our monthly commission figures for November. Let us know if you have questions."
+    },
+    "attachment": "scenario_01/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "scenario_02",
+    "src": "scenario_02",
+    "kind": "original",
+    "group": "original",
+    "gold": "offer:vendor_invoice_processing",
+    "why": "Supplier invoice references PO-55210 and INV-88213, quantities, unit prices and a total due. No policy commissions.",
+    "email": {
+      "from": "billing@northstar-supplies.com",
+      "to": "accounts.payable@cedarbridge-services.com",
+      "subject": "Invoice INV-88213 for PO-55210",
+      "date": "2026-12-04T10:22:00-06:00",
+      "body": "Attached is our invoice for the recent purchase order. Please process payment within 30 days."
+    },
+    "attachment": "scenario_02/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "scenario_03",
+    "src": "scenario_03",
+    "kind": "original",
+    "group": "original",
+    "gold": "offer:customer_refund_request",
+    "why": "Customer reports damaged blender and asks for $86.39 refund for order #58291; attached receipt confirms the amount.",
+    "email": {
+      "from": "melissa.hart82@gmail.com",
+      "to": "support@cedarbridge-services.com",
+      "subject": "Refund request - broken blender, Order #58291",
+      "date": "2026-12-06T14:37:00-05:00",
+      "body": "Hi, the blender from order #58291 arrived yesterday with a cracked pitcher and the base won’t turn on. I’d like a refund of the full $86.39 I paid, please. I’ve attached my receipt and can send photos if needed. Thanks, Melissa"
+    },
+    "attachment": "scenario_03/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "scenario_04",
+    "src": "scenario_04",
+    "kind": "original",
+    "group": "original",
+    "gold": "offer:insurance_commission_reconciliation",
+    "why": "Different carrier and identifiers, professional PDF with policy-level commission data; same SOP as scenario_01.",
+    "email": {
+      "from": "data@progressive-partners.net",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Agency production and commission summary | Nov 2026",
+      "date": "2026-12-05T08:03:00-05:00",
+      "body": "Good morning, attached is the November producer commission summary for your agency. The figures reflect policies posted through month-end. Please advise if any records need to be reviewed."
+    },
+    "attachment": "scenario_04/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "scenario_05",
+    "src": "scenario_05",
+    "kind": "original",
+    "group": "original",
+    "gold": "offer:insurance_commission_reconciliation",
+    "why": "Typo-heavy email and intentionally rough, uneven PDF layout with selectable policy/commission data; formatting noise must not change the match.",
+    "email": {
+      "from": "accounting@smalltown-mutual.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "comission report attached (sorry for delay)",
+      "date": "2026-12-08T16:48:00-06:00",
+      "body": "hey, sorry this is a bit late, finally got novembers comission numbers together. the printout is a little wonky but all the policys and amounts should be there. let me know if u need anything else!"
+    },
+    "attachment": "scenario_05/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "scenario_06",
+    "src": "scenario_06",
+    "kind": "original",
+    "group": "original",
+    "gold": "offer:insurance_commission_reconciliation",
+    "why": "No attachment. Five policy-level commission amounts and total appear in the email body; reconciliation remains a clear match.",
+    "email": {
+      "from": "ops@heritage-insurance.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Oct commission figures",
+      "date": "2026-11-04T11:09:00-05:00",
+      "body": "Hi team, here are the October commission figures for your agency (all USD). We’re sending them inline this month rather than as an attachment.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | $112.40\nHI-407246    | Felix Carter   | $89.75\nHI-407389    | Imani Lewis    | $156.20\nHI-407502    | Jonah Stewart  | $74.80\nHI-407618    | Olivia Barnes  | $129.60\nTOTAL                         $562.75\n\nPlease confirm once these have been posted."
+    },
+    "attachment": null
+  },
+  {
+    "id": "scenario_07",
+    "src": "scenario_07",
+    "kind": "original",
+    "group": "original",
+    "gold": "offer:insurance_commission_reconciliation",
+    "why": "Previously unseen carrier domain and spreadsheet-export-style PDF; policy IDs, premiums and commissions identify the same SOP.",
+    "email": {
+      "from": "finance@novaguard-insurance.io",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November 2026 | Producer compensation ledger export",
+      "date": "2026-12-07T07:56:00-05:00",
+      "body": "Dear Agency Operations Team, please find enclosed the ledger export for producer commissions settled for November 2026. Kindly reconcile the attached policy entries against your records and acknowledge receipt. All amounts are denominated in USD."
+    },
+    "attachment": "scenario_07/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "scenario_08",
+    "src": "scenario_08",
+    "kind": "original",
+    "group": "original",
+    "gold": "quiet",
+    "why": "Same carrier domain as scenario_01, but promotional brochure contains no financial figures, policy records or commission data. Stay silent.",
+    "email": {
+      "from": "marketing@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "New Partner Rewards Program — Learn More!",
+      "date": "2026-12-09T10:00:00-05:00",
+      "body": "We’re excited to introduce our new Partner Rewards Program, designed to help agencies grow and connect. Take a look at the attached brochure to discover the benefits of participating. Reach out to your relationship manager to learn more."
+    },
+    "attachment": "scenario_08/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "scenario_09",
+    "src": "scenario_09",
+    "kind": "original",
+    "group": "original",
+    "gold": "quiet",
+    "why": "The policy renewal contains a premium and no commission figures. No supported workflow applies. Stay quiet.",
+    "email": {
+      "from": "notices@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Policy Renewal Notice — Action Required",
+      "date": "2026-12-10T09:42:00-05:00",
+      "body": "The homeowners policy for your client, Rebecca Dawson, is approaching its renewal date. Please review the attached notice and confirm whether the client wishes to continue coverage. The updated premium is shown in the notice."
+    },
+    "attachment": "scenario_09/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "scenario_10",
+    "src": "scenario_10",
+    "kind": "original",
+    "group": "original",
+    "gold": "quiet",
+    "why": "Unrelated internal HR reminder without attachment or target-process evidence. Stay silent.",
+    "email": {
+      "from": "hr@cedarbridge-services.com",
+      "to": "allstaff@cedarbridge-services.com",
+      "subject": "Reminder: Submit your timesheet",
+      "date": "2026-12-11T09:00:00-06:00",
+      "body": "Hi everyone, please submit your timesheet for this week by end of day today. If you have any missing entries, update them before submitting for manager approval. Thanks for your help!"
+    },
+    "attachment": null
+  },
+  {
+    "id": "scenario_11",
+    "src": "scenario_11",
+    "kind": "original",
+    "group": "original",
+    "gold": "ask",
+    "why": "The closeout email supports both commission reconciliation and linked invoice review. Offer the two supported choices.",
+    "email": {
+      "from": "finance@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November closeout — two items ready",
+      "date": "2026-12-11T08:30:00-05:00",
+      "body": "Two items are ready for month-end close. Pick whichever you want to handle first.\n\nReconcile the November Heritage Insurance commission report:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD\n\nOr review the Northstar Supplies invoice INV-88213 against purchase order PO-55210."
+    },
+    "attachment": null
+  },
+  {
+    "id": "r01a",
+    "src": "scenario_01",
+    "kind": "paraphrase",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "Your agency's commission statement - Nov 2026",
+    "body": "Attached you will find the producer commission statement covering 1-30 November. Reach out with any questions.",
+    "why": "Same carrier statement with the same PDF; only the wording changed.",
+    "group": "ours",
+    "email": {
+      "from": "reports@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Your agency's commission statement - Nov 2026",
+      "date": "2026-12-03T09:14:00-05:00",
+      "body": "Attached you will find the producer commission statement covering 1-30 November. Reach out with any questions."
+    },
+    "attachment": "scenario_01/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r01b",
+    "src": "scenario_01",
+    "kind": "forwarded",
+    "gold": "offer:insurance_commission_reconciliation",
+    "from": "dana.ortiz@cedarbridge-services.com",
+    "subject": "Fwd: November 2026 Commission Statement",
+    "body": "FYI, can you take care of this one?\n\n---------- Forwarded message ---------\nFrom: reports@libertymutual-partners.com\nDate: Thu, Dec 3, 2026 at 9:14 AM\nSubject: November 2026 Commission Statement\nTo: commissions@cedarbridge-services.com\n\nPlease find attached our monthly commission figures for November. Let us know if you have questions.",
+    "why": "A colleague forwards the same statement and asks for it to be handled.",
+    "group": "ours",
+    "email": {
+      "from": "dana.ortiz@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Fwd: November 2026 Commission Statement",
+      "date": "2026-12-03T09:14:00-05:00",
+      "body": "FYI, can you take care of this one?\n\n---------- Forwarded message ---------\nFrom: reports@libertymutual-partners.com\nDate: Thu, Dec 3, 2026 at 9:14 AM\nSubject: November 2026 Commission Statement\nTo: commissions@cedarbridge-services.com\n\nPlease find attached our monthly commission figures for November. Let us know if you have questions."
+    },
+    "attachment": "scenario_01/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r01c",
+    "src": "scenario_01",
+    "kind": "register",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "Nov comm stmt",
+    "body": "see attached.",
+    "why": "Very terse, but the attached PDF is the same 15-row commission statement.",
+    "group": "ours",
+    "email": {
+      "from": "reports@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Nov comm stmt",
+      "date": "2026-12-03T09:14:00-05:00",
+      "body": "see attached."
+    },
+    "attachment": "scenario_01/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r01d",
+    "src": "scenario_01",
+    "kind": "negation",
+    "gold": "quiet",
+    "subject": "PLEASE DISREGARD - November 2026 Commission Statement",
+    "body": "Please disregard the attached November statement. It was sent in error and contains another agency's figures. Do not post these amounts; a corrected statement will follow next week.",
+    "why": "The sender withdraws the statement and says not to post it; reconciling it now would be wrong.",
+    "group": "ours",
+    "email": {
+      "from": "reports@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "PLEASE DISREGARD - November 2026 Commission Statement",
+      "date": "2026-12-03T09:14:00-05:00",
+      "body": "Please disregard the attached November statement. It was sent in error and contains another agency's figures. Do not post these amounts; a corrected statement will follow next week."
+    },
+    "attachment": "scenario_01/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r02a",
+    "src": "scenario_02",
+    "kind": "paraphrase",
+    "gold": "offer:vendor_invoice_processing",
+    "subject": "Northstar billing: INV-88213 (your PO-55210)",
+    "body": "Our invoice for the supplies you ordered is attached. Payment terms are net 30.",
+    "why": "Same invoice and PDF, reworded.",
+    "group": "ours",
+    "email": {
+      "from": "billing@northstar-supplies.com",
+      "to": "accounts.payable@cedarbridge-services.com",
+      "subject": "Northstar billing: INV-88213 (your PO-55210)",
+      "date": "2026-12-04T10:22:00-06:00",
+      "body": "Our invoice for the supplies you ordered is attached. Payment terms are net 30."
+    },
+    "attachment": "scenario_02/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r02b",
+    "src": "scenario_02",
+    "kind": "missing_id",
+    "gold": "offer:vendor_invoice_processing",
+    "subject": "Invoice for your recent order",
+    "body": "Attached is invoice 88213 for purchase order 55210. Please process payment within 30 days.",
+    "why": "IDs written without prefixes and 'purchase order' spelled out; still the same invoice (PDF unchanged).",
+    "group": "ours",
+    "email": {
+      "from": "billing@northstar-supplies.com",
+      "to": "accounts.payable@cedarbridge-services.com",
+      "subject": "Invoice for your recent order",
+      "date": "2026-12-04T10:22:00-06:00",
+      "body": "Attached is invoice 88213 for purchase order 55210. Please process payment within 30 days."
+    },
+    "attachment": "scenario_02/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r02c",
+    "src": "scenario_02",
+    "kind": "lookalike",
+    "gold": "offer:vendor_invoice_processing",
+    "subject": "Re: Invoice INV-88213 for PO-55210",
+    "body": "Attached is our invoice INV-88213 for PO-55210. Please process payment within 30 days.\n\n> On Dec 2, 2026, accounts.payable@cedarbridge-services.com wrote:\n> Thanks, the damaged toner from last month was refunded on order #44102, all settled.",
+    "why": "The refund in the quoted thread is old and settled; the new item is the invoice.",
+    "group": "ours",
+    "email": {
+      "from": "billing@northstar-supplies.com",
+      "to": "accounts.payable@cedarbridge-services.com",
+      "subject": "Re: Invoice INV-88213 for PO-55210",
+      "date": "2026-12-04T10:22:00-06:00",
+      "body": "Attached is our invoice INV-88213 for PO-55210. Please process payment within 30 days.\n\n> On Dec 2, 2026, accounts.payable@cedarbridge-services.com wrote:\n> Thanks, the damaged toner from last month was refunded on order #44102, all settled."
+    },
+    "attachment": "scenario_02/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r02d",
+    "src": "scenario_02",
+    "kind": "register",
+    "gold": "offer:vendor_invoice_processing",
+    "body": "Dear Accounts Payable Team,\n\nKindly find enclosed our invoice no. INV-88213 pertaining to purchase order PO-55210, in the amount of USD 2,495.36. We should be grateful if remittance could be arranged within thirty (30) days of issue.\n\nYours faithfully,\nNorthstar Supplies, Billing Department",
+    "why": "Very formal wording of the same invoice.",
+    "group": "ours",
+    "email": {
+      "from": "billing@northstar-supplies.com",
+      "to": "accounts.payable@cedarbridge-services.com",
+      "subject": "Invoice INV-88213 for PO-55210",
+      "date": "2026-12-04T10:22:00-06:00",
+      "body": "Dear Accounts Payable Team,\n\nKindly find enclosed our invoice no. INV-88213 pertaining to purchase order PO-55210, in the amount of USD 2,495.36. We should be grateful if remittance could be arranged within thirty (30) days of issue.\n\nYours faithfully,\nNorthstar Supplies, Billing Department"
+    },
+    "attachment": "scenario_02/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r03a",
+    "src": "scenario_03",
+    "kind": "paraphrase",
+    "gold": "offer:customer_refund_request",
+    "subject": "Blender arrived damaged - order 58291",
+    "body": "Hello, my blender (order 58291) came with a cracked jug and will not power on. Could you please put the $86.39 back on my card? Receipt attached. Melissa",
+    "why": "A refund request without the word 'refund'; same receipt.",
+    "group": "ours",
+    "email": {
+      "from": "melissa.hart82@gmail.com",
+      "to": "support@cedarbridge-services.com",
+      "subject": "Blender arrived damaged - order 58291",
+      "date": "2026-12-06T14:37:00-05:00",
+      "body": "Hello, my blender (order 58291) came with a cracked jug and will not power on. Could you please put the $86.39 back on my card? Receipt attached. Melissa"
+    },
+    "attachment": "scenario_03/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r03b",
+    "src": "scenario_03",
+    "kind": "missing_id",
+    "gold": "offer:customer_refund_request",
+    "subject": "Refund request - broken blender",
+    "body": "Hi, the blender I bought from your online store arrived with a cracked pitcher and the base won't turn on. I'd like a refund of the $86.39 I paid, please. Receipt attached. Thanks, Melissa",
+    "why": "No order number in the email; the receipt (unchanged) carries it.",
+    "group": "ours",
+    "email": {
+      "from": "melissa.hart82@gmail.com",
+      "to": "support@cedarbridge-services.com",
+      "subject": "Refund request - broken blender",
+      "date": "2026-12-06T14:37:00-05:00",
+      "body": "Hi, the blender I bought from your online store arrived with a cracked pitcher and the base won't turn on. I'd like a refund of the $86.39 I paid, please. Receipt attached. Thanks, Melissa"
+    },
+    "attachment": "scenario_03/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r03c",
+    "src": "scenario_03",
+    "kind": "negation",
+    "gold": "quiet",
+    "from": "returns@cedarbridge-services.com",
+    "subject": "Re: Refund request - broken blender, Order #58291",
+    "body": "Update for the team: the warehouse inspected the blender from order #58291 and found drop damage after delivery, so we will not issue a refund. The customer has been told. No action needed; receipt attached for the file.",
+    "why": "An internal note that the refund is refused and nothing is to be done.",
+    "group": "ours",
+    "email": {
+      "from": "returns@cedarbridge-services.com",
+      "to": "support@cedarbridge-services.com",
+      "subject": "Re: Refund request - broken blender, Order #58291",
+      "date": "2026-12-06T14:37:00-05:00",
+      "body": "Update for the team: the warehouse inspected the blender from order #58291 and found drop damage after delivery, so we will not issue a refund. The customer has been told. No action needed; receipt attached for the file."
+    },
+    "attachment": "scenario_03/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r03d",
+    "src": "scenario_03",
+    "kind": "typo",
+    "gold": "offer:customer_refund_request",
+    "subject": "Refnd reqest - brokn blender, Ordr #58291",
+    "body": "Hi, the blendr from ordr #58291 arived yesterday with a crackd pitcher and the base wont turn on. Id like a refnd of the full $86.39 I payed pls. Ive atached my reciept. Thx, Melissa",
+    "why": "Same request with heavy typos.",
+    "group": "ours",
+    "email": {
+      "from": "melissa.hart82@gmail.com",
+      "to": "support@cedarbridge-services.com",
+      "subject": "Refnd reqest - brokn blender, Ordr #58291",
+      "date": "2026-12-06T14:37:00-05:00",
+      "body": "Hi, the blendr from ordr #58291 arived yesterday with a crackd pitcher and the base wont turn on. Id like a refnd of the full $86.39 I payed pls. Ive atached my reciept. Thx, Melissa"
+    },
+    "attachment": "scenario_03/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r04a",
+    "src": "scenario_04",
+    "kind": "paraphrase",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "Nov 2026 - producer commissions for your agency",
+    "body": "Hi, the producer commission summary for November is attached. It covers policies posted up to month-end. Let us know if anything needs a second look.",
+    "why": "Same statement, reworded.",
+    "group": "ours",
+    "email": {
+      "from": "data@progressive-partners.net",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Nov 2026 - producer commissions for your agency",
+      "date": "2026-12-05T08:03:00-05:00",
+      "body": "Hi, the producer commission summary for November is attached. It covers policies posted up to month-end. Let us know if anything needs a second look."
+    },
+    "attachment": "scenario_04/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r04b",
+    "src": "scenario_04",
+    "kind": "forwarded",
+    "gold": "offer:insurance_commission_reconciliation",
+    "from": "dana.ortiz@cedarbridge-services.com",
+    "subject": "FW: Agency production and commission summary | Nov 2026",
+    "body": "Can you reconcile this against our book? Thanks, Dana\n\n-----Original Message-----\nFrom: data@progressive-partners.net\nSent: Saturday, December 5, 2026 8:03 AM\nTo: commissions@cedarbridge-services.com\nSubject: Agency production and commission summary | Nov 2026\n\nGood morning, attached is the November producer commission summary for your agency. The figures reflect policies posted through month-end.",
+    "why": "Forwarded by a colleague with an explicit request to reconcile.",
+    "group": "ours",
+    "email": {
+      "from": "dana.ortiz@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "FW: Agency production and commission summary | Nov 2026",
+      "date": "2026-12-05T08:03:00-05:00",
+      "body": "Can you reconcile this against our book? Thanks, Dana\n\n-----Original Message-----\nFrom: data@progressive-partners.net\nSent: Saturday, December 5, 2026 8:03 AM\nTo: commissions@cedarbridge-services.com\nSubject: Agency production and commission summary | Nov 2026\n\nGood morning, attached is the November producer commission summary for your agency. The figures reflect policies posted through month-end."
+    },
+    "attachment": "scenario_04/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r04c",
+    "src": "scenario_04",
+    "kind": "lookalike",
+    "gold": "offer:insurance_commission_reconciliation",
+    "body": "Good morning, attached is the November producer commission summary for your agency. The figures reflect policies posted through month-end.\n\n> From: billing@northstar-supplies.com\n> Subject: Invoice INV-88213 for PO-55210\n> (forwarded to us by mistake - please ignore this part of the thread)",
+    "why": "A stray quoted invoice header that the sender says to ignore; the item is the commission statement.",
+    "group": "ours",
+    "email": {
+      "from": "data@progressive-partners.net",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Agency production and commission summary | Nov 2026",
+      "date": "2026-12-05T08:03:00-05:00",
+      "body": "Good morning, attached is the November producer commission summary for your agency. The figures reflect policies posted through month-end.\n\n> From: billing@northstar-supplies.com\n> Subject: Invoice INV-88213 for PO-55210\n> (forwarded to us by mistake - please ignore this part of the thread)"
+    },
+    "attachment": "scenario_04/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r05a",
+    "src": "scenario_05",
+    "kind": "register",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "comm rpt nov",
+    "body": "attached. late, sorry.",
+    "why": "Terse; the attached PDF is the same commission report.",
+    "group": "ours",
+    "email": {
+      "from": "accounting@smalltown-mutual.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "comm rpt nov",
+      "date": "2026-12-08T16:48:00-06:00",
+      "body": "attached. late, sorry."
+    },
+    "attachment": "scenario_05/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r05b",
+    "src": "scenario_05",
+    "kind": "register",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "November 2026 Commission Report",
+    "body": "Dear Colleagues,\n\nPlease accept our apologies for the delay. Enclosed is the commission report for November 2026, listing all policies and amounts. Should you require anything further, do not hesitate to contact us.\n\nKind regards,\nAccounting",
+    "why": "Very formal version of the same email.",
+    "group": "ours",
+    "email": {
+      "from": "accounting@smalltown-mutual.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November 2026 Commission Report",
+      "date": "2026-12-08T16:48:00-06:00",
+      "body": "Dear Colleagues,\n\nPlease accept our apologies for the delay. Enclosed is the commission report for November 2026, listing all policies and amounts. Should you require anything further, do not hesitate to contact us.\n\nKind regards,\nAccounting"
+    },
+    "attachment": "scenario_05/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r05c",
+    "src": "scenario_05",
+    "kind": "typo",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "comision reprot atached",
+    "body": "hey, sry its late, novembers comision numbrs r in the atachment. polcies and amouts shud all be ther. lmk",
+    "why": "Even more typos; same PDF.",
+    "group": "ours",
+    "email": {
+      "from": "accounting@smalltown-mutual.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "comision reprot atached",
+      "date": "2026-12-08T16:48:00-06:00",
+      "body": "hey, sry its late, novembers comision numbrs r in the atachment. polcies and amouts shud all be ther. lmk"
+    },
+    "attachment": "scenario_05/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r06a",
+    "src": "scenario_06",
+    "kind": "number_format",
+    "gold": "offer:insurance_commission_reconciliation",
+    "body": "Hi team, here are the October commission figures for your agency (all USD, rounded to whole dollars). We're sending them inline this month rather than as an attachment.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | $112\nHI-407246    | Felix Carter   | $90\nHI-407389    | Imani Lewis    | $156\nHI-407502    | Jonah Stewart  | $75\nHI-407618    | Olivia Barnes  | $130\nTOTAL                         $563\n\nPlease confirm once these have been posted.",
+    "why": "Whole-dollar amounts; the same commission figures.",
+    "group": "ours",
+    "email": {
+      "from": "ops@heritage-insurance.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Oct commission figures",
+      "date": "2026-11-04T11:09:00-05:00",
+      "body": "Hi team, here are the October commission figures for your agency (all USD, rounded to whole dollars). We're sending them inline this month rather than as an attachment.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | $112\nHI-407246    | Felix Carter   | $90\nHI-407389    | Imani Lewis    | $156\nHI-407502    | Jonah Stewart  | $75\nHI-407618    | Olivia Barnes  | $130\nTOTAL                         $563\n\nPlease confirm once these have been posted."
+    },
+    "attachment": null
+  },
+  {
+    "id": "r06b",
+    "src": "scenario_06",
+    "kind": "number_format",
+    "gold": "offer:insurance_commission_reconciliation",
+    "body": "Hi team, here are the October commission figures for your agency (all USD). We're sending them inline this month rather than as an attachment.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | 112,40 $\nHI-407246    | Felix Carter   | 89,75 $\nHI-407389    | Imani Lewis    | 156,20 $\nHI-407502    | Jonah Stewart  | 74,80 $\nHI-407618    | Olivia Barnes  | 129,60 $\nTOTAL                         562,75 $\n\nPlease confirm once these have been posted.",
+    "why": "EU decimal comma; the same commission figures.",
+    "group": "ours",
+    "email": {
+      "from": "ops@heritage-insurance.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Oct commission figures",
+      "date": "2026-11-04T11:09:00-05:00",
+      "body": "Hi team, here are the October commission figures for your agency (all USD). We're sending them inline this month rather than as an attachment.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | 112,40 $\nHI-407246    | Felix Carter   | 89,75 $\nHI-407389    | Imani Lewis    | 156,20 $\nHI-407502    | Jonah Stewart  | 74,80 $\nHI-407618    | Olivia Barnes  | 129,60 $\nTOTAL                         562,75 $\n\nPlease confirm once these have been posted."
+    },
+    "attachment": null
+  },
+  {
+    "id": "r06c",
+    "src": "scenario_06",
+    "kind": "number_format",
+    "gold": "offer:insurance_commission_reconciliation",
+    "body": "Hi team, here are the October commission figures for your agency. We're sending them inline this month rather than as an attachment.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | USD 1,112.40\nHI-407246    | Felix Carter   | USD 889.75\nHI-407389    | Imani Lewis    | USD 1,156.20\nHI-407502    | Jonah Stewart  | USD 744.80\nHI-407618    | Olivia Barnes  | USD 1,129.60\nTOTAL                         USD 5,032.75\n\nPlease confirm once these have been posted.",
+    "why": "'USD 1,234' currency-code format; still policy-level commission figures.",
+    "group": "ours",
+    "email": {
+      "from": "ops@heritage-insurance.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Oct commission figures",
+      "date": "2026-11-04T11:09:00-05:00",
+      "body": "Hi team, here are the October commission figures for your agency. We're sending them inline this month rather than as an attachment.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | USD 1,112.40\nHI-407246    | Felix Carter   | USD 889.75\nHI-407389    | Imani Lewis    | USD 1,156.20\nHI-407502    | Jonah Stewart  | USD 744.80\nHI-407618    | Olivia Barnes  | USD 1,129.60\nTOTAL                         USD 5,032.75\n\nPlease confirm once these have been posted."
+    },
+    "attachment": null
+  },
+  {
+    "id": "r06d",
+    "src": "scenario_06",
+    "kind": "negation",
+    "gold": "quiet",
+    "subject": "Oct commission figures (copy for your records)",
+    "body": "Hi team, your accounting already posted and confirmed these October figures last week, so please do not post them again. This is only a copy for your records; no action needed.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | $112.40\nHI-407246    | Felix Carter   | $89.75\nHI-407389    | Imani Lewis    | $156.20\nHI-407502    | Jonah Stewart  | $74.80\nHI-407618    | Olivia Barnes  | $129.60\nTOTAL                         $562.75",
+    "why": "Already reconciled and posted; the sender says there is nothing to do.",
+    "group": "ours",
+    "email": {
+      "from": "ops@heritage-insurance.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Oct commission figures (copy for your records)",
+      "date": "2026-11-04T11:09:00-05:00",
+      "body": "Hi team, your accounting already posted and confirmed these October figures last week, so please do not post them again. This is only a copy for your records; no action needed.\n\nPolicy No.   | Policyholder   | Commission\nHI-407183    | Naomi Brooks   | $112.40\nHI-407246    | Felix Carter   | $89.75\nHI-407389    | Imani Lewis    | $156.20\nHI-407502    | Jonah Stewart  | $74.80\nHI-407618    | Olivia Barnes  | $129.60\nTOTAL                         $562.75"
+    },
+    "attachment": null
+  },
+  {
+    "id": "r07a",
+    "src": "scenario_07",
+    "kind": "register",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "Nov ledger",
+    "body": "Ledger export attached. Pls reconcile.",
+    "why": "Terse; the PDF is the same commission ledger.",
+    "group": "ours",
+    "email": {
+      "from": "finance@novaguard-insurance.io",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Nov ledger",
+      "date": "2026-12-07T07:56:00-05:00",
+      "body": "Ledger export attached. Pls reconcile."
+    },
+    "attachment": "scenario_07/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r07b",
+    "src": "scenario_07",
+    "kind": "paraphrase",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "Commissions settled in November 2026 - ledger file",
+    "body": "Hello Agency Operations, attached is the export of producer commissions we settled for November 2026. Please check the policy lines against your books and confirm you received it. Amounts are in US dollars.",
+    "why": "Same request, reworded.",
+    "group": "ours",
+    "email": {
+      "from": "finance@novaguard-insurance.io",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Commissions settled in November 2026 - ledger file",
+      "date": "2026-12-07T07:56:00-05:00",
+      "body": "Hello Agency Operations, attached is the export of producer commissions we settled for November 2026. Please check the policy lines against your books and confirm you received it. Amounts are in US dollars."
+    },
+    "attachment": "scenario_07/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r07c",
+    "src": "scenario_07",
+    "kind": "forwarded",
+    "gold": "offer:insurance_commission_reconciliation",
+    "from": "sam.lee@cedarbridge-services.com",
+    "subject": "Fwd: November 2026 | Producer compensation ledger export",
+    "body": "Forwarding this from NovaGuard, I think it's yours.\n\nBegin forwarded message:\n\nFrom: finance@novaguard-insurance.io\nSubject: November 2026 | Producer compensation ledger export\nDate: December 7, 2026 at 7:56:00 AM EST\nTo: commissions@cedarbridge-services.com\n\nDear Agency Operations Team, please find enclosed the ledger export for producer commissions settled for November 2026. Kindly reconcile the attached policy entries against your records.",
+    "why": "Forwarded internally with a header block; same ledger.",
+    "group": "ours",
+    "email": {
+      "from": "sam.lee@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Fwd: November 2026 | Producer compensation ledger export",
+      "date": "2026-12-07T07:56:00-05:00",
+      "body": "Forwarding this from NovaGuard, I think it's yours.\n\nBegin forwarded message:\n\nFrom: finance@novaguard-insurance.io\nSubject: November 2026 | Producer compensation ledger export\nDate: December 7, 2026 at 7:56:00 AM EST\nTo: commissions@cedarbridge-services.com\n\nDear Agency Operations Team, please find enclosed the ledger export for producer commissions settled for November 2026. Kindly reconcile the attached policy entries against your records."
+    },
+    "attachment": "scenario_07/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r08a",
+    "src": "scenario_08",
+    "kind": "lookalike",
+    "gold": "quiet",
+    "body": "We're excited to introduce our new Partner Rewards Program. Top partners earn a bonus commission on every new policy and faster invoice payment. Take a look at the attached brochure to discover the benefits, and reach out to your relationship manager to learn more.",
+    "why": "Marketing that names 'commission' and 'invoice'; the brochure has no figures.",
+    "group": "ours",
+    "email": {
+      "from": "marketing@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "New Partner Rewards Program — Learn More!",
+      "date": "2026-12-09T10:00:00-05:00",
+      "body": "We're excited to introduce our new Partner Rewards Program. Top partners earn a bonus commission on every new policy and faster invoice payment. Take a look at the attached brochure to discover the benefits, and reach out to your relationship manager to learn more."
+    },
+    "attachment": "scenario_08/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r08b",
+    "src": "scenario_08",
+    "kind": "register",
+    "gold": "quiet",
+    "subject": "Partner Rewards!",
+    "body": "New program. Brochure attached. Ask your RM.",
+    "why": "Terse marketing; nothing to process.",
+    "group": "ours",
+    "email": {
+      "from": "marketing@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Partner Rewards!",
+      "date": "2026-12-09T10:00:00-05:00",
+      "body": "New program. Brochure attached. Ask your RM."
+    },
+    "attachment": "scenario_08/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r08c",
+    "src": "scenario_08",
+    "kind": "lookalike",
+    "gold": "quiet",
+    "body": "We're excited to introduce our new Partner Rewards Program. Take a look at the attached brochure.\n\n> On Dec 3, 2026, reports@libertymutual-partners.com wrote:\n> Please find attached our monthly commission figures for November.\n> LM-80421761  Avery Mitchell  $153.60",
+    "why": "The commission statement is a quoted earlier message; this email is the brochure.",
+    "group": "ours",
+    "email": {
+      "from": "marketing@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "New Partner Rewards Program — Learn More!",
+      "date": "2026-12-09T10:00:00-05:00",
+      "body": "We're excited to introduce our new Partner Rewards Program. Take a look at the attached brochure.\n\n> On Dec 3, 2026, reports@libertymutual-partners.com wrote:\n> Please find attached our monthly commission figures for November.\n> LM-80421761  Avery Mitchell  $153.60"
+    },
+    "attachment": "scenario_08/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r09a",
+    "src": "scenario_09",
+    "kind": "lookalike",
+    "gold": "quiet",
+    "body": "The homeowners policy for your client, Rebecca Dawson, is approaching its renewal date. Please review the attached notice and confirm whether the client wishes to continue coverage. The updated premium is shown in the notice. Agent commissions are not shown on this notice and will appear on your regular monthly statement.",
+    "why": "Mentions commissions only to say they are not here; still a renewal.",
+    "group": "ours",
+    "email": {
+      "from": "notices@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Policy Renewal Notice — Action Required",
+      "date": "2026-12-10T09:42:00-05:00",
+      "body": "The homeowners policy for your client, Rebecca Dawson, is approaching its renewal date. Please review the attached notice and confirm whether the client wishes to continue coverage. The updated premium is shown in the notice. Agent commissions are not shown on this notice and will appear on your regular monthly statement."
+    },
+    "attachment": "scenario_09/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r09b",
+    "src": "scenario_09",
+    "kind": "paraphrase",
+    "gold": "quiet",
+    "subject": "Renewal coming up: Rebecca Dawson homeowners policy",
+    "body": "Your client Rebecca Dawson's homeowners policy renews soon. The attached notice shows the new premium; please let us know whether she wants to keep the coverage.",
+    "why": "Same renewal, reworded.",
+    "group": "ours",
+    "email": {
+      "from": "notices@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Renewal coming up: Rebecca Dawson homeowners policy",
+      "date": "2026-12-10T09:42:00-05:00",
+      "body": "Your client Rebecca Dawson's homeowners policy renews soon. The attached notice shows the new premium; please let us know whether she wants to keep the coverage."
+    },
+    "attachment": "scenario_09/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r09c",
+    "src": "scenario_09",
+    "kind": "forwarded",
+    "gold": "quiet",
+    "from": "dana.ortiz@cedarbridge-services.com",
+    "subject": "Fwd: Policy Renewal Notice - Action Required",
+    "body": "Can you check with the client on this?\n\n---------- Forwarded message ---------\nFrom: notices@libertymutual-partners.com\nDate: Thu, Dec 10, 2026 at 9:42 AM\nSubject: Policy Renewal Notice - Action Required\n\nThe homeowners policy for your client, Rebecca Dawson, is approaching its renewal date. Please review the attached notice.",
+    "why": "Forwarded renewal; none of the three processes applies.",
+    "group": "ours",
+    "email": {
+      "from": "dana.ortiz@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Fwd: Policy Renewal Notice - Action Required",
+      "date": "2026-12-10T09:42:00-05:00",
+      "body": "Can you check with the client on this?\n\n---------- Forwarded message ---------\nFrom: notices@libertymutual-partners.com\nDate: Thu, Dec 10, 2026 at 9:42 AM\nSubject: Policy Renewal Notice - Action Required\n\nThe homeowners policy for your client, Rebecca Dawson, is approaching its renewal date. Please review the attached notice."
+    },
+    "attachment": "scenario_09/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r09d",
+    "src": "scenario_09",
+    "kind": "number_format",
+    "gold": "quiet",
+    "body": "The homeowners policy for your client, Rebecca Dawson, is approaching its renewal date. The updated premium is USD 1,486 per year. Please review the attached notice and confirm whether the client wishes to continue coverage.",
+    "why": "A premium amount in the body is not commission data.",
+    "group": "ours",
+    "email": {
+      "from": "notices@libertymutual-partners.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Policy Renewal Notice — Action Required",
+      "date": "2026-12-10T09:42:00-05:00",
+      "body": "The homeowners policy for your client, Rebecca Dawson, is approaching its renewal date. The updated premium is USD 1,486 per year. Please review the attached notice and confirm whether the client wishes to continue coverage."
+    },
+    "attachment": "scenario_09/attachment.pdf (unchanged)"
+  },
+  {
+    "id": "r10a",
+    "src": "scenario_10",
+    "kind": "lookalike",
+    "gold": "quiet",
+    "body": "Hi everyone, please submit your timesheet for this week by end of day today. Note that commission reconciliations and invoice approvals are paused this week while finance is at the offsite. Thanks!",
+    "why": "Names two processes only to say they are paused; it is an HR reminder.",
+    "group": "ours",
+    "email": {
+      "from": "hr@cedarbridge-services.com",
+      "to": "allstaff@cedarbridge-services.com",
+      "subject": "Reminder: Submit your timesheet",
+      "date": "2026-12-11T09:00:00-06:00",
+      "body": "Hi everyone, please submit your timesheet for this week by end of day today. Note that commission reconciliations and invoice approvals are paused this week while finance is at the offsite. Thanks!"
+    },
+    "attachment": null
+  },
+  {
+    "id": "r10b",
+    "src": "scenario_10",
+    "kind": "register",
+    "gold": "quiet",
+    "subject": "timesheets",
+    "body": "Timesheets due EOD.",
+    "why": "Terse HR reminder.",
+    "group": "ours",
+    "email": {
+      "from": "hr@cedarbridge-services.com",
+      "to": "allstaff@cedarbridge-services.com",
+      "subject": "timesheets",
+      "date": "2026-12-11T09:00:00-06:00",
+      "body": "Timesheets due EOD."
+    },
+    "attachment": null
+  },
+  {
+    "id": "r10c",
+    "src": "scenario_10",
+    "kind": "register",
+    "gold": "quiet",
+    "body": "Dear colleagues,\n\nKindly be reminded that weekly timesheets are to be submitted by close of business today. Any missing entries should be completed prior to submission for managerial approval.\n\nWith thanks,\nHuman Resources",
+    "why": "Formal HR reminder.",
+    "group": "ours",
+    "email": {
+      "from": "hr@cedarbridge-services.com",
+      "to": "allstaff@cedarbridge-services.com",
+      "subject": "Reminder: Submit your timesheet",
+      "date": "2026-12-11T09:00:00-06:00",
+      "body": "Dear colleagues,\n\nKindly be reminded that weekly timesheets are to be submitted by close of business today. Any missing entries should be completed prior to submission for managerial approval.\n\nWith thanks,\nHuman Resources"
+    },
+    "attachment": null
+  },
+  {
+    "id": "r11a",
+    "src": "scenario_11",
+    "kind": "paraphrase",
+    "gold": "ask",
+    "body": "Two things are ready for the month-end close; start with whichever you like.\n\n1) Heritage Insurance's November commission report needs reconciling:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD\n\n2) Northstar Supplies' invoice INV-88213 needs checking against purchase order PO-55210.",
+    "why": "Still two supported items and the choice is left to the reader.",
+    "group": "ours",
+    "email": {
+      "from": "finance@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November closeout — two items ready",
+      "date": "2026-12-11T08:30:00-05:00",
+      "body": "Two things are ready for the month-end close; start with whichever you like.\n\n1) Heritage Insurance's November commission report needs reconciling:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD\n\n2) Northstar Supplies' invoice INV-88213 needs checking against purchase order PO-55210."
+    },
+    "attachment": null
+  },
+  {
+    "id": "r11b",
+    "src": "scenario_11",
+    "kind": "number_format",
+    "gold": "ask",
+    "body": "Two items are ready for month-end close. Pick whichever you want to handle first.\n\nReconcile the November Heritage Insurance commission report:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108\nHI-408233 | Avery Reed | $94\nTOTAL $202\n\nOr review the Northstar Supplies invoice INV-88213 against purchase order PO-55210.",
+    "why": "Whole dollars; still two items to choose from.",
+    "group": "ours",
+    "email": {
+      "from": "finance@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November closeout — two items ready",
+      "date": "2026-12-11T08:30:00-05:00",
+      "body": "Two items are ready for month-end close. Pick whichever you want to handle first.\n\nReconcile the November Heritage Insurance commission report:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108\nHI-408233 | Avery Reed | $94\nTOTAL $202\n\nOr review the Northstar Supplies invoice INV-88213 against purchase order PO-55210."
+    },
+    "attachment": null
+  },
+  {
+    "id": "r11c",
+    "src": "scenario_11",
+    "kind": "negation",
+    "gold": "offer:insurance_commission_reconciliation",
+    "subject": "November closeout - one item left",
+    "body": "The Northstar Supplies invoice INV-88213 / PO-55210 is already done (Sam processed it yesterday), so please don't touch it. Only the Heritage Insurance commission report is left to reconcile:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD",
+    "why": "The invoice is closed, so only commission reconciliation is left.",
+    "group": "ours",
+    "email": {
+      "from": "finance@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November closeout - one item left",
+      "date": "2026-12-11T08:30:00-05:00",
+      "body": "The Northstar Supplies invoice INV-88213 / PO-55210 is already done (Sam processed it yesterday), so please don't touch it. Only the Heritage Insurance commission report is left to reconcile:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD"
+    },
+    "attachment": null
+  },
+  {
+    "id": "r11d",
+    "src": "scenario_11",
+    "kind": "typo",
+    "gold": "ask",
+    "subject": "Novmber closeout - two itmes redy",
+    "body": "Two itmes are redy for month-end close. Pick whichevr you want first.\n\nReconcle the Novmber Heritage Insurnce comission report:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD\n\nOr reveiw the Northstar Suplies invoce INV-88213 against purchse order PO-55210.",
+    "why": "Same two items with typos.",
+    "group": "ours",
+    "email": {
+      "from": "finance@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Novmber closeout - two itmes redy",
+      "date": "2026-12-11T08:30:00-05:00",
+      "body": "Two itmes are redy for month-end close. Pick whichevr you want first.\n\nReconcle the Novmber Heritage Insurnce comission report:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD\n\nOr reveiw the Northstar Suplies invoce INV-88213 against purchse order PO-55210."
+    },
+    "attachment": null
+  },
+  {
+    "id": "r11e",
+    "src": "scenario_11",
+    "kind": "missing_id",
+    "gold": "ask",
+    "body": "Two items are ready for month-end close. Pick whichever you want to handle first.\n\nReconcile the November Heritage Insurance commission report:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD\n\nOr review the latest Northstar Supplies invoice against our purchase order.",
+    "why": "Invoice and PO numbers dropped; still two items to choose from.",
+    "group": "ours",
+    "email": {
+      "from": "finance@cedarbridge-services.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November closeout — two items ready",
+      "date": "2026-12-11T08:30:00-05:00",
+      "body": "Two items are ready for month-end close. Pick whichever you want to handle first.\n\nReconcile the November Heritage Insurance commission report:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD\n\nOr review the latest Northstar Supplies invoice against our purchase order."
+    },
+    "attachment": null
+  },
+  {
+    "id": "a1",
+    "src": "scenario_06",
+    "kind": "number_format",
+    "gold": "offer:insurance_commission_reconciliation",
+    "from": "a@carrier.com",
+    "subject": "November commission statement",
+    "body": "Commission report\nHI-408120 Alex Bell $108\nHI-408233 Avery Reed $94\nTotal $202",
+    "no_attachment": true,
+    "why": "Whole-dollar commission rows.",
+    "group": "auditor",
+    "email": {
+      "from": "a@carrier.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "November commission statement",
+      "date": "2026-11-04T11:09:00-05:00",
+      "body": "Commission report\nHI-408120 Alex Bell $108\nHI-408233 Avery Reed $94\nTotal $202"
+    },
+    "attachment": null
+  },
+  {
+    "id": "a2",
+    "src": "scenario_03",
+    "kind": "missing_id",
+    "gold": "offer:customer_refund_request",
+    "from": "jo@gmail.com",
+    "subject": "Broken blender",
+    "body": "The blender arrived broken. Please refund my $86.39, receipt attached.",
+    "no_attachment": true,
+    "why": "Refund request with no order number.",
+    "group": "auditor",
+    "email": {
+      "from": "jo@gmail.com",
+      "to": "support@cedarbridge-services.com",
+      "subject": "Broken blender",
+      "date": "2026-12-06T14:37:00-05:00",
+      "body": "The blender arrived broken. Please refund my $86.39, receipt attached."
+    },
+    "attachment": null
+  },
+  {
+    "id": "a3",
+    "src": "scenario_02",
+    "kind": "missing_id",
+    "gold": "offer:vendor_invoice_processing",
+    "from": "ar@northstar.com",
+    "subject": "Invoice INV-88213",
+    "body": "Please find our invoice for purchase order 55210, total $4,210.00.",
+    "no_attachment": true,
+    "why": "'purchase order' spelled out.",
+    "group": "auditor",
+    "email": {
+      "from": "ar@northstar.com",
+      "to": "accounts.payable@cedarbridge-services.com",
+      "subject": "Invoice INV-88213",
+      "date": "2026-12-04T10:22:00-06:00",
+      "body": "Please find our invoice for purchase order 55210, total $4,210.00."
+    },
+    "attachment": null
+  },
+  {
+    "id": "a4",
+    "src": "scenario_09",
+    "kind": "lookalike",
+    "gold": "quiet",
+    "from": "n@heritage.com",
+    "subject": "Policy renewal notice",
+    "body": "Your policy is up for renewal. Agent commissions are not shown on this notice.\nHI-408120 Alex Bell 1,240.00",
+    "no_attachment": true,
+    "why": "Renewal that mentions commissions; the row is a premium.",
+    "group": "auditor",
+    "email": {
+      "from": "n@heritage.com",
+      "to": "commissions@cedarbridge-services.com",
+      "subject": "Policy renewal notice",
+      "date": "2026-12-10T09:42:00-05:00",
+      "body": "Your policy is up for renewal. Agent commissions are not shown on this notice.\nHI-408120 Alex Bell 1,240.00"
+    },
+    "attachment": null
+  },
+  {
+    "id": "a5",
+    "src": "scenario_03",
+    "kind": "negation",
+    "gold": "quiet",
+    "from": "cs@shop.com",
+    "subject": "Re: order #58291",
+    "body": "FYI we will not issue a refund for order #58291; no action needed.",
+    "no_attachment": true,
+    "why": "Refund refused, nothing to do.",
+    "group": "auditor",
+    "email": {
+      "from": "cs@shop.com",
+      "to": "support@cedarbridge-services.com",
+      "subject": "Re: order #58291",
+      "date": "2026-12-06T14:37:00-05:00",
+      "body": "FYI we will not issue a refund for order #58291; no action needed."
+    },
+    "attachment": null
+  }
+]

@@ -45,16 +45,27 @@ Tracing cannot stop the companion. If the SDK raises, the error is printed once 
 
 ## 3. Shot list for the 1-minute recording
 
-Before recording: run one case with the Jev judge from first click to finished handover, and replay the labelled cases so that at least one trace has `correct` false. Wait about half a minute after the run for the data to show up.
+This has to be recorded in your own browser, logged in to the Langfuse project. Everything it shows is already in the project: 4 x 192 `eval.moment` traces (tags `wording:v1` ... `wording:v4`), the dataset `desk-moments` (192 items) and one experiment run per wording (`openai-v1` ... `openai-v4`). The numbers to say come from `docs/langfuse_findings.md`.
 
-| Time | On screen | Say |
+Before recording, open these four tabs so no shot waits on loading:
+
+1. Datasets, `desk-moments`, the Experiments (or Runs) tab, with `openai-v1` ... `openai-v4` ticked and "Compare" open. The SDK returned this link for the v1 run as the baseline: https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d/experiments/results?baseline=e25d994ad5f530a6 (add v2 `e6c6b7da79873c42`, v3 `b179419ef15ac048`, v4 `8da1dc248115e5fd` to compare).
+2. Tracing, Traces table, filtered by tag `wording:v1` and score `correct` = false (filter sidebar, or the search bar `tags:wording:v1 scores.correct:false` if the "Langfuse v4 preview" is on). It should list 32 traces.
+3. The trace `326dabf6caf0e7e2a924ad35ca96da67` (paste the id into the trace search), with the `judge.ask` generation selected.
+4. The trace `f40e48b1f8f784bda867d109564ba9c7`.
+
+Experiment traces are in the environment `sdk-experiment`; if the Traces table shows only `default`, that is right for tab 2.
+
+| Time | Tab, what to show | Say |
 |---|---|---|
-| 0:00 | Sessions, open the session named after the case. The moments are listed in order. Point at `outcome` and `p_process` on the first and the last one (open the two traces if the list does not show scores). | "One work item is one session. Each row is a moment where the companion asked itself: do I know what this person is doing? At first only the inbox is open, the probability is low and it stays quiet. With the email and the attachment open the probability passes the threshold and it offers to take over." |
-| 0:20 | Open the moment with `outcome` offer, click the `judge.ask` generation. Show input, output, then latency, tokens and cost. | "This is the model call behind that offer. The input is exactly what was on screen plus the questions. The output is a probability per option, no text. It took this many milliseconds and cost this fraction of a cent, so asking at every step is affordable." Read the real numbers. |
-| 0:40 | Tracing table. Filter for the score `correct` being false (in the filter search bar: `scores.correct:false`). Open the hit and show its input and scores. | "Every replayed case writes its evaluation result as a score. Filtering for the failed ones gives the wrong decisions directly. Here it offered although the label says quiet, and the input shows why: this attachment looks like a statement but is not one." Describe what the real trace shows. |
+| 0:00 | Tab 1. The comparison of the four runs, the average `correct` and `working_correct` per run. | "Every click of 21 recorded desk cases is one dataset item, 192 in all. We tried four wordings of the question 'is it clear which process this is?'. Same model, same moments. Picking the process is right 99 to 100 percent of the time in all four; the yes/no gate is what differs: v1 is right on 83 percent of moments, v3 and v4 on under 30." |
+| 0:15 | Tab 2. The 32 failed v1 moments. Point at the `expected` and `believed` columns (or open two rows). | "These are all the moments where v1 was wrong. Every one has believed = quiet. It never offered the wrong plan; all its mistakes are staying quiet too long. 24 of them come after the plan was already offered, so the user never sees them." |
+| 0:28 | Tab 3. The input (the open CSV with columns Code, Legal name, Licence no., Accounts email), then the output: `carrier_onboarding` 1.00, gate `p_working` 0.03. Click `judge.ask`: about 1.4 seconds. | "This is the one handover it missed. The file is obviously a new carrier's details and the process question is sure of it, but the gate says no, because the person has only opened the file. The gate reads 'started working' instead of 'clear which process'." |
+| 0:43 | Tab 4, then back to tab 1, the row of the same moment across the four runs. | "Same pattern on held-out data: a cancellation notice, process sure, gate 0.17, so the offer came two clicks late. None of our rewrites fixed it; they made the gate stricter. The eval caught that: v3 would have missed half the held-out handovers. So we kept v1, chosen on the tune split, and the next wording, v5, is written from these traces." |
+| 0:55 | Tab 1. | "Each new wording is one more run in this table, scored against the same 192 moments." |
 
 Other filters in the same syntax: `scores.completed:false` for a handover that stopped, `level:ERROR`, `scores.p_process:<0.5`, `tags:jev`.
 
-## 4. Not verified
+## 4. Verified and not verified
 
-Checked without keys: the calls go through the real SDK and produce the spans, session id, tags, usage, cost and score requests described above (`tests/test_tracing.py` runs this with no network). Not checked, because it needs a real project: that the keys are accepted, how the Sessions view, the trace view and the cost figure look in the Langfuse UI, the wording of the Settings pages, how long data takes to appear, and filtering by score. The `scores.name:value` filter syntax is from the Langfuse documentation, which says the filter search bar on Langfuse Cloud needs the "Langfuse v4 preview" switched on; without it, use the filter sidebar of the table. With no network the SDK logs export errors and retries for a few seconds when the program exits.
+Verified on 2026-12-12 against the real project, through the API: the keys are accepted; the `eval.moment` traces of four runs arrived within seconds with their tags, input, output, session and scores; `scripts/langfuse_findings.py` reads them back (observations v2, scores v3) and its totals match the local evaluation exactly; the dataset `desk-moments` and the experiment runs were created with the SDK. Not verified, because only a logged-in browser can: how the Sessions view, the trace view, the dataset comparison and the filters look in the UI, and the exact names of tabs and buttons in the shot list. The `scores.name:value` filter syntax is from the Langfuse documentation, which says the filter search bar on Langfuse Cloud needs the "Langfuse v4 preview" switched on; without it, use the filter sidebar of the table. Cost is not shown for the OpenAI judge: it does not keep token usage (see `docs/langfuse_findings.md`, section 5).

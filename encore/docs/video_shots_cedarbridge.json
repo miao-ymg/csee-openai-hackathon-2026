@@ -1,0 +1,141 @@
+{
+  "about": [
+    "Shot list for the Cedarbridge cut. Record the takes, then cut:",
+    "  uv run python scripts/record_cedarbridge.py --judge openai",
+    "  uv run python scripts/make_video.py --shots docs/video_shots_cedarbridge.json --frames",
+    "Same format as docs/video_shots.json; the takes are out/cedarbridge/cedarbridge_<scene>.mp4 and .json."
+  ],
+  "output": "out/cedarbridge/final.mp4",
+  "takes": "out/cedarbridge",
+  "video": {"width": 1920, "height": 1080, "fps": 30},
+  "target_seconds": [60, 100],
+  "reading": {"chars_per_second": 14, "min_seconds": 2.5},
+  "sync": {"event": "clerk clicks", "before": 1.0, "after": 0.5, "min_change": 0.02},
+  "timeline_offset": -0.15,
+  "honesty": {
+    "rehearsal-script": "Rehearsal take: scripted answers, no model",
+    "stub": "Keyword baseline take: no model"
+  },
+  "layout": {
+    "regions": {
+      "card": [925, 8, 345, 844],
+      "card_body": [925, 8, 345, 712],
+      "card_done": [925, 8, 345, 480],
+      "inbox": [220, 60, 460, 600],
+      "email": [380, 60, 540, 700],
+      "table": [220, 200, 700, 560]
+    }
+  },
+  "shots": [
+    {
+      "id": "title",
+      "card": {
+        "title": "Encore on Cedarbridge",
+        "line": "The same companion on the team's ERP workspace.",
+        "small": "Team Con-Fusion · Marble Cognition challenge · CSEE × OpenAI Hackathon"
+      },
+      "seconds": 3
+    },
+    {
+      "id": "inbox",
+      "take": "cedarbridge_handover",
+      "start": {"event": "page loaded"},
+      "end": {"event": "clerk clicks Attachment preview", "offset": -0.25},
+      "hold": 1.2,
+      "section": ["Timing", "Quiet while the email alone is not enough"],
+      "camera": [{"at": 0, "to": "email", "scale": 1.1, "ease": 5}],
+      "captions": [
+        {"text": "Ten emails in a shared inbox. A commission summary arrives with a PDF."}
+      ]
+    },
+    {
+      "id": "plan",
+      "take": "cedarbridge_handover",
+      "start": {"event": "clerk clicks Attachment preview", "offset": -0.25},
+      "end": {"event": "clerk presses Tab", "offset": -0.25},
+      "section": [
+        {"at": 0, "name": "Timing", "words": "Speaks once one process is clear"},
+        {"at": 7.0, "name": "Trust", "words": "A plan to read before anything happens"}
+      ],
+      "camera": [
+        {"at": 0, "to": "full", "ease": 1.0},
+        {"at": 2.2, "to": "card_body", "align": "top", "scale": 1.5, "ease": 2.2}
+      ],
+      "captions": [
+        {"text": "The attachment settles it. Encore reads its columns and checks the rows against the PDF's own total."},
+        {"at": 7.0, "text": "One plan: open the statement, type the rows into Policy Lines, save, then read it back."}
+      ]
+    },
+    {
+      "id": "run",
+      "take": "cedarbridge_handover",
+      "start": {"event": "clerk presses Tab", "offset": -0.25},
+      "end": {"event": "mode -> done"},
+      "fit_seconds": 18,
+      "section": ["Depth", "One approval, every remaining step"],
+      "camera": [
+        {"at": 0, "to": "full", "ease": 1.2},
+        {"at": 1.4, "to": "cursor", "scale": 1.2, "ease": 1.4, "smooth": 1.2, "lean": [1100, 0.5], "until": {"event": "mode -> done", "offset": -4}},
+        {"at": {"event": "mode -> done", "offset": -4}, "to": "full", "ease": 1.6}
+      ],
+      "captions": [
+        {
+          "text": "One Tab hands over all {actions} clicks and fields, through Cedarbridge's own screens.",
+          "fill": {"actions": {"event": "clerk presses Tab", "pattern": "(\\d+) actions handed over", "default": "64"}}
+        },
+        {"text": "Real pointer and keyboard input. The values come from the PDF, never from the model."}
+      ]
+    },
+    {
+      "id": "done",
+      "take": "cedarbridge_handover",
+      "start": {"event": "mode -> done"},
+      "end": {"event": "mode -> done", "offset": 4},
+      "min_seconds": 5,
+      "section": ["Depth", "Saved, reloaded, read back"],
+      "camera": [{"at": 0.2, "to": "card_done", "align": "top", "scale": 1.4, "ease": 3.5}],
+      "captions": [
+        {
+          "text": "After a reload: {check}.",
+          "fill": {"check": {"event": "page says: PP-", "pattern": "page says: (.*)", "default": "12 policy lines match the source"}}
+        }
+      ]
+    },
+    {
+      "id": "ask",
+      "take": "cedarbridge_ask",
+      "start": {"event": "clerk clicks Attachment preview", "offset": -0.5},
+      "end": "end",
+      "speed": 1.2,
+      "section": ["Timing", "A near miss gets one question"],
+      "camera": [{"at": {"event": "mode -> ask", "offset": 0.3}, "to": "card_body", "align": "top", "scale": 1.4, "ease": 2}],
+      "captions": [
+        {"text": "A renewal notice for one policy looks a little like a statement. Encore asks instead of guessing."}
+      ]
+    },
+    {
+      "id": "quiet",
+      "take": "cedarbridge_quiet",
+      "start": {"event": "clerk clicks"},
+      "end": "end",
+      "speed": 1.4,
+      "section": ["Timing", "Nothing to hand over, nothing shown"],
+      "camera": [{"at": 0, "to": "email", "scale": 1.08, "ease": 6}],
+      "captions": [
+        {"text": "Same carrier, a marketing brochure. Nothing to hand over, so nothing is shown."}
+      ]
+    },
+    {
+      "id": "stop",
+      "take": "cedarbridge_stop",
+      "start": {"event": "clerk presses Esc", "offset": -3},
+      "end": "end",
+      "min_seconds": 6.5,
+      "section": ["Trust", "Esc stops it where it is"],
+      "camera": [{"at": {"event": "mode -> done", "offset": 0.4}, "to": "card_body", "align": "top", "scale": 1.4, "ease": 1.4}],
+      "captions": [
+        {"text": "Esc stops the agent mid-row. Nothing is saved, and the panel says how far it got."}
+      ]
+    }
+  ]
+}

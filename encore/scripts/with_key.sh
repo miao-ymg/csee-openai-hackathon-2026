@@ -25,7 +25,7 @@ print(asyncio.run(judge.ask({"note": "connection check"}, [q])), getattr(judge, 
 EOF
 
 step "process matching, one run per wording of the yes/no gate"
-for w in v1 v2 v3 v4; do
+for w in v1 v2 v3 v4 v5; do
   ENCORE_WORKING_WORDING=$w uv run encore match --judge "$JUDGE" --fit | tee "out/match_${JUDGE}_${w}.txt" | tail -12
   cp "out/match_${JUDGE}.json" "out/match_${JUDGE}_${w}.json"
   cp "eval/fitted_desk_${JUDGE}.json" "eval/fitted_desk_${JUDGE}_${w}.json"

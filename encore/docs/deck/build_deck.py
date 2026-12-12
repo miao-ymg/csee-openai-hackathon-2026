@@ -36,8 +36,8 @@ OUT_DIR = ROOT / "out" / "deck"
 PLATFORM_ENV = "PLAYWRIGHT_HOST_PLATFORM_OVERRIDE"
 PLATFORM_FALLBACK = "ubuntu24.04-x64"
 
-JUDGES = {"stub": "Keyword baseline, no model", "jev": "Jev model"}
-JUDGE_NOUN = {"stub": "Keyword baseline", "jev": "Jev model"}  # as it reads in a table row
+JUDGES = {"stub": "Keyword baseline, no model", "jev": "Jev model", "openai": "OpenAI model"}
+JUDGE_NOUN = {"stub": "Keyword baseline", "jev": "Jev model", "openai": "OpenAI model"}  # as it reads in a table row
 STUB_TAG = "keyword baseline, no model"
 
 # The two look-alike emails of slide 4: case id and how the sentence under the chart names it.
@@ -542,7 +542,7 @@ def main(argv: list[str] | None = None) -> int:
         global EVAL_DIR
         EVAL_DIR = Path(args.eval_dir).resolve()
 
-    judge = args.judge or ("jev" if match_path("jev").exists() else "stub")
+    judge = args.judge or next((j for j in ("jev", "openai") if match_path(j).exists()), "stub")
     if not match_path(judge).exists():
         raise SystemExit(f"{match_path(judge)} does not exist; run `uv run encore match --judge {judge} --build --fit` first")
 

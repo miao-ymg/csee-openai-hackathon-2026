@@ -65,19 +65,22 @@ Cases are split into tune and held out; fitting uses the tune split only.
 | Judge | Process top-1 | Brier | Under way and clear | Column | Column, header never seen |
 |---|---|---|---|---|---|
 | keyword baseline (no model) | 0.96 | 0.142 | 0.73 | 1.00 | 0.69 |
+| OpenAI fallback | 0.99 | 0.023 | 1.00 | 1.00 | 1.00 |
 
 | Judge | Split | Should hand over | Right | Wrong | Missed | Rightly quiet | Questions | Work handed over | Clicks and fields per handover | Offered after click no. |
 |---|---|---|---|---|---|---|---|---|---|---|
 | keyword baseline (no model) | tune | 10 of 13 | 4 | 0 | 6 | 3 | 0 | 38% | 36.5 | 2.0 |
 | keyword baseline (no model) | heldout | 6 of 8 | 4 | 0 | 2 | 2 | 1 | 61% | 31.8 | 2.0 |
+| OpenAI fallback | tune | 10 of 13 | 9 | 0 | 1 | 3 | 0 | 83% | 29.2 | 2.0 |
+| OpenAI fallback | heldout | 6 of 8 | 6 | 0 | 0 | 2 | 0 | 91% | 28.5 | 2.0 |
 
-What each source of evidence is worth (keyword baseline (no model), held out, no extra judge calls):
+What each source of evidence is worth (OpenAI fallback, held out, no extra judge calls):
 
 | Evidence used | Process top-1 | Column | Column, header never seen | Right | Wrong | Missed |
 |---|---|---|---|---|---|---|
 | past runs only (no judge) | 0.44 | 1.00 | 0.69 | 0 | 0 | 6 |
-| judge only (no past runs) | 0.96 | 0.31 | 0.31 | 0 | 0 | 6 |
-| judge and past runs, fitted | 0.96 | 1.00 | 0.69 | 4 | 0 | 2 |
+| judge only (no past runs) | 0.99 | 1.00 | 1.00 | 6 | 0 | 0 |
+| judge and past runs, fitted | 0.99 | 1.00 | 1.00 | 6 | 0 | 0 |
 
 The Jev run is pending a key. The keyword baseline counts cue words and knows nothing about columns, so it is the floor a model has to beat, not a result.
 <!-- results:end -->
@@ -87,6 +90,40 @@ The Jev run is pending a key. The keyword baseline counts cue words and knows no
 The first workflow we built is WONDERBREAD task 544: quote what customers liked in a product's short description, on the team's catalog mockup. There the judgement is which parts of which reviews are worth quoting, one probability per excerpt, with an offer, one question about a close call, or silence. It runs on the mockup page unchanged and has its own evaluation (`uv run encore eval --build --fit --ablate`, 23 cases, 252 labelled rows). Code: [encore/wf544.py](encore/wf544.py), [encore/companion.py](encore/companion.py), [encore/policy.py](encore/policy.py).
 
 `uv run encore serve` exposes that judge and policy on `127.0.0.1:8770` for other companions; see [docs/contracts.md](docs/contracts.md), section 7.
+
+## On the team's Cedarbridge ERP
+
+Cedarbridge (`../data/sop-matcher/`, by MaxEntGirl) is the team's practice ERP: a shared inbox with Elsa's ten synthetic emails next to Commission Reconciliation, Accounts Payable and Refund Requests. The same companion runs on it without any change to Cedarbridge.
+
+```sh
+uv run encore cedarbridge --judge openai                         # a browser window on Cedarbridge, companion attached
+uv run python scripts/record_cedarbridge.py --judge openai       # record the scenes into out/cedarbridge/
+uv run python scripts/record_cedarbridge.py --sweep --judge openai   # all ten emails, one line each
+uv run python scripts/make_video.py --shots docs/video_shots_cedarbridge.json
+```
+
+- **Server.** Cedarbridge's own request handler and seeding are imported from `local_demo.py` and started in process. Its PDF reader (pypdf) is not in our environment, so our standard library reader stands in for it.
+- **Page reader.** `encore/web/adapters/cedarbridge.js` reports what is on screen: the open email, whether its attachment preview is expanded, the statement and its Policy Lines. `encore/cedarbridge.py` turns that into our page context and reads the columns and rows of the PDF the preview links to, or of a table pasted into the email body. Input from the agent is flagged and never counts as the clerk's. Cedarbridge's own offline suggestion under an email is hidden while Encore is attached.
+- **Matching.** The same questions over our six processes plus Elsa's vendor invoice and refund processes, with the fitted desk settings. The column mapping adds two rules in code: a column whose values do not look like the value (amount, percentage, policy number, name) is ruled out, and a column serves one value only. Premium and rate may be absent. A document about exactly one policy with one amount and no list of policies gets one question, as Elsa's commission process asks for that near miss. A recognised invoice or refund stays quiet, because Cedarbridge has no steps of ours for them.
+- **Handover.** Tab opens the statement with **Open reconciliation**, goes to **Policy Lines**, types every row with the keyboard (blank where the source gives no premium or rate), presses **Save statement**, reloads and checks the revision, every cell and the status (Needs review when values are missing). Esc stops it where it is; nothing is saved before **Save statement**.
+
+<!-- cedarbridge:start -->
+Each email opened as a clerk would (open it, expand the attachment preview), handed over whenever there was an offer (`record_cedarbridge.py --sweep`). Model runs use the v5 gate wording.
+
+| Email | Keyword baseline (no model) | OpenAI judge |
+|---|---|---|
+| 01 commission statement, PDF | offer, saved and read back | offer, saved and read back |
+| 02 vendor invoice | quiet (unsure which process) | quiet (recognised, no plan here) |
+| 03 refund request | quiet (not under way) | quiet (recognised, no plan here) |
+| 04 commission summary, PDF | offer, saved and read back | offer, saved and read back |
+| 05 uneven PDF, typos | offer, saved and read back | offer, saved and read back |
+| 06 rows in the body, no premium or rate | quiet (not under way) | offer, saved with blanks, Needs review read back |
+| 07 ledger export, other column names | offer, saved and read back | offer, saved and read back |
+| 08 marketing brochure | quiet | quiet |
+| 09 renewal notice, one policy | ask | ask |
+| 10 HR reminder | quiet | quiet |
+| 11 closeout with a statement and an invoice | ask (two processes) | quiet (gate: fits several processes) |
+<!-- cedarbridge:end -->
 
 ## Traces
 
@@ -107,6 +144,7 @@ With Langfuse keys in `.env`, every judged moment and every handover run is sent
 | `encore/executor.py` | Mouse and keyboard, pointer travel, reach checks |
 | `encore/browser.py`, `encore/web/` | Browser launch, event capture, the card |
 | `encore/tracing.py` | Optional Langfuse traces |
+| `encore/cedarbridge.py`, `encore/web/adapters/cedarbridge.js` | The companion on the team's Cedarbridge ERP |
 | `encore/wf544.py`, `companion.py`, `policy.py`, `evalset.py`, `serve.py` | Task 544 |
 | `cases/`, `workflows/544.json`, `devsite/` | Task 544 data |
 | `scripts/` | Demo recorders, the README results filler, data generators (`scripts/gen/`) |

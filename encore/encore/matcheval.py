@@ -82,6 +82,15 @@ async def record_case(case: dict[str, Any], wait: float = 0.45) -> list[dict[str
         async def pause(*_: Any) -> None:
             await asyncio.sleep(wait)  # let the page report the action and the companion record the moment
 
+        detour = work.get("detour") or {}
+
+        async def wander(key: str) -> None:
+            # A detour the case asks for: another email, a second attachment, a look at Sheets or the ERP.
+            for _verb, role, name in detour.get(key) or []:
+                await hands.click(role, name)
+                await pause()
+
+        await wander("before")
         if sop is None:  # nothing to do: read it and put it away
             await hands.click("button", values["email_name"])
             await pause()
@@ -92,6 +101,8 @@ async def record_case(case: dict[str, Any], wait: float = 0.45) -> list[dict[str
             await pause()
         else:
             for i, step in enumerate(sop.steps):
+                if i == 1:
+                    await wander("after_email")
                 if i == 2 or (i == 1 and not sop.needs_attachment):
                     # The work item is open: the remaining values are read off the page, as in a live run.
                     values = work_values(sop, values | sops.base_values(await context_of(bridge)), rows)
@@ -107,8 +118,13 @@ async def record_case(case: dict[str, Any], wait: float = 0.45) -> list[dict[str
             done = sops.steps_done(sop, m["context"], m["clicks"])
             true_values = work_values(sop, values | sops.base_values(m["context"]), rows)
             left = sops.actions_left(sops.plan(sop, true_values, rows, done))
-        attachment = (m["context"].get("mail") or {}).get("attachment")
-        clear = bool(sop) and (bool(attachment) or not sop.needs_attachment or not work.get("hard"))
+        mail = m["context"].get("mail") or {}
+        attachment = mail.get("attachment")
+        # The work item must be what is on screen: not another email the person looked at on the way,
+        # and for a hard case its own attachment, not a cover note next to it.
+        on_item = (mail.get("email") or {}).get("id") == email["id"]
+        own_file = bool(attachment) and attachment.get("filename") == values.get("attachment")
+        clear = bool(sop) and on_item and (own_file or not sop.needs_attachment or not work.get("hard"))
         out.append({"case": case["case_id"], "split": case.get("split", "tune"), "sop": work["sop"],
                     "hard": bool(work.get("hard")), "unseen_header": bool(work.get("unseen_header")), "k": k,
                     "state": m["state"], "context": m["context"], "clicks": m["clicks"],
@@ -116,16 +132,19 @@ async def record_case(case: dict[str, Any], wait: float = 0.45) -> list[dict[str
     return out
 
 
-async def build(parallel: int = 4) -> list[dict[str, Any]]:
+async def build(parallel: int = 4, split: str | None = None) -> list[dict[str, Any]]:
+    """Record every case, or only the cases of one split; the other traces in the file are kept as they are."""
     gate = asyncio.Semaphore(parallel)
 
     async def one(case: dict[str, Any]) -> list[dict[str, Any]]:
         async with gate:
             return await record_case(case)
 
-    rows = [row for trace in await asyncio.gather(*(one(c) for c in load_cases())) for row in trace]
+    cases = [c for c in load_cases() if split is None or c.get("split", "tune") == split]
+    rows = [row for trace in await asyncio.gather(*(one(c) for c in cases)) for row in trace]
+    kept = [] if split is None or not TRACES.exists() else [r for r in load() if r["split"] != split]
     TRACES.parent.mkdir(exist_ok=True)
-    TRACES.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows))
+    TRACES.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in kept + rows))
     return rows
 
 
@@ -141,7 +160,9 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dic
     corpus = sops.corpus("finance")
     with tracing.moment("eval.moment", session=f"eval:{row['case']}", input=row["state"],
                         tags=[judge.name, "desk", "eval", row["split"],
-                              f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v1')}"],  # to compare runs side by side
+                              f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v5')}"]  # to compare runs side by side
+                        + ([f"hide:{os.environ['ENCORE_HIDE']}", "ablation"] if os.getenv("ENCORE_HIDE") else [])
+                        + ([f"run:{os.environ['ENCORE_RUN_TAG']}", "ablation"] if os.getenv("ENCORE_RUN_TAG") else []),
                         metadata={"case": row["case"], "true_process": row["sop"], "action": row["k"],
                                   "hard": row["hard"], "evidence_clear": row["clear"]}) as trace:
         decisions = await decide(judge, row["state"], matcher.match_questions(corpus), cfg)
@@ -328,20 +349,89 @@ def fit(rows: list[dict[str, Any]], judged: list[dict[str, Decision]]) -> tuple[
     return best_cfg, best_cols, best_th, sweep
 
 
+SPLITS = ("tune", "heldout", "fresh")  # fresh: cases written after the settings were fitted, never tuned on
+
+
+def splits_in(rows: list[dict[str, Any]]) -> list[str]:
+    present = {r["split"] for r in rows}
+    return [s for s in SPLITS if s in present] + sorted(present - set(SPLITS))
+
+
+def gate_metrics(rows: list[dict[str, Any]], judged: list[dict[str, Decision]], th: Thresholds,
+                 split: str | None = None) -> dict[str, float]:
+    """Accuracy of the yes/no gate against the label "the work item on screen points to one process"."""
+    pairs = [(d[matcher.WORKING].probabilities.get("yes", 0.0), r["clear"]) for r, d in zip(rows, judged)
+             if split is None or r["split"] == split]
+    n = len(pairs) or 1
+    return {"n": len(pairs), "at_half": sum((p >= 0.5) == y for p, y in pairs) / n,
+            "at_gate": sum((p >= th.gate) == y for p, y in pairs) / n, "always_yes": sum(y for _, y in pairs) / n}
+
+
+def case_outcome(run: dict[str, Any]) -> str:
+    if run["right"]:
+        return "right"
+    if run["wrong"]:
+        return "wrong"
+    return "missed" if run["should"] else "rightly quiet"
+
+
+def format_cases(rows: list[dict[str, Any]], judged: list[dict[str, Decision]], th: Thresholds, split: str) -> str:
+    """One line per case, and for every wrong or missed case what was on screen and what the matcher believed."""
+    cases = {c["case_id"]: c for c in load_cases()}
+    lines = [f"{'case':<48}{'process':<27}{'outcome':<15}{'after click':>12}{'asks':>6}"]
+    notes = []
+    for name, (trace, ds) in traces_of(rows, judged).items():
+        if trace[0]["split"] != split:
+            continue
+        run = simulate(trace, ds, th, cases[name])
+        outcome = case_outcome(run)
+        at = str(run["offer_at"] + 1) if run["offer_at"] is not None else "-"
+        lines.append(f"{name:<48}{run['sop']:<27}{outcome:<15}{at:>12}{run['questions']:>6}")
+        if outcome not in ("wrong", "missed"):
+            continue
+        notes.append(f"{name} ({outcome}, true process {run['sop']}"
+                     + (f", offered {run['offered']} after click {run['offer_at'] + 1}" if run["offered"] else "") + ")")
+        # The moments around the evidence: up to the offer for a wrong one, the first labelled-clear ones for a miss.
+        if run["offer_at"] is not None:
+            shown = [k for k in range(len(trace)) if k <= run["offer_at"]][-3:]
+        else:
+            shown = [k for k, r in enumerate(trace) if r["clear"]][:4]
+        for k in shown:
+            r, d = trace[k], ds[k]
+            mail = r["context"].get("mail") or {}
+            email, file = mail.get("email") or {}, mail.get("attachment") or {}
+            p = d[matcher.PROCESS]
+            reason = run["reasons"][k] if k < len(run["reasons"]) else "offered"
+            notes.append(f"  click {k + 1}: {(r['state']['actions_in_the_last_minute'] or [''])[-1]!s:<55} "
+                         f"| email: {email.get('subject', '-')!s:<40} | file: {file.get('filename', '-')}")
+            notes.append(f"           believed {p.top} p={p.p_top:.2f} (true {p.probabilities.get(r['sop'], 0.0):.2f}), "
+                         f"gate p={d[matcher.WORKING].probabilities.get('yes', 0.0):.2f}, clear={r['clear']}, {reason}")
+    return "\n".join(lines + ([""] + notes if notes else []))
+
+
 def format_report(name: str, rows: list[dict[str, Any]], judged: list[dict[str, Decision]], th: Thresholds) -> str:
+    splits = splits_in(rows)
     lines = [f"Process matching on the finance desk, judge '{name}'", ""]
     lines.append(f"{'question':<26}{'split':<9}{'n':>5}{'top-1':>8}{'Brier':>8}{'logloss':>9}")
-    for split in ("tune", "heldout"):
+    for split in splits:
         for q, m in probability_metrics(rows, judged, split).items():
             lines.append(f"{q:<26}{split:<9}{m['n']:>5}{m['top1']:>8.2f}{m['brier']:>8.3f}{m['log_loss']:>9.3f}")
     lines.append("")
+    lines.append(f"{'gate':<9}{'moments':>8}{'acc p>=0.5':>12}{'acc p>=gate':>13}{'always yes':>12}   (gate={th.gate})")
+    for split in splits:
+        g = gate_metrics(rows, judged, th, split)
+        lines.append(f"{split:<9}{g['n']:>8}{g['at_half']:>12.2f}{g['at_gate']:>13.2f}{g['always_yes']:>12.2f}")
+    lines.append("")
     lines.append(f"{'handover':<9}{'traces':>7}{'should':>8}{'right':>7}{'wrong':>7}{'missed':>8}{'quiet ok':>10}"
                  f"{'asks':>6}{'work handed over':>18}{'actions each':>14}{'after action':>14}")
-    for split in ("tune", "heldout"):
+    for split in splits:
         m = handover_metrics(rows, judged, th, split)
         lines.append(f"{split:<9}{m['traces']:>7}{m['should_hand_over']:>8}{m['right']:>7}{m['wrong']:>7}{m['missed']:>8}"
                      f"{m['rightly_quiet']:>10}{m['questions']:>6}{m['share']:>17.0%} {m['actions_per_handover']:>13.1f}"
                      f"{m['offer_after_action']:>14.1f}")
+    for split in splits:
+        if split not in ("tune", "heldout"):  # the old splits keep their old report; new ones get the case list
+            lines += ["", f"[{split}] per case", format_cases(rows, judged, th, split)]
     return "\n".join(lines)
 
 
@@ -354,7 +444,7 @@ def ablation(rows: list[dict[str, Any]], judged: list[dict[str, Decision]], cfg:
     out = []
     for name, c, k in variants:
         pooled = [repool(d, c, k) for d in judged]
-        for split in ("tune", "heldout"):
+        for split in splits_in(rows):
             pm, hm = probability_metrics(rows, pooled, split), handover_metrics(rows, pooled, th, split)
             out.append({"variant": name, "split": split,
                         "process_top1": pm.get("process", {}).get("top1"), "process_brier": pm.get("process", {}).get("brier"),
@@ -378,16 +468,48 @@ def format_ablation(table: list[dict[str, Any]]) -> str:
     return "\n".join(lines)
 
 
+def hide_evidence(row: dict[str, Any], hide: set[str]) -> dict[str, Any]:
+    """The same moment with some evidence taken away, to measure what each part of the screen is worth.
+    attachment: the opened file; actions: the clerk's recent clicks and the tool in front;
+    body: the email text (sender and subject stay); email: the whole email."""
+    state = dict(row["state"])
+    context = dict(row["context"])
+    if "attachment" in hide:
+        state.pop("open_attachment", None)
+        context["mail"] = {**(context.get("mail") or {}), "attachment": None}
+    if "actions" in hide:
+        state.pop("actions_in_the_last_minute", None)
+        state.pop("tool_in_front", None)
+    if "body" in hide and state.get("open_email"):
+        state["open_email"] = {k: v for k, v in state["open_email"].items() if k != "body"}
+    if "email" in hide:
+        state.pop("open_email", None)
+    return {**row, "state": state, "context": context}
+
+
 async def cmd_match(args: Any) -> None:
     from encore.cli import fitted_path
     from encore.judge import make_judge
 
+    split = getattr(args, "split", None)
+    if args.fit and split not in (None, "tune"):
+        raise SystemExit("--fit sees the tune split only; leave out --split or use --split tune")
     if args.build or not TRACES.exists():
-        rows = await build()
-        print(f"recorded {len(rows)} moments from {len(load_cases())} desk cases -> {TRACES.relative_to(ROOT)}")
-    rows = load()
+        built = await build(split=split)
+        print(f"recorded {len(built)} moments" + (f" of the {split} split" if split else "") + f" -> {TRACES.relative_to(ROOT)}")
+    rows = [r for r in load() if split is None or r["split"] == split]
+    hide = os.getenv("ENCORE_HIDE", "")  # evidence ablation, e.g. "attachment" or "actions,attachment"
+    if hide:
+        rows = [hide_evidence(r, set(hide.split(","))) for r in rows]
     judge = make_judge(args.judge)
-    cfg, cols, th = load_desk_fitted(judge.name)
+    if getattr(args, "settings", None):  # frozen settings from a file, for example a fit made before the fresh cases
+        data = json.loads(Path(args.settings).read_text())
+        cfg, cols, th = PoolConfig(**data["pool"]), PoolConfig(**data["pool_columns"]), Thresholds(**data["thresholds"])
+        print(f"settings from {args.settings}: process a={cfg.a} b={cfg.b}, columns a={cols.a} b={cols.b}, "
+              f"gate={th.gate} include={th.include}")
+    else:
+        cfg, cols, th = load_desk_fitted(judge.name)
+    print(f"gate wording {os.getenv('ENCORE_WORKING_WORDING', 'v5')}, {len(rows)} moments")
     judged = await judge_rows(judge, rows, cfg, cols)
     if args.fit:
         cfg, cols, th, sweep = fit(rows, judged)
@@ -404,15 +526,22 @@ async def cmd_match(args: Any) -> None:
     print(f"\nmedian judge call {latency[len(latency) // 2]:.0f} ms over {len(latency)} moments")
     (ROOT / "out").mkdir(exist_ok=True)
     detail = [{"case": r["case"], "split": r["split"], "sop": r["sop"], "hard": r["hard"], "k": r["k"],
-               "last_action": (r["state"]["actions_in_the_last_minute"] or [""])[-1], "left_true": r["left_true"],
+               "last_action": (r["state"].get("actions_in_the_last_minute") or [""])[-1], "left_true": r["left_true"],
+               "clear": r["clear"],
                "p_true": d[matcher.PROCESS].probabilities.get(r["sop"], 0.0), "top": d[matcher.PROCESS].top,
-               "p_top": d[matcher.PROCESS].p_top, "p_working": d[matcher.WORKING].probabilities.get("yes", 0.0)}
+               "p_top": d[matcher.PROCESS].p_top, "p_working": d[matcher.WORKING].probabilities.get("yes", 0.0),
+               "probabilities": {k: v.probabilities for k, v in d.items()}}
               for r, d in zip(rows, judged)]
-    (ROOT / f"out/match_{judge.name}.json").write_text(json.dumps(
-        {"judge": judge.name, "pool": cfg.model_dump(), "pool_columns": cols.model_dump(), "thresholds": th.model_dump(),
-         "probabilities": {s: probability_metrics(rows, judged, s) for s in ("tune", "heldout")}, "ablation": table,
+    splits = splits_in(rows)
+    tag = "_".join(t for t in (getattr(args, "tag", None) or split, f"hide-{hide.replace(',', '+')}" if hide else "",
+                               os.getenv("ENCORE_RUN_TAG", "")) if t)
+    (ROOT / f"out/match_{judge.name}{'_' + tag if tag else ''}.json").write_text(json.dumps(
+        {"judge": judge.name, "wording": os.getenv("ENCORE_WORKING_WORDING", "v5"), "pool": cfg.model_dump(),
+         "pool_columns": cols.model_dump(), "thresholds": th.model_dump(),
+         "probabilities": {s: probability_metrics(rows, judged, s) for s in splits}, "ablation": table,
+         "gate": {s: gate_metrics(rows, judged, th, s) for s in splits},
          "moments": detail,
-         "handover": {s: {k: v for k, v in handover_metrics(rows, judged, th, s).items()} for s in ("tune", "heldout")}},
+         "handover": {s: {k: v for k, v in handover_metrics(rows, judged, th, s).items()} for s in splits}},
         indent=2))
     aclose = getattr(judge, "aclose", None)
     if aclose:
