@@ -192,7 +192,8 @@ def test_case_file_is_labelled(path):
     assert sop is not None or item["sop"] == "none"
     if sop is not None and sop.needs_attachment:
         assert email["attachments"]
-    if path.stem in DESK_CASES and "split" not in case:
+    if path.stem in DESK_CASES and "month" not in item.get("expected", {}):
+        assert case.get("split", "tune") in {"tune", "heldout"}
         return  # a desk case as it came: the tests below read its attachment instead
 
     assert case["split"] in {"tune", "heldout"}
@@ -233,7 +234,7 @@ def test_the_case_set_covers_every_process():
     assert len(NO_PROCESS_CASES) >= 2
     assert 2 <= len(UNSEEN_CASES) <= 3
     labelled = [case for case in cases if "split" in case]
-    hard = [case for case in labelled if case["work_item"]["hard"]]
+    hard = [case for case in labelled if case["work_item"].get("hard", False)]
     assert len(labelled) / 3 <= len(hard) <= 2 * len(labelled) / 3  # about half
     # The same vague subject line is used by hard cases of different processes.
     by_subject: dict[str, set[str]] = {}

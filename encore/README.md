@@ -13,9 +13,9 @@ A finance clerk at an insurance broker gets about fifty commission statements a 
 `desk/` is a small mock of that desk (Mail, Sheets, ERP in one page) with invented data. In the main case the email says only "October documents, please find the monthly file attached".
 
 1. **Inbox, then the email.** Nothing is shown. The email could belong to several processes, and the companion knows that it does not know.
-2. **The clerk opens the attachment.** Its columns say what it is. The match is now confident, and the plan appears as a side panel: the five steps left, which columns were read as which value, a check that the rows add up to the attachment's own total, the reply it will send, and which steps leave the desk.
+2. **The clerk opens the attachment.** Its columns say what it is. As soon as the match clears the offer rule below, the plan appears as a side panel: the five steps left, which columns were read as which value, a check that the rows add up to the attachment's own total, the reply it will send, and which steps leave the desk.
 3. **Tab.** One approval hands over the whole plan: 51 clicks and fields in the main case. The agent's cursor does the work in the page, the panel ticks the steps off, and each step counts as done only when the page confirms it ("Imported 6 rows · total commission 1,866.29").
-4. **Esc** at any moment stops it where it is; the panel says what is left. If the clerk carries on by hand instead of handing over, the plan withdraws on the first keystroke and does not come back for that email.
+4. **Esc** at any moment stops it where it is; the panel turns to "Stopped" and says how far the interrupted step got and what is left. If the clerk carries on by hand instead of handing over, the plan withdraws on the first keystroke and does not come back for that email.
 
 The same vague subject with an invoice attached gets a different plan (schedule the payments in the ERP). A newsletter gets nothing.
 
@@ -41,6 +41,7 @@ A plan is offered only when all of this holds, with thresholds fitted on labelle
 
 - the yes/no clears `gate`, the top process clears `include` and leads the runner-up by a margin;
 - every value the process needs was read from the attachment with confidence, or the person answered the one or two close calls (more than two and it stays quiet);
+- every value a step will type (the month, the carrier, the rows) can be read off the screen; otherwise it stays quiet rather than type a blank;
 - the remaining plan is worth an interruption: at least five clicks or fields. A process with two steps left is not offered at all.
 
 Offering earlier hands over more of the work but risks offering the wrong process. The evaluation measures exactly that trade-off.
@@ -63,20 +64,20 @@ Cases are split into tune and held out; fitting uses the tune split only.
 
 | Judge | Process top-1 | Brier | Under way and clear | Column | Column, header never seen |
 |---|---|---|---|---|---|
-| keyword baseline (no model) | 0.94 | 0.186 | 0.89 | 1.00 | 0.69 |
+| keyword baseline (no model) | 0.96 | 0.142 | 0.92 | 1.00 | 0.69 |
 
-| Judge | Split | Should hand over | Right | Wrong | Missed | Rightly quiet | Questions | Work handed over | Clicks and fields per handover | Offered after action |
+| Judge | Split | Should hand over | Right | Wrong | Missed | Rightly quiet | Questions | Work handed over | Clicks and fields per handover | Offered after click no. |
 |---|---|---|---|---|---|---|---|---|---|---|
-| keyword baseline (no model) | tune | 11 of 14 | 7 | 0 | 4 | 3 | 0 | 60% | 37.0 | 2.0 |
-| keyword baseline (no model) | heldout | 5 of 7 | 4 | 0 | 1 | 2 | 1 | 72% | 24.5 | 2.0 |
+| keyword baseline (no model) | tune | 10 of 13 | 6 | 0 | 4 | 3 | 0 | 56% | 34.7 | 3.0 |
+| keyword baseline (no model) | heldout | 6 of 8 | 5 | 0 | 1 | 2 | 1 | 76% | 29.8 | 3.0 |
 
 What each source of evidence is worth (keyword baseline (no model), held out, no extra judge calls):
 
 | Evidence used | Process top-1 | Column | Column, header never seen | Right | Wrong | Missed |
 |---|---|---|---|---|---|---|
-| past runs only (no judge) | 0.27 | 1.00 | 0.69 | 0 | 0 | 5 |
-| judge only (no past runs) | 0.94 | 0.38 | 0.31 | 0 | 0 | 5 |
-| judge and past runs, fitted | 0.94 | 1.00 | 0.69 | 4 | 0 | 1 |
+| past runs only (no judge) | 0.44 | 1.00 | 0.69 | 0 | 0 | 6 |
+| judge only (no past runs) | 0.96 | 0.31 | 0.31 | 0 | 0 | 6 |
+| judge and past runs, fitted | 0.96 | 1.00 | 0.69 | 5 | 0 | 1 |
 
 The Jev run is pending a key. The keyword baseline counts cue words and knows nothing about columns, so it is the floor a model has to beat, not a result.
 <!-- results:end -->
