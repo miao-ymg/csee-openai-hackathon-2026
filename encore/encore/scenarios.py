@@ -367,6 +367,8 @@ def fitted_file(judge_name: str) -> Path:
     """
     from encore.cli import fitted_path
 
+    if os.getenv("ENCORE_SETTINGS"):  # a settings file named outright, as `encore match --settings` takes one
+        return Path(os.environ["ENCORE_SETTINGS"]).resolve()
     own = fitted_path(f"{judge_name}_{wording()}", "desk")
     return own if own.exists() else fitted_path(judge_name, "desk")
 
