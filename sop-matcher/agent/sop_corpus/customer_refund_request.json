@@ -1,0 +1,18 @@
+{
+  "id": "customer_refund_request",
+  "title": "Customer Refund Request",
+  "trigger": "An email from a customer (typically a personal email address, not a company domain) describing a broken, defective, or unwanted item, referencing an order number, and asking for a refund -- often with a receipt attached.",
+  "not_this_when": [
+    "The email is from a business domain about an invoice/PO -- that is vendor invoice processing.",
+    "The email is from a carrier about policy-level figures -- that is insurance commission reconciliation."
+  ],
+  "steps": [
+    "Open the email and identify the order number and the customer's stated issue.",
+    "Look up the order to confirm it exists and the item/amount match what the customer describes.",
+    "Check the refund policy window for this item/order.",
+    "Draft a refund response referencing the order number, the issue, and the refund amount.",
+    "Do not submit or process the refund yet -- this requires explicit human approval.",
+    "Present the draft to the human for approval, edit, or rejection.",
+    "On approval, submit the refund and send the reply."
+  ]
+}
