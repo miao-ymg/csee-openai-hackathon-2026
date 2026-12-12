@@ -200,7 +200,9 @@ class OpenAIJudge:
         if self._client is None:
             from openai import AsyncOpenAI
 
-            self._client = AsyncOpenAI()
+            # The SDK waits up to 10 minutes for a stalled request, which freezes the desk with no card.
+            # Give up after 20 s instead; the SDK retries twice, and the desk shows its dot if all fail.
+            self._client = AsyncOpenAI(timeout=float(os.getenv("ENCORE_OPENAI_TIMEOUT") or 20))
         return self._client
 
     async def ask(self, state: dict[str, Any], questions: list[Question]) -> dict[str, Dist]:
