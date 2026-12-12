@@ -2,7 +2,7 @@
 
 The decision core of team Con-Fusion's task autocomplete companion, built for the Marble Cognition track of the CSEE x OpenAI Hackathon.
 
-Encore watches the tab where someone is working. From the last minute of their actions and what is on screen, it works out which of the organisation's documented processes they have started and how sure it is. Once the evidence is enough, it shows the remaining steps as one plan. After one approval it carries all of them out with real mouse and keyboard input while the person watches, and it checks every step against what the page says.
+Encore watches the tab where someone is working. From the last minute of their actions and what is on screen, it works out which of the organisation's documented processes they have started and how sure it is. Once the evidence is enough, it shows the remaining steps as one plan. After one approval it carries all of them out with mouse and keyboard input in the page while the person watches, and it checks every step against what the page says.
 
 It answers two questions the challenge asks: when is there enough confidence to match the work in progress to a known process, and how should the person hand that work over.
 

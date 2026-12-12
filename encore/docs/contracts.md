@@ -13,7 +13,7 @@ Repo layout: `site/` (Sam), `cases/` (Di), `overlay/` (Hassan), `encore/` + `wor
 
 ## 1. Site (Sam)
 
-The core drives the site with real mouse and keyboard input and reads only what is visible. It needs to find things reliably.
+The core drives the site with mouse and keyboard input in the browser and reads only what is visible. It needs to find things reliably.
 
 - Static files under `site/`, entry `site/index.html`. The launcher serves the repo root, so the page can fetch `/cases/<case_id>.json`.
 - `?case=<case_id>` loads that case. A reload returns to the case's starting state.
