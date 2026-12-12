@@ -1,6 +1,7 @@
 const { createHash, randomUUID } = require('node:crypto');
 const fs = require('node:fs/promises');
 const path = require('node:path');
+const { setTimeout: delay } = require('node:timers/promises');
 const { chromium } = require('playwright');
 const { createCompanion } = require('./wb544-companion.cjs');
 const { fixture, cases } = require('../dataset_research/fast_forward_wonderbread/replay_cases.json');
@@ -82,8 +83,23 @@ async function exercise(page, scenario) {
       break;
   }
   await openReviews();
+  if (scenario.id === 'offer-approve-and-verify') {
+    await companion.observe();
+    await delay(300);
+    await openReviews();
+    await companion.observe();
+    await openReviews();
+  }
   const beforeObservation = await page.locator('html').innerHTML();
+  const reviewOpened = performance.now();
   await companion.observe();
+  if (scenario.expect.offer_count) {
+    while (panel?.mode === 'idle' && performance.now() - reviewOpened < 1800) {
+      await delay(25);
+      await companion.observe();
+    }
+  }
+  const offerElapsed = performance.now() - reviewOpened;
   const observationPreservedMarkup = beforeObservation === await page.locator('html').innerHTML();
   const offers = Number(panel?.mode === 'offer');
   const ghost = panel?.ghost;
@@ -100,6 +116,8 @@ async function exercise(page, scenario) {
     await openReviews();
     await companion.observe();
     await openReviews();
+    await companion.observe();
+    await delay(750);
     await companion.observe();
     repeatOffer = panel.mode === 'offer';
   } else if (offers) {
@@ -135,6 +153,7 @@ async function exercise(page, scenario) {
     sop_decisions: same(trace.transitions.map(step => step.decision), scenario.decisions),
     sop_terminal: trace.terminal === expected.terminal,
     offer_count: offers === expected.offer_count && trace.offer_count === offers,
+    offer_waits_for_reviews: !offers || offerElapsed >= 750,
     native_submit_count: actualSubmits === expected.save_attempts && trace.save_attempts === actualSubmits,
     playwright_driver: trace.execution_driver === 'playwright' && trustedSaveClicks === expected.save_attempts,
     browser_actions: same(trace.browser_actions, expected.save_attempts ? ['type_description', 'click_save', 'open_saved_listing'] : []),

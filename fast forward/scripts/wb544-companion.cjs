@@ -7,26 +7,30 @@ const { setTimeout: delay } = require('node:timers/promises');
 const { chromium } = require('playwright');
 const { graph, inspect, matchesTarget, tracePayload } = require('./wb544-workflow.cjs');
 const { previewInEditor } = require('./wb544-ghost.cjs');
+const { SAM_PATH, createSamSite } = require('./wb544-sam.cjs');
 
 const { target } = graph;
 const listingDescription = target.display_name + ' · Short Description';
+const OFFER_DELAY_MS = 750;
+const OBSERVE_INTERVAL_MS = 180;
 
 function quoteCount(plan) {
   return plan.quotes.length + (plan.quotes.length === 1 ? ' customer quote' : ' customer quotes');
 }
 
-function catalogUrl(origin) {
-  const url = new URL('/catalog/index.html', origin);
+function catalogUrl(origin, surface = 'catalog') {
+  const url = new URL(surface === 'sam' ? SAM_PATH : '/catalog/index.html', origin);
   if (url.protocol !== 'http:' || !['127.0.0.1', 'localhost'].includes(url.hostname)) {
-    throw new Error('The WB:544 companion runs on the loopback Catalog Desk.');
+    throw new Error('The WB:544 companion runs on the local demo sites.');
   }
   return url.href;
 }
 
 function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0, typingDelayMs = 0, pointerTravelMs = 0 }) {
   const expectedUrl = new URL(url);
+  const sam = expectedUrl.pathname === SAM_PATH ? createSamSite(page, url, target) : null;
   const targetListing = page.locator('#listing[data-product-id="' + target.product_id + '"][data-scope="' + target.store_scope + '"]');
-  const editor = targetListing.getByRole('textbox', { name: 'Short Description', exact: true });
+  const editor = sam?.editor ?? targetListing.getByRole('textbox', { name: 'Short Description', exact: true });
   const dismissed = new Set();
   let offer = null;
   let busy = false;
@@ -49,6 +53,7 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
 
   async function snapshot() {
     if (!onCatalog()) return null;
+    if (sam) return sam.snapshot();
     return page.evaluate(intent => {
       const byId = id => document.getElementById(id);
       const listing = byId('listing');
@@ -73,7 +78,7 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
   }
 
   function send(plan, actions, saved, onPublished) {
-    Promise.resolve().then(() => publish(tracePayload(plan, actions, saved)))
+    Promise.resolve().then(() => publish({ ...tracePayload(plan, actions, saved), surface: sam ? 'sam_sample' : 'catalog_desk' }))
       .then(result => onPublished?.(result))
       .catch(error => console.error('Unable to deliver companion trace:', error.message));
   }
@@ -97,9 +102,12 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
     }
     if (plan.run.node === 'offer_preview' && !dismissed.has(plan.fingerprint)) {
       if (offer?.plan.fingerprint !== plan.fingerprint) {
-        offer = { id: randomUUID(), plan };
+        offer = { id: randomUUID(), plan, readyAt: performance.now() + OFFER_DELAY_MS };
+        show({ mode: 'idle' });
       }
       const currentOffer = offer;
+      const remaining = currentOffer.readyAt - performance.now();
+      if (remaining > 0) return remaining;
       const ghost = await previewInEditor(editor, plan.addition).catch(() => null);
       if (busy || offer !== currentOffer) return;
       show({
@@ -229,7 +237,8 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
       actions.push('type_description');
 
       show({ mode: 'working', title: 'Saving the description…', subtitle: listingDescription });
-      const save = targetListing.getByRole('button', { name: 'Save description', exact: true });
+      if (sam) await sam.revealSave();
+      const save = sam?.save ?? targetListing.getByRole('button', { name: 'Save description', exact: true });
       if (!await clickControl(save, async () => {
         // Check the original approval after the pointer arrives at Save.
         const current = await snapshot();
@@ -243,10 +252,16 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
 
       show({ mode: 'working', title: 'Verifying the saved edit…', subtitle: listingDescription });
       if (paceMs) await delay(paceMs);
-      const openSaved = targetListing.getByRole('button', { name: 'View saved listing', exact: true });
-      if (!await clickControl(openSaved, async () => matchesTarget((await snapshot())?.listing))) return;
-      actions.push('open_saved_listing');
-      saved = await readback();
+      if (sam) {
+        if (!matchesTarget((await snapshot())?.listing)) return;
+        saved = await sam.readSavedListing();
+        actions.push('open_saved_listing');
+      } else {
+        const openSaved = targetListing.getByRole('button', { name: 'View saved listing', exact: true });
+        if (!await clickControl(openSaved, async () => matchesTarget((await snapshot())?.listing))) return;
+        actions.push('open_saved_listing');
+        saved = await readback();
+      }
     } catch (error) {
       console.error('Browser action stopped:', error.name);
     } finally {
@@ -293,7 +308,8 @@ async function main() {
     nativeExecutable();
     return;
   }
-  const url = catalogUrl(process.env.FAST_FORWARD_ORIGIN || 'http://127.0.0.1:8765');
+  const surface = process.env.FAST_FORWARD_SURFACE;
+  const url = catalogUrl(process.env.FAST_FORWARD_ORIGIN || 'http://127.0.0.1:8765', surface);
   const executable = nativeExecutable();
   const browser = await chromium.launch({ headless: false, args: ['--disable-breakpad'] });
   const cdp = await browser.newBrowserCDPSession();
@@ -323,8 +339,12 @@ async function main() {
       overlay.once('exit', () => reject(new Error('The native panel exited during startup.')));
     });
     const page = await browser.newPage({ viewport: null });
-    await page.goto(url);
-    await page.getByRole('button', { name: 'Open listing', exact: true }).waitFor({ timeout: 5000 });
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    if (surface === 'sam') {
+      await page.getByRole('textbox', { name: 'Short Description', exact: true }).waitFor({ timeout: 5000 });
+    } else {
+      await page.getByRole('button', { name: 'Open listing', exact: true }).waitFor({ timeout: 5000 });
+    }
     await ready;
     const endpoint = new URL('/api/wb544/traces', url);
     const companion = createCompanion(page, url, {
@@ -349,10 +369,14 @@ async function main() {
     await page.bringToFront();
     async function watch() {
       if (closing) return;
-      try { await companion.observe(); } catch (error) {
+      let nextCheck = OBSERVE_INTERVAL_MS;
+      try {
+        const remaining = await companion.observe();
+        if (remaining > 0) nextCheck = Math.min(nextCheck, Math.ceil(remaining));
+      } catch (error) {
         if (!closing) console.error('Unable to inspect catalog:', error.name);
       }
-      if (!closing) timer = setTimeout(watch, 180);
+      if (!closing) timer = setTimeout(watch, nextCheck);
     }
     void watch();
     console.log('Fast Forward browser companion is connected.');

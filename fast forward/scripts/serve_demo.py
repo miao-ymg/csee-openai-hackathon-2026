@@ -15,6 +15,7 @@ from threading import Lock
 
 
 ROOT = Path(__file__).resolve().parents[1]
+SAM_SITE = ROOT.parent / "webapp-mockup"
 RESEARCH = ROOT / "dataset_research/fast_forward_wonderbread"
 GRAPH = json.loads((RESEARCH / "sop_tree.json").read_text())
 REPLAY = json.loads((RESEARCH / "replay_cases.json").read_text())
@@ -24,6 +25,7 @@ CASE_IDS = {case["id"] for case in REPLAY["cases"]}
 TRACE_NAME = "wb544-fast-forward"
 TRACE_PATH = "/api/wb544/traces"
 COMPANION_PATH = "/api/wb544/companion"
+SAM_COMPANION_PATH = COMPANION_PATH + "/sam"
 OUTPUT = ROOT / ".langfuse/wb544-traces.jsonl"
 HEX_ID = re.compile(r"[0-9a-f]{32}")
 SHA256 = re.compile(r"[0-9a-f]{64}")
@@ -108,15 +110,17 @@ def build_trace(body):
         replay = {"case": replay["case"], "batch": replay["batch"], "checks": checks}
 
     driver = body.get("execution_driver", "in_page")
+    surface = body.get("surface", "catalog_desk")
     actions = body.get("browser_actions", [])
-    if driver not in {"playwright", "in_page"} or any(
+    if surface not in {"catalog_desk", "sam_sample"} or driver not in {"playwright", "in_page"} or any(
         action not in {"fill_description", "type_description", "click_save", "open_saved_listing"} for action in actions
     ):
         raise ValueError("Invalid browser execution evidence")
 
     return {
         "trace_id": trace_id,
-        "input": {"workflow": GRAPH["workflow_id"], "sop_version": GRAPH["version"], "listing": product, "execution_driver": driver},
+        "input": {"workflow": GRAPH["workflow_id"], "sop_version": GRAPH["version"], "listing": product,
+                  "execution_driver": driver, "surface": surface},
         "transitions": transitions,
         "output": {
             "terminal": current,
@@ -148,7 +152,7 @@ def export_trace(client, record):
         output=output,
     ):
         with propagate_attributes(
-            trace_name=TRACE_NAME, tags=["fast-forward", "wb544", mode],
+            trace_name=TRACE_NAME, tags=["fast-forward", "wb544", mode, record["input"]["surface"]],
             session_id=replay["batch"] if replay else None,
         ):
             step_outputs = {
@@ -243,15 +247,25 @@ class CompanionWindow:
     def __init__(self):
         self.lock = Lock()
         self.process = None
+        self.surface = None
 
-    def open(self, port):
+    def open(self, port, surface):
         with self.lock:
             if self.process is not None and self.process.poll() is None:
-                return True
+                if self.surface == surface:
+                    return True
+                self.close()
+                try:
+                    self.process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    return False
             log = OUTPUT.with_name("wb544-companion.log")
             log.parent.mkdir(parents=True, exist_ok=True)
-            environment = {key: value for key, value in os.environ.items() if not key.startswith("LANGFUSE_")}
+            environment = {key: value for key, value in os.environ.items()
+                           if not key.startswith("LANGFUSE_") and key != "OPENAI_API_KEY"}
             environment["FAST_FORWARD_ORIGIN"] = f"http://127.0.0.1:{port}"
+            environment["FAST_FORWARD_SURFACE"] = surface
+            self.surface = surface
             with log.open("ab") as stderr:
                 self.process = subprocess.Popen(
                     ["node", str(ROOT / "scripts/wb544-companion.cjs")],
@@ -274,8 +288,16 @@ class DemoHandler(SimpleHTTPRequestHandler):
         self.companion = companion
         super().__init__(*args, directory=ROOT / "invoice-desk", **kwargs)
 
+    def translate_path(self, path):
+        translated = super().translate_path(path)
+        parts = Path(translated).relative_to(ROOT / "invoice-desk").parts
+        if parts and parts[0] == "webapp-mockup":
+            suffix = "/" if translated.endswith("/") else ""
+            return str(SAM_SITE.joinpath(*parts[1:])) + suffix
+        return translated
+
     def do_POST(self):
-        if self.path not in {TRACE_PATH, COMPANION_PATH}:
+        if self.path not in {TRACE_PATH, COMPANION_PATH, SAM_COMPANION_PATH}:
             self.send_error(404)
             return
         origin = self.headers.get("Origin")
@@ -283,12 +305,16 @@ class DemoHandler(SimpleHTTPRequestHandler):
         if origin and origin not in {f"http://127.0.0.1:{port}", f"http://localhost:{port}"}:
             self.send_error(403)
             return
-        if self.path == COMPANION_PATH:
+        if self.path in {COMPANION_PATH, SAM_COMPANION_PATH}:
             if not origin:
                 self.send_error(403)
                 return
+            surface = "sam" if self.path == SAM_COMPANION_PATH else "catalog"
+            if surface == "sam" and not (SAM_SITE / "index.html").is_file():
+                self.send_error(404, "Sample website missing")
+                return
             try:
-                opened = self.companion.open(port)
+                opened = self.companion.open(port, surface)
             except OSError:
                 opened = False
             if not opened:
