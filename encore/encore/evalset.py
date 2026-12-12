@@ -16,20 +16,13 @@ from itertools import product as cartesian
 from pathlib import Path
 from typing import Any
 
-from pydantic import BaseModel
-
 from encore import wf544
 from encore.judge import Judge, PoolConfig, decide, pool, top_and_margin
+from encore.policy import Thresholds, verdict
 from encore.schema import NO, YES, Case, Decision, DecisionPoint
 
 ROOT = Path(__file__).resolve().parents[1]
 EVAL_PATH = ROOT / "eval/decisions.jsonl"
-
-
-class Thresholds(BaseModel):
-    gate: float = 0.7  # every yes/no gate (task, same product, any fit) must reach this
-    p_top: float = 0.5  # the chosen option must reach this
-    margin: float = 0.15  # and lead the runner-up by this much
 
 
 # ------------------------------------------------------------------ building rows
@@ -196,15 +189,8 @@ def probability_metrics(rows: list[DecisionPoint], decisions: dict[str, Decision
 
 
 def policy_outcome(members: list[tuple[DecisionPoint, Decision]], th: Thresholds) -> str:
-    """What the companion would do at one moment: offer, ask or quiet."""
-    choice = next(((r, d) for r, d in members if r.question.id == "quote"), None)
-    gates = [d.probabilities.get(YES, 0.0) for r, d in members if r.question.kind == "noul"]
-    if choice is None or (gates and min(gates) < 0.3):
-        return "quiet"
-    _, d = choice
-    if all(g >= th.gate for g in gates) and d.p_top >= th.p_top and d.margin >= th.margin:
-        return "offer"
-    return "ask"
+    """What the companion would do at one moment: offer, ask or quiet (same rule as the live policy)."""
+    return verdict({r.question.id: d for r, d in members}, th).simple
 
 
 def policy_metrics(rows: list[DecisionPoint], decisions: dict[str, Decision], th: Thresholds) -> dict[str, Any]:

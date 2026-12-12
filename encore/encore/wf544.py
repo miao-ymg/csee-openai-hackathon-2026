@@ -149,6 +149,10 @@ def questions_for(checkpoint: str, state: dict[str, Any]) -> list[Question]:
     return questions
 
 
+def runs_total() -> int:
+    return sum(r["count"] for r in workflow()["next_step"]["product_open"])
+
+
 def past_runs_line(option_id: str | None = None) -> str:
     """Evidence line for the card: counts, never a percentage."""
     rows = workflow()["next_step"]["product_open"]
