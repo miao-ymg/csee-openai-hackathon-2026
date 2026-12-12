@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Mini Catalog Admin</title>
+  <style>
+    body { font: 14px/1.4 system-ui, sans-serif; margin: 24px; max-width: 640px; }
+    [data-encore="request"] { background: #fff8e1; border: 1px solid #f0d98c; padding: 8px 12px; border-radius: 6px; }
+    [data-encore="review"] { border-top: 1px solid #ddd; padding: 8px 0; }
+    textarea { display: block; width: 100%; box-sizing: border-box; margin: 4px 0 8px; }
+    button { margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <div data-encore="request">Highlight positive customer feedback on the Selene Yoga Hoodie by quoting a customer review in its short description.</div>
+
+  <h1 data-encore="product" data-product-id="1108" data-sku="WH05">Selene Yoga Hoodie</h1>
+
+  <nav>
+    <button type="button" data-test="reviews-toggle">Reviews</button>
+  </nav>
+
+  <section id="reviews" hidden>
+    <div data-encore="review" data-review-id="197" data-status="Approved" data-product-id="1108">
+      <strong data-encore="review-author">Beatris</strong>
+      <span>Approved</span>
+      <p data-encore="review-text">I wear it to every class. It is the best hoodie ive ever owned.</p>
+    </div>
+    <div data-encore="review" data-review-id="198" data-status="Pending" data-product-id="1108">
+      <strong data-encore="review-author">Ottoline</strong>
+      <span>Pending</span>
+      <p data-encore="review-text">Soft and warm, though the sleeves run long.</p>
+    </div>
+  </section>
+
+  <form onsubmit="return false">
+    <label for="short-description">Short Description</label>
+    <textarea id="short-description" rows="4" aria-label="Short Description" data-encore="short-description">A soft pullover for the studio and the walk home.</textarea>
+    <button type="button" data-test="save">Save</button>
+  </form>
+
+  <div data-encore="notice" role="status" hidden></div>
+
+  <script>
+    (function () {
+      var saved = { short_description: null };
+      window.__miniSaved = saved;
+      var field = document.getElementById('short-description');
+      var notice = document.querySelector('[data-encore="notice"]');
+      document.querySelector('[data-test="reviews-toggle"]').addEventListener('click', function () {
+        document.getElementById('reviews').hidden = false;
+      });
+      document.querySelector('[data-test="save"]').addEventListener('click', function () {
+        saved.short_description = field.value;
+        notice.textContent = 'Saved.';
+        notice.hidden = false;
+      });
+      field.addEventListener('input', function () {
+        notice.hidden = true;
+      });
+    })();
+  </script>
+</body>
+</html>

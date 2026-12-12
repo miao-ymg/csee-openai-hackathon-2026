@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catalog admin (simulation)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; display: flex; min-height: 100vh; font: 15px/1.5 system-ui, sans-serif; color: #1f2933; background: #f4f5f7; }
+  nav { width: 190px; background: #232a34; color: #cfd6df; padding: 18px 12px; flex: none; }
+  nav .brand { color: #fff; font-weight: 650; margin: 0 6px 18px; }
+  nav small { display: block; margin: 0 6px 16px; color: #8b97a6; }
+  nav button { display: block; width: 100%; text-align: left; background: none; border: 0; color: inherit; font: inherit; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+  nav button:hover, nav button[aria-current="page"] { background: #36404d; color: #fff; }
+  main { flex: 1; padding: 22px 30px 60px; max-width: 980px; }
+  #request { background: #fff8e1; border: 1px solid #e6cf85; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; }
+  #request b { display: block; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: #8a6d1a; }
+  h1 { font-size: 24px; margin: 0 0 14px; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .sku { color: #6b7785; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #dde1e6; border-radius: 8px; overflow: hidden; }
+  th, td { text-align: left; padding: 9px 12px; border-top: 1px solid #edf0f3; vertical-align: top; }
+  th { border-top: 0; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: #6b7785; background: #fafbfc; }
+  button.act, button.primary { font: inherit; border-radius: 6px; padding: 6px 12px; cursor: pointer; border: 1px solid #b8c0cb; background: #fff; }
+  button.primary { background: #eb5202; border-color: #eb5202; color: #fff; font-weight: 600; padding: 8px 18px; }
+  details { background: #fff; border: 1px solid #dde1e6; border-radius: 8px; margin-bottom: 12px; }
+  summary { padding: 12px 14px; font-weight: 600; cursor: pointer; }
+  details > div { padding: 2px 14px 16px; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+  textarea, input[type=search] { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #b8c0cb; border-radius: 6px; }
+  textarea { min-height: 84px; resize: vertical; }
+  .status { font-size: 12px; padding: 2px 8px; border-radius: 10px; background: #e3f4e6; color: #1d6b2c; white-space: nowrap; }
+  .status.Pending { background: #fff1d6; color: #8a5a00; }
+  .status.NotApproved { background: #fde4e1; color: #a0281c; }
+  [data-encore="notice"] { background: #e3f4e6; border: 1px solid #a9d8b1; color: #1d6b2c; border-radius: 6px; padding: 8px 12px; margin-bottom: 12px; }
+  .muted { color: #6b7785; }
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="brand">Catalog admin</div>
+  <small>Simulation. Fictional data.</small>
+  <button type="button" data-view="dashboard">Dashboard</button>
+  <button type="button" data-view="catalog">Catalog</button>
+  <button type="button" data-view="reviews">All Reviews</button>
+</nav>
+<main>
+  <div id="request" data-encore="request" hidden></div>
+  <section id="view"></section>
+</main>
+<script>
+(async function () {
+  const caseId = new URLSearchParams(location.search).get('case') || 'seed-544-selene-hoodie';
+  const view = document.getElementById('view');
+  let data;
+  try {
+    data = await (await fetch('/cases/' + encodeURIComponent(caseId) + '.json')).json();
+  } catch (error) {
+    view.textContent = 'Could not load case ' + caseId;
+    return;
+  }
+  // The expected block is for the evaluation only and is never shown.
+  const products = [data.product].concat(data.other_products || []).map(p => Object.assign({ description: '' }, p));
+  const reviews = data.reviews || [];
+  document.title = 'Catalog admin (simulation)';
+  if (data.request) {
+    const box = document.getElementById('request');
+    box.innerHTML = '<b>Merchandising request</b>';
+    box.append(document.createTextNode(data.request));
+    box.hidden = false;
+  }
+
+  const el = (tag, props, children) => {
+    const node = Object.assign(document.createElement(tag), props || {});
+    (children || []).forEach(c => node.append(c));
+    return node;
+  };
+  const statusBadge = s => el('span', { className: 'status ' + s.replace(/\s/g, ''), textContent: s });
+
+  function reviewRow(r, withProduct) {
+    const row = el('tr');
+    row.dataset.encore = 'review';
+    row.dataset.reviewId = r.id;
+    row.dataset.status = r.status;
+    row.dataset.productId = r.product_id;
+    const author = el('td', { textContent: r.author });
+    author.dataset.encore = 'review-author';
+    const text = el('td', { textContent: r.text });
+    text.dataset.encore = 'review-text';
+    row.append(el('td', { textContent: r.id }), author, el('td', {}, [statusBadge(r.status)]));
+    if (withProduct) row.append(el('td', { textContent: (products.find(p => p.id === r.product_id) || {}).name || '' }));
+    row.append(text);
+    return row;
+  }
+  function reviewTable(rows, withProduct) {
+    const head = ['ID', 'Author', 'Status'].concat(withProduct ? ['Product'] : [], ['Review']);
+    return el('table', {}, [el('thead', {}, [el('tr', {}, head.map(h => el('th', { textContent: h })))]),
+                            el('tbody', {}, rows.map(r => reviewRow(r, withProduct)))]);
+  }
+
+  const views = {
+    dashboard() {
+      view.replaceChildren(el('h1', { textContent: 'Dashboard' }),
+        el('p', { className: 'muted', textContent: products.length + ' products, ' + reviews.length + ' customer reviews.' }));
+    },
+    catalog() {
+      const search = el('input', { type: 'search', id: 'search' });
+      search.setAttribute('aria-label', 'Search products');
+      const body = el('tbody');
+      const fill = () => body.replaceChildren(...products
+        .filter(p => (p.name + ' ' + p.sku).toLowerCase().includes(search.value.trim().toLowerCase()))
+        .map(p => {
+          const edit = el('button', { type: 'button', className: 'act', textContent: 'Edit' });
+          edit.setAttribute('aria-label', 'Edit ' + p.name);
+          edit.onclick = () => show('product', p.id);
+          return el('tr', {}, [el('td', { textContent: p.name }), el('td', { textContent: p.sku }), el('td', {}, [edit])]);
+        }));
+      search.oninput = fill;
+      view.replaceChildren(el('h1', { textContent: 'Products' }), search, el('p'),
+        el('table', {}, [el('thead', {}, [el('tr', {}, ['Name', 'SKU', ''].map(h => el('th', { textContent: h })))]), body]));
+      fill();
+    },
+    reviews() {
+      view.replaceChildren(el('h1', { textContent: 'All Reviews' }), reviewTable(reviews, true));
+    },
+    product(id) {
+      const p = products.find(x => x.id === id);
+      const title = el('h1', { textContent: p.name });
+      title.dataset.encore = 'product';
+      title.dataset.productId = p.id;
+      title.dataset.sku = p.sku;
+      const notice = el('div', { hidden: true });
+      notice.dataset.encore = 'notice';
+      notice.setAttribute('role', 'status');
+      const short = el('textarea', { id: 'short-description', value: p.short_description });
+      short.dataset.encore = 'short-description';
+      short.setAttribute('aria-label', 'Short Description');
+      const long = el('textarea', { id: 'description', value: p.description });
+      long.setAttribute('aria-label', 'Description');
+      const save = el('button', { type: 'button', className: 'primary', textContent: 'Save' });
+      save.onclick = () => {
+        p.short_description = short.value;
+        p.description = long.value;
+        notice.textContent = 'You saved the product.';
+        notice.hidden = false;
+      };
+      [short, long].forEach(f => f.addEventListener('input', () => { notice.hidden = true; }));
+      const own = reviews.filter(r => r.product_id === p.id);
+      view.replaceChildren(
+        el('div', { className: 'bar' }, [el('div', {}, [title, el('span', { className: 'sku', textContent: 'SKU ' + p.sku })]), save]),
+        notice,
+        el('details', {}, [el('summary', { textContent: 'Content' }), el('div', {}, [
+          el('label', { htmlFor: 'short-description', textContent: 'Short Description' }), short,
+          el('label', { htmlFor: 'description', textContent: 'Description' }), long])]),
+        el('details', {}, [el('summary', { textContent: 'Product Reviews' }), el('div', {}, [
+          own.length ? reviewTable(own, false) : el('p', { className: 'muted', textContent: 'No reviews yet.' })])]));
+    },
+  };
+
+  function show(name, arg) {
+    document.querySelectorAll('nav button').forEach(b =>
+      b.toggleAttribute('aria-current', b.dataset.view === (name === 'product' ? 'catalog' : name)));
+    document.querySelectorAll('nav button[aria-current]').forEach(b => b.setAttribute('aria-current', 'page'));
+    views[name](arg);
+  }
+  document.querySelectorAll('nav button').forEach(b => { b.onclick = () => show(b.dataset.view); });
+  show('dashboard');
+})();
+</script>
+</body>
+</html>

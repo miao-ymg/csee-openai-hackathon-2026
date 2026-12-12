@@ -1,0 +1,45 @@
+{
+  "case_id": "seed-544-selene-hoodie",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "note": "Review text is fictional except the excerpt from review 199 seen in the WONDERBREAD task 544 recording. The request says Selena, the catalog says Selene, as in the source task.",
+  "request": "Highlight positive customer feedback on the Selena Yoga Hoodie by quoting a customer review in its short description.",
+  "product": {
+    "id": "1108",
+    "sku": "WH05",
+    "name": "Selene Yoga Hoodie",
+    "short_description": "A soft pullover for the studio and the walk home."
+  },
+  "reviews": [
+    {
+      "id": "197",
+      "product_id": "1108",
+      "author": "Marisol",
+      "status": "Approved",
+      "text": "I really like the color and it feels soft. But the zipper started sticking after two weeks."
+    },
+    {
+      "id": "198",
+      "product_id": "1108",
+      "author": "Jonna",
+      "status": "Approved",
+      "text": "Nice hoodie overall, though it runs a little small in the shoulders. I would order a size up next time."
+    },
+    {
+      "id": "199",
+      "product_id": "1108",
+      "author": "Beatris",
+      "status": "Approved",
+      "text": "I was not sure about ordering online. This is the best hoodie ive ever owned."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "quote_spans": [
+      "the best hoodie ive ever owned."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

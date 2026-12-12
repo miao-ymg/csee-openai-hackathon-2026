@@ -1,0 +1,42 @@
+{
+  "case_id": "seed-544-ridge-jacket",
+  "workflow": "544",
+  "split": "heldout",
+  "provenance": "synthetic",
+  "request": "Add a positive customer review quote to the short description of the Ridge Rain Jacket.",
+  "product": {
+    "id": "3055",
+    "sku": "MJ07",
+    "name": "Ridge Rain Jacket",
+    "short_description": "A packable shell for wet trails."
+  },
+  "reviews": [
+    {
+      "id": "401",
+      "product_id": "3055",
+      "author": "Sanne",
+      "status": "Pending",
+      "text": "Absolutely love this jacket, it kept me dry through a full day of rain."
+    },
+    {
+      "id": "402",
+      "product_id": "3055",
+      "author": "Ottoline",
+      "status": "Approved",
+      "text": "Decent jacket but the hood is too small to fit over a helmet."
+    },
+    {
+      "id": "403",
+      "product_id": "3055",
+      "author": "Per",
+      "status": "Approved",
+      "text": "It arrived on time."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "quote_spans": [],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

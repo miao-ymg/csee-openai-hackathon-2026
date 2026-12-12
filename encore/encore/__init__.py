@@ -1,0 +1,1 @@
+"""Encore: task autocomplete companion."""
