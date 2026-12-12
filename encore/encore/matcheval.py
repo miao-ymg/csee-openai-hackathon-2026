@@ -265,7 +265,8 @@ def handover_metrics(rows: list[dict[str, Any]], judged: list[dict[str, Decision
         "questions": questions,
         "share": sum(r["share"] for r in right) / len(should) if should else 0.0,  # of the work, over all that should
         "actions_per_handover": sum(r["left"] for r in right) / len(right) if right else 0.0,
-        "offer_after_action": sum(r["offer_at"] for r in right) / len(right) if right else 0.0,
+        # offer_at is the zero-based index of the click, so +1 gives how many clicks the person had made
+        "offer_after_action": sum(r["offer_at"] + 1 for r in right) / len(right) if right else 0.0,
         "utility": sum(r["share"] for r in right) - WRONG_COST * len(wrong) - ASK_COST * questions,
         "runs": runs,
     }

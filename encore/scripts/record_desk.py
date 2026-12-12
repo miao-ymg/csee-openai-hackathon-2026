@@ -6,6 +6,13 @@
 Each scene is one take: a fresh browser with recording on, the clerk's part played at a human
 pace, then <out>/desk_<scene>.webm, .png (the plan card) and, if ffmpeg is installed, .mp4.
 
+<out>/desk_<scene>.json is the take's timeline for cutting the video. Besides what happened when
+("clerk clicks ...", "mode -> offer", ...) it holds one "belief" event per judged moment (the
+probability that a process is under way and clear, the gate, the top three processes, the outcome
+and its reason), an "agent cursor" event each time the agent moves its cursor (x, y in the page),
+a "card box" event with where the card is drawn, and a "page says: ..." event per status the page
+confirmed during the run. All of it is caught from the recorder's side; the scenes are unchanged.
+
 Scenes:
   handover   a vague email, the statement is opened, the plan appears, one Tab, every step runs
   lookalike  the same kind of vague email, but the attachment is an invoice: a different plan
@@ -67,6 +74,23 @@ class RehearsalDesk:
         return out
 
 
+def belief_of(companion: DeskCompanion, match: matcher.Match) -> dict[str, Any]:
+    """The companion's belief at one judged moment, as the video's side panel shows it."""
+    process = companion.decisions.get(matcher.PROCESS)
+    ranked = sorted(process.probabilities.items(), key=lambda kv: -kv[1])[:3] if process else []
+    titles = {s.id: s.title for s in companion.corpus}
+    return {
+        "working": round(match.p_working, 4),  # "a process is under way and it is clear which", p of yes
+        "gate": companion.th.gate,
+        "include": companion.th.include,
+        "processes": [{"id": k, "title": titles.get(k, k), "p": round(p, 4)} for k, p in ranked],
+        "outcome": match.outcome,
+        "reason": match.reason,
+        "process": match.sop_id,
+        "left": (companion.pending or {}).get("left", 0) if match.outcome != "quiet" else 0,
+    }
+
+
 class DeskTake(Take):
     """The clerk's hand on the desk: point at a control by its name, then click it."""
 
@@ -81,6 +105,67 @@ class DeskTake(Take):
     def say(self, text: str) -> None:
         self.events.append({"t": round(time.monotonic() - self.started, 2), "text": text})
         super().say(text)
+
+    def watch(self) -> None:
+        """Write down what the companion believed at every judged moment, and where the agent's cursor went.
+
+        Both are caught from this side, without changing what the companion or the scene does:
+        `present` is called once per judged moment with the settled match (and again after a
+        question is answered), and the agent moves its drawn cursor with `bridge.cursor_to`.
+        """
+        companion, bridge = self.companion, self.bridge
+        present, cursor_to = companion.present, bridge.cursor_to
+
+        async def present_and_note(match: matcher.Match) -> None:
+            belief = belief_of(companion, match)
+            self.events.append({"t": round(time.monotonic() - self.started, 2), "text": "belief", "belief": belief})
+            top = belief["processes"][0] if belief["processes"] else {"id": "-", "p": 0.0}
+            super(DeskTake, self).say(f"belief: under way {belief['working']:.2f} (gate {belief['gate']:.2f}), "
+                                      f"{top['id']} {top['p']:.2f} -> {belief['outcome']} ({belief['reason']})")
+            await present(match)
+
+        async def cursor_and_note(x: float, y: float, *args: Any, **kwargs: Any) -> None:
+            self.events.append({"t": round(time.monotonic() - self.started, 2), "text": "agent cursor",
+                                "x": round(x, 1), "y": round(y, 1)})
+            return await cursor_to(x, y, *args, **kwargs)
+
+        log = companion.log
+
+        def log_and_note(kind: str, **data: Any) -> None:
+            log(kind, **data)
+            if kind == "run_ended":  # what the page confirmed, step by step, for captions that quote it
+                for text in data.get("confirmed") or []:
+                    self.events.append({"t": round(time.monotonic() - self.started, 2),
+                                        "text": "page says: " + str(text).removeprefix("The page says: ")})
+
+        companion.present = present_and_note
+        companion.log = log_and_note
+        bridge.cursor_to = cursor_and_note
+
+    async def narrate(self) -> None:
+        """Every change of the companion's mode, and where its card is on the page once it is drawn."""
+        last = None
+        while True:
+            if self.companion.mode != last:
+                last = self.companion.mode
+                self.say(f"mode -> {last}")
+                if last in (*CARD_MODES, "running", "done"):
+                    asyncio.ensure_future(self.note_card(last))
+            await asyncio.sleep(0.05)
+
+    async def note_card(self, mode: str) -> None:
+        """A "card box" event: the card's rectangle in the page (= in the video), read after it has settled."""
+        try:
+            await asyncio.sleep(0.6)
+            box = await self.page.evaluate(
+                "() => { const c = document.querySelector('#encore-root .efb-card');"
+                " if (!c) return null; const r = c.getBoundingClientRect();"
+                " return r.width > 40 && r.height > 40 ? [r.x, r.y, r.width, r.height] : null; }")
+        except Exception:  # the take ended meanwhile
+            return
+        if box:
+            self.events.append({"t": round(time.monotonic() - self.started, 2), "text": "card box", "mode": mode,
+                                "box": [round(v, 1) for v in box]})
 
     async def open(self) -> None:
         await self.bridge.open(f"/desk/index.html?case={self.case_id}")
@@ -136,7 +221,8 @@ async def scene_handover(t: DeskTake) -> bool:
     if t.companion.mode != "offer":
         return False
     left = t.companion.pending["left"]
-    await t.pause(5.0)  # reading the plan
+    await t.pause(4.4)  # reading the plan
+    await t.glide(28, 828, 0.6)  # hand off the mouse: the clerk's pointer leaves the page to the agent
     await t.page.keyboard.press("Tab")
     t.say(f"clerk presses Tab: {left} actions handed over")
     if not await t.until(lambda: t.companion.mode == "done", 120):
@@ -153,7 +239,8 @@ async def scene_stop(t: DeskTake) -> bool:
     if not await t.card():
         return False
     await t.answer_questions()
-    await t.pause(2.5)
+    await t.pause(1.9)
+    await t.glide(28, 828, 0.6)  # out of the agent's way, as in the handover scene
     await t.page.keyboard.press("Tab")
     await t.until(lambda: t.companion.mode == "running", 10)
     await t.pause(7.0)  # the agent is a few rows in
@@ -207,6 +294,7 @@ async def record(scene: str, judge: Any, settings: tuple, out: Path, headed: boo
         await bridge.page.context.add_init_script(script=POINTER_JS)
         companion = DeskCompanion(bridge, judge, case_id, cfg, th, log_path=None, cfg_columns=cols)
         take = DeskTake(scene, bridge, companion, out, case_id)
+        take.watch()
         narrator = asyncio.ensure_future(take.narrate())
         ok = await play(take)
     except Exception as error:

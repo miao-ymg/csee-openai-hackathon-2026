@@ -208,13 +208,16 @@ class DeskCompanion:
 
     # --------------------------------------------------------------------- cards
 
-    def step_lines(self, current: str | None = None, stopped: bool = False) -> list[dict[str, str]]:
+    def step_lines(self, current: str | None = None, stopped: bool = False,
+                   partial: tuple[str, int] | None = None) -> list[dict[str, str]]:
         out, first = [], True
         for step in self.pending["steps"]:
             state = step.state
             if state == "todo" and (step.id == current or (current is None and first)):
                 state, first = "next", False
             label = step.say + (" · leaves the desk" if step.outward and step.state == "todo" else "")
+            if partial and step.id == partial[0] and step.state == "todo" and partial[1]:
+                label = f"{step.say}: {partial[1]} of {len(step.values)} done when it stopped"
             out.append({"label": label, "state": state})
         return out
 
@@ -294,7 +297,7 @@ class DeskCompanion:
         self.log("handed_over", sop=sop.id, steps=[s.id for s in steps if s.state == "todo"], actions=handed)
         hands, started, confirmed = AgentHands(self.executor), time.perf_counter(), []
         await self.bridge.set_acting(True)
-        problem = None
+        problem, progress_at = None, None
         trace = tracing.moment("desk.handover", session=self.session(), tags=[self.judge.name, "desk", "live"],
                                input={"process": sop.id, "steps": [s.say for s in steps if s.state == "todo"],
                                       "actions": handed, "rows": n_rows})
@@ -307,10 +310,12 @@ class DeskCompanion:
                                       "steps": self.step_lines(current=step.id), "evidence": confirmed[-2:],
                                       "note": "Esc stops the agent where it is."})
                 rows_done = 0
+                progress_at = (step.id, 0)  # where a stop leaves this step
 
                 async def row_entered(step=step) -> None:  # keep the card in step with the page, row by row
-                    nonlocal rows_done
+                    nonlocal rows_done, progress_at
                     rows_done += 1
+                    progress_at = (step.id, rows_done)
                     if len(step.values) > 1:
                         await self.bridge.ui({"mode": "progress", "dock": True, "title": sop.title,
                                               "meta": f"{step.say}: {rows_done} done",
@@ -343,7 +348,8 @@ class DeskCompanion:
         self.log("run_ended", sop=sop.id, problem=problem, left=left, agent_ms=round(self.agent_ms),
                  confirmed=[c["text"] for c in confirmed])
         if problem:
-            await self.show("done", title=sop.title, meta=problem, steps=self.step_lines(stopped=True),
+            await self.show("done", title=sop.title, meta=problem, stopped=True,
+                            steps=self.step_lines(stopped=True, partial=progress_at),
                             note=f"{len(left)} step{'s are' if len(left) != 1 else ' is'} left for you. Nothing was undone.")
         else:
             await self.show("done", title=sop.title, meta=f"All steps done in {self.agent_ms / 1000:.0f} s, each confirmed by the page",

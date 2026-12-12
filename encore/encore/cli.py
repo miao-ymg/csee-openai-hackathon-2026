@@ -122,7 +122,7 @@ def main() -> None:
     p_run.add_argument("--adapter", default=None,
                        help="tag a page that has no data-encore markup, e.g. webapp_mockup (encore/web/adapters/)")
 
-    p_serve = sub.add_parser("serve", help="local decision endpoint for other companions (docs/contracts.md section 7)")
+    p_serve = sub.add_parser("serve", help="local endpoint for other companions: /decide (544) and /match (desk), docs/contracts.md 7 and 10")
     p_serve.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
     p_serve.add_argument("--port", type=int, default=8770)
 
@@ -135,6 +135,10 @@ def main() -> None:
     p_match.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
     p_match.add_argument("--build", action="store_true", help="re-record eval/traces.jsonl by running every desk case")
     p_match.add_argument("--fit", action="store_true", help="fit pooling weights and thresholds on the tune split")
+
+    p_scen = sub.add_parser("scenarios", help="outside test: the matcher on the teammate's synthetic scenarios")
+    p_scen.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_scen.add_argument("--data", default=None, help="scenario folder, default ../data/synthetic_data")
 
     sub.add_parser("stats", help="summarise the decision log of the last run")
 
@@ -153,12 +157,18 @@ def main() -> None:
         from encore.matcheval import cmd_match
 
         asyncio.run(cmd_match(args))
+    elif args.command == "scenarios":
+        from encore.scenarios import cmd_scenarios
+
+        cmd_scenarios(args)  # runs its own event loop
     elif args.command == "serve":
         from encore.judge import make_judge
         from encore.serve import make_server
 
         judge = make_judge(args.judge)
-        server = make_server(judge, *load_fitted(judge.name), port=args.port)
+        from encore.matcheval import load_desk_fitted
+
+        server = make_server(judge, *load_fitted(judge.name), port=args.port, desk=load_desk_fitted(judge.name))
         print(f"Encore decisions on http://127.0.0.1:{args.port}/decide with judge '{judge.name}'. Ctrl+C to stop.")
         try:
             server.serve_forever()

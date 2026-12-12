@@ -133,7 +133,8 @@
   function renderCard() {
     const msg = state.msg;
     const mode = state.mode;
-    const node = el('div', 'efb-card efb-mode-' + mode + (state.answered ? ' efb-answered' : ''));
+    const stopped = mode === 'done' && !!(msg && msg.stopped);
+    const node = el('div', 'efb-card efb-mode-' + mode + (state.answered ? ' efb-answered' : '') + (stopped ? ' efb-stopped' : ''));
     node.setAttribute('role', 'status');
     node.dataset.mode = mode;
 
@@ -141,7 +142,7 @@
     head.appendChild(el('span', 'efb-brand', 'Encore'));
     const kind = el('span', 'efb-kind');
     if (mode === 'progress') kind.appendChild(el('span', 'efb-spinner'));
-    kind.appendChild(document.createTextNode(MODE_LABEL[mode]));
+    kind.appendChild(document.createTextNode(stopped ? 'Stopped' : MODE_LABEL[mode]));
     head.appendChild(kind);
     const close = el('span', 'efb-close', '×');
     close.setAttribute('role', 'button');
@@ -222,6 +223,7 @@
 
   function render() {
     ensureRoot();
+    const hadCard = !!(card && card.isConnected); // a card replaced by a card must not flash in again
     Array.from(root.children).forEach((child) => {
       if (child !== cursorEl) child.remove();
     });
@@ -232,6 +234,7 @@
     document.documentElement.classList.toggle('encore-docked', docked);
     if (CARD_MODES.includes(state.mode)) {
       card = renderCard();
+      if (hadCard) card.classList.add('efb-steady');
       root.insertBefore(card, root.firstChild);
       if (docked) card.dataset.pos = 'dock';
       else place();
@@ -347,6 +350,13 @@
     }
     if (action === 'dismiss') {
       send('dismiss', false);
+      if (state.mode === 'progress') {
+        // The agent is mid-run: keep the panel (and the page layout) until Python says where it stopped.
+        state.answered = true;
+        state.msg = Object.assign({}, state.msg, { note: 'Stopping where it is...' });
+        render();
+        return;
+      }
       state.mode = 'hide';
       state.msg = {};
       state.answered = false;

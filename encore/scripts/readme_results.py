@@ -36,7 +36,7 @@ def block() -> str:
                      f"| {num(p.get('working', {}).get('top1'))} | {num(p.get('column', {}).get('top1'))} "
                      f"| {num(p.get('column (unseen header)', {}).get('top1'))} |")
     lines += ["", "| Judge | Split | Should hand over | Right | Wrong | Missed | Rightly quiet | Questions "
-                  "| Work handed over | Clicks and fields per handover | Offered after action |",
+                  "| Work handed over | Clicks and fields per handover | Offered after click no. |",
               "|---|---|---|---|---|---|---|---|---|---|---|"]
     for name, run in runs.items():
         for split in ("tune", "heldout"):

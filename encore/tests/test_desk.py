@@ -521,8 +521,9 @@ async def test_every_case_file_in_the_folder_loads(desk):
 @pytest.mark.parametrize("case_id", CASE_IDS)
 def test_case_file_follows_the_data_contract(case_id):
     case = load_case(case_id)
-    assert set(case) == {"case_id", "company", "today", "carriers", "emails", "tracker_rows", "disputes", "payables",
-                         "scheduled_payments", "work_item"}
+    assert set(case) - {"split"} == {"case_id", "company", "today", "carriers", "emails", "tracker_rows", "disputes",
+                                     "payables", "scheduled_payments", "work_item"}
+    assert case.get("split", "tune") in ("tune", "heldout")
     assert case["case_id"] == case_id
     assert case["company"] == "Harbour Insurance Brokers" and case["today"] == "2026-11-09"
 

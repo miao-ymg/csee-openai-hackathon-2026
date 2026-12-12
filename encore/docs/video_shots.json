@@ -1,0 +1,214 @@
+{
+  "about": [
+    "Shot list for the demo video. Rebuild with: uv run python scripts/make_video.py --frames (scripts/refresh_demo.sh re-records the takes first).",
+    "A shot is a card (title, line, small) or a stretch of a take in out/demo/.",
+    "start and end are seconds into the take, or \"start\" / \"end\", or a timeline event of that take:",
+    "  {\"event\": \"mode -> offer\", \"offset\": 3} = 3 s after the first event whose text starts with 'mode -> offer'.",
+    "speed: a factor. fit_seconds: speed up until the stretch lasts this long. Both show a speed tag.",
+    "min_seconds: hold a still frame until the shot is this long. Remove it to tighten the cut.",
+    "hold: which frame is held: \"start\", \"end\" (default) or seconds into the stretch.",
+    "captions: shown one after the other; a shot is held longer if a caption needs more time to be read. fill: text taken from the timeline.",
+    "section: the criterion the shot answers (Timing, Trust, Depth, Fit) and a few words, in the band above the take.",
+    "camera: slow zooms in the take. to: a region under layout.regions (take pixels), \"full\", or \"cursor\" (follows the agent's cursor until 'until').",
+    "The side panel 'What Encore believes' is drawn from the take's belief events; \"belief\": false leaves it out.",
+    "sync: the timeline clock is matched to the video per take, at the frame where the clerk's first click shows.",
+    "timeline_offset: seconds added to event times only if that matching fails.",
+    "A cut 'just before' an event uses an offset of -0.25: the page can change a few frames before the event is written down.",
+    "honesty: the fixed label a take carries when its timeline names that judge. A take without a timeline can name it: \"judge\": \"rehearsal-script\" in the shot."
+  ],
+  "output": "out/demo/final.mp4",
+  "takes": "out/demo",
+  "video": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "target_seconds": [
+    80,
+    120
+  ],
+  "reading": {
+    "chars_per_second": 14,
+    "min_seconds": 2.5
+  },
+  "sync": {
+    "event": "clerk clicks",
+    "before": 1.0,
+    "after": 0.5,
+    "min_change": 0.02
+  },
+  "timeline_offset": -0.15,
+  "honesty": {
+    "rehearsal-script": "Rehearsal take: scripted answers, no model",
+    "stub": "Keyword baseline take: no model"
+  },
+  "layout": {
+    "regions": {
+      "card": [925, 8, 345, 844],
+      "card_body": [925, 8, 345, 712],
+      "card_done": [925, 8, 345, 480],
+      "inbox": [220, 60, 672, 400],
+      "email": [220, 70, 680, 520]
+    }
+  },
+  "shots": [
+    {
+      "id": "title",
+      "card": {
+        "title": "Encore",
+        "line": "Hand over the task, not just the sentence.",
+        "small": "Team Con-Fusion · Marble Cognition challenge · CSEE × OpenAI Hackathon"
+      },
+      "seconds": 3
+    },
+    {
+      "id": "desk",
+      "take": "desk_handover",
+      "start": {"event": "page loaded"},
+      "end": {"event": "clerk clicks", "offset": -0.05},
+      "hold": 1.0,
+      "min_seconds": 6,
+      "section": ["Fit", "The clerk's own desk: Mail, Sheets, ERP"],
+      "camera": [
+        {"at": 0, "to": "inbox", "scale": 1.1, "ease": 6}
+      ],
+      "captions": [
+        {"text": "About fifty carriers send their statements, each in its own format."}
+      ]
+    },
+    {
+      "id": "vague",
+      "take": "desk_handover",
+      "start": {"event": "clerk clicks"},
+      "end": {"event": "clerk clicks Open", "offset": -0.25},
+      "hold": 1.6,
+      "section": ["Timing", "Quiet while the evidence fits several processes"],
+      "camera": [
+        {"at": 0.4, "to": "email", "scale": 1.16, "ease": 5.5}
+      ],
+      "captions": [
+        {"text": "“October documents.” That fits several processes, so Encore keeps a probability for each and stays quiet."}
+      ]
+    },
+    {
+      "id": "plan",
+      "take": "desk_handover",
+      "start": {"event": "clerk clicks Open", "offset": -0.25},
+      "end": {"event": "clerk presses Tab", "offset": -0.25},
+      "section": [
+        {"at": 0, "name": "Timing", "words": "Speaks once one process is clear"},
+        {"at": 5.4, "name": "Trust", "words": "A plan to read before anything happens"}
+      ],
+      "camera": [
+        {"at": 0, "to": "full", "ease": 1.0},
+        {"at": 2.2, "to": "card_body", "align": "top", "scale": 1.5, "ease": 2.2},
+        {"at": 5.4, "to": "card_body", "align": "bottom", "scale": 1.5, "ease": 6.5}
+      ],
+      "captions": [
+        {"text": "The attachment settles it: one process jumps ahead and clears the gate."},
+        {"at": 5.4, "text": "Nothing happens yet. Encore shows one plan: the steps left, what it read, a sum check, the reply it will send."}
+      ]
+    },
+    {
+      "id": "run",
+      "take": "desk_handover",
+      "start": {"event": "clerk presses Tab", "offset": -0.25},
+      "end": {"event": "mode -> done"},
+      "fit_seconds": 16,
+      "section": ["Depth", "One approval, every remaining step"],
+      "camera": [
+        {"at": 0, "to": "full", "ease": 1.2},
+        {"at": 1.4, "to": "cursor", "scale": 1.2, "ease": 1.4, "smooth": 1.2, "lean": [1100, 0.5], "until": {"event": "mode -> done", "offset": -5}},
+        {"at": {"event": "mode -> done", "offset": -5}, "to": "full", "ease": 1.6}
+      ],
+      "captions": [
+        {
+          "text": "One approval hands over all {actions} remaining clicks and fields.",
+          "fill": {"actions": {"event": "clerk presses Tab", "pattern": "(\\d+) actions handed over", "default": "51"}}
+        },
+        {"text": "Pointer and keyboard input in the page. A step is ticked only when the page confirms it."}
+      ]
+    },
+    {
+      "id": "done",
+      "take": "desk_handover",
+      "start": {"event": "mode -> done"},
+      "end": {"event": "mode -> done", "offset": 4},
+      "min_seconds": 5,
+      "section": ["Depth", "Each step confirmed by the page"],
+      "camera": [
+        {"at": 0.2, "to": "card_done", "align": "top", "scale": 1.4, "ease": 3.5}
+      ],
+      "captions": [
+        {
+          "text": "The ERP says: {status}.",
+          "fill": {"status": {"event": "page says: Imported", "pattern": "page says: (.*)", "default": "Imported 6 rows · total commission 1,866.29"}}
+        }
+      ]
+    },
+    {
+      "id": "lookalike",
+      "take": "desk_lookalike",
+      "start": {"event": "clerk clicks"},
+      "end": {"event": "mode -> offer", "offset": 3.5},
+      "min_seconds": 8,
+      "section": ["Timing", "Same words, a different process"],
+      "camera": [
+        {"at": {"event": "mode -> offer", "offset": 0.6}, "to": "card_body", "align": "top", "scale": 1.35, "ease": 1.6}
+      ],
+      "captions": [
+        {"text": "Same subject, another carrier. This attachment is an invoice: a different process and a different plan."}
+      ]
+    },
+    {
+      "id": "stop",
+      "take": "desk_stop",
+      "start": {"event": "clerk presses Esc", "offset": -2.5},
+      "end": "end",
+      "min_seconds": 6.5,
+      "section": ["Trust", "Esc stops it where it is"],
+      "camera": [
+        {"at": {"event": "mode -> done", "offset": 0.4}, "to": "card_body", "align": "top", "scale": 1.4, "ease": 1.4}
+      ],
+      "captions": [
+        {"text": "Esc stops the agent where it is. Nothing is undone, and the panel lists the steps left."}
+      ]
+    },
+    {
+      "id": "quiet",
+      "take": "desk_quiet",
+      "start": {"event": "clerk clicks"},
+      "end": "end",
+      "speed": 1.3,
+      "section": ["Timing", "Nothing to hand over, nothing shown"],
+      "camera": [
+        {"at": 0, "to": "email", "scale": 1.08, "ease": 7.5}
+      ],
+      "captions": [
+        {"text": "Same sender as the statement, a newsletter this time. Nothing to hand over, so nothing is shown."}
+      ]
+    },
+    {
+      "id": "catalog",
+      "take": "main",
+      "start": 18.35,
+      "end": 28.35,
+      "speed": 1.5,
+      "section": ["Fit", "The same core on a second task"],
+      "captions": [
+        {"text": "The same decision core on a second task: quoting customer reviews in a catalog."}
+      ],
+      "judge": "rehearsal-script"
+    },
+    {
+      "id": "end",
+      "card": {
+        "title": "Encore",
+        "line": "One approval for the whole plan, every step checked against the page.",
+        "small": "github.com/miao-ymg/csee-openai-hackathon-2026"
+      },
+      "seconds": 5,
+      "fade_out": 0.6
+    }
+  ]
+}

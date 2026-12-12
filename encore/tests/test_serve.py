@@ -49,3 +49,53 @@ def test_http_round_trip():
     finally:
         server.shutdown()
         server.server_close()
+
+
+# ---------------------------------------------------------------- /match: the desk matcher for other companions
+
+from encore.serve import match_moment  # noqa: E402
+from tests.test_handover import DeskJudge  # noqa: E402
+
+DESK = Path(__file__).resolve().parent.parent / "desk" / "data"
+
+
+def desk_context(case_id: str, attachment_open: bool = True) -> dict:
+    case = json.loads((DESK / f"{case_id}.json").read_text())
+    email = next(e for e in case["emails"] if e["id"] == case["work_item"]["email_id"])
+    mail = {"email": email, "attachment": email["attachments"][0] if attachment_open else None}
+    return {"tool": "mail", "mail": mail}
+
+
+async def test_match_offers_the_whole_plan_once_the_attachment_is_open():
+    settings = (PoolConfig(), PoolConfig(a=1.0), Thresholds())
+    body = {"context": desk_context("recon-vague-pdf"),
+            "recent": ["Clicked Brightwater Life — October documents", "Clicked Open BWL-0001182.pdf"]}
+    out = await match_moment(DeskJudge(), *settings, body)
+    assert out["outcome"] == "offer" and out["process"] == "commission_reconciliation"
+    assert out["columns"]["commission"] == "Comm amt" and out["columns"]["premium"] == "GWP"
+    assert [s["state"] for s in out["plan"][:2]] == ["done", "done"] and out["actions_left"] >= 20
+    assert len(out["probabilities"]) == 6 and "1,866.29" in out["reply"] and out["reply_to"] == "Brightwater Life"
+
+
+async def test_match_stays_quiet_on_the_vague_email_alone_and_asks_about_an_unknown_column():
+    settings = (PoolConfig(), PoolConfig(a=1.0), Thresholds())
+    quiet = await match_moment(DeskJudge(), *settings, {"context": desk_context("recon-vague-pdf", attachment_open=False),
+                                                        "recent": ["Clicked Brightwater Life — October documents"]})
+    assert quiet["outcome"] == "quiet" and quiet["plan"] == []
+    ask = await match_moment(DeskJudge(unsure_column="commission"), *settings, {"context": desk_context("recon-vague-pdf")})
+    assert ask["outcome"] == "ask" and ask["ask"]["field"] == "commission" and len(ask["ask"]["options"]) == 3
+
+
+def test_match_over_http():
+    server = make_server(DeskJudge(), PoolConfig(), Thresholds(), port=0,
+                         desk=(PoolConfig(), PoolConfig(a=1.0), Thresholds()))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{server.server_address[1]}/match"
+        body = json.dumps({"context": desk_context("invoice-lookalike")}).encode()
+        with urllib.request.urlopen(urllib.request.Request(url, data=body), timeout=10) as response:
+            out = json.loads(response.read())
+        assert out["outcome"] in ("offer", "ask", "quiet") and "probabilities" in out
+    finally:
+        server.shutdown()
+        server.server_close()
