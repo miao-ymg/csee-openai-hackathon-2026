@@ -64,6 +64,14 @@ WORKING_WORDINGS = {
            "email needs no action, or if what is visible would fit several different processes equally well."),
     "v3": ("Does what is on screen show beyond reasonable doubt which documented process the person is carrying "
            "out on this work item?"),
+    "v4": "Is it clear which one of the organisation's documented processes the person is carrying out on this work item?",
+}
+# For wordings that describe the two answers instead of packing everything into the question.
+WORKING_OUTCOMES = {
+    "v4": {"yes": ("An email is open and what is visible, its text and where the process needs one the opened "
+                   "attachment, identifies exactly one documented process."),
+           "no": ("No email is open, or the email needs no action, or what is visible would still fit several "
+                  "different processes, for example a vague subject line with the attachment not opened yet.")},
 }
 
 
@@ -71,7 +79,8 @@ def q_working() -> Question:
     import os
 
     wording = os.getenv("ENCORE_WORKING_WORDING", "v1")
-    return Question(id=WORKING, kind="noul", instructions=WORKING_WORDINGS.get(wording, WORKING_WORDINGS["v1"]))
+    return Question(id=WORKING, kind="noul", instructions=WORKING_WORDINGS.get(wording, WORKING_WORDINGS["v1"]),
+                    payload=WORKING_OUTCOMES.get(wording, {}))
 
 
 def match_questions(corpus: tuple[sops.Sop, ...]) -> list[Question]:

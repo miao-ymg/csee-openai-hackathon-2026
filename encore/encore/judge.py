@@ -153,7 +153,9 @@ class JevJudge:
         payload = {}
         for q in questions:
             if q.kind == "noul":
-                payload[q.id] = Noul(instructions=q.instructions)
+                said = q.payload or {}  # optional descriptions of what yes and no mean
+                outcomes = {k: said[v] for k, v in (("true", "yes"), ("false", "no")) if said.get(v)}
+                payload[q.id] = Noul(instructions=q.instructions, criteria=outcomes or None)
             else:
                 payload[q.id] = Choice(
                     instructions=q.instructions,
