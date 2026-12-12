@@ -233,15 +233,18 @@ def _table(lines: list[list[str]]) -> tuple[int, int]:
     return best
 
 
-def read_pdf(path: Path) -> dict[str, Any]:
+def read_pdf(path: Path | bytes) -> dict[str, Any]:
     """The text of a PDF with the standard library only: lines, and the table if one is recognisable.
+
+    `path` may also be the file's bytes, for a PDF fetched from a page.
 
     Returns `lines` (top to bottom), `title_lines` (the lines above the table, or all lines when
     there is no table), `columns`, `rows`, `total_line`, and `error` (set when nothing could be read).
     """
     out: dict[str, Any] = {"lines": [], "title_lines": [], "columns": [], "rows": [], "total_line": "", "error": None}
     try:
-        lines = [line for stream in _page_streams(Path(path).read_bytes()) for line in _lines(_text_runs(stream))]
+        data = path if isinstance(path, bytes) else Path(path).read_bytes()
+        lines = [line for stream in _page_streams(data) for line in _lines(_text_runs(stream))]
     except Exception as error:  # a broken or unusual file must not stop the other scenarios
         return out | {"error": f"{type(error).__name__}: {error}"}
     if not lines:

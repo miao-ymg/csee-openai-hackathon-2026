@@ -131,6 +131,10 @@ def main() -> None:
     p_desk.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
     p_desk.add_argument("--headless", action="store_true")
 
+    p_cb = sub.add_parser("cedarbridge", help="open the team's Cedarbridge ERP with the handover companion attached")
+    p_cb.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_cb.add_argument("--headless", action="store_true")
+
     p_match = sub.add_parser("match", help="score process matching and handovers on recorded desk traces")
     p_match.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
     p_match.add_argument("--build", action="store_true", help="re-record eval/traces.jsonl by running every desk case")
@@ -153,6 +157,10 @@ def main() -> None:
         from encore.handover import run_desk
 
         asyncio.run(run_desk(args))
+    elif args.command == "cedarbridge":
+        from encore.cedarbridge import run_cedarbridge
+
+        asyncio.run(run_cedarbridge(args))
     elif args.command == "match":
         from encore.matcheval import cmd_match
 
