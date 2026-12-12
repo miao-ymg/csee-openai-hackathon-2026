@@ -54,7 +54,10 @@ def compose(belief: dict[str, Any] | None, click: str | None, moment: int, phase
     """The panel as the template draws it."""
     state: dict[str, Any] = {"foot": judge_line(judge), "stat": None, "rows": [], "working": None, "gate": None,
                              "other": None, "lead": False}
-    if belief is None:
+    if belief is None and click:
+        state |= {"after": f"Judging the click on “{short(click)}”", "word": "Quiet", "tone": "ink",
+                  "detail": "Nothing is shown while the first moment is judged."}
+    elif belief is None:
         state |= {"after": "No email open yet.", "word": "Quiet", "tone": "ink",
                   "detail": "Nothing to judge until a work item is open."}
     else:

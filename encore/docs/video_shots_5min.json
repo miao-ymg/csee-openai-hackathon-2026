@@ -100,7 +100,7 @@
         ],
         "caption": "Every one of them starts the same way: an email from a carrier, often with a file attached."
       },
-      "seconds": 11
+      "seconds": 10
     },
     {
       "id": "p_same",
@@ -152,7 +152,7 @@
         ],
         "caption": "That is our reading of the brief: autocomplete the task, not just the sentence."
       },
-      "seconds": 12
+      "seconds": 11
     },
     {
       "id": "m_intro",
@@ -241,7 +241,7 @@
           "Every decision in them, to speak, ask or stay quiet, is the model's."
         ]
       },
-      "seconds": 7
+      "seconds": 6
     },
     {
       "id": "inbox",
@@ -434,7 +434,7 @@
           }
         ]
       },
-      "seconds": 8
+      "seconds": 7
     },
     {
       "id": "ask",
@@ -538,7 +538,7 @@
           {
             "mark": "2",
             "text": "Is it clear yet?",
-            "sub": "The gate. Below 90 % it stays quiet.",
+            "sub": "The gate. Below 90% it stays quiet.",
             "at": 2.0
           },
           {
@@ -550,7 +550,7 @@
         ],
         "caption": "All three clear: it offers a plan. A near miss: one question. Anything else: quiet."
       },
-      "seconds": 15
+      "seconds": 14
     },
     {
       "id": "q_belief",
@@ -736,69 +736,96 @@
             "image_height": 600,
             "caption": "Three rewrites made it worse. A fifth, written from the traced failures, cut calibration error from 0.24 to 0.03."
           },
-          "seconds": 16
+          "seconds": 15
         },
         {
           "id": "l_live",
           "slide": {
-            "kicker": "5 · Loop 2: score it the way it runs",
-            "title": "A referee said our scenario score skipped the checks the live companion runs",
+            "kicker": "5 · Loops 2 and 3: score it the way it runs",
+            "title": "Scored the way the live companion runs, our outside scenarios fell to 7 of 11",
             "title_px": 52,
             "lines": [
               {
-                "text": "Scored on the process verdict alone, almost every outside scenario looked right"
+                "text": "Three of those offers put the policyholder's name in the Agent field, so really 4 of 11"
               },
               {
-                "text": "Run through the same steps the live companion takes: 7 of 11",
-                "at": 2.0
+                "text": "The fix: the column question may now answer “none of these columns”",
+                "at": 3.0
               },
               {
-                "text": "Three of those offers put the policyholder's name in the Agent field. Counted as wrong: 4 of 11",
-                "at": 4.0,
+                "text": "The three wrong fills became questions for the clerk, for one extra question on our own desk",
+                "at": 5.5,
                 "weight": 700
               }
             ],
-            "caption": "The honest number went down, and it showed us what to fix next."
+            "caption": "The honest number went down, and it showed us what to fix."
           },
           "seconds": 16
         },
         {
-          "id": "l_absent",
+          "id": "l_second",
           "slide": {
-            "kicker": "5 · Loop 3: a way out for the column question",
-            "title": "A forced choice always names some column. Now it can answer “none of these columns”.",
+            "kicker": "5 · Loop 5: a second look at a sure column",
+            "title": "Our one wrong offer on the new cases: 99.9% sure of “Gross earnings” when the answer was “Net”",
             "title_px": 52,
-            "image": "out/figures/column_absent_tradeoff.png",
-            "image_height": 520,
-            "caption": "The three wrong fills became questions for the clerk, at the cost of one extra question on our own desk."
+            "lines": [
+              {
+                "text": "The idea: hide the chosen column and ask again. If another column fits just as well, ask the clerk."
+              },
+              {
+                "text": "New cases: 15 right and 1 wrong of 18 became 16 right and 0 wrong, with 3 more questions",
+                "at": 3.5,
+                "weight": 700
+              }
+            ],
+            "caption": "It costs one more model call, about 1.4 s, made only when a plan is about to appear."
           },
-          "seconds": 12
+          "seconds": 15
+        },
+        {
+          "id": "l_dispute",
+          "slide": {
+            "kicker": "5 · Loop 6: the last minute of clicks misled it",
+            "title": "A cancellation is logged with the “Log dispute” button, so the clicks read like a dispute",
+            "title_px": 52,
+            "lines": [
+              {
+                "text": "Langfuse: all 4 moments with the wrong process came right after that click"
+              },
+              {
+                "text": "The fix: say so in the two process descriptions. No extra model call.",
+                "at": 2.5
+              },
+              {
+                "text": "Right process after that click: 0.87 on average before, 0.997 after",
+                "at": 5.0,
+                "weight": 700
+              }
+            ],
+            "caption": "Handovers did not change, because the drift came after the plan was offered."
+          },
+          "seconds": 13
         }
       ],
       "auto": false,
-      "about": "Written by hand from loops 1 to 3 of docs/improvement_log.md. make_video.py --from-log builds rough slides from the log instead."
+      "about": "Written by hand from loops 1, 2 and 3 (one slide), 5 and 6 of docs/improvement_log.md. make_video.py --from-log builds rough slides straight from the log instead."
     },
     {
       "id": "l_next",
       "slide": {
         "kicker": "5 · Getting better",
-        "title": "What we fix next",
+        "title": "What we test next",
         "lines": [
           {
-            "text": "Ask whenever two columns mean nearly the same thing, like gross and net earnings",
-            "sub": "Our one wrong offer on the new cases: 99.9% sure of the gross column when it should have asked"
+            "text": "Clerks who wander off the script, so timing is tested on real behaviour"
           },
           {
-            "text": "Test timing with clerks who wander off the script",
+            "text": "A sealed set of cases we have never seen, and a real Jev run on it",
             "at": 1.5
-          },
-          {
-            "text": "A real Jev run against the same frozen new cases",
-            "at": 3.0
           }
         ]
       },
-      "seconds": 14
+      "seconds": 8
     },
     {
       "id": "end",
