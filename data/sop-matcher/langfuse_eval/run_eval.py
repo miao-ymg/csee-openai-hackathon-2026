@@ -111,7 +111,7 @@ def run_langfuse(data: list[dict], corpus: list[dict]) -> None:
 
     def evaluate(*, output, expected_output, **kwargs):
         return [
-            Evaluation(name=name, value=float(value), data_type="BOOLEAN")
+            Evaluation(name=name, value=bool(value), data_type="BOOLEAN")
             for name, value in metrics(output, expected_output).items()
         ]
 

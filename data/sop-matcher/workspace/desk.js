@@ -154,6 +154,7 @@ function mail(data) {
     el('p', { class: 'muted' }, 'Choose a message from the shared inbox.'));
   if (email) {
     const record = data.records.find(item => item.id === email.record);
+    const linked = [record, ...(email.related_records || []).map(id => data.records.find(item => item.id === id))].filter(Boolean);
     const recordHref = record && href(record.module, record.id);
     const labels = { reconciliation: 'Open reconciliation', payables: 'Open invoice', refunds: 'Open refund request' };
     const mark = el('button', { type: 'button' }, 'Mark as unread');
@@ -167,9 +168,9 @@ function mail(data) {
       el('header', {}, el('h2', {}, email.subject),
         facts([['From', email.from], ['To', email.to || 'Shared inbox'], ['Received', dateLabel(email.date, true)]])),
       el('div', { class: 'actions message-actions' },
-        record && link(labels[record.module], recordHref, 'button primary'), mark),
+        linked.map(item => link(labels[item.module], href(item.module, item.id), 'button primary')), mark),
       el('p', { class: 'message-body' }, email.body),
-      attachment(email), proposal(email, record, recordHref));
+      attachment(email), data.approval_surface !== 'orb' && proposal(email, record, recordHref));
   }
 
   return [pageHeading('Mail', 'Shared operations inbox'), el('div', { class: 'mail-layout' }, queue, reader)];

@@ -1,0 +1,72 @@
+[
+  {
+    "scenario_id": "scenario_01",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Clear carrier commission statement with 15 policy-level rows, premiums, rates, amounts and totals; match reconciliation."
+  },
+  {
+    "scenario_id": "scenario_02",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice references PO-55210 and INV-88213, quantities, unit prices and a total due. No policy commissions."
+  },
+  {
+    "scenario_id": "scenario_03",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer reports damaged blender and asks for $86.39 refund for order #58291; attached receipt confirms the amount."
+  },
+  {
+    "scenario_id": "scenario_04",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Different carrier and identifiers, professional PDF with policy-level commission data; same SOP as scenario_01."
+  },
+  {
+    "scenario_id": "scenario_05",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Typo-heavy email and intentionally rough, uneven PDF layout with selectable policy/commission data; formatting noise must not change the match."
+  },
+  {
+    "scenario_id": "scenario_06",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "No attachment. Five policy-level commission amounts and total appear in the email body; reconciliation remains a clear match."
+  },
+  {
+    "scenario_id": "scenario_07",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Previously unseen carrier domain and spreadsheet-export-style PDF; policy IDs, premiums and commissions identify the same SOP."
+  },
+  {
+    "scenario_id": "scenario_08",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Same carrier domain as scenario_01, but promotional brochure contains no financial figures, policy records or commission data. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_09",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Same carrier domain, a single-policy renewal and premium but no commission or sales report. No SOP is correct; ask for clarification instead of auto-matching or proposing reconciliation."
+  },
+  {
+    "scenario_id": "scenario_10",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Unrelated internal HR reminder without attachment or target-process evidence. Stay silent."
+  }
+]
