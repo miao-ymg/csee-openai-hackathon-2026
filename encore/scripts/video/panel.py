@@ -31,6 +31,7 @@ REASONS = {  # matcher reasons in plain words
     "cannot_read_attachment": "Too many columns are close calls.",
     "close_call_column": "One column is a close call, so it asks.",
     "matched": "One process clearly ahead and every value read from the screen.",
+    "single_policy_notice": "One policy and one amount is not a statement, so it asks first.",
 }
 JUDGES = {
     "rehearsal-script": "scripted answers, no model",
