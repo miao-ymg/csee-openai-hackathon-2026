@@ -127,7 +127,7 @@
         ],
         "caption": "The subject does not tell you which. The attachment usually does."
       },
-      "seconds": 13
+      "seconds": 11
     },
     {
       "id": "p_brief",
@@ -152,7 +152,7 @@
         ],
         "caption": "That is our reading of the brief: autocomplete the task, not just the sentence."
       },
-      "seconds": 11
+      "seconds": 10
     },
     {
       "id": "m_intro",
@@ -705,18 +705,18 @@
           }
         ]
       },
-      "seconds": 8
+      "seconds": 7
     },
     {
       "id": "langfuse",
       "insert": "langfuse",
-      "title": "Langfuse: traces filtered to wrong moments",
+      "title": "Langfuse: every moment is a trace, every fix an experiment run",
       "placeholder": {
         "text": "Langfuse screen recording goes here (6 to 10 s)",
         "height": 560
       },
-      "caption": "Each judged moment is a trace with what was on screen, what the model said, and whether it was right.",
-      "seconds": 8,
+      "caption": "A wrong moment: right process at 1.00, gate at 0.03. Then the runs on our 429-moment dataset, side by side.",
+      "seconds": 9,
       "max_seconds": 10,
       "kicker": "5 · Getting better"
     },
@@ -736,7 +736,7 @@
             "image_height": 600,
             "caption": "Three rewrites made it worse. A fifth, written from the traced failures, cut calibration error from 0.24 to 0.03."
           },
-          "seconds": 15
+          "seconds": 13
         },
         {
           "id": "l_live",
@@ -760,7 +760,7 @@
             ],
             "caption": "The honest number went down, and it showed us what to fix."
           },
-          "seconds": 16
+          "seconds": 13
         },
         {
           "id": "l_second",
@@ -780,7 +780,7 @@
             ],
             "caption": "It costs one more model call, about 1.4 s, made only when a plan is about to appear."
           },
-          "seconds": 15
+          "seconds": 13
         },
         {
           "id": "l_dispute",
@@ -804,7 +804,7 @@
             ],
             "caption": "Handovers did not change, because the drift came after the plan was offered."
           },
-          "seconds": 13
+          "seconds": 11
         },
         {
           "id": "l_sealed",
