@@ -723,7 +723,7 @@
     {
       "id": "fixes",
       "from_log": "docs/improvement_log.md",
-      "max": 4,
+      "max": 5,
       "kicker": "5 · Getting better",
       "fallback": [
         {
@@ -805,6 +805,30 @@
             "caption": "Handovers did not change, because the drift came after the plan was offered."
           },
           "seconds": 13
+        },
+        {
+          "id": "l_sealed",
+          "slide": {
+            "kicker": "5 · The sealed test",
+            "title": "20 harder cases, written before tonight's fixes and never looked at until the end",
+            "title_px": 52,
+            "lines": [
+              {
+                "text": "Before tonight's fixes: 8 right and 7 wrong of 13 handovers"
+              },
+              {
+                "text": "With the second look and the corpus fix: 10 right and 5 wrong, 5 questions instead",
+                "at": 3.0,
+                "weight": 700
+              },
+              {
+                "text": "A lower gate fitted on the easy cases made it worse (9 right, 7 wrong), so we kept 0.9",
+                "at": 6.0
+              }
+            ],
+            "caption": "Still wrong: a covering letter opened first, and “already settled”. That is the next loop."
+          },
+          "seconds": 15
         }
       ],
       "auto": false,
@@ -817,10 +841,10 @@
         "title": "What we test next",
         "lines": [
           {
-            "text": "Clerks who wander off the script, so timing is tested on real behaviour"
+            "text": "Read a covering letter as a letter, not as the work item"
           },
           {
-            "text": "A sealed set of cases we have never seen, and a real Jev run on it",
+            "text": "Clerks who wander off the script, and a real Jev run on the same sealed cases",
             "at": 1.5
           }
         ]

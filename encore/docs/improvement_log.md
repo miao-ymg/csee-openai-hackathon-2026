@@ -15,7 +15,8 @@ How to read the counts: "right / wrong / missed of N" are handovers over the cas
 | 5 | second look at a sure column | Langfuse, run L0 | fresh 15/1/2 → 16/0/2 |
 | 6 | clawback and dispute descriptions | Langfuse, run L0 | dev wrong-process moments 1 → 0; p(right) after "Log dispute" 0.87 → 0.997 |
 | 7 | gate wording v6 | Langfuse, run L3 | no gain, gate worse on tune: not used |
-| 8 | gate threshold refit on tune over four runs | Langfuse, run L3 | tune 9/0/1 → 10/0/0, fresh 16/0/2 → 18/0/0, dev 6/0/0 |
+| 8 | gate threshold refit on tune over four runs | Langfuse, run L3 | tune 9/0/1 → 10/0/0, fresh 16/0/2 → 18/0/0, dev 6/0/0; rejected by the sealed test |
+| sealed | final check on 20 unseen cases | sealed set, run once | before 8/7/0 of 13; loops 5 and 6 at gate 0.9: 10/5/0; plus loop 8 (gate 0.6): 9/7/0 |
 
 From the start of tonight (L0) to the final state (L5): tune 9/0/1 → 10/0/0, dev 6/0/0 → 6/0/0, fresh 15/1/2 → 18/0/0, with 0 → 0, 0 → 1 and 0 → 5 questions to the clerk. Work handed over on fresh went from 76 % to 91 %. A repeat of the final state (L5b) gave fresh 18/0/0 and dev 6/0/0 again, and tune 9/0/1: the last tune case, Thornbury, sits right at the gate's bar.
 
@@ -197,3 +198,19 @@ Thornbury, Quarrington and Corriemoor are all handed over in L5 (offer traces `4
 - **Trust a header we have seen before and skip its second look.** That would remove the two needless questions of loop 5 (Tessaly's "Commission to return" and Bramblecote's "Return due" are both headers from past runs) at no risk to Hollins. We did not do it: a wrong offer costs thirty questions, and a file that carries a familiar header next to a near-synonym ("Commission" and "Net commission") would slip through again.
 - **Elsa's processes on the live path, and statements typed into the email body.** Both need new steps in the corpus and a way to read rows from text. Not cheap enough for tonight.
 - **A guard against the early yes on a lookalike subject** (Corriemoor click 1). The "attachment not open" check already stops it for every process that needs a file, and loop 8 makes us lean on that check more. Worth a test case in the next fresh set.
+
+
+## The sealed test: what held up on cases nobody had seen
+
+Before the loops started, a separate writer made 20 harder cases (keyword traps, near-synonym columns, withdrawn emails, covering letters opened first, clerks who wander) and recorded them with the keyword baseline only. No one ran the model on them until the loops were finished, and their traces never went to Langfuse. Each configuration was then scored once.
+
+| sealed, 20 cases, 13 should hand over | right / wrong / missed | rightly quiet of 7 | questions | process top-1 |
+|---|---|---|---|---|
+| keyword baseline | 3 / 8 / 6 | 3 | 4 | 0.57 |
+| model before tonight's loops (gate 0.9) | 8 / 7 / 0 | 5 | 0 | 0.92 |
+| loops 5 and 6, gate 0.9 | 10 / 5 / 0 | 5 | 5 | 0.97 |
+| loops 5 and 6 plus loop 8, gate 0.6 | 9 / 7 / 0 | 4 | 6 | 0.97 |
+
+What it says: the second look and the corpus descriptions carry over to unseen cases (two wrong offers fewer, process top-1 0.92 to 0.97). The lower gate from loop 8 does not: fitted on easy tune cases, it let an offer through on a "please disregard" email. So the final configuration keeps the gate at 0.9 (`eval/fitted_desk_openai.json`), which is also what the live demo uses. One run per configuration, so a difference of one case is within noise.
+
+Still wrong on sealed: three cases where the clerk opens a covering letter before the real file and the model offers on the letter, a question asked inside a statement thread, and "already settled". These were found on the sealed set, so any fix for them needs new cases to be judged on.

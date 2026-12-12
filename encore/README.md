@@ -98,6 +98,19 @@ Probabilities, per judged moment. "Clear" is the yes/no gate (does what is on sc
 | OpenAI judge, gate wording v5 | dev | 0.99 | 0.023 | 1.00 | 1.00 | 1.00 |
 <!-- results:end -->
 
+### The sealed test
+
+After all of the above, a separate writer made 20 harder cases (keyword traps, near-synonym columns, withdrawn emails, covering letters opened first, clerks who wander) before tonight's improvement loop started. Nobody ran the model on them until the loop was finished, and their traces never went to Langfuse. Each configuration was scored once; 13 of the 20 should be handed over.
+
+| sealed | right / wrong / missed | rightly quiet of 7 | questions | process top-1 |
+|---|---|---|---|---|
+| keyword baseline | 3 / 8 / 6 | 3 | 4 | 0.57 |
+| OpenAI judge before the loop (gate 0.9) | 8 / 7 / 0 | 5 | 0 | 0.92 |
+| after loops 5 and 6, gate 0.9 (final) | 10 / 5 / 0 | 5 | 5 | 0.97 |
+| plus the gate refit to 0.6 (rejected) | 9 / 7 / 0 | 4 | 6 | 0.97 |
+
+The second look at columns and the clearer clawback and dispute descriptions carry over to unseen cases; the lower gate fitted on the easy tune cases does not, so the final configuration keeps 0.9. Five wrong offers remain, mostly a covering letter opened before the real file. The full history is in [docs/improvement_log.md](docs/improvement_log.md).
+
 ### Are the probabilities honest?
 
 ![Reliability](out/figures/reliability.png)
