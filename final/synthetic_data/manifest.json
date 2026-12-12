@@ -58,9 +58,9 @@
   {
     "scenario_id": "scenario_09",
     "expected_sop": "none",
-    "expected_confidence_tier": "ambiguous",
+    "expected_confidence_tier": "none",
     "dimension": "C",
-    "notes": "Same carrier domain, a single-policy renewal and premium but no commission or sales report. No SOP is correct; ask for clarification instead of auto-matching or proposing reconciliation."
+    "notes": "The policy renewal contains a premium and no commission figures. No supported workflow applies. Stay quiet."
   },
   {
     "scenario_id": "scenario_10",
@@ -68,5 +68,12 @@
     "expected_confidence_tier": "none",
     "dimension": "C",
     "notes": "Unrelated internal HR reminder without attachment or target-process evidence. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_11",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "The closeout email supports both commission reconciliation and linked invoice review. Offer the two supported choices."
   }
 ]

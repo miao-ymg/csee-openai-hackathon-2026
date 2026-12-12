@@ -7,7 +7,7 @@ import re
 from offline import POLICY_ROW
 
 COLUMNS = ("policy_id", "policyholder", "premium_usd", "rate_percent", "commission_usd")
-POLICY_ID = r"[A-Z]{2,}-[A-Z0-9-]*\d"
+POLICY_ID = r"[A-Z]{2,}-[A-Z0-9-]*\d[A-Z]*"
 MONEY = r"\$?\d[\d,]*\.\d{2}"
 PDF_ROW = re.compile(
     rf"(?:\d+\s+)?({POLICY_ID})\s+(.+?)\s+({MONEY})\s+(\d+(?:\.\d+)?)%\s+({MONEY})"

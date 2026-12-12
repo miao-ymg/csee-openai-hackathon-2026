@@ -30,6 +30,8 @@ def assess(email: dict, corpus: list[dict]) -> dict:
         signals[REFUND] = f"The email requests a refund for order #{order.group(1)}."
 
     candidates = [sop for sop in corpus if sop["id"] in signals]
+    if len(candidates) > 2:
+        return {"matched_sop": None, "reasoning": "More than two workflows are supported."}
     if candidates:
         top = candidates[0]
         alternative = {"sop_id": candidates[1]["id"], "confidence": 85} if len(candidates) > 1 else None
@@ -41,12 +43,4 @@ def assess(email: dict, corpus: list[dict]) -> dict:
             "plan": [f"Review “{subject}” from {email['from']}.", *top["steps"][1:]],
         }
 
-    if re.search(r"\bpolicy renewal\b", text, re.IGNORECASE) and re.search(
-        r"\bpremium\b", text, re.IGNORECASE
-    ):
-        return {
-            "matched_sop": None,
-            "reasoning": "The notice lists a renewal premium without commission figures.",
-            "clarification_question": "This looks like a policy renewal. Did you intend to reconcile a separate commission statement?",
-        }
     return {"matched_sop": None, "reasoning": "The email lacks the business evidence required by the known SOPs."}

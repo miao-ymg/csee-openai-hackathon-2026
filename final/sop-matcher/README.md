@@ -19,6 +19,40 @@ The launcher opens My Work in a fresh Chrome session. Records share a local
 server for the duration of the run. Reloading a page reads the saved revision.
 Restarting the launcher reseeds the practice data.
 
+## Use the Fast Forward companion
+
+On macOS, install the Fast Forward dependencies from the repository root and
+launch the same practice workspace with the native orb.
+
+```sh
+npm ci --prefix 'fast forward'
+python3 -B data/sop-matcher/local_demo.py --fast-forward
+```
+
+In the Chrome window opened by the launcher, open a message and expand
+**Attachment preview**. For figures in the email body, opening the message is
+enough. The orb shows the matcher’s confidence when available, the source
+evidence, and the proposed statement total. Use **Review rows**, **Edit rows**,
+or **Save statement** in the orb.
+Choose **×** to reject the proposal. Cedarbridge records the save and verifies
+the revision and policy lines in a fresh view. The renewal notice and brochure
+stay quiet.
+
+Use `--message scenario_11` to start on **November closeout — two items ready**.
+The orb offers **Reconcile commissions** and **Review invoice**. The first opens
+the proposed policy rows for approval. The second opens the linked invoice for
+review. Use `--message scenario_06` for the inline October statement alone.
+
+Open the source email for **INV-88213** or **RF-58291** to see a handoff to the
+linked Accounts Payable or Refund Requests record. The companion opens the
+record for the operator to review. The companion session keeps approvals in
+the orb. The standard Cedarbridge launcher offers its in-page approval flow.
+
+Run `python3 -B data/sop-matcher/local_demo.py --replay-fast-forward` to replay
+the companion’s offers, browser actions and verification checks headlessly.
+
+## Workspace routes
+
 | Workspace | Route | What to try |
 |---|---|---|
 | My Work | `/` | Open the unread mail, draft statement or exception queue. |
@@ -58,8 +92,7 @@ production and commission summary | Nov 2026**. Review the proposed rows
 in Mail, then choose **Accept**, **Edit** and confirm, or **Reject**. Playwright
 uses the same import and save controls as an operator, then checks the
 revision and policy rows in a freshly opened statement. A concurrent change
-stops the save. The renewal notice asks for clarification and the marketing
-brochure stays quiet.
+stops the save. The orb handles the two-choice closeout example.
 
 Run the browser checks headlessly from the repository root.
 
@@ -87,10 +120,9 @@ python3 -B -m unittest discover -s data/sop-matcher/agent
 Offline replay applies deterministic evidence rules to the actual fixture emails
 and PDFs. Both policies receive the same candidates. The evaluator reads expected
 labels from the [scenario manifest](../synthetic_data/manifest.json).
-The updated policy asks whether a
-commission statement was intended for the single-policy renewal
-(`scenario_09`). The legacy policy stayed quiet on this case. The replay exits
-with an error if SOP recognition or intervention disagrees with the manifest.
+The renewal (`scenario_09`) stays quiet and the closeout email (`scenario_11`)
+triggers a choice. The replay exits with an error if SOP recognition or
+intervention disagrees with the manifest.
 
 ## Optional hosted matcher comparison
 
@@ -113,12 +145,38 @@ combined prompt and policy change.
 
 - `offer` carries a matched SOP and a concrete plan. A clear candidate without a
   usable plan stays quiet.
-- `ask` carries a question and no executable plan. This covers close candidates
-  and near misses that the SOP explicitly flags for clarification.
-- `quiet` carries neither a question nor a plan.
+- `ask` carries two plausible SOP candidates. The orb shows choices once both
+  resolve to distinct actions available in the active Cedarbridge message.
+- `quiet` leaves the orb collapsed when the available evidence supports no action.
 - `recognized_sop` can identify a clear candidate even when the policy withholds
   an offer. Scores are internal signals. The evaluator reads its reference labels
   separately from the input given to the matcher.
 
-The Langfuse command covers the matcher experiments. Live browser trace export
-remains separate from this local demo.
+## Send a new commission PDF through Fast Forward
+
+Install `requirements.txt` and use the macOS orb with Chrome.
+
+```sh
+python3 -B data/sop-matcher/local_demo.py --fast-forward \
+  --statement-pdf /path/to/statement.pdf \
+  --workbook /path/to/sandbox-ledger.xlsx \
+  --env-file /path/to/.env
+```
+
+Open **Attachment preview**, review the policy lines in the orb, and choose
+**Save statement**. The worksheet starts blank when the workbook path is new.
+Fast Forward uses Cedarbridge's CSV import and Save controls, then reopens the
+ERP record and the XLSX to compare the saved rows to the approval. Use a fresh
+workbook path to run the same statement again.
+
+The parser accepts text-based PDF tables with policy ID, policyholder, premium,
+rate and commission, plus a printed commission total that matches the extracted
+rows. The sandbox worksheet has eight available policy rows. The Langfuse
+trace includes the evidence pages, SOP branch, approval, save and verification.
+If credentials are already exported, omit `--env-file`.
+
+For a headless replay use `--replay-workbook` instead of `--fast-forward`
+and add `--expected-workbook /path/to/expected.json`. The JSON contains
+`rows` in policy, policyholder, premium, rate, commission order and a
+`total` such as `"$1,810.65"`. The replay includes an acknowledged save
+whose rows never reached the workbook.

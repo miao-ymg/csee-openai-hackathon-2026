@@ -98,8 +98,8 @@ async def approve_work(page, origin):
     await expect(page.get_by_role("heading", name=re.compile("New Partner Rewards Program"))).to_be_visible()
     await expect(page.locator("#handover")).to_have_count(0)
     await page.goto(origin + "/mail/scenario_09")
-    await expect(page.get_by_role("heading", name="Clarification needed")).to_be_visible()
-    await expect(page.get_by_role("button", name="Accept", exact=True)).to_have_count(0)
+    await expect(page.get_by_role("heading", name="Policy Renewal Notice — Action Required")).to_be_visible()
+    await expect(page.locator("#handover")).to_have_count(0)
 
     await page.goto(origin + "/mail/scenario_05")
     await page.get_by_role("button", name="Reject", exact=True).click()
@@ -169,14 +169,16 @@ async def missing_persistence(page, origin):
 
 
 async def scroll_full_inbox(page, origin):
+    workspace = await (await page.request.get(origin + "/api/workspace")).json()
+    message_count = len(workspace["emails"])
     for width in (1024, 390):
         await page.set_viewport_size({"width": width, "height": 560})
         await page.goto(origin + "/mail?read=unread")
         await page.reload()
         queue = page.get_by_role("region", name="Shared inbox")
         messages = queue.get_by_role("list")
-        await expect(queue.get_by_text("10 messages", exact=True)).to_be_visible()
-        await expect(messages.get_by_text("Unread", exact=True)).to_have_count(10)
+        await expect(queue.get_by_text(f"{message_count} messages", exact=True)).to_be_visible()
+        await expect(messages.get_by_text("Unread", exact=True)).to_have_count(message_count)
 
         last = messages.get_by_role("listitem").last.get_by_role("link")
         await expect(last).to_contain_text("Oct commission figures")
@@ -188,7 +190,7 @@ async def scroll_full_inbox(page, origin):
         await expect(page.get_by_role("heading", name="Oct commission figures", exact=True)).to_be_visible()
         await page.get_by_role("button", name="Mark as unread", exact=True).click()
 
-    print("PASS refreshed unread inbox scrolls to and opens the 10th email on both widths")
+    print("PASS refreshed unread inbox scrolls to and opens the last email on both widths")
 
 
 async def scroll_long_email(page, origin):

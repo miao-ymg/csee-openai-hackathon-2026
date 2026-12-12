@@ -17,7 +17,6 @@ from __future__ import annotations
 
 import asyncio
 import math
-import re
 import time
 from typing import Any, Protocol
 
@@ -192,14 +191,13 @@ def _letter_probabilities(response: Any, letters: set[str]) -> Dist:
 
 # ------------------------------------------------------------------------------ Stub
 
-_POSITIVE = re.compile(r"\b(best|love|loved|great|perfect)\b", re.I)
-
 
 class StubJudge:
-    """Offline keyword baseline -- no network. Returns a uniform-ish guess so the pipeline
-    stays runnable without a key; not meant to be reported as a real result."""
+    """Offline placeholder -- no network, no opinion. Returns a uniform distribution so the
+    pipeline (schema, debiasing, pooling) stays testable without a key; the uniform answer
+    itself is not meant to be reported as a real result."""
 
     name = "stub"
 
-    async def ask(self, state: dict[str, Any], questions: list[Question]) -> dict[str, Dist]:
+    async def ask(self, _state: dict[str, Any], questions: list[Question]) -> dict[str, Dist]:
         return {q.id: {i: 1.0 / len(q.option_ids()) for i in q.option_ids()} for q in questions}
