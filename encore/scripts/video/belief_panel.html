@@ -1,0 +1,109 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; background: transparent; }
+  #panel {
+    box-sizing: border-box; width: __W__px; height: __H__px; padding: 30px 32px 24px;
+    background: #ffffff; border: 1px solid __LINE__; border-radius: 14px;
+    font-family: __FONT__; color: __INK__; display: flex; flex-direction: column;
+  }
+  #panel > * { flex-shrink: 0; }
+  .kicker { font-weight: 700; font-size: 17px; line-height: 1; letter-spacing: 2.6px; text-transform: uppercase; color: __ACCENT__; }
+  .after { margin-top: 10px; font-size: 18px; line-height: 1.3; color: __MUTED__; height: 47px; overflow: hidden; }
+  .h { margin-top: 20px; font-weight: 700; font-size: 21px; line-height: 1.2; }
+  .sub { margin-top: 4px; font-size: 16px; line-height: 1.3; color: __GREY__; }
+  .row { margin-top: 11px; }
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+  .name { font-size: 18px; line-height: 1.25; height: 45px; display: flex; align-items: flex-end; }
+  .name.one { height: 23px; }
+  .pct { font-weight: 700; font-size: 22px; line-height: 1; min-width: 70px; text-align: right; font-variant-numeric: tabular-nums; }
+  .track { position: relative; height: 12px; border-radius: 6px; background: #ebe8e1; margin-top: 8px; }
+  .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 6px; background: __FAINT__; }
+  .fill.lead { background: __ACCENT__; }
+  .other { margin-top: 10px; font-size: 16px; color: __GREY__; display: flex; justify-content: space-between; }
+  .gate { position: absolute; top: -7px; bottom: -7px; width: 3px; margin-left: -1px; background: __INK__; border-radius: 1px; }
+  .gate-label { position: absolute; top: 24px; transform: translateX(-50%); font-weight: 700; font-size: 14px; line-height: 1;
+                letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; color: __INK__; }
+  .decision { margin-top: auto; border-top: 1px solid __LINE__; padding-top: 18px; }
+  .dlabel { font-weight: 700; font-size: 15px; line-height: 1; letter-spacing: 2.2px; text-transform: uppercase; color: __GREY__; }
+  .word { margin-top: 8px; font-weight: 900; font-size: 36px; line-height: 1.05; }
+  .word.accent { color: __ACCENT__; }
+  .detail { margin-top: 8px; font-size: 18px; line-height: 1.3; color: __MUTED__; }
+  .stat { margin-top: 10px; display: flex; align-items: center; gap: 14px; }
+  .stat .n { font-weight: 900; font-size: 48px; line-height: 1; color: __ACCENT__; font-variant-numeric: tabular-nums; }
+  .stat .l { font-size: 18px; line-height: 1.3; }
+  .foot { margin-top: 14px; font-size: 14px; line-height: 1.3; color: __GREY__; }
+</style>
+</head>
+<body>
+<div id="panel">
+  <div class="kicker">What Encore believes</div>
+  <div class="after" id="after"></div>
+  <div class="h">Which documented process is it?</div>
+  <div class="sub">Probability of each, top three</div>
+  <div id="rows"></div>
+  <div class="other" id="other"><span>All other processes</span><span id="other-p"></span></div>
+  <div class="h" style="margin-top: 22px">A process is under way and clear</div>
+  <div class="sub">Probability of yes. Below the gate it stays quiet.</div>
+  <div class="row">
+    <div class="top"><div class="name one" id="w-name"></div><div class="pct" id="w-pct"></div></div>
+    <div class="track" id="w-track" style="margin-bottom: 28px">
+      <div class="fill" id="w-fill"></div>
+      <div class="gate" id="gate"></div>
+      <div class="gate-label" id="gate-label"></div>
+    </div>
+  </div>
+  <div class="decision">
+    <div class="dlabel">Decision</div>
+    <div class="word" id="word"></div>
+    <div class="detail" id="detail"></div>
+    <div class="stat" id="stat"><div class="n" id="stat-n"></div><div class="l" id="stat-l"></div></div>
+  </div>
+  <div class="foot" id="foot"></div>
+</div>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const pct = (p) => p == null ? "–" : p >= 0.995 ? ">99%" : p < 0.005 ? "<1%" : Math.round(p * 100) + "%";
+  function render(s) {
+    $("after").textContent = s.after || "";
+    const rows = $("rows");
+    rows.innerHTML = "";
+    for (let i = 0; i < 3; i++) {
+      const r = (s.rows || [])[i];
+      const row = document.createElement("div");
+      row.className = "row";
+      row.innerHTML = '<div class="top"><div class="name"></div><div class="pct"></div></div>' +
+                      '<div class="track"><div class="fill"></div></div>';
+      row.querySelector(".name").textContent = r ? r.title : "–";
+      row.querySelector(".pct").textContent = r ? pct(r.p) : "";
+      const fill = row.querySelector(".fill");
+      fill.style.width = r ? (Math.max(r.p, 0) * 100).toFixed(2) + "%" : "0%";
+      if (r && i === 0 && s.lead) fill.classList.add("lead");
+      if (!r) row.style.opacity = 0.35;
+      rows.appendChild(row);
+    }
+    $("other").style.visibility = s.other == null ? "hidden" : "visible";
+    $("other-p").textContent = s.other == null ? "" : pct(s.other);
+    const w = s.working, g = s.gate;
+    $("w-name").textContent = w == null ? "–" : (g != null && w >= g ? "Above the gate" : "Below the gate");
+    $("w-pct").textContent = w == null ? "" : pct(w);
+    $("w-fill").style.width = w == null ? "0%" : (w * 100).toFixed(2) + "%";
+    $("w-fill").className = "fill" + (w != null && g != null && w >= g ? " lead" : "");
+    $("gate").style.display = $("gate-label").style.display = g == null ? "none" : "block";
+    if (g != null) {
+      $("gate").style.left = (g * 100).toFixed(2) + "%";
+      $("gate-label").style.left = (g * 100).toFixed(2) + "%";
+      $("gate-label").textContent = "gate " + Math.round(g * 100) + "%";
+    }
+    $("word").textContent = s.word || "";
+    $("word").className = "word" + (s.tone === "accent" ? " accent" : "");
+    $("detail").textContent = s.detail || "";
+    $("stat").style.display = s.stat && s.stat.n ? "flex" : "none";
+    if (s.stat) { $("stat-n").textContent = s.stat.n || ""; $("stat-l").textContent = s.stat.l || ""; }
+    $("foot").textContent = s.foot || "";
+  }
+</script>
+</body>
+</html>
