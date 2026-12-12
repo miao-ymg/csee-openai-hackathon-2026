@@ -180,7 +180,7 @@ async def scene_quiet(t: CedarbridgeTake) -> bool:
     await t.open()
     await t.open_work_item(read=3.0)
     await t.pause(4.0)  # time for the judge to answer, and nothing appears
-    await t.click_locator(t.page.get_by_role("link", name="Back to inbox", exact=True), "Back to inbox")
+    await t.glide(520, 300, 0.8)  # reads on, then moves on without doing anything
     await t.pause(2.0)
     shown = any(h["kind"] == "moment" and h["outcome"] != "quiet" for h in t.companion.history)
     judged = any(h["kind"] == "moment" for h in t.companion.history)
@@ -312,7 +312,7 @@ async def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--scene", choices=[*SCENES, "all"], default="default")
     parser.add_argument("--judge", choices=["stub", "jev", "openai"], default="stub")
-    parser.add_argument("--out", default="out/cedarbridge")
+    parser.add_argument("--out", default=str(ROOT / "out/cedarbridge"))
     parser.add_argument("--headed", action="store_true", help="show the browser window while recording")
     parser.add_argument("--sweep", action="store_true", help="every inbox email, no video, one line each")
     args = parser.parse_args()

@@ -148,3 +148,15 @@ async def test_esc_stops_the_run_where_it_is():
         assert companion.last_ui["stopped"] and companion.last_ui["meta"].startswith("Stopped, ")
         record = next(r for r in bridge.workspace.snapshot()["records"] if r["id"] == "PP-113026-CB")
         assert record["revision"] == 0  # stopped before Save statement: nothing was saved
+
+
+async def test_two_close_processes_get_one_question_and_the_answer_brings_the_plan():
+    async with CedarbridgeBridge(headless=True) as bridge:
+        companion = CedarbridgeCompanion(bridge, StubJudge(), PoolConfig(a=0.0, b=2.0), TH, COLS, log_path=None, fast=True)
+        page = await bridge.open("/mail/scenario_11")  # a commission report and an invoice in one email
+        await until(lambda: companion.mode == "ask")
+        assert companion.result["reason"] == "two_processes"
+        assert "commission_reconciliation" in companion.result["processes"]
+        await page.keyboard.press(str(companion.result["processes"].index("commission_reconciliation") + 1))
+        await until(lambda: companion.mode == "offer")
+        assert companion.result["record"] == "HI-2026-11" and len(companion.result["rows"]) == 2

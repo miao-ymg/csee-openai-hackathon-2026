@@ -358,7 +358,7 @@ def plan_steps(context: dict[str, Any], rows: list[list[str]], record_id: str, s
 
 async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, th: Thresholds, context: dict[str, Any],
                        recent: list[str], resolved: dict[str, str] | None = None,
-                       cache: dict[str, dict[str, Decision]] | None = None) -> dict[str, Any]:
+                       cache: dict[str, dict[str, Decision]] | None = None, chosen: str | None = None) -> dict[str, Any]:
     """One judged moment: offer (with a plan), ask (with a question) or quiet, and why."""
     cache = cache if cache is not None else {}
     state = build_state(context, recent)
@@ -372,7 +372,20 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, th: Thre
         cache[key] = await decide(judge, state, matcher.match_questions(scenarios.options()), cfg)
     decisions = dict(cache[key])
     match = matcher.match_verdict(decisions, th)
+    if chosen:  # the clerk answered which of two close processes this is
+        match = match.model_copy(update={"outcome": "offer", "reason": "clerk_chose", "sop_id": chosen})
     out |= {"decisions": decisions, "match": match, "outcome": match.outcome, "reason": match.reason}
+
+    ranked = sorted(decisions[matcher.PROCESS].probabilities.items(), key=lambda kv: -kv[1])
+    if (match.outcome != "offer" and len(ranked) > 1 and ranked[1][1] >= th.exclude
+            and ranked[0][1] - ranked[1][1] < matcher.MARGIN and RECON in (ranked[0][0], ranked[1][0])):
+        # Two processes fit about equally and one of them is ours here: ask which one, do not guess.
+        titles = {s.id: s.title for s in scenarios.options()}
+        pair = [ranked[0][0], ranked[1][0]]
+        out.update(outcome="ask", reason="two_processes", processes=pair,
+                   question="This email fits two processes about equally. Which one should come first?",
+                   options=[titles[i] for i in pair])
+        return out
 
     def ask_notice() -> bool:
         notice = single_policy_notice(context)
@@ -456,6 +469,7 @@ class CedarbridgeCompanion:
         self.email_id: str | None = None
         self.dismissed: set[str | None] = set()
         self.resolved: dict[str, str] = {}
+        self.chosen: str | None = None
         self.result: dict[str, Any] = {}
         self.context: dict[str, Any] = {}
         self.history: list[dict[str, Any]] = []
@@ -533,10 +547,13 @@ class CedarbridgeCompanion:
         await self.evaluate(time.perf_counter())
 
     async def evaluate(self, started: float) -> None:
-        context = await self.read()
+        try:
+            context = await self.read()
+        except Exception:  # the page is navigating; its load event brings the next moment
+            return
         email = (context.get("mail") or {}).get("email") or {}
         if email.get("id") != self.email_id:
-            self.email_id, self.resolved, self.clicks = email.get("id"), {}, self.clicks[-1:]
+            self.email_id, self.resolved, self.chosen, self.clicks = email.get("id"), {}, None, self.clicks[-1:]
             if self.mode == "done":
                 self.mode = "idle"
         if self.mode == "done":
@@ -558,7 +575,7 @@ class CedarbridgeCompanion:
                                 input=build_state(context, recent), tags=[self.judge.name, "cedarbridge", "live"]) as trace:
                 try:
                     result = await judge_moment(self.judge, self.cfg, self.cfg_columns, self.th, context, recent,
-                                                self.resolved, self.cache)
+                                                self.resolved, self.cache, self.chosen)
                 except Exception as error:  # a failed judge call must never surprise the clerk
                     self.log("judge_error", error=repr(error))
                     trace.done(level="ERROR", status_message=repr(error)[:300])
@@ -623,9 +640,12 @@ class CedarbridgeCompanion:
                             steps=self.step_lines(), evidence=self.facts(), accept_label="Hand over",
                             note="One approval for the whole plan. Esc stops the agent where it is.")
         elif r["outcome"] == "ask":
-            note = ("The commission process lists a single policy notice as a near miss: better to ask than to guess."
-                    if r["reason"] == "single_policy_notice" else "This statement uses a header that past runs have not seen.")
-            await self.show("ask", title=sop.title if r["reason"] != "single_policy_notice" else "Is this a commission statement?",
+            note, title = {
+                "single_policy_notice": ("The commission process lists a single policy notice as a near miss: better to "
+                                         "ask than to guess.", "Is this a commission statement?"),
+                "two_processes": ("Both fit what is on screen. Encore offers a plan once you pick.", "Two processes fit"),
+            }.get(r["reason"], ("This statement uses a header that past runs have not seen.", sop.title))
+            await self.show("ask", title=title,
                             meta=r["question"], note=note,
                             options=[{"key": str(i + 1), "label": o, "detail": ""} for i, o in enumerate(r["options"])])
         else:
@@ -654,6 +674,15 @@ class CedarbridgeCompanion:
                 self.resolved[self.result["field"]] = choice
                 self.last_key = None
                 await self.evaluate(time.perf_counter())
+            elif self.result["reason"] == "two_processes":
+                picked = self.result["processes"][int(value) - 1]
+                if picked == RECON:
+                    self.chosen, self.last_key = picked, None
+                    await self.evaluate(time.perf_counter())
+                else:
+                    self.dismissed.add(self.email_id)
+                    await self.show("done", title=choice, meta="Encore has no steps for this process on Cedarbridge.",
+                                    note="It is yours to do; the companion stays quiet on this email.")
             elif value == "1":
                 self.dismissed.add(self.email_id)
                 await self.show("done", title="Nothing to reconcile", meta="Left as a notice to review.",
@@ -690,6 +719,20 @@ class CedarbridgeCompanion:
         else:
             await hands.click(role, name)
 
+    async def open_policy_lines(self, hands: AgentHands) -> None:
+        """Bring the Policy Lines tab to the front, and make sure it really is in front."""
+        table = self.bridge.page.locator("#policy-lines")
+        for _ in range(3):
+            if await table.is_visible():
+                return
+            await self.click(hands, "button", "Policy Lines")
+            try:
+                await table.wait_for(state="visible", timeout=2000)
+                return
+            except Exception:
+                continue  # the click landed while the layout moved: look again and retry
+        raise RuntimeError("the Policy Lines tab did not open")
+
     async def progress(self, meta: str, current: str, confirmed: list[dict[str, str]],
                        partial: tuple[str, int] | None = None) -> None:
         self.last_progress = meta
@@ -718,9 +761,11 @@ class CedarbridgeCompanion:
                     await page.locator("#statement-record").wait_for(timeout=10000)
                     await self.bridge.set_acting(True)
                     await self.progress(step.say, step.id, confirmed)
+                    await asyncio.sleep(0.4)  # the panel docks again on the new page and the layout settles
                 elif step.id == "tab":
-                    await self.click(hands, "button", "Policy Lines")
+                    await self.open_policy_lines(hands)
                 elif step.id == "rows":
+                    await self.open_policy_lines(hands)  # still in front, or brought back
                     body = page.locator("#policy-lines tbody tr")
                     while await body.count() < len(rows):
                         await self.click(hands, "button", "Add policy row")
@@ -793,12 +838,12 @@ class CedarbridgeCompanion:
         if st.get("status") != expected_status:
             problems.append(f"status is {st.get('status')}, expected {expected_status}")
         if problems:
-            return {"ok": False, "text": "Read-back failed: " + "; ".join(problems), "statement": st}
+            return {"ok": False, "text": "Read-back failed: " + "; ".join(problems)}
         total = sum(sops.money(r[4]) or 0 for r in rows)
         text = (f"{record} revision {st['revision']}: {len(rows)} policy lines match the source cell for cell, "
                 f"commission {total:,.2f}, status {st['status']}"
                 + (f" ({missing} rows without premium or rate)" if missing else ""))
-        return {"ok": True, "text": text, "revision": st["revision"], "status": st["status"], "statement": st}
+        return {"ok": True, "text": text, "revision": st["revision"], "status": st["status"]}
 
 
 async def run_cedarbridge(args: Any) -> None:
