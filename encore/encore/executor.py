@@ -20,7 +20,8 @@ class Aborted(Exception):
 class Executor:
     def __init__(self, bridge: Any, selectors: dict[str, str] | None = None) -> None:
         self.bridge = bridge
-        self.selectors = {"short_description": SHORT_DESCRIPTION, "notice": NOTICE, "save": "Save"} | (selectors or {})
+        self.selectors = {"short_description": SHORT_DESCRIPTION, "notice": NOTICE, "save": "Save",
+                          "reveal": "Content"} | (selectors or {})
         self.abort = False
         self.consent: str | None = None  # case id the person confirmed a save for
 
@@ -55,6 +56,12 @@ class Executor:
         """Click into Short Description and type the quote after the existing copy. Does not save."""
         self.abort = False
         field = await self._field()
+        await self.bridge.set_acting(True)
+        try:
+            if not await field.is_visible():  # the field sits in a collapsed section: open it like a person would
+                await self._point_and_click(self.page.get_by_text(self.selectors["reveal"], exact=True).first)
+        finally:
+            await self.bridge.set_acting(False)
         before = await field.input_value()
         addition = ("" if not before or before[-1] in " \n" else " ") + f"“{quote}”"
         await self.bridge.set_acting(True)

@@ -58,6 +58,7 @@ class Companion:
         self.agent_ms = 0.0
         self.lock = asyncio.Lock()
         self.history: list[dict[str, Any]] = []
+        self.last_ui: dict[str, Any] | None = None
         bridge.on_event(self.on_event)
         bridge.on_ui(self.on_ui)
 
@@ -73,7 +74,8 @@ class Companion:
 
     async def show(self, mode: str, **fields: Any) -> None:
         self.mode = mode if mode not in ("dot", "hide", "progress") else self.mode
-        await self.bridge.ui({"mode": mode, "title": TITLE, **fields})
+        self.last_ui = {"mode": mode, "title": TITLE, **fields}
+        await self.bridge.ui(self.last_ui)
 
     # ------------------------------------------------------------------- events
 
@@ -90,6 +92,8 @@ class Companion:
                 self.mode = "idle"
                 await self.bridge.ui({"mode": "dot"})
             return
+        if ev.type == "load" and self.mode in ("offer", "ask", "confirm", "done") and self.last_ui:
+            await self.bridge.ui(self.last_ui)  # a page load wipes the card; put it back
         if self.dismissed or self.mode in ("confirm", "running", "done"):
             return
         if ev.type in ("click", "change", "load"):
