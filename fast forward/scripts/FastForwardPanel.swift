@@ -497,8 +497,8 @@ final class FastForwardPanel: NSObject {
                 continue
             }
             var item = part
-                .replacingOccurrences(of: "policy lines", with: "entries")
-                .replacingOccurrences(of: "policy line", with: "entry")
+                .replacingOccurrences(of: "policy lines", with: "entries changed")
+                .replacingOccurrences(of: "policy line", with: "entry changed")
             if item.hasSuffix(" USD") {
                 item = String(item.dropLast(4)) + " in total"
             }
@@ -535,6 +535,23 @@ final class FastForwardPanel: NSObject {
             view.addSubview(label(state.title ?? "Fast Forward", size: 17,
                                   weight: .semibold, color: ink,
                                   frame: NSRect(x: 64, y: 34, width: width - 94, height: 24), tracking: -0.32))
+        } else if state.mode == "receipt" || state.mode == "handoff" {
+            let heading = label("Finished task", size: 17, weight: .semibold, color: ink, frame: .zero, tracking: -0.32)
+            heading.sizeToFit()
+            heading.frame = NSRect(x: 64, y: 14, width: heading.frame.width, height: heading.frame.height)
+            view.addSubview(heading)
+
+            let checkmark = NSImageView(frame: NSRect(x: heading.frame.maxX + 2, y: 13, width: 24, height: 24))
+            checkmark.image = NSImage(systemSymbolName: "checkmark.circle.fill", accessibilityDescription: nil)
+            checkmark.contentTintColor = NSColor(srgbRed: 0.13, green: 0.72, blue: 0.34, alpha: 1)
+            view.addSubview(checkmark)
+
+            let rawSub = state.subtitle ?? ""
+            let displaySub = (!rawSub.isEmpty && rawSub.contains("-") && !rawSub.lowercased().contains("reconciliation"))
+                ? "Reconciliation \(rawSub)"
+                : rawSub
+            view.addSubview(label(displaySub, size: 13, weight: .regular, color: muted,
+                                  frame: NSRect(x: 64, y: 40, width: width - 94, height: 20)))
         } else {
             let titleWidth = width - (confidence == nil ? 111 : 198)
             let titleY: CGFloat = state.mode == "question" ? 23 : 13
@@ -660,17 +677,12 @@ final class FastForwardPanel: NSObject {
             }
         } else if state.mode == "receipt" || state.mode == "handoff" {
             let detailWidth = width - (state.traceURL != nil ? 168 : 89)
-            if let elapsedMs = state.elapsedMs {
-                let checkmark = NSImageView(frame: NSRect(x: 64, y: 72, width: 15, height: 15))
-                checkmark.image = NSImage(systemSymbolName: "checkmark.circle.fill", accessibilityDescription: nil)
-                checkmark.contentTintColor = accent
-                view.addSubview(checkmark)
-                let duration = elapsedMs < 100 ? "under 0.1 s" : String(format: "%.1f s", Double(elapsedMs) / 1000)
-                view.addSubview(label("Saved and verified in \(duration)", size: 12, weight: .medium, color: accent,
-                                      frame: NSRect(x: 86, y: 71, width: detailWidth - 22, height: 19)))
-            } else if let detail = state.detail {
-                view.addSubview(label(detail, size: 12, weight: .regular, color: muted,
-                                      frame: NSRect(x: 64, y: 71, width: detailWidth, height: 19)))
+            if let detail = state.detail, !detail.isEmpty {
+                let text = detail.contains("policy line") || detail.contains("USD")
+                    ? formattedOfferSummary(detail)
+                    : detail
+                view.addSubview(label(text, size: 12, weight: .regular, color: muted,
+                                      frame: NSRect(x: 64, y: 69, width: detailWidth, height: 19)))
             }
             if state.traceURL != nil {
                 view.addSubview(button("Trace ↗", action: #selector(openTrace), frame: NSRect(x: width - 83, y: 67, width: 68, height: 26)))
