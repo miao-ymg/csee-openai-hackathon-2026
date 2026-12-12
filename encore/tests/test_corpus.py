@@ -29,7 +29,8 @@ DESK_CASES = {"recon-northwind-oct", "recon-vague-pdf", "recon-scan-alt", "invoi
 
 # Values a step may use: read off the open email (sop.base_values) and counted from the rows
 # (deskrun.work_values, sop.plan).
-SPLITS = {"tune", "heldout", "fresh"}  # fresh: written after the settings were fitted, never tuned on
+SPLITS = {"tune", "heldout", "fresh", "sealed"}  # fresh: written after the settings were fitted, never tuned on;
+# sealed: the final test set, written before the next round of changes and not to be looked at until the end
 BASE_NAMES = {"carrier", "email_name", "attachment", "month", "month_name"}
 WORK_NAMES = {"n", "left", "total", "reply_text"}
 # Where a finished process leaves one entry per row, in the desk's own state.
@@ -105,7 +106,11 @@ def labels_of(case: dict, sop: Sop) -> dict:
 PROCESS_CASES = [p for p in CASE_FILES if load(p)["work_item"]["sop"] != "none"]
 NO_PROCESS_CASES = [p for p in CASE_FILES if load(p)["work_item"]["sop"] == "none"]
 ROW_CASES = [p for p in PROCESS_CASES if SOPS[load(p)["work_item"]["sop"]].row_fields]
-SEEN_CASES = [p for p in ROW_CASES if not load(p)["work_item"].get("unseen_header")]
+# An ambiguous case may put two headers past runs know side by side (premium and written premium): the
+# label is the one the clerk books, and asking is right, so reading by seen headers alone cannot settle it.
+SEEN_CASES = [p for p in ROW_CASES if not load(p)["work_item"].get("unseen_header")
+              and not load(p)["work_item"].get("ambiguous")]
+AMBIGUOUS_CASES = [p for p in ROW_CASES if load(p)["work_item"].get("ambiguous")]
 UNSEEN_CASES = [p for p in ROW_CASES if load(p)["work_item"].get("unseen_header")]
 
 
@@ -227,7 +232,7 @@ def test_case_file_is_labelled(path):
 
 def test_the_case_set_covers_every_process():
     # The tune and held-out cases as they were when the settings were fitted; the fresh ones are checked below.
-    cases = [load(path) for path in CASE_FILES if load(path).get("split") != "fresh"]
+    cases = [load(path) for path in CASE_FILES if load(path).get("split") not in {"fresh", "sealed"}]
     for sop in SOPS.values():
         own = [case for case in cases if case["work_item"]["sop"] == sop.id]
         assert len(own) >= 3, sop.id
@@ -247,7 +252,7 @@ def test_the_case_set_covers_every_process():
 
 def test_the_fresh_cases_cover_every_process_and_stay_new():
     fresh = [load(path) for path in CASE_FILES if load(path).get("split") == "fresh"]
-    old = [load(path) for path in CASE_FILES if load(path).get("split") != "fresh"]
+    old = [load(path) for path in CASE_FILES if load(path).get("split") not in {"fresh", "sealed"}]
     for sop in SOPS.values():
         assert len([c for c in fresh if c["work_item"]["sop"] == sop.id]) >= 2, sop.id
     assert len([c for c in fresh if c["work_item"]["sop"] == "none"]) >= 2
@@ -265,6 +270,45 @@ def test_the_fresh_cases_cover_every_process_and_stay_new():
                 assert verb == "click" and role == "button"
                 assert name in names or name.startswith("Open ") or name in {
                     "Back to inbox", "Mail", "Sheets", "ERP", "Commission tracker", "Disputes log", "Payables", "Carriers"}
+
+
+def test_the_sealed_cases_cover_every_process_and_stay_new():
+    sealed = [load(path) for path in CASE_FILES if load(path).get("split") == "sealed"]
+    older = [load(path) for path in CASE_FILES if load(path).get("split") != "sealed"]
+    assert len(sealed) == 20
+    for sop in SOPS.values():
+        assert len([c for c in sealed if c["work_item"]["sop"] == sop.id]) >= 2, sop.id
+    items = [c["work_item"] for c in sealed]
+    assert len([i for i in items if i["sop"] == "none"]) >= 4
+    assert len([i for i in items if i.get("withdrawn")]) >= 3
+    assert all(i["sop"] == "none" for i in items if i.get("withdrawn"))
+    assert len([i for i in items if i.get("ambiguous")]) >= 3
+    assert len([i for i in items if i.get("misleading")]) >= 5
+    assert len([i for i in items if i.get("detour")]) >= len(sealed) / 3
+    # No carrier that sends a sealed work item appears anywhere in the older cases.
+    old_text = json.dumps(older)
+    for case in sealed:
+        assert work_email(case)["from"] not in old_text, case["case_id"]
+        names = {inbox_name(e) for e in case["emails"]}
+        for clicks in (case["work_item"].get("detour") or {}).values():
+            for verb, role, name in clicks:
+                assert verb == "click" and role == "button"
+                assert name in names or name.startswith("Open ") or name in {
+                    "Back to inbox", "Mail", "Sheets", "ERP", "Commission tracker", "Disputes log", "Payables", "Carriers"}
+
+
+@pytest.mark.parametrize("path", AMBIGUOUS_CASES, ids=stem)
+def test_ambiguous_case_has_two_columns_for_one_value(path):
+    case = load(path)
+    sop = sop_of(case)
+    expected = case["work_item"]["expected"]
+    attachment = work_email(case)["attachments"][0]
+    assert rows_from(attachment, expected["mapping"], sop.row_fields) == typed(sop, expected["rows"])
+    # Some field has a second column of the same kind next to the labelled one: a person would be asked.
+    used = set(expected["mapping"].values())
+    spare = [c for c in attachment["columns"] if c not in used]
+    assert any(norm(c) in {norm(h) for f in sop.row_fields for h in f.seen_as}
+               or any(w in norm(c) for w in norm(expected["mapping"][f.id]).split()) for c in spare for f in sop.row_fields)
 
 
 @pytest.mark.parametrize("path", NO_PROCESS_CASES, ids=stem)
