@@ -33,71 +33,6 @@ final class Motion {
     }
 }
 
-final class MarbleOrb: NSView {
-    private var timer: Timer?
-    private let started = ProcessInfo.processInfo.systemUptime
-
-    override var isFlipped: Bool { true }
-
-    override func viewDidMoveToWindow() {
-        super.viewDidMoveToWindow()
-        timer?.invalidate()
-        timer = nil
-        if window != nil {
-            let timer = Timer(timeInterval: 1.0 / 30, repeats: true) { [weak self] _ in
-                MainActor.assumeIsolated {
-                    if !Motion.reduced { self?.needsDisplay = true }
-                }
-            }
-            self.timer = timer
-            RunLoop.main.add(timer, forMode: .common)
-        }
-    }
-
-    override func draw(_ dirtyRect: NSRect) {
-        guard let context = NSGraphicsContext.current?.cgContext else { return }
-        let phase = Motion.reduced ? 0 : (ProcessInfo.processInfo.systemUptime - started) * 0.9
-        let orb = bounds.insetBy(dx: 2, dy: 2)
-        let size = orb.width
-        let rim = NSBezierPath(ovalIn: orb)
-        context.saveGState()
-        rim.addClip()
-        NSColor(srgbRed: 0.29, green: 0.39, blue: 0.76, alpha: 1).setFill()
-        bounds.fill()
-
-        func pool(_ color: NSColor, x: CGFloat, y: CGFloat, radius: CGFloat) {
-            let gradient = NSGradient(starting: color, ending: color.withAlphaComponent(0))
-            gradient?.draw(fromCenter: NSPoint(x: orb.minX + x * size, y: orb.minY + y * size), radius: 0,
-                           toCenter: NSPoint(x: orb.minX + x * size, y: orb.minY + y * size), radius: radius * size, options: [])
-        }
-
-        pool(NSColor(srgbRed: 1, green: 0.47, blue: 0.30, alpha: 1),
-             x: 0.28 + 0.16 * sin(phase), y: 0.73 + 0.19 * cos(phase), radius: 0.67)
-        pool(NSColor(srgbRed: 0.11, green: 0.19, blue: 0.53, alpha: 1),
-             x: 0.74 + 0.20 * cos(phase * 0.76), y: 0.70 + 0.11 * sin(phase), radius: 0.61)
-        pool(NSColor(srgbRed: 0.71, green: 0.81, blue: 1, alpha: 0.92),
-             x: 0.37 + 0.28 * sin(phase * 0.83 + 0.5), y: 0.26 + 0.18 * cos(phase), radius: 0.54)
-        pool(.white.withAlphaComponent(0.82), x: 0.35, y: 0.05, radius: 0.35)
-        context.restoreGState()
-
-        NSColor.white.withAlphaComponent(0.65).setStroke()
-        rim.lineWidth = 0.85
-        rim.stroke()
-        let chevrons = NSBezierPath()
-        for offset in [-0.11, 0.06] {
-            let x = orb.midX + offset * size
-            chevrons.move(to: NSPoint(x: x, y: orb.midY - 0.105 * size))
-            chevrons.line(to: NSPoint(x: x + 0.105 * size, y: orb.midY))
-            chevrons.line(to: NSPoint(x: x, y: orb.midY + 0.105 * size))
-        }
-        chevrons.lineWidth = max(1.6, size * 0.050)
-        chevrons.lineCapStyle = .round
-        chevrons.lineJoinStyle = .round
-        NSColor.white.setStroke()
-        chevrons.stroke()
-    }
-}
-
 struct BrowserViewport: Decodable {
     let screenX: CGFloat
     let screenY: CGFloat
@@ -131,10 +66,37 @@ struct PointerCue: Decodable {
 }
 
 private final class PointerCanvas: NSView {
-    static let size = NSSize(width: 52, height: 52)
+    static let size = NSSize(width: 79, height: 64)
     static let tip = NSPoint(x: 25, y: 24)
+    private let orb = MarbleOrb(frame: .zero)
     var pulse: CGFloat? { didSet { needsDisplay = true } }
     override var isFlipped: Bool { true }
+
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        let size: CGFloat = 38
+        let anchor = OrbMode.pointerTip
+        orb.frame = NSRect(x: Self.tip.x - 2 - anchor.x * (size - 4),
+                           y: Self.tip.y - 2 - anchor.y * (size - 4), width: size, height: size)
+        addSubview(orb)
+
+        let badge = NSTextField(labelWithString: "Agent")
+        badge.frame = NSRect(x: 42, y: 45, width: 35, height: 14)
+        badge.alignment = .center
+        badge.font = .systemFont(ofSize: 9, weight: .semibold)
+        badge.textColor = .white
+        badge.wantsLayer = true
+        badge.layer?.cornerRadius = 7
+        badge.layer?.backgroundColor = NSColor(srgbRed: 0.13, green: 0.16, blue: 0.30, alpha: 0.96).cgColor
+        addSubview(badge)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    func point(animated: Bool) {
+        if animated { orb.setMode(.idle, animated: false) }
+        orb.setMode(.pointer, animated: animated)
+    }
 
     override func draw(_ dirtyRect: NSRect) {
         let tip = Self.tip
@@ -146,18 +108,6 @@ private final class PointerCanvas: NSView {
             ring.stroke()
         }
 
-        let path = NSBezierPath()
-        path.move(to: tip)
-        path.line(to: NSPoint(x: tip.x + 19, y: tip.y + 13))
-        path.line(to: NSPoint(x: tip.x + 10, y: tip.y + 14))
-        path.line(to: NSPoint(x: tip.x + 7, y: tip.y + 22))
-        path.close()
-        path.lineJoinStyle = .round
-        path.lineWidth = 1.8
-        NSColor(srgbRed: 0.23, green: 0.31, blue: 0.71, alpha: 1).setFill()
-        NSColor.white.setStroke()
-        path.fill()
-        path.stroke()
     }
 }
 
@@ -189,6 +139,7 @@ final class CompanionPointer {
             ripple.stop()
             canvas.pulse = nil
             let alreadyVisible = window.isVisible
+            if !alreadyVisible { canvas.point(animated: true) }
             let start = alreadyVisible ? tip : anchor
             let arc = min(32, hypot(target.x - start.x, target.y - start.y) / 8)
             window.alphaValue = alreadyVisible ? 1 : 0
@@ -203,6 +154,7 @@ final class CompanionPointer {
         case .click:
             guard let target = cue.screenPoint else { hide(); return }
             movement.stop()
+            canvas.point(animated: false)
             window.alphaValue = 1
             place(at: target)
             if Motion.reduced {

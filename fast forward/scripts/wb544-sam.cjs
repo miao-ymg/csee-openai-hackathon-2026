@@ -55,10 +55,11 @@ function createSamSite(page, url, target) {
     };
   }
 
-  async function revealSave() {
+  async function revealSave(onScroll) {
     const bar = page.locator('.top-bar');
     if ((await bar.getAttribute('class'))?.split(' ').includes('visible')) return;
     const point = await page.evaluate(() => ({ x: innerWidth - 24, y: Math.min(110, innerHeight / 2) }));
+    onScroll();
     await page.mouse.move(point.x, point.y);
     await page.mouse.wheel(0, 245);
     await page.locator('.top-bar.visible').waitFor({ timeout: 2500 });
