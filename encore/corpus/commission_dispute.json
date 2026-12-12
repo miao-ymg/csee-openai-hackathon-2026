@@ -1,7 +1,7 @@
 {
   "id": "commission_dispute",
   "title": "Log a carrier's dispute of booked commission",
-  "when": "A carrier disagrees with commission figures we booked for policies that are still in force. The attachment puts two figures side by side for each policy, the commission we booked and the carrier's own figure, and gives the difference. Nothing was cancelled and nothing has to be paid yet: the two sides hold different numbers for the same policy. Each policy is logged in the Disputes log as 'Carrier disputes booked commission' with the difference as the amount, and the carrier is told the items are under review.",
+  "when": "A carrier disagrees with commission figures we booked for policies that are still in force. The attachment puts two figures side by side for each policy, the commission we booked and the carrier's own figure, and gives the difference. Nothing was cancelled and nothing has to be paid yet: the two sides hold different numbers for the same policy. Each policy is logged in the Disputes log as 'Carrier disputes booked commission' with the difference as the amount, and the carrier is told the items are under review. Its rows carry the Issue 'Carrier disputes booked commission'; rows logged as 'Cancelled policy, commission to return' belong to the cancellation process, even though they use the same 'Log dispute' button.",
   "cues": [
     "dispute",
     "query",
