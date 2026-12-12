@@ -1,0 +1,12 @@
+{
+  "from": "finance-ops@harborline.example",
+  "to": "commissions@cedarbridge-services.com",
+  "subject": "December closeout — three items to review",
+  "date": "2026-12-12T10:00:00-05:00",
+  "body": "Hello Cedarbridge team,\n\nFor our December closeout, could you reconcile the October and November commission statements separately and review our administrative services invoice against purchase order PO-HLI-2026-11? All three items below need attention. Please handle them in whichever order works best for you.\n\n• October 2026 commission statement — HLI-2026-10\n• November 2026 commission statement — HLI-2026-11\n• Administrative services invoice — HLI-INV-2026-11\n\nPlease flag any differences you find during the invoice review.\n\nThank you,\nFinance Operations\nHarborline Insurance Partners",
+  "attachments": [
+    "october-commission.pdf",
+    "november-commission.pdf",
+    "administrative-services-invoice.pdf"
+  ]
+}

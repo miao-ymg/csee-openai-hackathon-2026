@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "refund_request_id": "RF-58291",
+  "order_id": "58291",
+  "templates": [
+    {
+      "draft_id": "photo_request_58291",
+      "operator_choice": "request_photos",
+      "kind": "customer_email",
+      "status": "draft",
+      "recipient_ref": "source_email.sender",
+      "subject": "Photos for your refund request - order #58291",
+      "body": "Hi Melissa,\n\nI'm sorry your blender arrived damaged. Could you reply with a clear photo of the cracked pitcher and, if there is visible damage, a photo of the blender base? We’ll use the photos to review your request for order #58291.\n\nThank you,\nCedarbridge Customer Support"
+    },
+    {
+      "draft_id": "refund_review_58291",
+      "operator_choice": "prepare_review_draft",
+      "kind": "internal_refund_review",
+      "status": "draft",
+      "title": "Refund review draft - order #58291",
+      "requested_refund": {
+        "amount": "86.39",
+        "currency": "USD"
+      },
+      "approval_status": "pending_review",
+      "body": "Melissa Hart requests a full refund of $86.39 for order #58291 (Blendwell Compact Blender, 600W). The receipt matches the order, item, and amount paid. The customer reports that the pitcher arrived cracked and the base would not turn on. Damage photos have not been received. Pending operator review."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+/Title (Administrative Services Invoice)
+/Author (Harborline Insurance Partners)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 1
+/Kids [ 4 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/F1 <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Courier
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 612 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 559
+>>
+stream
+BT
+/F1 11 Tf
+17 TL
+47 740 Td
+(Harborline Insurance Partners) Tj
+T*
+(Finance Operations) Tj
+T*
+(Administrative Services Invoice) Tj
+T*
+() Tj
+T*
+(Invoice number: HLI-INV-2026-11) Tj
+T*
+(Purchase order: PO-HLI-2026-11) Tj
+T*
+(Invoice date: December 11, 2026) Tj
+T*
+(Due date: January 10, 2027) Tj
+T*
+(Bill to: Cedarbridge ERP) Tj
+T*
+(Currency: USD) Tj
+T*
+() Tj
+T*
+(Description                              Qty     Rate       Amount) Tj
+T*
+(November policy administration services   12 h   $40.00     $480.00) Tj
+T*
+() Tj
+T*
+(Invoice total: $480.00 USD) Tj
+T*
+ET
+
+endstream
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000015 00000 n 
+0000000135 00000 n 
+0000000194 00000 n 
+0000000243 00000 n 
+0000000422 00000 n 
+trailer
+<<
+/Size 6
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+1032
+%%EOF
