@@ -121,6 +121,7 @@ class Companion:
             latency_ms = (time.perf_counter() - started) * 1000
             self.log("decision", checkpoint=checkpoint, outcome=v.outcome, reason=v.reason, latency_ms=round(latency_ms),
                      probabilities={k: d.probabilities for k, d in decisions.items()})
+            print(trace_line(checkpoint, decisions, v.outcome, v.reason, latency_ms), flush=True)
             await self.present(v.outcome, v.reason, decisions, facts)
 
     async def present(self, outcome: str, reason: str, decisions: dict[str, Decision], facts: dict[str, Any]) -> None:
@@ -236,6 +237,19 @@ class Companion:
         else:
             await self.show("done", meta="Saved, but the text read back differs. Please check the field.",
                             note=f"Read back: {result['saved'][:120]}")
+
+
+def trace_line(checkpoint: str, decisions: dict[str, Decision], outcome: str, reason: str, latency_ms: float) -> str:
+    """One terminal line per judged moment: how the evidence added up and what was decided."""
+    parts = []
+    for name in ("task", "same_product", "any_fit"):
+        if name in decisions:
+            parts.append(f"{name} {decisions[name].probabilities.get('yes', 0.0):.2f}")
+    for name in ("next_step", "quote"):
+        if name in decisions:
+            d = decisions[name]
+            parts.append(f"{name} {d.top} {d.p_top:.2f} (+{d.margin:.2f})")
+    return f"[{checkpoint:<13}] {' | '.join(parts)}  ->  {outcome.upper()} ({reason}, {latency_ms:.0f} ms)"
 
 
 def _yes(d: Decision) -> Decision:
