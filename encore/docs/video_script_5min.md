@@ -101,8 +101,9 @@ Say "OpenAI model" for the judge. It is not Jev. Every Cedarbridge take in parts
 | 4:15 | `l_live` | Loops 2 and 3: scored the way it runs, 7 of 11, really 4 of 11; then "none of these columns" |
 | 4:31 | `l_second` | Loop 5: the gross or net column, a second look; new cases 15 right and 1 wrong became 16 right and 0 wrong |
 | 4:46 | `l_dispute` | Loop 6: the "Log dispute" click; right process after it 0.87 on average before, 0.997 after |
-| 4:59 | `l_next` | What we test next |
-| 5:07 | `end` | End card: "It speaks when the process is clear. Tab hands it over. Esc stops it." |
+| 4:59 | `l_sealed` | The sealed test: before 8 right and 7 wrong of 13; after 10 right and 5 wrong; the lower gate rejected |
+| 5:14 | `l_next` | What we test next |
+| 5:22 | `end` | End card: "It speaks when the process is clear. Tab hands it over. Esc stops it." |
 
 > **3:44** To get better, we trace every model call in Langfuse, read the failures, change one thing, and measure again.
 >
@@ -116,9 +117,11 @@ Say "OpenAI model" for the judge. It is not Jev. Every Cedarbridge take in parts
 >
 > **4:46** And the clerk's last clicks misled it once: a cancellation is logged with the Log dispute button. Saying so in the process descriptions fixed all four of those wrong moments.
 >
-> **4:59** Next, we test clerks who wander off the script, on cases we have never seen.
+> **4:59** Then the real test. Before tonight's fixes we had set aside twenty harder cases that nobody looked at. Before the fixes: eight right, seven wrong. After: ten right, five wrong, with five questions instead. A lower threshold that looked better on our own cases made it worse there, so we kept the old one.
 >
-> **5:07** Encore. It speaks when it's clear. Tab hands it over, Esc stops it.
+> **5:14** Next: read a covering letter as a letter, and a real Jev run on the same sealed cases.
+>
+> **5:22** Encore. It speaks when it's clear. Tab hands it over, Esc stops it.
 
 ## Rebuilding
 
