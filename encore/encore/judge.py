@@ -249,6 +249,45 @@ class OpenAIJudge:
         return normalise({option_id: by_letter.get(letter, 0.0) for letter, option_id, _ in labelled})
 
 
+class VerbalJudge(OpenAIJudge):
+    """The same prompt, but the model writes its confidence: "<letter> <0-100>" in plain text.
+
+    Only choice questions change; yes/no questions stay on log-probabilities. The written number
+    goes to the answered letter and the rest is shared evenly by the other options, so `decide`
+    can order-average and pool it exactly as it does the log-probability answer. `raw` keeps
+    every written answer (letter, number, text) for the analysis.
+    """
+
+    name = "openai-verbal"
+    _VERBAL = {"reasoning": {"effort": "none"}, "max_output_tokens": 16}
+
+    def __init__(self, model: str | None = None) -> None:
+        super().__init__(model)
+        self.raw: list[dict[str, Any]] = []
+
+    async def _one(self, state: dict[str, Any], q: Question) -> Dist:
+        if q.kind == "noul":
+            return await super()._one(state, q)
+        labelled = [(_LETTERS[i], o.id, f"{o.id}: {o.description or o.label}") for i, o in enumerate(q.options)]
+        lines = "\n".join(f"{letter}. {text}" for letter, _, text in labelled)
+        prompt = (
+            f"{q.instructions}\n\nContext (JSON):\n{json.dumps(state, ensure_ascii=False)}\n\n"
+            f"Options:\n{lines}\n\nAnswer with the single letter of the best option, a space, and how confident you "
+            f"are that it is right as a whole number from 0 to 100, for example \"B 70\". Nothing else."
+        )
+        response = await self._get_client().responses.create(model=self.model, input=prompt, **self._VERBAL)
+        text = (getattr(response, "output_text", "") or "").strip()
+        found = re.match(r"\W*([A-Z])\W+(\d{1,3})", text.upper())
+        letters = [letter for letter, _, _ in labelled]
+        if not found or found.group(1) not in letters:  # unreadable: no information, a flat answer
+            self.raw.append({"question": q.id, "text": text, "letter": None, "confidence": None})
+            return {option_id: 1.0 / len(labelled) for _, option_id, _ in labelled}
+        letter, c = found.group(1), min(int(found.group(2)), 100) / 100
+        self.raw.append({"question": q.id, "text": text, "letter": letter, "confidence": c})
+        rest = (1.0 - c) / max(len(labelled) - 1, 1)
+        return {option_id: (c if lt == letter else rest) for lt, option_id, _ in labelled}
+
+
 def _letter_probabilities(dump: dict[str, Any], letters: set[str]) -> Dist:
     """Find the first output token's top log-probabilities anywhere in a Responses payload."""
     for item in dump.get("output") or []:

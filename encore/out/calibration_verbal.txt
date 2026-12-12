@@ -1,0 +1,22 @@
+fresh: 237 moments (0 verbal calls failed), 220 scored moments in 21 cases; case bootstrap 2000
+  before pooling (the bare confidence)
+    log-probabilities: top-1 220/220 1.00 [1.00, 1.00], ECE 0.01 [0.00, 0.03], Brier 0.00 [0.00, 0.01], AUROC right vs wrong nan, at >= 0.999 0.90 [0.80, 0.97], mean p 0.987
+    written number: top-1 220/220 1.00 [1.00, 1.00], ECE 0.01 [0.01, 0.02], Brier 0.00 [0.00, 0.00], AUROC right vs wrong nan, at >= 0.999 0.37 [0.27, 0.46], mean p 0.990
+  after pooling (what the desk uses)
+    log-probabilities: top-1 220/220 1.00 [1.00, 1.00], ECE 0.00 [0.00, 0.01], Brier 0.00 [0.00, 0.00], AUROC right vs wrong nan, at >= 0.999 0.92 [0.83, 0.98], mean p 0.996
+    written number: top-1 220/220 1.00 [1.00, 1.00], ECE 0.00 [0.00, 0.01], Brier 0.00 [0.00, 0.00], AUROC right vs wrong nan, at >= 0.999 0.98 [0.94, 1.00], mean p 0.998
+  offers at the frozen gate, log-probabilities: 200 offers, 199 right process, 1 wrong process, 0 where no process applies; cases with a right offer 20
+  offers at the frozen gate, written number: 202 offers, 201 right process, 1 wrong process, 0 where no process applies; cases with a right offer 20
+  written values seen: [0.0, 0.02, 0.2, 0.22, 0.24, 0.25, 0.35, 0.39, 0.42, 0.48, 0.51, 0.55, 0.6, 0.72, 0.75, 0.76, 0.78, 0.79, 0.88, 0.9, 0.91, 0.92, 0.93, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1.0]; unreadable answers 2; scored moments where the two orders name different processes 1/220
+
+sealed: 169 moments (0 verbal calls failed), 121 scored moments in 15 cases; case bootstrap 2000
+  before pooling (the bare confidence)
+    log-probabilities: top-1 118/121 0.98 [0.93, 1.00], ECE 0.01 [0.01, 0.05], Brier 0.01 [0.00, 0.03], AUROC right vs wrong 0.99 [0.96, 1.00], at >= 0.999 0.84 [0.71, 0.95], mean p 0.969
+    written number: top-1 119/121 0.98 [0.95, 1.00], ECE 0.03 [0.01, 0.05], Brier 0.01 [0.00, 0.02], AUROC right vs wrong 1.00 [1.00, 1.00], at >= 0.999 0.18 [0.08, 0.31], mean p 0.970
+  after pooling (what the desk uses)
+    log-probabilities: top-1 117/121 0.97 [0.92, 1.00], ECE 0.02 [0.01, 0.05], Brier 0.02 [0.00, 0.04], AUROC right vs wrong 0.99 [0.95, 1.00], at >= 0.999 0.88 [0.76, 0.97], mean p 0.976
+    written number: top-1 118/121 0.98 [0.94, 1.00], ECE 0.02 [0.00, 0.06], Brier 0.02 [0.00, 0.05], AUROC right vs wrong 0.99 [0.97, 1.00], at >= 0.999 0.94 [0.87, 0.99], mean p 0.991
+  offers at the frozen gate, log-probabilities: 115 offers, 103 right process, 9 wrong process, 3 where no process applies; cases with a right offer 13
+  offers at the frozen gate, written number: 116 offers, 105 right process, 8 wrong process, 3 where no process applies; cases with a right offer 13
+  written values seen: [0.0, 0.01, 0.03, 0.05, 0.08, 0.1, 0.12, 0.2, 0.23, 0.35, 0.39, 0.42, 0.45, 0.49, 0.55, 0.56, 0.58, 0.6, 0.62, 0.65, 0.66, 0.67, 0.71, 0.72, 0.73, 0.74, 0.75, 0.76, 0.78, 0.83, 0.84, 0.85, 0.88, 0.9, 0.91, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98, 0.99, 1.0]; unreadable answers 0; scored moments where the two orders name different processes 4/121
+
