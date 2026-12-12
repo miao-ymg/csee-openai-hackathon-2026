@@ -65,6 +65,12 @@ WORKING_WORDINGS = {
     "v3": ("Does what is on screen show beyond reasonable doubt which documented process the person is carrying "
            "out on this work item?"),
     "v4": "Is it clear which one of the organisation's documented processes the person is carrying out on this work item?",
+    "v5": ("Look at the open email and, if one is open, the open attachment. Do they identify exactly one of the "
+           "organisation's documented processes as the work this email needs? It does not matter whether the person "
+           "has started yet, has only opened the email or the attachment, or is already in Sheets or the ERP doing "
+           "the work. Answer yes when the subject, the text or the attachment's columns point to one process. Answer "
+           "no only if no email is open, the email asks for nothing (for example a newsletter), or what is visible "
+           "still fits several processes, for example a vague subject with the attachment not opened yet."),
 }
 # For wordings that describe the two answers instead of packing everything into the question.
 WORKING_OUTCOMES = {
@@ -78,7 +84,7 @@ WORKING_OUTCOMES = {
 def q_working() -> Question:
     import os
 
-    wording = os.getenv("ENCORE_WORKING_WORDING", "v1")
+    wording = os.getenv("ENCORE_WORKING_WORDING", "v5")
     return Question(id=WORKING, kind="noul", instructions=WORKING_WORDINGS.get(wording, WORKING_WORDINGS["v1"]),
                     payload=WORKING_OUTCOMES.get(wording, {}))
 

@@ -141,7 +141,7 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dic
     corpus = sops.corpus("finance")
     with tracing.moment("eval.moment", session=f"eval:{row['case']}", input=row["state"],
                         tags=[judge.name, "desk", "eval", row["split"],
-                              f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v1')}"],  # to compare runs side by side
+                              f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v5')}"],  # to compare runs side by side
                         metadata={"case": row["case"], "true_process": row["sop"], "action": row["k"],
                                   "hard": row["hard"], "evidence_clear": row["clear"]}) as trace:
         decisions = await decide(judge, row["state"], matcher.match_questions(corpus), cfg)

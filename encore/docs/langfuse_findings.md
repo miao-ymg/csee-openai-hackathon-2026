@@ -66,7 +66,7 @@ Gate right and gate Brier are the same in the Langfuse scores and in `out/match_
 
 Something we found while reading the v4 traces: v4 was meant to come with descriptions of the two answers (`WORKING_OUTCOMES`), but the OpenAI judge builds its prompt from the question text and the letters Y/N only (`OpenAIJudge._one` in `encore/judge.py`), so the descriptions never reach the model. With this judge, v4 was tested as the bare one-line question. That is a fair test of the bare question, not of v4 as designed.
 
-## 4. Proposed next step: wording v5 (not applied)
+## 4. Wording v5, proposed from these failures (now the default)
 
 The failures say the gate must stop asking whether the person has started, and the eval says the model leans hard towards "no", so the wording should name the yes case explicitly. Suggested text for `WORKING_WORDINGS["v5"]` in `encore/matcher.py`:
 
@@ -90,3 +90,18 @@ From the traces of all four runs (768 moments, about 358 `judge.ask` generations
 A moment is one `eval.moment` span: the match call, then the column calls for the attachment if one is open, so about 1.9 model calls per moment. The questions inside one call run in parallel.
 
 **Cost: not measurable from these traces.** The OpenAI judge does not keep the token usage of its calls (`last_usage` is set only by the Jev judge), so the `judge.ask` generations have no usage and Langfuse shows no cost. Setting `self.last_usage = response.usage` in `OpenAIJudge` (summed over the parallel questions) would fill it in.
+
+## 6. Result: v5 measured, and now the default
+
+We added the v5 wording from section 4 unchanged and ran it once over the same 192 moments (`openai-v5` in the dataset view, next to v1 to v4). Settings were fitted on the tune split only, as before.
+
+| wording | split | right/wrong/missed | gate right | gate Brier | process top-1 | offered after click |
+|---|---|---|---|---|---|---|
+| v1 | tune | 9/0/1 of 10 | 0.81 | 0.322 | 1.00 | 2.2 |
+| v5 | tune | 9/0/1 of 10 | 0.97 | 0.027 | 1.00 | 2.0 |
+| v1 | held-out | 6/0/0 of 6 | 0.88 | 0.164 | 0.99 | 2.5 |
+| v5 | held-out | 6/0/0 of 6 | 1.00 | 0.010 | 0.99 | 2.0 |
+
+On Elsa's ten scenarios, which were never used for tuning, v1 got 6 of 10 (four statements missed because the gate said no) and v5 gets 10 of 10, with no wrong offer, the renewal notice still held back as unclear and the two "none" emails still quiet.
+
+So the loop did what it is for: the traces showed the gate answering the wrong question, the rewrite named the yes case, and the held-out gate error dropped from 12% to 0% without a single early yes. The one remaining tune miss is still `onboarding-thornbury-hard`, and the caveat from section 4 stands: only 12 of 192 moments are "not yet clear", so a looser gate's early-yes rate is barely tested.

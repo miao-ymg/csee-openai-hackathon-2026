@@ -16,7 +16,7 @@
     "cal_shift": 0.0
   },
   "thresholds": {
-    "gate": 0.7,
+    "gate": 0.9,
     "include": 0.9,
     "exclude": 0.3
   },
@@ -159,92 +159,92 @@
     {
       "gate": 0.8,
       "include": 0.5,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.8,
       "include": 0.6,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.8,
       "include": 0.7,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.8,
       "include": 0.8,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.8,
       "include": 0.9,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.9,
       "include": 0.5,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.9,
       "include": 0.6,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.9,
       "include": 0.7,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.9,
       "include": 0.8,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     },
     {
       "gate": 0.9,
       "include": 0.9,
-      "right": 8,
+      "right": 9,
       "wrong": 0,
-      "missed": 2,
-      "share": 0.709,
-      "utility": 7.092
+      "missed": 1,
+      "share": 0.829,
+      "utility": 8.287
     }
   ]
 }
