@@ -87,7 +87,7 @@
     if (state.answered) {
       hints.appendChild(el('span', 'efb-hint-item efb-wait', 'One moment…'));
     } else if (mode === 'offer') {
-      hints.appendChild(keyHint('Tab', 'Accept', 'accept'));
+      hints.appendChild(keyHint('Tab', str(state.msg && state.msg.accept_label) || 'Accept', 'accept'));
     } else if (mode === 'confirm') {
       hints.appendChild(keyHint('Enter', 'Confirm', 'confirm'));
     } else if (mode === 'ask') {
@@ -173,6 +173,7 @@
         const row = el('div', 'efb-evidence-item');
         if (item && item.label) row.appendChild(el('div', 'efb-evidence-label', item.label));
         if (item && item.quote) row.appendChild(el('blockquote', 'efb-quote', '“' + item.quote + '”'));
+        if (item && item.text) row.appendChild(el('div', 'efb-fact', item.text)); // a plain fact, not a quotation
         box.appendChild(row);
       });
       node.appendChild(box);
@@ -225,10 +226,15 @@
       if (child !== cursorEl) child.remove();
     });
     card = null;
+    // Docked: the card becomes a side panel and the page gives up that strip, so the card never
+    // covers what the person or the agent is working on. Asked for with `dock: true`.
+    const docked = CARD_MODES.includes(state.mode) && !!(state.msg && state.msg.dock);
+    document.documentElement.classList.toggle('encore-docked', docked);
     if (CARD_MODES.includes(state.mode)) {
       card = renderCard();
       root.insertBefore(card, root.firstChild);
-      place();
+      if (docked) card.dataset.pos = 'dock';
+      else place();
     } else if (state.mode === 'dot') {
       const dot = el('div', 'efb-dot' + (state.recording ? ' efb-on' : ''));
       dot.setAttribute('role', 'switch');
@@ -244,6 +250,7 @@
   // Keep the card off the field being edited.
   function place() {
     if (!card || !card.isConnected) return;
+    if (state.msg && state.msg.dock) { card.dataset.pos = 'dock'; return; } // a side panel stays put
     const focused = document.activeElement;
     let field = null;
     if (focused && focused !== document.body && !root.contains(focused) &&

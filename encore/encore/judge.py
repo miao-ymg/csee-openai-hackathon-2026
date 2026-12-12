@@ -160,6 +160,7 @@ class JevJudge:
                     criteria={o.id: (o.description or o.label or None) for o in q.options},
                 )
         response = await self._get_client().system_one(state=state, questions=payload, model=self.model)
+        self.last_usage = getattr(response, "usage", None)  # token counts, for cost tracking
         out: dict[str, Dist] = {}
         for q in questions:
             answer = response.answers[q.id]
@@ -295,16 +296,24 @@ class StubJudge:
                 words = [w for w in name.split() if len(w) > 2]
                 hits = sum(1 for w in words if w in request)
                 p = 0.9 if words and hits == len(words) else (0.5 if hits >= max(len(words) - 1, 1) else 0.1)
+            elif base == "working":
+                # How much of the work item is on screen: nothing, the email, the attachment.
+                p = 0.1 + (0.3 if state.get("open_email") else 0.0) + (0.4 if state.get("open_attachment") else 0.0) \
+                    + 0.04 * min(len(state.get("actions_in_the_last_minute") or []), 4)
             else:
                 p = 0.5
             return {YES: p, NO: 1 - p}
+        if base == "process":
+            # Count each process's keywords in the visible email and attachment.
+            text = json.dumps([state.get("open_email"), state.get("open_attachment")], ensure_ascii=False).lower()
+            return normalise({o.id: math.exp(1.2 * sum(1 for cue in o.payload.get("cues", []) if cue.lower() in text))
+                              for o in q.options})
         return {o.id: 1.0 / len(q.options) for o in q.options}
 
 
 def make_judge(name: str | None = None) -> Judge:
+    from encore import tracing
+
     name = (name or os.getenv("ENCORE_JUDGE") or "stub").lower()
-    if name == "jev":
-        return JevJudge()
-    if name == "openai":
-        return OpenAIJudge()
-    return StubJudge()
+    judge: Judge = JevJudge() if name == "jev" else OpenAIJudge() if name == "openai" else StubJudge()
+    return tracing.traced(judge)  # the judge itself when no Langfuse keys are set

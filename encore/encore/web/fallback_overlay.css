@@ -379,3 +379,20 @@
   #encore-root.efb .efb-spinner { animation-duration: 2s; }
   #encore-root.efb .efb-cursor { transition-duration: 1ms; }
 }
+
+/* A plain fact in the evidence block (not a quotation). */
+#encore-root.efb .efb-fact {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: inherit;
+}
+
+/* Docked side panel (see render() in fallback_overlay.js). */
+html.encore-docked body { margin-right: 364px !important; transition: margin-right 160ms ease-out; }
+#encore-root.efb .efb-card[data-pos="dock"] {
+  right: 8px;
+  top: 8px;
+  bottom: 8px;
+  max-height: none;
+}
