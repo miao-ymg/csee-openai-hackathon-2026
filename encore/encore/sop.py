@@ -15,6 +15,7 @@ Text in {braces} is filled in from the values taken off the work item.
 from __future__ import annotations
 
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -36,6 +37,9 @@ class RowField(BaseModel):
     label: str  # how the card names it, for example "commission"
     kind: str = "text"  # text | money | date
     seen_as: dict[str, int] = Field(default_factory=dict)  # column header -> past runs that used it
+    # The process can go on without it (the cell stays empty) when the judge is sure the file has no
+    # such column. ENCORE_OPTIONAL_ABSENT=0 turns this off: a missing column is then always a question.
+    optional: bool = False
 
 
 class Step(BaseModel):
@@ -111,6 +115,22 @@ def month_of(texts: list[str]) -> str | None:
     return None
 
 
+def month_without_year(texts: list[str], received: str) -> str | None:
+    """A month named without a year ("the November figures"), dated by the email: the latest such
+    month that is not after the month the email was received. None without a readable date."""
+    date = re.match(r"(20\d{2})-(0[1-9]|1[0-2])", received or "")
+    if not date:
+        return None
+    year, now = int(date.group(1)), int(date.group(2))
+    for text in texts:
+        # Capitalised names only, so that "you may find" is not read as May.
+        found = re.search(r"\b(" + "|".join(m.capitalize() for m in MONTHS) + r")\b", text)
+        if found:
+            number = MONTHS.index(found.group(1).lower()) + 1
+            return f"{year if number <= now else year - 1}-{number:02d}"
+    return None
+
+
 def money(text: str) -> float | None:
     cleaned = re.sub(r"[^0-9.\-]", "", str(text).replace(",", ""))
     try:
@@ -140,6 +160,7 @@ def rows_from(attachment: dict[str, Any], mapping: dict[str, str], fields: list[
     for cells in attachment.get("rows") or []:
         row = {f.id: clean(cells[index[f.id]], f.kind) for f in fields if f.id in index and index[f.id] < len(cells)}
         if any(row.values()):
+            row |= {f.id: "" for f in fields if f.optional and f.id not in mapping}  # left out on purpose: empty, never "{agent}"
             out.append(row)
     return out
 
@@ -212,7 +233,10 @@ def base_values(context: dict[str, Any]) -> dict[str, Any]:
     """Values every process can use, read off the open email and attachment in code."""
     mail = context.get("mail") or {}
     email, attachment = mail.get("email") or {}, mail.get("attachment") or {}
-    month = month_of((attachment.get("title_lines") or []) + [attachment.get("filename") or "", email.get("subject") or ""])
+    texts = (attachment.get("title_lines") or []) + [attachment.get("filename") or "", email.get("subject") or ""]
+    month = month_of(texts)
+    if not month and os.getenv("ENCORE_MONTH_FROM_DATE", "1") == "1":
+        month = month_without_year(texts, email.get("received") or "")
     values = {"carrier": email.get("from"), "email_name": f"{email.get('from')} \u2014 {email.get('subject')}",
               "attachment": attachment.get("filename") or (email.get("attachments") or [None])[0], "month": month}
     if month:

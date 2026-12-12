@@ -1,0 +1,10 @@
+dev, before (live path, her processes without steps) (n=55): high: right 0, wrong 0, ask 19, quiet 21; ambiguous: right 0, wrong 0, ask 1, quiet 14; wrong fills 0 
+dev, before but with her steps (the old stand-in) (n=55): high: right 12, wrong 0, ask 19, quiet 9; ambiguous: right 0, wrong 2, ask 1, quiet 12; wrong fills 0 
+dev, after (all fixes) (n=55): high: right 33, wrong 0, ask 0, quiet 7; ambiguous: right 0, wrong 1, ask 1, quiet 13; wrong fills 0 
+  dev after: why high cases got no offer: {'not_working_yet': 7}
+
+test, before (live path, her processes without steps) (n=55): high: right 0, wrong 0, ask 16, quiet 23; none: right 0, wrong 0, ask 0, quiet 16; wrong fills 0 
+test, before but with her steps (the old stand-in) (n=55): high: right 14, wrong 0, ask 16, quiet 9; none: right 0, wrong 0, ask 0, quiet 16; wrong fills 0 
+test, after (all fixes) (n=55): high: right 32, wrong 0, ask 1, quiet 6; none: right 0, wrong 0, ask 0, quiet 16; wrong fills 0 
+  test after: why high cases got no offer: {'close_call_column': 1, 'not_working_yet': 4, 'missing_value': 1, 'attachment_not_open': 1}
+

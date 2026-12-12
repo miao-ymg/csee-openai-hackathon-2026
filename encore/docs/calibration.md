@@ -100,3 +100,42 @@ Next we kept the frozen gate (the saved log-prob gate for both methods) and the 
 ![log-prob vs written number](../out/figures/calibration_verbal_vs_logprob.png)
 
 On a fair footing the two are indistinguishable. Accuracy, calibration error, Brier, AUROC and the offers all agree within a moment or two, and every interval overlaps. The process question is too easy for either method on these splits. Fresh has no process errors at all, and sealed has 2 to 4, so a calibration difference could not show up even if one existed. The one clear difference is saturation. The bare log-probabilities sit at 0.999 or above on 84 to 90% of moments, while the written number does so on only 18 to 37%. So the written number keeps more room to rank moments. That advantage disappears once the desk pools with the prior (the judged answer is squared), which pushes the written number to 94 to 98% saturation, more than the log-probabilities. We therefore cannot claim log-probabilities are more honest than a written number for this question. What we can claim is that the log-probability confidence is well calibrated where it has been tested. The only real calibration problems we found are on Elsa's set: the gate's domain mismatch on refunds and the forced-choice P(top), not the process confidence itself.
+
+## Fixing the live path on Elsa's scenarios
+
+Her data had been seen by then, so we split it before changing anything. Odd scenario numbers are dev and even numbers are test (`eval/elsa_split.json`, committed first). We diagnosed and fixed on dev only and scored test once with the final code. The split came out lopsided: all 15 ambiguous cases are odd and all 16 none cases are even, so dev has no none cases and test has no ambiguous ones.
+
+**What was actually blocking offers (dev).** Her unfamiliar headers were not the problem. The column question already shows three sample values per column, and it mapped "Contract ID", "Written premium" and "Producer earnings" correctly every time. Every one of the 19 reconciliation asks on dev was about the agent, and none of her 110 statements has an agent column. The judge rightly said "none of these columns", and our process then asked the clerk. The other blockers were her invoice and refund processes having no steps (too little left to hand over), statements pasted into the email body (no attachment), and, once a body table was read, a month named without a year ("the November figures"), which our never-type-a-blank rule stops on.
+
+**What changed.**
+
+1. `corpus/commission_reconciliation.json`, `encore/sop.py` and `encore/matcher.py`. A row field can be marked optional, and only the agent is. When the judge is at least 0.9 sure the file has no such column, the field is left empty instead of asked. A field the judge is merely unsure about is still asked, and the second look is unchanged. Switch: `ENCORE_OPTIONAL_ABSENT`, on by default.
+2. `encore/scenarios.py`. Her two processes now get one step per sentence of her own SOP file as the default path (`--her-steps minimal`). The old behaviour is `--her-steps none`.
+3. `encore/scenarios.py`. When an email has no attachment, a table pasted into the body is read with the same table rule as a PDF (`body_table`, switch `ENCORE_BODY_TABLE`, on by default). Scanned or unreadable PDFs are not replaced and stay quiet.
+4. `encore/sop.py`. A month named without a year takes the year of the email's date: the latest such month not after the date (`month_without_year`, switch `ENCORE_MONTH_FROM_DATE`, on by default). Only capitalised month names count, so "may" in a sentence is not read as May.
+
+No threshold, wording or prompt changed. Settings are `eval/fitted_desk_openai_v5.json` for her scenarios and `eval/fitted_desk_openai.json` for the desk regression. Langfuse tracing was off.
+
+Live path, offers right / wrong, asks and quiet by tier. "Before" is the saved elsa110 run.
+
+| half | run | high (40 dev, 39 test) | ambiguous (15, dev only) | none (16, test only) | wrong fills |
+|---|---|---|---|---|---|
+| dev | before | 0 / 0, ask 19, quiet 21 | 0 / 0, ask 1, quiet 14 | | 0 |
+| dev | after | 33 / 0, ask 0, quiet 7 | 0 / 1, ask 1, quiet 13 | | 0 |
+| test | before | 0 / 0, ask 16, quiet 23 | | 0 / 0, quiet 16 | 0 |
+| test | after (scored once) | **32 / 0, ask 1, quiet 6** | | **0 / 0, quiet 16** | **0** |
+
+A fill counts as wrong when a value lands in a column that cannot hold it. That means any agent fill (no file has an agent column), a premium or commission column whose values are not money, a commission not below the premium on every row, or a policy number in a money column. With the old stand-in steps alone, the high tier got 12 (dev) and 14 (test) right offers, so most of the gain comes from the agent fix.
+
+On test, 7 high cases are still not offered. 4 are gate misses: 3 refunds and the scanned scenario 64. That is the refund domain mismatch described above, which we did not touch. 1 is scenario 06, a body table with no premium column: it asks about the premium, which is the right call. 1 is the scanned scenario 78, which has no readable attachment. 1 is scenario 72, which stops on a missing value. The one wrong offer on dev is scenario 107, a payment dispute the gate is sure is a refund. It was already a wrong offer before the fixes.
+
+Regression check on our own desk cases with the frozen settings, handovers right / wrong / missed:
+
+| split | before (saved report) | after (all fixes on) |
+|---|---|---|
+| fresh (24 cases, 18 should hand over) | 15 / 1 / 2 | 16 / 0 / 2 |
+| sealed (20 cases, 13 should hand over) | 10 / 5 / 0 | 10 / 5 / 0 |
+
+No wrong offers were added, so the switches default to on. On fresh, the one case that was a wrong handover in the saved report and in all three earlier repeats (Hollins, two commission columns) is now right after one question. Those repeats gave 15/1/2, 16/1/1 and 15/1/2, so the right count moves by one between runs anyway. Each "after" figure is a single run. Outputs: `out/scenarios_openai_v5_elsa_{dev,test}_fix.json`, `out/scenarios_openai_v5_elsa_dev_fix1.json` (dev before the month fix), `out/match_openai_{fresh,sealed}_{optabsent,allfixes}.json`, `out/regress_*.txt` and `out/elsa_livepath.{json,txt}` (`scripts/elsa_livepath.py`). The test suite still has the failures it had before these changes: four scenario tests that expect 11 scenarios, and one Cedarbridge test. The new tests pass.
+
+![live path before and after](../out/figures/calibration_livepath_fix.png)

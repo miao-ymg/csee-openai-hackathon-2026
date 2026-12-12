@@ -1,0 +1,64 @@
+scenario      expected                   tier  top process                p(top)  p(exp)  working  verdict only               live, no steps                live, minimal steps
+scenario_02   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_04   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_06   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          ask/close_call_column NO      ask/close_call_column NO
+scenario_08   none                       none  information_request        0.52    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_10   none                       none  information_request        0.83    -       0.02     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_12   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    0.97     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_14   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_16   customer_refund_request    high  customer_refund_request    1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_18   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    0.98     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_20   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_22   customer_refund_request    high  customer_refund_request    1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_24   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_26   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_28   customer_refund_request    high  customer_refund_request    1.00    1.00    0.81     quiet/not_working_yet NO   quiet/not_working_yet NO      quiet/not_working_yet NO
+scenario_30   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_32   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_34   customer_refund_request    high  customer_refund_request    1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_36   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_38   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_40   customer_refund_request    high  customer_refund_request    1.00    1.00    0.94     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_42   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_44   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_46   customer_refund_request    high  customer_refund_request    1.00    1.00    0.52     quiet/not_working_yet NO   quiet/not_working_yet NO      quiet/not_working_yet NO
+scenario_48   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_50   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_52   customer_refund_request    high  customer_refund_request    1.00    1.00    0.54     quiet/not_working_yet NO   quiet/not_working_yet NO      quiet/not_working_yet NO
+scenario_54   vendor_invoice_processing  high  vendor_invoice_processing  1.00    1.00    1.00     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_56   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_58   customer_refund_request    high  customer_refund_request    1.00    1.00    0.97     offer/matched yes          quiet/too_little_left NO      offer/matched yes
+scenario_60   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_62   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_64   commission_reconciliation  high  commission_reconciliation  1.00    1.00    0.26     quiet/not_working_yet NO   quiet/not_working_yet NO      quiet/not_working_yet NO
+scenario_66   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_68   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_70   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_72   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          quiet/missing_value NO        quiet/missing_value NO
+scenario_74   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_76   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_78   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          quiet/attachment_not_open NO  quiet/attachment_not_open NO
+scenario_80   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_82   commission_reconciliation  high  commission_reconciliation  1.00    1.00    1.00     offer/matched yes          offer/matched yes             offer/matched yes
+scenario_84   none                       none  carrier_onboarding         0.70    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_86   none                       none  information_request        0.56    -       0.10     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_88   none                       none  vendor_invoice_processing  0.87    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_90   none                       none  information_request        0.57    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_92   none                       none  information_request        1.00    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_94   none                       none  carrier_onboarding         0.98    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_96   none                       none  information_request        1.00    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_98   none                       none  customer_refund_request    0.91    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_100  none                       none  carrier_onboarding         0.57    -       0.02     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_102  none                       none  information_request        0.65    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_104  none                       none  carrier_onboarding         0.92    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_106  none                       none  information_request        0.95    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_108  none                       none  carrier_onboarding         0.52    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+scenario_110  none                       none  information_request        0.98    -       0.00     quiet/not_working_yet yes  quiet/not_working_yet yes     quiet/not_working_yet yes
+
+verdict only (old): 51 of 55 right (Wilson 95% 0.83-0.97); wrong offers 0, wrong asks 0, asked instead of offering 0, missed 4
+live path, her processes without steps: 34 of 55 right (Wilson 95% 0.49-0.73); wrong offers 0, wrong asks 0, asked instead of offering 1, missed 20
+live path, her processes with minimal steps (ours): 48 of 55 right (Wilson 95% 0.76-0.94); wrong offers 0, wrong asks 0, asked instead of offering 1, missed 6
+scenario_64: the PDF could not be read (no text found in the PDF); judged on the email alone
+scenario_78: the PDF could not be read (no text found in the PDF); judged on the email alone
+
+judge 'openai', wording v5, settings eval/fitted_desk_openai_v5.json (gate 0.9, include 0.9, fitted on our desk traces only); headline mode live, her steps minimal: 48 of 55 right; recognised but not offered 3; expected process on top in 39 of 39

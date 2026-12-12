@@ -1,0 +1,2985 @@
+{
+  "judge": "openai",
+  "wording": "v5",
+  "fitted_file": "eval/fitted_desk_openai_v5.json",
+  "mode": "live",
+  "her_steps": "minimal",
+  "rows": [
+    {
+      "id": "scenario_02",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_04",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 93,
+          "columns": {
+            "policy_no": "Policy Number",
+            "premium": "Premium",
+            "commission": "Commission Amount"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 93,
+          "columns": {
+            "policy_no": "Policy Number",
+            "premium": "Premium",
+            "commission": "Commission Amount"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_06",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "ask",
+      "reason": "close_call_column",
+      "offered": null,
+      "right": false,
+      "error": "asked",
+      "recognised_not_offered": true,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "ask",
+          "reason": "close_call_column",
+          "sop": "commission_reconciliation",
+          "actions_left": 44,
+          "columns": {
+            "policy_no": "Policy No.",
+            "commission": "Commission"
+          },
+          "unsure": [
+            "premium"
+          ],
+          "offered": null,
+          "right": false,
+          "error": "asked"
+        },
+        "live_minimal": {
+          "outcome": "ask",
+          "reason": "close_call_column",
+          "sop": "commission_reconciliation",
+          "actions_left": 44,
+          "columns": {
+            "policy_no": "Policy No.",
+            "commission": "Commission"
+          },
+          "unsure": [
+            "premium"
+          ],
+          "offered": null,
+          "right": false,
+          "error": "asked"
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_08",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.5198,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_10",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.829,
+      "p_expected": null,
+      "p_working": 0.0227,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_12",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 0.9743,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_14",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 58,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 58,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_16",
+      "expected": "customer_refund_request",
+      "tier": "high",
+      "top": "customer_refund_request",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "customer_refund_request",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "customer_refund_request",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": 6,
+          "columns": {},
+          "unsure": [],
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_18",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 0.9756,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_20",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 72,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 72,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_22",
+      "expected": "customer_refund_request",
+      "tier": "high",
+      "top": "customer_refund_request",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "customer_refund_request",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "customer_refund_request",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": 6,
+          "columns": {},
+          "unsure": [],
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_24",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_26",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 86,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 86,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_28",
+      "expected": "customer_refund_request",
+      "tier": "high",
+      "top": "customer_refund_request",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 0.8128,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": false,
+      "error": "missed",
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_30",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_32",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 51,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 51,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_34",
+      "expected": "customer_refund_request",
+      "tier": "high",
+      "top": "customer_refund_request",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "customer_refund_request",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "customer_refund_request",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": 6,
+          "columns": {},
+          "unsure": [],
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_36",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_38",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 65,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 65,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_40",
+      "expected": "customer_refund_request",
+      "tier": "high",
+      "top": "customer_refund_request",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 0.9398,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "customer_refund_request",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "customer_refund_request",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": 6,
+          "columns": {},
+          "unsure": [],
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_42",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_44",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 79,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 79,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_46",
+      "expected": "customer_refund_request",
+      "tier": "high",
+      "top": "customer_refund_request",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 0.5151,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": false,
+      "error": "missed",
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_48",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_50",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 93,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 93,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_52",
+      "expected": "customer_refund_request",
+      "tier": "high",
+      "top": "customer_refund_request",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 0.5428,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": false,
+      "error": "missed",
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_54",
+      "expected": "vendor_invoice_processing",
+      "tier": "high",
+      "top": "vendor_invoice_processing",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "vendor_invoice_processing",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "vendor_invoice_processing",
+          "actions_left": 7,
+          "columns": {},
+          "unsure": [],
+          "offered": "vendor_invoice_processing",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_56",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 58,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 58,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_58",
+      "expected": "customer_refund_request",
+      "tier": "high",
+      "top": "customer_refund_request",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 0.971,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "customer_refund_request",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "too_little_left",
+          "sop": "customer_refund_request",
+          "actions_left": 0,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "customer_refund_request",
+          "actions_left": 6,
+          "columns": {},
+          "unsure": [],
+          "offered": "customer_refund_request",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_60",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 51,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 51,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_62",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 0.9967,
+      "p_expected": 0.9967,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 65,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 65,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_64",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 0.2599,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": false,
+      "error": "missed",
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        }
+      },
+      "pdf_error": "no text found in the PDF"
+    },
+    {
+      "id": "scenario_66",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 51,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 51,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_68",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 65,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 65,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_70",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 79,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 79,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_72",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "quiet",
+      "reason": "missing_value",
+      "offered": null,
+      "right": false,
+      "error": "missed",
+      "recognised_not_offered": true,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "missing_value",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {
+            "policy_no": "Policy ID",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "missing_value",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {
+            "policy_no": "Policy ID",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_74",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 30,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 30,
+          "columns": {
+            "policy_no": "Policy number",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_76",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 79,
+          "columns": {
+            "policy_no": "Policy ID",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 79,
+          "columns": {
+            "policy_no": "Policy ID",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_78",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "quiet",
+      "reason": "attachment_not_open",
+      "offered": null,
+      "right": false,
+      "error": "missed",
+      "recognised_not_offered": true,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "attachment_not_open",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "attachment_not_open",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": false,
+          "error": "missed"
+        }
+      },
+      "pdf_error": "no text found in the PDF"
+    },
+    {
+      "id": "scenario_80",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 65,
+          "columns": {
+            "policy_no": "Policy ID",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 65,
+          "columns": {
+            "policy_no": "Policy ID",
+            "premium": "Premium",
+            "commission": "Commission"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_82",
+      "expected": "commission_reconciliation",
+      "tier": "high",
+      "top": "commission_reconciliation",
+      "p_top": 1.0,
+      "p_expected": 1.0,
+      "p_working": 1.0,
+      "outcome": "offer",
+      "reason": "matched",
+      "offered": "commission_reconciliation",
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": null,
+          "columns": {},
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 114,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "offer",
+          "reason": "matched",
+          "sop": "commission_reconciliation",
+          "actions_left": 114,
+          "columns": {
+            "policy_no": "Contract ID",
+            "premium": "Written premium",
+            "commission": "Producer earnings"
+          },
+          "unsure": [],
+          "offered": "commission_reconciliation",
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_84",
+      "expected": "none",
+      "tier": "none",
+      "top": "carrier_onboarding",
+      "p_top": 0.7001,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_86",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.5564,
+      "p_expected": null,
+      "p_working": 0.1031,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_88",
+      "expected": "none",
+      "tier": "none",
+      "top": "vendor_invoice_processing",
+      "p_top": 0.8706,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "vendor_invoice_processing",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_90",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.5725,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_92",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.9993,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_94",
+      "expected": "none",
+      "tier": "none",
+      "top": "carrier_onboarding",
+      "p_top": 0.9778,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_96",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.9998,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_98",
+      "expected": "none",
+      "tier": "none",
+      "top": "customer_refund_request",
+      "p_top": 0.9098,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "customer_refund_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_100",
+      "expected": "none",
+      "tier": "none",
+      "top": "carrier_onboarding",
+      "p_top": 0.5712,
+      "p_expected": null,
+      "p_working": 0.0239,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_102",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.6549,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_104",
+      "expected": "none",
+      "tier": "none",
+      "top": "carrier_onboarding",
+      "p_top": 0.9248,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_106",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.9457,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_108",
+      "expected": "none",
+      "tier": "none",
+      "top": "carrier_onboarding",
+      "p_top": 0.5244,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "carrier_onboarding",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    },
+    {
+      "id": "scenario_110",
+      "expected": "none",
+      "tier": "none",
+      "top": "information_request",
+      "p_top": 0.9813,
+      "p_expected": null,
+      "p_working": 0.0,
+      "outcome": "quiet",
+      "reason": "not_working_yet",
+      "offered": null,
+      "right": true,
+      "error": null,
+      "recognised_not_offered": false,
+      "modes": {
+        "verdict": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_none": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        },
+        "live_minimal": {
+          "outcome": "quiet",
+          "reason": "not_working_yet",
+          "sop": "information_request",
+          "actions_left": null,
+          "columns": {},
+          "unsure": [],
+          "offered": null,
+          "right": true,
+          "error": null
+        }
+      },
+      "pdf_error": null
+    }
+  ],
+  "right": 48,
+  "total": 55,
+  "wrong_offers": 0,
+  "missed": 7,
+  "recognised_not_offered": 3,
+  "totals": {
+    "verdict": {
+      "right": 51,
+      "total": 55,
+      "wilson95": [
+        0.827,
+        0.971
+      ],
+      "wrong_offer": 0,
+      "wrong_ask": 0,
+      "asked": 0,
+      "missed": 4
+    },
+    "live_none": {
+      "right": 34,
+      "total": 55,
+      "wilson95": [
+        0.486,
+        0.735
+      ],
+      "wrong_offer": 0,
+      "wrong_ask": 0,
+      "asked": 1,
+      "missed": 20
+    },
+    "live_minimal": {
+      "right": 48,
+      "total": 55,
+      "wilson95": [
+        0.76,
+        0.937
+      ],
+      "wrong_offer": 0,
+      "wrong_ask": 0,
+      "asked": 1,
+      "missed": 6
+    }
+  },
+  "pool": {
+    "a": 1.0,
+    "b": 2.0,
+    "smoothing": 1.0,
+    "order_average": true,
+    "cal_scale": 1.0,
+    "cal_shift": 0.0
+  },
+  "pool_columns": {
+    "a": 0.0,
+    "b": 2.0,
+    "smoothing": 1.0,
+    "order_average": true,
+    "cal_scale": 1.0,
+    "cal_shift": 0.0
+  },
+  "thresholds": {
+    "gate": 0.9,
+    "include": 0.9,
+    "exclude": 0.3
+  }
+}

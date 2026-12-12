@@ -1,0 +1,146 @@
+{
+ "dev_before": {
+  "by_tier": {
+   "high": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 19,
+    "quiet": 21
+   },
+   "ambiguous": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 1,
+    "quiet": 14
+   },
+   "none": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 0
+   }
+  },
+  "wrong_fills": [],
+  "n": 55
+ },
+ "dev_before_minimal": {
+  "by_tier": {
+   "high": {
+    "offer_right": 12,
+    "offer_wrong": 0,
+    "ask": 19,
+    "quiet": 9
+   },
+   "ambiguous": {
+    "offer_right": 0,
+    "offer_wrong": 2,
+    "ask": 1,
+    "quiet": 12
+   },
+   "none": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 0
+   }
+  },
+  "wrong_fills": [],
+  "n": 55
+ },
+ "dev_after": {
+  "by_tier": {
+   "high": {
+    "offer_right": 33,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 7
+   },
+   "ambiguous": {
+    "offer_right": 0,
+    "offer_wrong": 1,
+    "ask": 1,
+    "quiet": 13
+   },
+   "none": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 0
+   }
+  },
+  "wrong_fills": [],
+  "n": 55
+ },
+ "test_before": {
+  "by_tier": {
+   "high": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 16,
+    "quiet": 23
+   },
+   "ambiguous": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 0
+   },
+   "none": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 16
+   }
+  },
+  "wrong_fills": [],
+  "n": 55
+ },
+ "test_before_minimal": {
+  "by_tier": {
+   "high": {
+    "offer_right": 14,
+    "offer_wrong": 0,
+    "ask": 16,
+    "quiet": 9
+   },
+   "ambiguous": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 0
+   },
+   "none": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 16
+   }
+  },
+  "wrong_fills": [],
+  "n": 55
+ },
+ "test_after": {
+  "by_tier": {
+   "high": {
+    "offer_right": 32,
+    "offer_wrong": 0,
+    "ask": 1,
+    "quiet": 6
+   },
+   "ambiguous": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 0
+   },
+   "none": {
+    "offer_right": 0,
+    "offer_wrong": 0,
+    "ask": 0,
+    "quiet": 16
+   }
+  },
+  "wrong_fills": [],
+  "n": 55
+ }
+}

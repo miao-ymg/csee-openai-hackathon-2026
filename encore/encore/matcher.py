@@ -262,6 +262,8 @@ def column_verdict(match: Match, sop: sops.Sop, decisions: dict[str, Decision], 
             mapping[field.id], confidence[field.id] = resolved[field.id], 1.0
         elif d is not None and d.p_top >= th.include and d.top != ABSENT and not _another_column(sop, field.id, decisions, th):
             mapping[field.id], confidence[field.id] = d.top, d.p_top
+        elif field.optional and optional_absent_on() and d is not None and d.top == ABSENT and d.p_top >= th.include:
+            pass  # the judge is sure the file has no such column and the process can do without it
         else:
             unsure.append(field.id)
     # Two values cannot come from one column: keep the surer one, ask about the other.
@@ -277,6 +279,11 @@ def column_verdict(match: Match, sop: sops.Sop, decisions: dict[str, Decision], 
     if unsure:
         return match.model_copy(update=update | {"outcome": "ask", "reason": "close_call_column"})
     return match.model_copy(update=update | {"outcome": "offer", "reason": "matched"})
+
+
+def optional_absent_on() -> bool:
+    """ENCORE_OPTIONAL_ABSENT=1 (default): an optional value the file surely lacks is left empty, not asked."""
+    return os.getenv("ENCORE_OPTIONAL_ABSENT", "1") == "1"
 
 
 def _another_column(sop: sops.Sop, field: str, decisions: dict[str, Decision], th: Thresholds) -> bool:
