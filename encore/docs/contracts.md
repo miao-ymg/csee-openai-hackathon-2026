@@ -169,3 +169,34 @@ POST /decide
 - Send `reviews` only once the person has actually looked at them. Leave `request` null when no work item is known.
 - Every quote is an exact excerpt of a review that was sent. Neighbouring excerpts of one review come back joined in the customer's original wording.
 - On a judge failure the reply is HTTP 500 with `"outcome": "quiet"`.
+
+## 8. Process corpus (`corpus/*.json`)
+
+One file per documented process. The matcher, the plan card, the agent's run and the scripted clerk that records evaluation traces all read the same file; nothing in the code names a process. The model is `Sop` in `encore/sop.py`.
+
+```json
+{"id": "premium_invoice", "title": "Schedule payment of a carrier's premium invoices",
+ "when": "What triggers it and what tells it apart. Shown to the judge as the option text.",
+ "cues": ["invoice", "due date"],
+ "runs": 21,
+ "needs_attachment": true,
+ "row_fields": [{"id": "amount", "label": "amount due", "kind": "money",
+                 "seen_as": {"Amount due": 12, "Premium due": 7}}],
+ "reply": "Hello, we have scheduled {n} invoices, {total} in total.",
+ "steps": [
+   {"id": "open_email", "say": "Open the email from {carrier}", "at": ["Mail"], "seen": "mail.email",
+    "do": [["click", "button", "{email_name}"]]},
+   {"id": "schedule_payments", "say": "ERP payables: schedule {left} of {n} invoices",
+    "at": ["ERP", "Payables"], "each": true, "outward": true,
+    "do": [["fill", "Payable carrier", "{carrier}"], ["fill", "Amount", "{amount}"],
+           ["click", "button", "Schedule payment"]]}]}
+```
+
+- `runs` is how often the process was carried out; it is the prior of the "which process" question. `seen_as` counts the column headers past runs took a value from; it is the prior of the "which column" question. `cues` are used only by the keyword baseline.
+- Actions: `["click", role, name]`, `["fill", label, value]`, `["select", label, value]`, located by accessible role and name at the moment of acting.
+- `at` is where the step happens (tool, then screen); those buttons are clicked only when something else is in front. `each` repeats the step once per row of the attachment. `seen` is a path into the page context that is set once the step is done, for steps whose completing click has no fixed name. `skip_if_listed` skips a row that the named table already holds. `learn` reads a value from the page context after the step. `expect_status` is the status text the page must show, or the run stops there. `outward` marks a step that leaves the desk; the plan card flags it.
+- Placeholders: `{carrier}`, `{email_name}`, `{attachment}`, `{month}`, `{month_name}` (read off the open email and attachment in code), `{n}`, `{left}`, `{total}`, `{reply_text}`, a row field id inside an `each` step, and anything a previous step put in `learn`.
+
+## 9. What a page must expose for process matching
+
+`window.__encoreContext()` returns plain JSON describing what is on screen: the tool in front, the open email, the open attachment as text (header lines, columns, rows, total line), and the visible status message. `encore/web/capture.js` attaches it to every event as `facts.context`. The finance desk (`desk/desk.js`) is the reference. Each desk case (`desk/data/<case_id>.json`) names its work item, the process it belongs to (`work_item.sop`, or `none`), and the expected rows and column mapping the evaluation scores against.
