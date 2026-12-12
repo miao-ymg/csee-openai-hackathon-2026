@@ -41,6 +41,13 @@
   function visible(el) {
     if (!isEl(el) || !el.isConnected) return false;
     if (el.closest('[hidden]')) return false;
+    // Content of a closed <details> still reports client rects in Chromium, so rule it out explicitly.
+    const closed = el.closest('details:not([open])');
+    if (closed) {
+      const summary = el.closest('summary');
+      if (!(summary && summary.parentElement === closed)) return false;
+    }
+    if (el.checkVisibility && !el.checkVisibility()) return false;
     if (el.getClientRects().length === 0) return false;
     return getComputedStyle(el).visibility !== 'hidden';
   }

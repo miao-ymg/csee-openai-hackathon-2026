@@ -106,7 +106,8 @@ def main() -> None:
     p_run = sub.add_parser("run", help="open the site with the companion attached")
     p_run.add_argument("--case", required=True)
     p_run.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
-    p_run.add_argument("--site", default="/site/index.html")
+    default_site = "/site/index.html" if (ROOT / "site/index.html").exists() else "/devsite/index.html"
+    p_run.add_argument("--site", default=default_site)
     p_run.add_argument("--headless", action="store_true")
 
     sub.add_parser("stats", help="summarise the decision log of the last run")

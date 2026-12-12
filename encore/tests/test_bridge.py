@@ -107,7 +107,7 @@ async def test_click_reports_target_and_facts_after_the_click(session):
         "status": "Approved",
         "product_id": "1108",
         "author": "Beatris",
-        "text": "the best hoodie ive ever owned.",
+        "text": "I wear it to every class. It is the best hoodie ive ever owned.",
     }
     assert "the best hoodie ive ever owned." in click.facts["visible_text"]
 
