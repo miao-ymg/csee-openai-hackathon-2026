@@ -135,6 +135,9 @@ def main() -> None:
     p_match.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
     p_match.add_argument("--build", action="store_true", help="re-record eval/traces.jsonl by running every desk case")
     p_match.add_argument("--fit", action="store_true", help="fit pooling weights and thresholds on the tune split")
+    p_match.add_argument("--split", default=None, help="record (with --build), judge and report only this split, e.g. fresh")
+    p_match.add_argument("--settings", default=None, help="score with the fitted settings in this file instead of the judge's own")
+    p_match.add_argument("--tag", default=None, help="suffix of the out/match_<judge>_<tag>.json detail file")
 
     p_scen = sub.add_parser("scenarios", help="outside test: the matcher on the teammate's synthetic scenarios")
     p_scen.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
