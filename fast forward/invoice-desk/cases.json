@@ -1,0 +1,32 @@
+[
+  {
+    "id": "INV-118",
+    "name": "Alder Studio",
+    "reply": "We are looking into this and expect to pay soon."
+  },
+  {
+    "id": "INV-204",
+    "name": "Fern Workshop",
+    "reply": "Thanks for checking. We will pay this Friday, 11 December."
+  },
+  {
+    "id": "INV-231",
+    "name": "Larkspur Print Co.",
+    "reply": "We can include this in our Friday, 11 December payment run if Finance signs off. It hasn't been approved yet."
+  },
+  {
+    "id": "INV-267",
+    "name": "Juniper Exhibit Co.",
+    "reply": "Our invoice shows two installation charges, but your team only made one visit. Could you check the second charge and send a corrected invoice if it was added by mistake? We're holding payment until this is sorted out."
+  },
+  {
+    "id": "INV-308",
+    "name": "Bramble Audio",
+    "reply": "We paid this by bank transfer on Thursday, 3 December. The transfer reference is BRM-1203-308. Could you check whether it's been applied to this invoice?"
+  },
+  {
+    "id": "INV-346",
+    "name": "Oxbow Lighting",
+    "reply": "I've asked Accounts Payable to check where this stands. I'll send you an update tomorrow, Tuesday, 8 December."
+  }
+]

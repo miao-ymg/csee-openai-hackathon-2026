@@ -1,0 +1,161 @@
+{
+  "0 @ 2024-01-05-01-55-35": {
+    "quality": "Excellent",
+    "result": "success",
+    "synchronized": true,
+    "quality_basis": "At 8.0 s the Bestsellers form is open following the recorded Reports menu selection. At 23.6 s the 2022 annual report shows the benchmark product first with order quantity 5.",
+    "duration_seconds": 24.18,
+    "video_resolution": "3456x2234",
+    "os": "macOS",
+    "video_sha256": "23b65c27d07aff5285fa6b833321b7e174da9e12fbf5867f5a97e98ffe40ab0f"
+  },
+  "1 @ 2024-01-08-15-20-51": {
+    "quality": "Partial",
+    "result": "incomplete",
+    "synchronized": true,
+    "quality_basis": "At 5.0 s the same Bestsellers form is open. At 29.0 s the clip shows the Q1 product-level results. The video and trace show neither brand-level aggregation nor a final answer.",
+    "duration_seconds": 31.2,
+    "video_resolution": "1920x1080",
+    "os": null,
+    "video_sha256": "de11c27f969a9db1f0a6792d183ed2a2662580bedf697d15065fd83d4a935e11"
+  },
+  "704 @ 2024-01-07-20-32-15": {
+    "quality": "Excellent",
+    "result": "success",
+    "synchronized": true,
+    "quality_basis": "At 16 s the Orders Report form is blank after the recorded navigation. At 31 s the output shows February 1–28, 2023 and seven records. The processed trace misattributes the second typing target to From.",
+    "duration_seconds": 31.97,
+    "video_resolution": "2880x1800",
+    "os": "macOS",
+    "video_sha256": "df5e00991cb76854b10a62023770b808e3911cb9549756959c2a5eb563bd9009"
+  },
+  "120 @ 2023-12-28-01-20-43": {
+    "quality": "Good",
+    "result": "unlabeled",
+    "synchronized": true,
+    "quality_basis": "At 15.6 s the exact product review list is visible after Show Reviews. At 18.5 s three reviews are visible. One praises comfort and lightness but refers to shoes despite the listing title. No final typed answer is captured.",
+    "duration_seconds": 18.73,
+    "video_resolution": "3024x1964",
+    "os": "macOS",
+    "video_sha256": "27afd42d0a6ca7fa3fedb08535115e6a4ce14ca3ce4d55558c72e8cbfa73b34b"
+  },
+  "494 @ 2023-12-30-23-48-17": {
+    "quality": "Excellent",
+    "result": "success",
+    "synchronized": true,
+    "quality_basis": "At 42 s order 304 has Pending status, the supplied draft, and the notification checkbox checked. At 48 s the UI displays the saved matching comment and Customer Notified history marker. External delivery was not tested.",
+    "duration_seconds": 48.7,
+    "video_resolution": "3456x2234",
+    "os": "macOS",
+    "video_sha256": "780352e5b74a317bd2da86f2157db6e5999f4859bf2644d4e51bb1670e962f3e"
+  },
+  "44 @ 2024-01-05-03-59-01": {
+    "quality": "Excellent",
+    "result": "success",
+    "synchronized": true,
+    "quality_basis": "At 2.4 s the Projects dashboard is visible. The 3.92 s click opens the To-Do List by 4.7 s. Final state is visible before the movie ends, although the final trace state extends beyond the movie.",
+    "duration_seconds": 7.82,
+    "video_resolution": "3456x2234",
+    "os": "macOS",
+    "video_sha256": "529e04e58e8d890a0fe3f1000e652b6c759e62a0ff1de575782e076f750529a4"
+  },
+  "415 @ 2023-12-29-08-25-13": {
+    "quality": "Excellent",
+    "result": "success",
+    "synchronized": true,
+    "quality_basis": "At 11.6 s the author mention autocomplete is open. At 14.5 s the exact mention appears as a posted comment after the 13.16 s submit event. Original video matches full ZIP CRC.",
+    "duration_seconds": 16.37,
+    "video_resolution": "2880x1800",
+    "os": "macOS",
+    "video_sha256": "b652eeca6a7d185e32e60489ea96f9779484fd5ef93c840f4fee8c560da5d786"
+  },
+  "416 @ 2024-02-09-19-47-51": {
+    "quality": "Good",
+    "result": "success",
+    "synchronized": false,
+    "quality_basis": "At 81.8 s the last substantive comment is marked Author. At 86.8 s the Thank you is a draft and it is posted by 90 s. The trace submit is at 84.50 s. The visible system clock aligns absolute timestamps after adding roughly 4–5 s to the relative timeline.",
+    "duration_seconds": 96.22,
+    "video_resolution": "3024x1964",
+    "os": "macOS",
+    "video_sha256": "4f2c50670254dd14fc1b5ac4accbc2d9509bea42b239397e2baced139c10ce92"
+  },
+  "528 @ 2023-12-27-08-40-56": {
+    "quality": "Excellent",
+    "result": "success",
+    "synchronized": true,
+    "quality_basis": "At 24.7 s the Contact Us textarea is blank following the 23.96 s link click. At 73.5 s it contains the refund request, breakage reason, order 180 and $12.99. The video ends before submission. The source shows a seeded email-like identity.",
+    "duration_seconds": 74.77,
+    "video_resolution": "3456x2234",
+    "os": "macOS",
+    "video_sha256": "eb641274a53ce11065fb34dbf540d68ab00bd66454d78c2f8310d3ba454be5e5"
+  },
+  "658 @ 2023-12-25-09-37-13": {
+    "quality": "Excellent",
+    "result": "success",
+    "synchronized": true,
+    "quality_basis": "At 43 s issue title and assignee are visible, before the due date is completed. At 57 s the create click is loading, and by 59 s issue 1534 shows the requested title, Dec 31 2030, and the requested assignee handle. The benchmark display-name spelling differs from the displayed profile.",
+    "duration_seconds": 60.17,
+    "video_resolution": "3456x2234",
+    "os": "macOS",
+    "video_sha256": "4d4984ce7a5c3466029f7b467f2284570d049439328dc724df2ba4925fa526e5"
+  },
+  "768 @ 2023-12-31-04-23-22": {
+    "quality": "Partial",
+    "result": "failure",
+    "synchronized": true,
+    "quality_basis": "At 24.7 s quantity 5 is entered while Stock Status is Out of Stock. After the 26.38 s Save action the 30.9 s frame shows You saved the product and quantity 5, with Stock Status still Out of Stock. The expected in-stock flag is unmet.",
+    "duration_seconds": 31.38,
+    "video_resolution": "3456x2234",
+    "os": "macOS",
+    "video_sha256": "8fa4310e673d99e3b8c4dcc970a7ac9e84ab9e76af09ac28290ee72ffaf5a084"
+  },
+  "659 @ 2023-12-25-09-41-21": {
+    "quality": "Partial",
+    "result": "failure",
+    "quality_basis": "The trace shows that the intended issue was created and assigned. Its final DOM shows April 1, 2030. The expected date is April 1, 2033."
+  },
+  "496 @ 2023-12-31-00-26-31": {
+    "quality": "Partial",
+    "result": "success",
+    "quality_basis": "The CRC-checked trace records Submit Shipment and its final DOM shows the exact expected carrier and tracking number in order 299 history."
+  },
+  "653 @ 2024-01-02-00-54-09": {
+    "quality": "Partial",
+    "result": "unlabeled",
+    "quality_basis": "The CRC-checked trace shows copied SKU, order detail, Contact Us and a draft with no submit event. The dynamic textarea value is missing from final HTML."
+  },
+  "417 @ 2024-02-07-23-39-00": {
+    "quality": "Partial",
+    "result": "success",
+    "quality_basis": "The CRC-checked trace shows the 404-link merge request, mention autocomplete selection and posted comment matching the reference handle."
+  },
+  "446 @ 2023-12-27-13-18-17": {
+    "quality": "Partial",
+    "result": "success",
+    "quality_basis": "The Drive trace shows global search for 404, exact issue 1478, assignee edit and the target handle appearing in the final assignment state."
+  },
+  "495 @ 2023-12-30-23-49-26": {
+    "quality": "Partial",
+    "result": "success",
+    "quality_basis": "The trace shows keyword search, order 303, then the comment and Notify Customer by Email. Final page HTML shows saved history."
+  },
+  "495 @ 2024-01-06-21-17-23": {
+    "quality": "Partial",
+    "result": "success",
+    "quality_basis": "The trace shows a structured Customer Name and Pending filter, order 303, then a comment and Notify Customer by Email. Final page HTML corroborates."
+  },
+  "494 @ 2024-01-07-17-31-39": {
+    "quality": "Partial",
+    "result": "success",
+    "quality_basis": "The trace shows customer keyword search, selection of pending order 304, and a matching message plus notification history."
+  },
+  "768 @ 2024-01-04-20-15-19": {
+    "quality": "Partial",
+    "result": "success",
+    "os": "macOS",
+    "quality_basis": "The processed trace shows the Stock Status dropdown actions at 30.97 and 32.36 s. The CRC-checked final frame shows saved SKU MP12-33-Blue, quantity 5 and In Stock. Motion video synchronization was not sampled.",
+    "validated_screenshot_path": "demos/768 @ 2024-01-04-20-15-19/screenshots/12.png",
+    "validated_screenshot_bytes": 605640,
+    "validated_screenshot_crc32": "71ba001b"
+  }
+}

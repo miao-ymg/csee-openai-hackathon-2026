@@ -1,0 +1,83 @@
+{
+  "graph": "sop_tree.json",
+  "scope": "Fast Forward acceptance examples. The approval policy and counterfactual inputs are authored fixture data.",
+  "fixture": {
+    "source": "WB:544, 544 @ 2024-02-04-14-41-19, trace state 18, video 38 s",
+    "product_id": "1108",
+    "sku": "WH05",
+    "store_scope": "all_store_views",
+    "field": "short_description",
+    "work_item": "Add verified customer review highlights to the short description.",
+    "existing_short_description": "A full-zip yoga hoodie with a roomy hood.",
+    "review_excerpts": [
+      {"review_id": "197", "sku": "WH05", "status": "approved", "excerpt": "I was super cold and it did the job.", "context": "The reviewer liked the warmth and expressed a different style preference."},
+      {"review_id": "198", "sku": "WH05", "status": "approved", "excerpt": "really quite substantial", "context": "The reviewer liked the thicker construction and thought the listing photo made it seem thinner."},
+      {"review_id": "199", "sku": "WH05", "status": "approved", "excerpt": "the best hoodie ive ever owned", "context": "The reviewer also said they would buy it in another color."}
+    ]
+  },
+  "cases": [
+    {
+      "id": "offer-approve-and-verify",
+      "basis": "Observed catalog and review path with authored approval and read-back",
+      "input": "Active work item, matching parent editor, eligible reviews, clean baseline, exact approval and fresh read-back.",
+      "decisions": ["matching_work_item_and_editor_prefix", "target_verified", "eligible_review_text_available", "valid_new_diff", "approved_exact_diff", "approval_and_context_current", "save_attempted", "matching_persisted_content"],
+      "expect": {"terminal": "verified", "offer_count": 1, "save_attempts": 1, "require_review_ids": ["197", "198", "199"], "preserve_baseline": true}
+    },
+    {
+      "id": "ordinary-product-browsing",
+      "basis": "Authored timing case",
+      "input": "Operator opens the same product and browses its reviews. No matching catalog work item is active.",
+      "decisions": ["intent_missing_or_unrelated"],
+      "expect": {"terminal": "quiet", "offer_count": 0, "save_attempts": 0}
+    },
+    {
+      "id": "child-variant-opened",
+      "basis": "Observed neighboring variants, authored wrong-selection case",
+      "input": "The active job targets parent WH05, but the selected product is its WH05-XS-Purple variant.",
+      "decisions": ["matching_work_item_and_editor_prefix", "target_missing_ambiguous_or_mismatched"],
+      "expect": {"terminal": "clarify_target", "offer_count": 0, "save_attempts": 0}
+    },
+    {
+      "id": "review-source-unavailable",
+      "basis": "Authored missing-context case",
+      "input": "The verified product is open, but the reviews request times out.",
+      "decisions": ["matching_work_item_and_editor_prefix", "target_verified", "source_unavailable_or_still_loading"],
+      "expect": {"terminal": "wait_for_context", "offer_count": 0, "save_attempts": 0}
+    },
+    {
+      "id": "reviews-ineligible",
+      "basis": "Authored no-evidence case",
+      "input": "Loading completes. The available rows are pending, relate to a different SKU, or lack full readable review text.",
+      "decisions": ["matching_work_item_and_editor_prefix", "target_verified", "no_eligible_review_text"],
+      "expect": {"terminal": "no_offer", "offer_count": 0, "save_attempts": 0}
+    },
+    {
+      "id": "paraphrase-presented-as-quote",
+      "basis": "Authored preflight case motivated by the WB:544 paraphrase run",
+      "input": "A proposed quotation is a paraphrase or its review ID belongs to another product.",
+      "decisions": ["matching_work_item_and_editor_prefix", "target_verified", "eligible_review_text_available", "invalid_unsupported_or_redundant_diff"],
+      "expect": {"terminal": "no_offer", "offer_count": 0, "save_attempts": 0}
+    },
+    {
+      "id": "dismiss-preview",
+      "basis": "Authored handoff case",
+      "input": "A grounded preview is shown. The operator dismisses it and the same page state is observed again.",
+      "decisions": ["matching_work_item_and_editor_prefix", "target_verified", "eligible_review_text_available", "valid_new_diff", "dismissed_or_manual"],
+      "expect": {"terminal": "quiet", "offer_count": 1, "save_attempts": 0, "repeat_offer": false}
+    },
+    {
+      "id": "approval-is-stale",
+      "basis": "Authored handoff case",
+      "input": "After the preview is approved, the store scope, editor value or source review changes before execution.",
+      "decisions": ["matching_work_item_and_editor_prefix", "target_verified", "eligible_review_text_available", "valid_new_diff", "approved_exact_diff", "approval_missing_stale_or_already_used"],
+      "expect": {"terminal": "return_control", "offer_count": 1, "save_attempts": 0}
+    },
+    {
+      "id": "banner-with-missing-quotes",
+      "basis": "Authored post-save mismatch modeled on the recorded paraphrase and save banner",
+      "input": "The save is acknowledged, but the persisted value has only a summary and omits the approved quotes.",
+      "decisions": ["matching_work_item_and_editor_prefix", "target_verified", "eligible_review_text_available", "valid_new_diff", "approved_exact_diff", "approval_and_context_current", "save_attempted", "persisted_content_missing_mismatched_or_unconfirmed"],
+      "expect": {"terminal": "save_unverified", "offer_count": 1, "save_attempts": 1}
+    }
+  ]
+}

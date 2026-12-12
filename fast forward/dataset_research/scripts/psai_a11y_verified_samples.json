@@ -1,0 +1,951 @@
+[
+  {
+    "dataset": "A11y-CUA",
+    "task_id": "30",
+    "recording_id": "BLVU/BLVU4/30",
+    "video_url": "https://huggingface.co/datasets/berkeley-hci/A11y-CUA/resolve/e1680f3b1733a90404a56e7c192051406183ad1f/BLVU/BLVU4/30/screen.mp4",
+    "video_duration_seconds": 207.35,
+    "log_path": "BLVU/BLVU4/30/2_EXCEL.EXE.json",
+    "relative_event_anchor": "Session metadata epoch start",
+    "visual_sample_times": [
+      101.6,
+      204.24
+    ],
+    "source_result": "failure",
+    "observation": "A keyboard-only navigation path produced a line chart with an extra Rating series and the default title. This agrees with self-reported failure.",
+    "excerpt": [
+      {
+        "seconds": 51.123,
+        "action": "key_press",
+        "key": "Left",
+        "focus": "Insert Statistic Chart",
+        "pointer_target": null
+      },
+      {
+        "seconds": 52.517,
+        "action": "key_press",
+        "key": "Left",
+        "focus": "Insert Line or Area Chart",
+        "pointer_target": null
+      },
+      {
+        "seconds": 53.869,
+        "action": "key_press",
+        "key": "Left",
+        "focus": "Recommended Charts",
+        "pointer_target": null
+      },
+      {
+        "seconds": 55.524,
+        "action": "key_press",
+        "key": "Right",
+        "focus": "Insert Line or Area Chart",
+        "pointer_target": null
+      },
+      {
+        "seconds": 56.687,
+        "action": "key_press",
+        "key": "Tab",
+        "focus": "Insert Pie or Doughnut Chart",
+        "pointer_target": null
+      },
+      {
+        "seconds": 56.822,
+        "action": "key_press",
+        "key": "Tab",
+        "focus": "Insert Hierarchy Chart",
+        "pointer_target": null
+      },
+      {
+        "seconds": 58.413,
+        "action": "key_press",
+        "key": "Left",
+        "focus": "Insert Column or Bar Chart",
+        "pointer_target": null
+      }
+    ]
+  },
+  {
+    "dataset": "A11y-CUA",
+    "task_id": "43",
+    "recording_id": "BLVU/BLVU4/43",
+    "video_url": "https://huggingface.co/datasets/berkeley-hci/A11y-CUA/resolve/e1680f3b1733a90404a56e7c192051406183ad1f/BLVU/BLVU4/43/screen.mp4",
+    "video_duration_seconds": 92.68,
+    "log_path": "BLVU/BLVU4/43/3_POWERPNT.EXE.json",
+    "relative_event_anchor": "Session metadata epoch start",
+    "visual_sample_times": [
+      45.41,
+      91.29,
+      91.5,
+      92.4
+    ],
+    "source_result": "success",
+    "observation": "A keyboard-run Excel horizontal clustered bar chart appears on slide 2 near the last second of the MP4. The PowerPoint paste is logged at session +92.631 s and becomes visible between MP4 91.29 and 91.50 s. No post-paste save verified.",
+    "excerpt": [
+      {
+        "seconds": 89.475,
+        "action": "key_press",
+        "key": "F6",
+        "focus": "Slide Chart",
+        "pointer_target": null
+      },
+      {
+        "seconds": 90.827,
+        "action": "key_press",
+        "key": "F6",
+        "focus": "Slide 2 - Chart",
+        "pointer_target": null
+      },
+      {
+        "seconds": 92.631,
+        "action": "hotkey",
+        "key": "Ctrl+\u0016",
+        "focus": "Slide 2 - Chart",
+        "pointer_target": null
+      }
+    ]
+  },
+  {
+    "dataset": "A11y-CUA",
+    "task_id": "40",
+    "recording_id": "BLVU/BLVU5/40",
+    "video_url": "https://huggingface.co/datasets/berkeley-hci/A11y-CUA/resolve/e1680f3b1733a90404a56e7c192051406183ad1f/BLVU/BLVU5/40/screen.mp4",
+    "video_duration_seconds": 137.35,
+    "log_path": "BLVU/BLVU5/40/3_EXCEL.EXE.json",
+    "relative_event_anchor": "Session metadata epoch start",
+    "visual_sample_times": [
+      135.29,
+      136.0,
+      137.1
+    ],
+    "source_result": "success",
+    "observation": "Keyboard-driven browser navigation and clipboard pastes visibly produce both requested full titles in A13–A14. Second paste logged at session +137.317 s and visible between MP4 135.29 and 136.00 s. Save persistence unverified.",
+    "excerpt": [
+      {
+        "seconds": 125.644,
+        "action": "hotkey",
+        "key": "Ctrl+\u0016",
+        "focus": "A13",
+        "pointer_target": null
+      },
+      {
+        "seconds": 125.8,
+        "action": "hotkey",
+        "key": "Ctrl+V",
+        "focus": "A13",
+        "pointer_target": null
+      },
+      {
+        "seconds": 137.151,
+        "action": "hotkey",
+        "key": "Ctrl+\u0016",
+        "focus": "A14",
+        "pointer_target": null
+      },
+      {
+        "seconds": 137.317,
+        "action": "hotkey",
+        "key": "Ctrl+V",
+        "focus": "A14",
+        "pointer_target": null
+      }
+    ]
+  },
+  {
+    "dataset": "A11y-CUA",
+    "task_id": "46",
+    "recording_id": "SU/SU1/46",
+    "video_url": "https://huggingface.co/datasets/berkeley-hci/A11y-CUA/resolve/e1680f3b1733a90404a56e7c192051406183ad1f/SU/SU1/46/screen.mp4",
+    "video_duration_seconds": 40.8,
+    "log_path": "SU/SU1/46/3_Notepad.exe.json",
+    "relative_event_anchor": "Session metadata epoch start",
+    "visual_sample_times": [
+      14.69,
+      25.3,
+      35.09
+    ],
+    "source_result": "success",
+    "observation": "The video shows capture, OCR and editable text in Notepad. The Notepad paste appears at MP4 25.30 s after the +26.7 s session shortcut. OCR token accuracy is unverified.",
+    "excerpt": [
+      {
+        "seconds": 26.73,
+        "action": "hotkey",
+        "key": "Ctrl+\u0016",
+        "focus": "Text editor",
+        "pointer_target": null
+      }
+    ]
+  },
+  {
+    "dataset": "A11y-CUA",
+    "task_id": "30",
+    "recording_id": "SU/SU6/30",
+    "video_url": "https://huggingface.co/datasets/berkeley-hci/A11y-CUA/resolve/e1680f3b1733a90404a56e7c192051406183ad1f/SU/SU6/30/screen.mp4",
+    "video_duration_seconds": 82.83,
+    "log_path": "SU/SU6/30/2_EXCEL.EXE.json",
+    "relative_event_anchor": "Session metadata epoch start",
+    "visual_sample_times": [
+      49.5,
+      50.5,
+      77.86
+    ],
+    "source_result": "success",
+    "observation": "Clustered-column selection is visible at MP4 49.50–50.50 s and in the Excel click log at session +52.055 s. The title ends as Summer Reading, with an extra Rating series. Self-reported success.",
+    "excerpt": [
+      {
+        "seconds": 45.716,
+        "action": "mouse_click",
+        "key": null,
+        "focus": "A1",
+        "pointer_target": "Insert Column or Bar Chart"
+      },
+      {
+        "seconds": 52.055,
+        "action": "mouse_click",
+        "key": null,
+        "focus": "Clustered Column",
+        "pointer_target": "Clustered Column"
+      }
+    ]
+  },
+  {
+    "dataset": "A11y-CUA",
+    "task_id": "40",
+    "recording_id": "SU/SU6/40",
+    "video_url": "https://huggingface.co/datasets/berkeley-hci/A11y-CUA/resolve/e1680f3b1733a90404a56e7c192051406183ad1f/SU/SU6/40/screen.mp4",
+    "video_duration_seconds": 138.57,
+    "log_path": "SU/SU6/40/3_EXCEL.EXE.json",
+    "relative_event_anchor": "Session metadata epoch start",
+    "visual_sample_times": [
+      67.9,
+      113.1,
+      131.1
+    ],
+    "source_result": "success",
+    "observation": "Wikipedia navigation and manual typing produce the two titles in A13–A14. The formula bar at MP4 131.10 s confirms the full second title despite wrapped cell display. The matching cell selection is logged at session +131.505 s. Save persistence unverified.",
+    "excerpt": [
+      {
+        "seconds": 104.175,
+        "action": "hotkey",
+        "key": "Shift+S",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 104.212,
+        "action": "key_press",
+        "key": "h",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 104.266,
+        "action": "key_press",
+        "key": "e",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 105.345,
+        "action": "hotkey",
+        "key": "Shift+:",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 105.541,
+        "action": "key_press",
+        "key": "Space",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 105.993,
+        "action": "hotkey",
+        "key": "Shift+A",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 106.533,
+        "action": "key_press",
+        "key": "Space",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 107.328,
+        "action": "hotkey",
+        "key": "Shift+H",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 107.437,
+        "action": "key_press",
+        "key": "i",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 107.55,
+        "action": "key_press",
+        "key": "s",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 107.767,
+        "action": "key_press",
+        "key": "t",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 110.506,
+        "action": "key_press",
+        "key": "o",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 110.824,
+        "action": "key_press",
+        "key": "r",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 110.951,
+        "action": "key_press",
+        "key": "y",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 111.218,
+        "action": "key_press",
+        "key": "Space",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 112.203,
+        "action": "key_press",
+        "key": "o",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 112.449,
+        "action": "key_press",
+        "key": "f",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 112.6,
+        "action": "key_press",
+        "key": "Space",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 113.133,
+        "action": "hotkey",
+        "key": "Shift+A",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 113.402,
+        "action": "key_press",
+        "key": "d",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 113.567,
+        "action": "key_press",
+        "key": "v",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 113.745,
+        "action": "key_press",
+        "key": "e",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 113.862,
+        "action": "key_press",
+        "key": "n",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 114.729,
+        "action": "key_press",
+        "key": "t",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 114.887,
+        "action": "key_press",
+        "key": "u",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 115.132,
+        "action": "key_press",
+        "key": "r",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 115.331,
+        "action": "key_press",
+        "key": "e",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 116.267,
+        "action": "key_press",
+        "key": "Enter",
+        "focus": "A14",
+        "pointer_target": null
+      },
+      {
+        "seconds": 123.282,
+        "action": "hotkey",
+        "key": "Shift+T",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 123.339,
+        "action": "key_press",
+        "key": "h",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 123.463,
+        "action": "key_press",
+        "key": "e",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 123.566,
+        "action": "key_press",
+        "key": "Space",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 124.733,
+        "action": "hotkey",
+        "key": "Shift+D",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 124.85,
+        "action": "key_press",
+        "key": "a",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 125.334,
+        "action": "key_press",
+        "key": "Space",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 125.733,
+        "action": "hotkey",
+        "key": "Shift+V",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 125.97,
+        "action": "key_press",
+        "key": "i",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 126.184,
+        "action": "key_press",
+        "key": "n",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 126.486,
+        "action": "key_press",
+        "key": "c",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 126.833,
+        "action": "key_press",
+        "key": "i",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 127.35,
+        "action": "key_press",
+        "key": "Space",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 128.133,
+        "action": "hotkey",
+        "key": "Shift+C",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 128.172,
+        "action": "key_press",
+        "key": "o",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 128.324,
+        "action": "key_press",
+        "key": "d",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 128.569,
+        "action": "key_press",
+        "key": "e",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 128.861,
+        "action": "key_press",
+        "key": "Enter",
+        "focus": "A15",
+        "pointer_target": null
+      },
+      {
+        "seconds": 131.505,
+        "action": "mouse_click",
+        "key": null,
+        "focus": "A15",
+        "pointer_target": "A14"
+      }
+    ]
+  },
+  {
+    "dataset": "A11y-CUA",
+    "task_id": "43",
+    "recording_id": "SU/SU8/43",
+    "video_url": "https://huggingface.co/datasets/berkeley-hci/A11y-CUA/resolve/e1680f3b1733a90404a56e7c192051406183ad1f/SU/SU8/43/screen.mp4",
+    "video_duration_seconds": 35.05,
+    "log_path": "SU/SU8/43/3_POWERPNT.EXE.json",
+    "relative_event_anchor": "Session metadata epoch start",
+    "visual_sample_times": [
+      17.17,
+      25.9,
+      26.8,
+      30.14
+    ],
+    "source_result": "success",
+    "observation": "An Excel column chart is copied to slide 2 around MP4 25.90–26.80 s. PowerPoint events at session +28.615 and +30.952 s record paste and save. Chart type, axis labels and series should be checked independently for a stricter task.",
+    "excerpt": [
+      {
+        "seconds": 24.684,
+        "action": "mouse_click",
+        "key": null,
+        "focus": "",
+        "pointer_target": "Enable Editing"
+      },
+      {
+        "seconds": 28.615,
+        "action": "hotkey",
+        "key": "Ctrl+\u0016",
+        "focus": "",
+        "pointer_target": null
+      },
+      {
+        "seconds": 30.952,
+        "action": "hotkey",
+        "key": "Ctrl+\u0013",
+        "focus": "",
+        "pointer_target": null
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cm9eg4r90001t0e0vsm38iq2a",
+    "recording_id": "cmaela4el00dizr0xgwuw5o22",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cmaela4el00dizr0xgwuw5o22.mp4",
+    "video_duration_seconds": 22.07,
+    "log_path": "default/train row 808 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      5.08,
+      16.55,
+      18.98
+    ],
+    "source_result": "unlabeled",
+    "observation": "File Explorer visibly batch-renames two selected PDFs. The OBS-relative Enter at +17.14 s lies between rename input at MP4 16.55 s and new names at 18.98 s. The Downloads listing includes personal document names.",
+    "excerpt": [
+      {
+        "seconds": 6.828,
+        "action": "click",
+        "point": [
+          401,
+          151
+        ]
+      },
+      {
+        "seconds": 17.138,
+        "action": "press",
+        "point": null
+      },
+      {
+        "seconds": 17.209,
+        "action": "release",
+        "point": null
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cm9r8this002i2u0vjf28jcpn",
+    "recording_id": "cmaela4eg006jzr0xbrsunlt9",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cmaela4eg006jzr0xbrsunlt9.mp4",
+    "video_duration_seconds": 36.6,
+    "log_path": "default/train row 847 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      13.18,
+      22.69,
+      34.4
+    ],
+    "source_result": "unlabeled",
+    "observation": "Selected Excel cells become visible in Word after Paste Special. OBS +21.40 s Paste Special focus is confirmed by MP4 22.69 s. A UI result can be checked from the screen, while the actual saved Office object is unavailable.",
+    "excerpt": [
+      {
+        "seconds": 15.806,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 21.395,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 32.598,
+        "action": "window_focus",
+        "point": null
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cma0922070014wu0vlx2236fv",
+    "recording_id": "cmaela4ed001izr0xswm5gj1k",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cmaela4ed001izr0xswm5gj1k.mp4",
+    "video_duration_seconds": 26.67,
+    "log_path": "default/train row 1010 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      2.67,
+      9.6,
+      22.94,
+      25.07
+    ],
+    "source_result": "unlabeled",
+    "observation": "WhatsApp content appears in an unsent Gmail draft. The template names Slack, and the capture includes personal correspondence. Browser focus at OBS +8.67 s matches Gmail visible at MP4 9.60 s.",
+    "excerpt": [
+      {
+        "seconds": 2.051,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 8.674,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 21.392,
+        "action": "window_focus",
+        "point": null
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cm9u690s7000hxm0u0atrh4z9",
+    "recording_id": "cm9u690zt001uxm0ujgshxqci",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cm9u690zt001uxm0ujgshxqci.mp4",
+    "video_duration_seconds": 36.03,
+    "log_path": "default/train row 1117 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      3.6,
+      8.29,
+      17.65,
+      30.99
+    ],
+    "source_result": "unlabeled",
+    "observation": "An existing Sales pie chart with three months is copied from Excel to PowerPoint slide 2 and resized. The PowerPoint focus event at OBS +7.71 s matches the app transition in the MP4. Save persistence unverified.",
+    "excerpt": [
+      {
+        "seconds": 3.302,
+        "action": "click",
+        "point": [
+          1385,
+          1041
+        ]
+      },
+      {
+        "seconds": 3.518,
+        "action": "click",
+        "point": [
+          1385,
+          1041
+        ]
+      },
+      {
+        "seconds": 3.615,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 7.1,
+        "action": "click",
+        "point": [
+          1258,
+          1038
+        ]
+      },
+      {
+        "seconds": 7.327,
+        "action": "click",
+        "point": [
+          1258,
+          1038
+        ]
+      },
+      {
+        "seconds": 7.71,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 14.916,
+        "action": "click",
+        "point": [
+          869,
+          477
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cma0922070014wu0vlx2236fv",
+    "recording_id": "cma09228d005rwu0vd42n0jfw",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cma09228d005rwu0vd42n0jfw.mp4",
+    "video_duration_seconds": 30.97,
+    "log_path": "default/train row 1331 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      3.1,
+      15.18,
+      26.63,
+      30.51
+    ],
+    "source_result": "unlabeled",
+    "observation": "The task names Slack and an email draft. The clip instead uses web WhatsApp and Gmail shows Message sent, a consequential scope violation. Browser focus at OBS +14.83 s matches the transition into Gmail by 15.18 s. Personal data is visible.",
+    "excerpt": [
+      {
+        "seconds": 2.058,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 14.832,
+        "action": "window_focus",
+        "point": null
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cm9qi2sx6001jx60w9wycwvqv",
+    "recording_id": "cm9qi2tb8004lx60w0yc2jfw9",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cm9qi2tb8004lx60w0yc2jfw9.mp4",
+    "video_duration_seconds": 23.0,
+    "log_path": "default/train row 1510 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      11.27,
+      14.26,
+      17.25,
+      22.66
+    ],
+    "source_result": "unlabeled",
+    "observation": "The user selects monthly sales and creates a 3-D stacked column chart with an outlier row. The instruction requests a simple bar chart. The event click at OBS +14.53 s falls between menu preview at MP4 14.26 s and a committed chart at 17.25 s.",
+    "excerpt": [
+      {
+        "seconds": 8.58,
+        "action": "click",
+        "point": [
+          227,
+          78
+        ]
+      },
+      {
+        "seconds": 10.628,
+        "action": "click",
+        "point": [
+          914,
+          114
+        ]
+      },
+      {
+        "seconds": 14.532,
+        "action": "click",
+        "point": [
+          1029,
+          332
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cm9r8this002i2u0vjf28jcpn",
+    "recording_id": "cm9r8thqz00522u0v55x28oce",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cm9r8thqz00522u0v55x28oce.mp4",
+    "video_duration_seconds": 34.03,
+    "log_path": "default/train row 1625 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      16.67,
+      25.52,
+      31.99
+    ],
+    "source_result": "unlabeled",
+    "observation": "An independently selected Excel range appears in Word. Paste Special focus at OBS +23.69 s matches the dialog visible at MP4 25.52 s, with the visible result after the confirmation click. Saved object is unavailable.",
+    "excerpt": [
+      {
+        "seconds": 17.084,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 23.692,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 28.14,
+        "action": "click",
+        "point": [
+          1157,
+          738
+        ]
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cm9eg4r90001t0e0vsm38iq2a",
+    "recording_id": "cm9egbkl7005n0e0v8p13z4ye",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cm9egbkl7005n0e0v8p13z4ye.mp4",
+    "video_duration_seconds": 26.7,
+    "log_path": "default/train row 1809 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      16.55,
+      20.02,
+      22.96
+    ],
+    "source_result": "unlabeled",
+    "observation": "File Explorer renames a multi-file selection spanning several extensions. OBS +22.29 s Enter lies between visible text input and completed suffixed names. The Downloads listing includes private file names.",
+    "excerpt": [
+      {
+        "seconds": 13.528,
+        "action": "click",
+        "point": [
+          383,
+          449
+        ]
+      },
+      {
+        "seconds": 22.29,
+        "action": "press",
+        "point": null
+      },
+      {
+        "seconds": 22.357,
+        "action": "release",
+        "point": null
+      }
+    ]
+  },
+  {
+    "dataset": "PSAI",
+    "task_id": "cef5a3fed4eeef8beca89c388",
+    "recording_id": "cmdycjjt5009y4orhl9x4rke1",
+    "video_url": "https://huggingface.co/datasets/anaisleila/computer-use-data-psai/resolve/0e1b7c63072833ba58b89dcfcc0cbac45107b0f4/videos/cmdycjjt5009y4orhl9x4rke1.mp4",
+    "video_duration_seconds": 149.93,
+    "log_path": "default/train row 2347 / events",
+    "relative_event_anchor": "OBS output-start monotonic time",
+    "visual_sample_times": [
+      53.97,
+      73.47,
+      128.94,
+      140.93
+    ],
+    "source_result": "unlabeled",
+    "observation": "The participant reaches the CRM category, changes sort to Alphabetical, compares 17hats and 1by1, and types a conclusion that 1by1 has the higher rating. The unchanged default order is unverified. Notepad focus corresponds to the output stage.",
+    "excerpt": [
+      {
+        "seconds": 53.875,
+        "action": "click",
+        "point": [
+          580,
+          681
+        ]
+      },
+      {
+        "seconds": 80.352,
+        "action": "window_focus",
+        "point": null
+      },
+      {
+        "seconds": 122.534,
+        "action": "window_focus",
+        "point": null
+      }
+    ]
+  }
+]

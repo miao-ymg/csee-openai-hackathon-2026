@@ -1,0 +1,12 @@
+{
+  "demo-01": {
+    "synchronized": true,
+    "result": "success",
+    "quality_basis": "Synthetic MP4. At 4.4 s the reminder form is open after the 4,075 ms click. At 8.9 s the status shows Reminder drafted after the 8,526 ms save. The type event records a target and no literal text."
+  },
+  "demo-02": {
+    "synchronized": true,
+    "result": "success",
+    "quality_basis": "Synthetic MP4. At 4.4 s the follow-up date form is open after the 4,086 ms click. At 6.0 s the status shows a follow-up for 2026-12-14 after the 5,836 ms save."
+  }
+}

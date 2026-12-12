@@ -1,0 +1,154 @@
+.ff-card {
+  --ff-ink: #292247;
+  --ff-accent: #5738aa;
+  --ff-border: #ded3f8;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  padding: clamp(14px, 2.4vw, 22px);
+  color: var(--ff-ink);
+  background: #f7f3ff;
+  border: 1px solid var(--ff-border);
+  border-left: 4px solid #7952ce;
+  border-radius: 12px;
+}
+.ff-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ff-mark {
+  display: grid;
+  grid-template-columns: repeat(2, 8px);
+  place-content: center;
+  flex: 0 0 34px;
+  height: 34px;
+  color: #fff;
+  background: var(--ff-accent);
+  border-radius: 10px;
+}
+.ff-mark::before,
+.ff-mark::after {
+  content: '';
+  border-block: 6px solid transparent;
+  border-left: 8px solid currentColor;
+}
+.ff-name {
+  color: #50309c;
+  font-size: .73rem;
+  font-weight: 720;
+  line-height: 1.25;
+}
+.ff-heading h4 {
+  margin: 3px 0 0;
+  font-size: 1.14rem;
+  line-height: 1.22;
+  letter-spacing: -.025em;
+}
+.ff-preview {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: .94rem;
+  line-height: 1.53;
+}
+.ff-sources {
+  margin-bottom: 12px;
+}
+.ff-sources summary {
+  width: fit-content;
+  max-width: 100%;
+  color: #4a2d8e;
+  cursor: pointer;
+  font-size: .84rem;
+  font-weight: 690;
+  overflow-wrap: anywhere;
+}
+.ff-sources ul {
+  padding: 9px 0 0;
+  list-style: none;
+}
+#ff-evidence {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 12px;
+}
+#ff-evidence li {
+  display: grid;
+  gap: 3px;
+  overflow-wrap: anywhere;
+  padding: 10px 12px;
+  line-height: 1.45;
+  background: #fff;
+  border: 1px solid var(--ff-border);
+  border-radius: 8px;
+  font-size: .82rem;
+}
+.ff-route {
+  padding: 11px 12px;
+  background: #efe7fc;
+  border-radius: 8px;
+  font-size: .81rem;
+  line-height: 1.45;
+}
+.ff-caption {
+  font-weight: 710;
+}
+.ff-prefix {
+  color: #463962;
+  margin-top: 3px;
+}
+#ff-branches {
+  display: grid;
+  gap: 4px;
+  padding: 0 0 0 12px;
+  margin-block: 7px;
+  border-left: 1px solid #b8a2df;
+}
+#ff-branches li {
+  color: #55486f;
+}
+#ff-branches [aria-current] {
+  color: #43247c;
+  font-weight: 720;
+}
+#ff-steps {
+  padding-left: 1.15rem;
+  margin: 3px 0 7px;
+}
+.ff-provenance {
+  color: #56436f;
+  font-size: .73rem;
+}
+.ff-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ff-actions button {
+  min-height: 38px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: .86rem;
+}
+.ff-approve {
+  color: #fff;
+  background: var(--ff-accent);
+  border: 1px solid var(--ff-accent);
+}
+.ff-approve:hover {
+  background: #46298d;
+}
+.ff-dismiss {
+  color: #4d3579;
+  background: #fff;
+  border: 1px solid #c9b8eb;
+}
+.ff-dismiss:hover {
+  background: #f1e9ff;
+}
+.ff-card[data-state=complete] {
+  background: #eff8f2;
+  color: #22563c;
+  border-left-color: #3a8057;
+}

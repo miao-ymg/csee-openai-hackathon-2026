@@ -1,0 +1,5 @@
+.env
+.venv/
+.langfuse/
+node_modules/
+__pycache__/

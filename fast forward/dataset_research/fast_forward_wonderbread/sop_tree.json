@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "workflow_id": "catalog-review-to-short-description",
+  "entry": "recognize",
+  "target": {
+    "source_task_id": 544,
+    "product_id": "1108",
+    "sku": "WH05",
+    "display_name": "Selene Yoga Hoodie",
+    "task_name_alias": "Selena Yoga Hoodie",
+    "required_product_type": "configurable_parent",
+    "field": "short_description",
+    "store_scope": "all_store_views",
+    "storefront_slug": "selene-yoga-hoodie.html"
+  },
+  "evidence": {
+    "catalog_manual": {
+      "recording_id": "544 @ 2023-12-28-00-25-10",
+      "trace_state_ids": [12, 16, 18, 26, 36, 38],
+      "trace_action_ids": [1, 3, 5, 7, 9, 11, 15, 21, 25, 27, 29, 31, 33, 35, 37],
+      "video_seconds": [16, 44, 62, 123, 128, 132.05]
+    },
+    "catalog_clipboard": {
+      "recording_id": "544 @ 2024-01-28-09-05-04",
+      "trace_action_ids": [13, 17, 21, 25, 35, 43, 49, 57, 63, 65]
+    },
+    "catalog_stale_filter": {
+      "recording_id": "544 @ 2024-02-04-14-41-19",
+      "trace_state_ids": [18, 32, 34],
+      "trace_action_ids": [5, 15, 19, 25, 31, 33],
+      "video_seconds": [9.7, 11, 38, 60.9, 65, 73.5]
+    },
+    "review_first_partial": {
+      "recording_id": "544 @ 2024-01-07-02-17-01",
+      "trace_action_ids": [5, 11, 13, 17, 19, 29, 31],
+      "last_captured_state_id": 48
+    },
+    "benchmark_outcome": {
+      "task_id": 544,
+      "method": "program_html",
+      "required_review_fragments": 5,
+      "source_url": "https://github.com/web-arena-x/webarena/blob/dce04686a56253aefba7b18a4fa0937cf1dc987b/config_files/test.raw.json"
+    }
+  },
+  "nodes": [
+    {
+      "id": "recognize",
+      "operation": "observe",
+      "description": "Observe the user open a product editor or its Product Reviews or Content section. Require an active work item explicitly asking for review highlights in the short description.",
+      "observed_evidence": ["catalog_manual", "catalog_clipboard"],
+      "proposed_policy": "The catalog work item and same-tab offer are Fast Forward additions.",
+      "edges": [
+        {"when": "intent_missing_or_unrelated", "to": "quiet"},
+        {"when": "matching_work_item_and_editor_prefix", "to": "resolve_target"}
+      ]
+    },
+    {
+      "id": "resolve_target",
+      "operation": "verify",
+      "description": "Resolve the work item to one parent using product ID and SKU. Match the active editor, field and store scope to that target. A display-name alias may help locate a result.",
+      "observed_evidence": ["catalog_manual", "catalog_stale_filter", "review_first_partial"],
+      "edges": [
+        {"when": "target_missing_ambiguous_or_mismatched", "to": "clarify_target"},
+        {"when": "target_verified", "to": "load_reviews"}
+      ]
+    },
+    {
+      "id": "load_reviews",
+      "operation": "read",
+      "description": "Read the approved, scope-visible review rows for the verified SKU. Read the full review behind any truncated excerpt before quoting it.",
+      "observed_evidence": ["catalog_manual", "catalog_clipboard", "catalog_stale_filter", "review_first_partial"],
+      "edges": [
+        {"when": "source_unavailable_or_still_loading", "to": "wait_for_context"},
+        {"when": "no_eligible_review_text", "to": "no_offer"},
+        {"when": "eligible_review_text_available", "to": "prepare_preview"}
+      ]
+    },
+    {
+      "id": "prepare_preview",
+      "operation": "draft",
+      "description": "Read the current short description and form state. Preserve its content and append an evidence-backed section. Bind every quote to a matching review ID and validate each quoted span against that review's full text.",
+      "observed_evidence": ["catalog_manual", "catalog_clipboard", "catalog_stale_filter", "benchmark_outcome"],
+      "proposed_policy": "Draft the diff in Fast Forward without modifying the product form. A dirty editor returns control. A duplicate diff produces no offer.",
+      "edges": [
+        {"when": "editor_state_unavailable", "to": "wait_for_context"},
+        {"when": "editor_has_unsaved_changes", "to": "return_control"},
+        {"when": "invalid_unsupported_or_redundant_diff", "to": "no_offer"},
+        {"when": "valid_new_diff", "to": "offer_preview"}
+      ]
+    },
+    {
+      "id": "offer_preview",
+      "operation": "offer",
+      "description": "Show product title, SKU, scope, field, before/after diff, and review IDs alongside their excerpts. Let the user approve the exact diff, dismiss, or continue manually.",
+      "observed_evidence": [],
+      "edges": [
+        {"when": "dismissed_or_manual", "to": "quiet"},
+        {"when": "approved_exact_diff", "to": "revalidate"}
+      ]
+    },
+    {
+      "id": "revalidate",
+      "operation": "verify",
+      "description": "Check the approved product, scope, field, baseline and source reviews against the current UI. Require the exact approved diff and a clean editor before any write.",
+      "observed_evidence": [],
+      "edges": [
+        {"when": "approval_missing_stale_or_already_used", "to": "return_control"},
+        {"when": "approval_and_context_current", "to": "apply_ui"}
+      ]
+    },
+    {
+      "id": "apply_ui",
+      "operation": "computer_use",
+      "description": "Focus Short Description, enter the approved content and read the field back. Submit the application Save once and record the attempted commit.",
+      "observed_evidence": ["catalog_manual", "catalog_clipboard", "catalog_stale_filter"],
+      "edges": [
+        {"when": "wrong_field_or_pre_save_value_mismatch", "to": "return_control"},
+        {"when": "save_attempted", "to": "verify_saved"}
+      ]
+    },
+    {
+      "id": "verify_saved",
+      "operation": "verify",
+      "description": "Reopen the same product and scope or read the correct storefront preview. Compare persisted Short Description and required quotes with the approved content.",
+      "observed_evidence": ["benchmark_outcome", "catalog_stale_filter"],
+      "proposed_policy": "A banner is acknowledgement. A read-back mismatch after an attempted Save needs human review.",
+      "edges": [
+        {"when": "matching_persisted_content", "to": "verified"},
+        {"when": "persisted_content_missing_mismatched_or_unconfirmed", "to": "save_unverified"}
+      ]
+    },
+    {"id": "quiet", "operation": "stop", "description": "Leave the form untouched and suppress an identical dismissed offer."},
+    {"id": "clarify_target", "operation": "stop", "description": "Request an exact product or scope only when the work item clearly calls for this edit."},
+    {"id": "wait_for_context", "operation": "stop", "description": "Keep the editor untouched. Reevaluate when the missing read becomes available."},
+    {"id": "no_offer", "operation": "stop", "description": "Keep the editor untouched and record why there is no useful grounded draft."},
+    {"id": "return_control", "operation": "stop", "description": "Stop before Save. Show the conflict or unsaved state and let the user take over."},
+    {"id": "save_unverified", "operation": "stop", "description": "Report that the commit could not be verified and avoid a second Save."},
+    {"id": "verified", "operation": "stop", "description": "Show a receipt for the verified product, scope, changed field and review IDs."}
+  ]
+}

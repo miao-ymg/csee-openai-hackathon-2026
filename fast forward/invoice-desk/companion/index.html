@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open Fast Forward</title>
+  <link rel="stylesheet" href="../desk.css">
+</head>
+<body>
+  <main class="panel" style="max-width: 430px; margin: 12vh auto 0; padding: 22px">
+    <h1>Fast Forward</h1>
+    <p class="muted" style="margin: 8px 0 16px">Open Catalog Desk with the floating macOS companion.</p>
+    <button class="primary" type="button" id="open">Open browser companion</button>
+    <p id="status" role="status" style="margin-top: 10px"></p>
+  </main>
+  <script>
+    const button = document.getElementById('open');
+    const status = document.getElementById('status');
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      status.textContent = 'Opening Fast Forward…';
+      try {
+        const response = await fetch('/api/wb544/companion', { method: 'POST' });
+        if (!response.ok) throw new Error();
+        status.textContent = 'Look for the small Fast Forward icon near the bottom of the screen.';
+      } catch {
+        status.textContent = 'The companion could not open. Check that Chromium and the macOS command-line tools are installed.';
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

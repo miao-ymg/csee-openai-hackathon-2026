@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Con-Fusion · Workflow Dataset Explorer</title>
+  <style><!-- STYLESHEET --></style>
+</head>
+<body>
+  <a class="skip" href="#catalog">Skip to catalog</a>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Con-Fusion</a>
+      <nav aria-label="Dashboard sections">
+        <a href="#overview">Overview</a>
+        <a href="#distributions">Distributions</a>
+        <a href="#catalog">Catalog</a>
+      </nav>
+      <span class="offline"><i></i> Offline snapshot</span>
+    </div>
+  </header>
+  <main class="frame">
+    <section id="overview" class="opening" aria-labelledby="page-title">
+      <h1 id="page-title">Workflow dataset explorer</h1>
+      <p class="intro">Find workflows with examples an agent can learn from and outcomes you can evaluate.</p>
+      <div id="metrics" class="metrics" aria-label="Catalog totals"></div>
+    </section>
+    <div class="overview-grid">
+      <section class="panel dataset-panel" aria-labelledby="dataset-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="dataset-title">Dataset comparison</h2>
+            <p id="dataset-basis">Counts from the dataset inventory. Select a dataset to inspect its sources and coverage.</p>
+          </div>
+          <button type="button" class="quiet-button" id="open-methods">How to read</button>
+        </div>
+        <div id="chart-switcher" class="switcher" role="group" aria-label="Dataset comparison metric">
+          <button type="button" data-view="demonstrations" aria-pressed="true">Demonstrations</button>
+          <button type="button" data-view="media" aria-pressed="false">Video and traces</button>
+          <button type="button" data-view="tasks" aria-pressed="false">Task coverage</button>
+          <button type="button" data-view="truth" aria-pressed="false">Ground truth</button>
+        </div>
+        <div id="dataset-chart" class="dataset-chart" aria-describedby="dataset-basis"></div>
+      </section>
+      <section class="panel shortlist-panel" aria-labelledby="shortlist-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="shortlist-title">Top workflow candidates</h2>
+            <p>Ranked for a 30-hour Marble and Langfuse prototype.</p>
+          </div>
+        </div>
+        <div id="shortlist"></div>
+        <button type="button" class="text-button shortlist-all" id="open-ranked">View full shortlist <span aria-hidden="true">↗</span></button>
+      </section>
+    </div>
+    <details class="panel distributions" id="distributions">
+      <summary>
+        <div>
+          <h2>Workflow distributions</h2>
+          <p>Human demos by family, task coverage by application and category, and prototype readiness.</p>
+        </div>
+        <span class="disclosure" aria-hidden="true"></span>
+      </summary>
+      <div id="distribution-charts" class="distribution-grid"></div>
+    </details>
+    <section id="catalog" class="panel catalog-panel" aria-labelledby="catalog-title">
+      <div class="panel-heading">
+        <div>
+          <h2 id="catalog-title" tabindex="-1">Workflow catalog</h2>
+          <p>Open any entry for original descriptions, source links, and indexed recordings.</p>
+        </div>
+        <div class="switcher catalog-switcher" role="group" aria-label="Catalog view">
+          <button type="button" data-mode="tasks" aria-pressed="true">Tasks</button>
+          <button type="button" data-mode="families" aria-pressed="false">Families</button>
+        </div>
+      </div>
+      <form class="filters" id="filters" role="search">
+        <div class="filter-fields">
+          <label class="search-control">Search
+            <div class="search-input"><span aria-hidden="true"></span><input id="query" type="search" placeholder="Task, family, application, or ID" autocomplete="off"></div>
+          </label>
+          <label>Dataset<select id="dataset-filter"></select></label>
+          <label>Application<select id="application-filter"></select></label>
+          <label>Category<select id="category-filter"></select></label>
+          <label>Difficulty<select id="difficulty-filter"></select></label>
+          <label>Feasibility<select id="feasibility-filter"></select></label>
+        </div>
+        <div class="filter-actions">
+          <div class="check-group" aria-label="Evidence requirements" role="group">
+            <label><input id="human-video" type="checkbox"> Human video</label>
+            <label><input id="paired" type="checkbox"> Human video + log</label>
+            <label><input id="synchronized" type="checkbox"> Synchronized human video</label>
+            <label><input id="multiple-human" type="checkbox"> Multiple human demos</label>
+            <label><input id="cross-application" type="checkbox"> Cross-application</label>
+            <label><input id="ground-truth" type="checkbox"> Objective ground truth</label>
+          </div>
+          <button type="button" class="text-button" id="reset-filters">Reset filters</button>
+        </div>
+      </form>
+      <div class="table-caption">
+        <div class="result-context">
+          <p id="result-count" role="status" aria-live="polite"></p>
+          <button type="button" class="family-filter" id="clear-family" hidden></button>
+        </div>
+        <span>— Unknown · 0 Zero recorded</span>
+        <span class="scroll-hint">Scroll for more columns →</span>
+      </div>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Sortable catalog table">
+        <table>
+          <thead id="table-head"></thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <span id="page-status"></span>
+        <button type="button" id="previous-page" class="quiet-button">Previous</button>
+        <button type="button" id="next-page" class="quiet-button">Next</button>
+      </div>
+    </section>
+    <footer>
+      <div>
+        <strong>Con-Fusion</strong>
+        <p>Task and recording references open the original sources when a destination is available.</p>
+      </div>
+      <a href="dataset_overview.md">Dataset notes <span aria-hidden="true">↗</span></a>
+      <a href="demonstration_retrieval_plan.md">Retrieval plan <span aria-hidden="true">↗</span></a>
+    </footer>
+  </main>
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-top">
+      <div><button type="button" class="quiet-button" id="detail-back" hidden>← Back</button> <span id="detail-type"></span></div>
+      <form method="dialog"><button class="quiet-button" aria-label="Close details" autofocus>Close <span aria-hidden="true">×</span></button></form>
+    </div>
+    <div class="dialog-content">
+      <h2 id="detail-title"></h2>
+      <div id="detail-body"></div>
+    </div>
+  </dialog>
+  <noscript><p class="frame">Enable JavaScript to explore the embedded catalogs.</p></noscript>
+  <script type="application/json" id="snapshot"><!-- DATA --></script>
+  <script><!-- JAVASCRIPT --></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fast Forward · Invoice Desk</title>
+  <link rel="stylesheet" href="desk.css">
+  <link rel="stylesheet" href="fast-forward.css">
+  <script src="sample-invoices.js" defer></script>
+  <script src="payment-ledger.js" defer></script>
+  <script src="desk.js" defer></script>
+  <script src="fast-forward-walkthroughs.js" defer></script>
+  <script src="fast-forward-engine.js" defer></script>
+  <script src="fast-forward.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">▤</span> Invoice Desk</a>
+    <div class="topbar-meta">
+      <a href="catalog/index.html">Catalog Desk</a>
+      <time class="today" id="workspace-date">Monday, 7 December 2026</time>
+      <span class="practice-tag">Practice workspace</span>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside class="queue" aria-labelledby="queue-heading">
+      <div class="queue-header">
+        <div class="queue-title">
+          <h1 id="queue-heading">Invoices</h1>
+          <label class="import-button" for="import">Import cases</label>
+          <input class="visually-hidden" id="import" type="file" accept=".json,application/json" aria-label="Import cases">
+        </div>
+        <label class="visually-hidden" for="search">Search invoices</label>
+        <input id="search" type="search" placeholder="Search customer or invoice">
+        <nav class="filters" aria-label="Invoice status">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="open" aria-pressed="false">Open</button>
+          <button type="button" data-filter="waiting" aria-pressed="false">Waiting</button>
+          <button type="button" data-filter="review" aria-pressed="false">In review</button>
+          <button type="button" data-filter="paid" aria-pressed="false">Paid</button>
+        </nav>
+        <p class="muted queue-count" id="queue-count"></p>
+      </div>
+      <ul class="queue-list" id="queue" aria-label="Invoice queue"></ul>
+    </aside>
+    <main class="invoice" id="invoice" aria-labelledby="customer-name">
+      <div class="invoice-header">
+        <div>
+          <p class="eyebrow" id="invoice-number"></p>
+          <h2 id="customer-name"></h2>
+          <p class="muted" id="invoice-subject"></p>
+        </div>
+        <div class="invoice-header-controls">
+          <span class="status" id="invoice-status"></span>
+          <button type="button" class="secondary" id="reset-invoice">Reset invoice</button>
+        </div>
+      </div>
+      <dl class="facts">
+        <div aria-label="Balance due"><dt>Balance due</dt><dd id="balance"></dd></div>
+        <div><dt>Due date</dt><dd id="due-date"></dd></div>
+        <div><dt>Next check-in</dt><dd id="next-check"></dd></div>
+      </dl>
+      <section class="panel" aria-labelledby="thread-heading">
+        <div class="panel-header">
+          <h3 id="thread-heading">Correspondence</h3>
+        </div>
+        <div class="thread-body">
+          <div class="message outgoing">
+            <div class="message-meta"><strong>Accounts Receivable</strong><span class="muted" id="reminder-date"></span></div>
+            <p id="prior-message">Hi, I’m checking in on the overdue invoice below. Could you let us know when we can expect payment?</p>
+          </div>
+          <div class="incoming-summary" id="reply-preview">
+            <div><strong>Customer reply</strong><span class="muted" id="reply-preview-date"></span></div>
+            <button type="button" class="primary" id="reveal-reply" aria-controls="customer-reply">Read latest reply</button>
+          </div>
+          <div class="message incoming" id="customer-reply" hidden>
+            <div class="message-meta"><strong id="reply-author"></strong><span class="muted" id="reply-date"></span></div>
+            <p id="reply-text"></p>
+          </div>
+          <section class="ff-card" id="fast-forward" aria-labelledby="ff-title" hidden>
+            <div class="ff-heading">
+              <span class="ff-mark" aria-hidden="true"></span>
+              <div><p class="ff-name">Fast Forward</p><h4 id="ff-title"></h4></div>
+            </div>
+            <p class="ff-preview" id="ff-preview"></p>
+            <div id="ff-offer">
+              <details class="ff-sources">
+                <summary><span id="ff-source-summary">Why this is ready</span></summary>
+                <ul id="ff-evidence"></ul>
+                <div class="ff-route">
+                  <p class="ff-caption">Workflow branches</p>
+                  <p class="ff-prefix" id="ff-prefix"></p>
+                  <ul id="ff-branches"></ul>
+                  <p class="ff-caption">Steps to complete</p>
+                  <ol id="ff-steps"></ol>
+                  <p class="ff-provenance" id="ff-recording"></p>
+                </div>
+              </details>
+              <div class="ff-actions">
+                <button class="ff-approve" type="button" id="ff-approve">Fast forward</button>
+                <button class="ff-dismiss" type="button" id="ff-dismiss">Dismiss</button>
+              </div>
+            </div>
+          </section>
+          <div class="message draft" id="draft-card" hidden>
+            <div class="message-meta"><strong>Reply draft</strong><button class="text-action" id="edit-draft" type="button">Edit draft</button></div>
+            <p id="draft-text"></p>
+          </div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="details-heading">
+        <div class="panel-header"><h3 id="details-heading">Invoice details</h3></div>
+        <dl class="detail-list">
+          <div><dt>Description</dt><dd id="line-description"></dd></div>
+          <div><dt>Original amount</dt><dd id="original-total"></dd></div>
+          <div><dt>Payment reference</dt><dd id="payment-reference"></dd></div>
+        </dl>
+      </section>
+    </main>
+    <aside class="case-sidebar" aria-label="Invoice actions and activity">
+      <section class="panel" aria-labelledby="actions-heading">
+        <div class="panel-header"><h3 id="actions-heading">Actions</h3></div>
+        <div class="action-list">
+          <button type="button" data-action="draft"><span aria-hidden="true">↗</span> Draft reply</button>
+          <button type="button" data-action="follow"><span aria-hidden="true">▦</span> Schedule follow-up</button>
+          <button type="button" data-action="wait"><span aria-hidden="true">◷</span> Wait for update</button>
+          <button type="button" data-action="payment"><span aria-hidden="true">€</span> Check payment</button>
+          <button type="button" data-action="dispute"><span aria-hidden="true">⚑</span> Open billing dispute</button>
+          <button type="button" data-action="note"><span aria-hidden="true">＋</span> Add internal note</button>
+        </div>
+      </section>
+      <section class="panel activity" aria-labelledby="activity-heading">
+        <div class="panel-header"><h3 id="activity-heading">Activity</h3></div>
+        <ol id="activity"></ol>
+      </section>
+    </aside>
+  </div>
+  <p class="visually-hidden" id="ff-announcement" role="status"></p>
+  <p class="toast" id="notification" role="status" hidden></p>
+  <dialog id="action-dialog" aria-labelledby="dialog-title">
+    <form id="action-form">
+      <div class="dialog-header"><h2 id="dialog-title"></h2><button class="close-dialog" type="button" aria-label="Cancel">×</button></div>
+      <div class="dialog-body" id="action-fields"></div>
+      <div class="dialog-footer" id="action-controls"></div>
+    </form>
+  </dialog>
+</body>
+</html>

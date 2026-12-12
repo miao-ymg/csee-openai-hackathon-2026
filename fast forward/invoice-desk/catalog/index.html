@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fast Forward · Catalog Desk</title>
+  <link rel="stylesheet" href="../desk.css">
+  <link rel="stylesheet" href="catalog.css">
+  <script src="catalog.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-icon" aria-hidden="true">▤</span> Catalog Desk</a>
+    <a href="../index.html">Invoice Desk</a>
+  </header>
+  <main class="catalog-layout">
+    <aside class="catalog-sidebar">
+      <section class="panel work-item" id="work-item" aria-labelledby="work-heading" data-active="false">
+        <p class="eyebrow">Catalog work item</p>
+        <h1 id="work-heading">Add review highlights</h1>
+        <p class="muted">Update the Selene Yoga Hoodie short description with quotes from approved customer reviews.</p>
+        <button type="button" class="primary" id="open-work-item">Open listing</button>
+      </section>
+      <section class="panel" aria-labelledby="products-heading">
+        <div class="panel-header"><h3 id="products-heading">Products</h3></div>
+        <ul class="queue-list" id="products"></ul>
+      </section>
+      <button type="button" class="secondary" id="reset-catalog">Reset catalog demo</button>
+    </aside>
+    <div class="catalog-main">
+      <section class="catalog-intro" id="catalog-intro">
+        <h2>Product catalog</h2>
+        <p class="muted">Open the work item or choose a listing to browse.</p>
+      </section>
+      <section id="listing" aria-labelledby="product-name" hidden>
+        <header class="listing-header">
+          <div>
+            <p class="eyebrow" id="product-sku"></p>
+            <h2 id="product-name"></h2>
+            <p class="muted" id="product-scope"></p>
+          </div>
+          <button type="button" class="secondary" id="open-saved" aria-controls="saved-listing">View saved listing</button>
+        </header>
+
+        <details class="panel review-panel" id="product-reviews">
+          <summary id="reviews-toggle"><span>Product reviews</span><span class="muted" id="review-count"></span></summary>
+          <div id="review-list" class="review-list"></div>
+        </details>
+
+        <form class="panel listing-form" id="listing-form" data-field="short_description">
+          <label for="short-description">Short Description</label>
+          <textarea id="short-description" name="short_description" rows="5"></textarea>
+          <div class="editor-actions">
+            <button type="submit" class="primary" id="save-description" disabled>Save description</button>
+            <p class="muted" id="save-status" role="status"></p>
+          </div>
+        </form>
+
+        <section class="panel saved-listing" id="saved-listing" aria-labelledby="saved-heading" hidden>
+          <div class="panel-header"><h3 id="saved-heading" tabindex="-1">Saved listing</h3></div>
+          <div class="saved-body">
+            <p class="muted" id="saved-product"></p>
+            <p class="saved-label">Short Description</p>
+            <p id="saved-description"></p>
+          </div>
+        </section>
+      </section>
+      <p class="visually-hidden" id="catalog-announcement" role="status"></p>
+    </div>
+  </main>
+</body>
+</html>

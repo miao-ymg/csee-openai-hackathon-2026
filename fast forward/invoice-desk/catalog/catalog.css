@@ -1,0 +1,58 @@
+.catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(225px, 285px) minmax(0, 1fr);
+  gap: clamp(18px, 3vw, 40px);
+  align-items: start;
+  max-width: 1330px;
+  margin: 0 auto;
+  padding: clamp(18px, 3.5vw, 44px);
+}
+.work-item, .catalog-intro { padding: 18px; }
+.work-item h1 { margin: 5px 0 7px; }
+.work-item .muted, .catalog-intro .muted { line-height: 1.48; }
+.work-item button { margin-top: 15px; }
+.work-item[data-active=true] { border-color: #8ab298; }
+.catalog-row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.catalog-intro h2 { font-size: 1.8rem; margin-bottom: 5px; }
+.listing-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  padding-bottom: 18px;
+}
+.listing-header h2 {
+  margin: 4px 0 5px;
+  font-size: clamp(1.7rem, 3.8vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: -.042em;
+}
+.listing-header .muted { font-size: .86rem; }
+.review-panel > summary { cursor: pointer; padding: 13px 15px; font-weight: 690; }
+.review-panel > summary:focus-visible { outline: 2px solid #337958; outline-offset: -3px; }
+#review-count { margin-left: 9px; font-size: .81rem; font-weight: 500; }
+.review-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+  gap: 10px;
+  padding: 0 11px 11px;
+}
+.review-list article { padding: 12px; background: #f3f6f4; border-radius: 8px; }
+.review-list article:target { outline: 2px solid #367355; }
+.review-list h3 { font-size: .92rem; }
+.review-meta { margin: 4px 0 7px; font-size: .75rem; }
+.review-body { font-size: .83rem; line-height: 1.5; overflow-wrap: anywhere; }
+.review-body mark { color: inherit; background: #e6efd1; }
+.listing-form { display: grid; gap: 9px; padding: 15px; }
+.listing-form label, .saved-label { font-weight: 650; }
+.listing-form textarea { width: 100%; resize: vertical; line-height: 1.5; }
+.editor-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+#save-status, #saved-product, .saved-label { font-size: .84rem; }
+.saved-body { display: grid; gap: 6px; padding: 14px 16px; }
+.saved-label { margin-top: 3px; }
+#saved-description { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.48; }
+.saved-listing { scroll-margin-top: 16px; }
+@media (max-width: 690px) {
+  .catalog-layout { grid-template-columns: minmax(0, 1fr); }
+}
