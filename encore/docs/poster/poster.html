@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Poster</title>
+<!--
+  Film poster for the hackathon side quest. Self-contained: no network, system fonts only.
+
+  Query parameters
+    title    project title                         (default ENCORE)
+    tagline  one line under the title              (default depends on the title)
+    photo    path or data URL of the team photo    (absent: a marked placeholder)
+    credits  billing block, parts separated by ·   (default below)
+    style    noir | daylight                       (default noir)
+    size     poster (1080x1350) | story (1080x1920)
+    focus    object-position of the photo crop     (default "50% 35%")
+    tone     duotone | natural                     (default duotone)
+    presents small line above everything           (default CON-FUSION PRESENTS)
+    badge    laurel text, lines separated by |     (default BUILT AT|CSEE × OPENAI|HACKATHON|MUNICH 2026)
+
+  make_poster.py loads this page and calls window.setPhoto(dataUrl), because a
+  phone photo as a data URL is too long for a URL.
+-->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #050506; }
+  body { display: flex; justify-content: center; }
+
+  .poster {
+    --condensed: "Liberation Sans Narrow", "Arial Narrow", "Roboto Condensed",
+                 "HelveticaNeue-CondensedBold", "Helvetica Neue Condensed", Impact, sans-serif;
+    --grotesk: Lato, "Helvetica Neue", Helvetica, "Segoe UI", Roboto, Arial, sans-serif;
+    --focus: 50% 35%;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    flex: none;
+    width: 1080px;
+    height: 1350px;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  .poster.size-story { height: 1920px; }
+
+  /* ---- shared parts ---------------------------------------------------- */
+  .photo { position: relative; flex: 1 1 0; min-height: 0; overflow: hidden; z-index: 0; }
+  .photo img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: var(--focus);
+    display: none;
+  }
+  .has-photo .photo img { display: block; }
+  .has-photo .placeholder { display: none; }
+  .photo .wash { position: absolute; inset: 0; pointer-events: none; }
+
+  .placeholder { position: absolute; inset: 0; }
+  .placeholder svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ph-frame { position: absolute; inset: 26px; border: 3px dashed var(--ph-line); opacity: .7; }
+  .ph-label {
+    position: absolute; left: 50%; top: 57%; transform: translate(-50%, -50%);
+    padding: 16px 30px 14px; text-align: center; white-space: nowrap;
+    background: var(--ph-label-bg); color: var(--ph-label-ink);
+    border: 3px solid var(--ph-label-ink);
+    font: 900 40px/1 var(--grotesk); letter-spacing: .12em;
+  }
+  .ph-label small {
+    display: block; margin-top: 10px;
+    font: 700 17px/1 var(--grotesk); letter-spacing: .16em; opacity: .8;
+  }
+
+  .grain {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    z-index: 1; pointer-events: none; mix-blend-mode: overlay;
+  }
+
+  .top, .titleblock, .billing { position: relative; z-index: 2; }
+
+  h1 { white-space: nowrap; text-transform: uppercase; font-size: 100px; }
+  h1 .line { display: block; }
+  h1 .ff { height: .715em; width: 1.19em; margin-left: .15em; fill: var(--accent); }
+  .tagline { white-space: nowrap; overflow: hidden; }
+
+  .billing { display: flex; align-items: center; gap: 24px; }
+  .credits {
+    flex: 1; min-width: 0; text-align: center; text-transform: uppercase; white-space: nowrap;
+    font: 700 20px/1.4 var(--condensed); letter-spacing: .07em;
+    transform: scaleY(1.2);
+  }
+  .credits .row { display: block; }
+  .credits .sep { margin: 0 .5em; opacity: .55; }
+
+  .badge { flex: none; width: 190px; height: 101px; }
+  .badge svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .badge text { font-family: var(--grotesk); text-anchor: middle; fill: currentColor; }
+
+  .rating { flex: none; display: flex; align-items: stretch; border: 2px solid currentColor; }
+  .rating .key {
+    display: flex; align-items: center; padding: 0 11px;
+    border-right: 2px solid currentColor;
+    font: 900 28px/1 var(--grotesk); letter-spacing: .02em;
+  }
+  .rating .words { padding: 9px 11px 8px; font: 700 11px/1.45 var(--grotesk); letter-spacing: .08em; }
+  .rating .words span { display: block; font-weight: 400; letter-spacing: .02em; font-size: 11.5px; }
+
+  /* ---- noir: full-bleed photo, title at the bottom --------------------- */
+  .style-noir {
+    --bg: #07080b; --ink: #f3ebdc; --accent: #f3b84a;
+    --ph-line: #f3b84a; --ph-label-bg: rgba(7, 8, 11, .82); --ph-label-ink: #f3b84a;
+    background: var(--bg); color: var(--ink);
+    padding: 0 60px 48px;
+  }
+  .style-noir .photo { margin: 0 -60px; }
+  .style-noir .photo img { filter: url(#duo-noir); }
+  .style-noir.tone-natural .photo img { filter: contrast(1.08) saturate(.82) brightness(.94); }
+  .style-noir .placeholder { background: linear-gradient(180deg, #232c3a 0%, #151b26 60%, #0b0e14 100%); color: #3b485c; }
+  .style-noir .placeholder .people-back { fill: #2c3748; }
+  .style-noir .placeholder .people-front { fill: #364358; }
+  .style-noir .photo .wash {
+    background:
+      radial-gradient(115% 85% at 50% 36%, rgba(7,8,11,0) 48%, rgba(7,8,11,.72) 100%),
+      linear-gradient(180deg, rgba(7,8,11,.88) 0%, rgba(7,8,11,.5) 9%, rgba(7,8,11,0) 22%, rgba(7,8,11,0) 50%,
+                      rgba(7,8,11,.55) 68%, rgba(7,8,11,.9) 84%, #07080b 97%);
+  }
+  .style-noir .grain { opacity: .34; }
+  .style-noir .top {
+    position: absolute; top: 46px; left: 0; right: 0; text-align: center;
+    font: 700 19px/1 var(--grotesk); letter-spacing: .5em; text-indent: .5em;
+    text-transform: uppercase; color: rgba(243, 235, 220, .9);
+  }
+  .style-noir .titleblock { --title-max-h: 250px; margin-top: -104px; text-align: center; }
+  .style-noir h1 {
+    font-family: var(--condensed); font-weight: 700; line-height: .82; letter-spacing: -.012em;
+    margin-bottom: -.06em;
+    text-shadow: 0 2px 30px rgba(0, 0, 0, .55);
+  }
+  .style-noir .tagline {
+    margin-top: 28px; color: var(--accent); text-transform: uppercase;
+    font: 700 33px/1.2 var(--grotesk); letter-spacing: .2em; text-indent: .2em;
+  }
+  .style-noir .billing {
+    margin-top: 30px; padding-top: 26px;
+    border-top: 1px solid rgba(243, 235, 220, .28);
+    color: rgba(243, 235, 220, .86);
+  }
+  .style-noir.size-story { padding-top: 236px; padding-bottom: 300px; }
+  .style-noir.size-story .top { position: relative; top: 0; margin-bottom: 30px; }
+  .style-noir.size-story .photo .wash {
+    background:
+      radial-gradient(115% 85% at 50% 40%, rgba(7,8,11,0) 48%, rgba(7,8,11,.72) 100%),
+      linear-gradient(180deg, #07080b 0%, rgba(7,8,11,0) 16%, rgba(7,8,11,0) 54%,
+                      rgba(7,8,11,.55) 70%, rgba(7,8,11,.9) 85%, #07080b 97%);
+  }
+
+  /* ---- daylight: title on top, framed photo below ---------------------- */
+  .style-daylight {
+    --bg: #f4eee2; --ink: #15173b; --accent: #ee4318;
+    --ph-line: #15173b; --ph-label-bg: #f4eee2; --ph-label-ink: #15173b;
+    background: var(--bg); color: var(--ink);
+    padding: 52px 60px 48px;
+  }
+  .style-daylight .top {
+    order: 0; display: flex; align-items: center; gap: 22px;
+    font: 900 18px/1 var(--grotesk); letter-spacing: .32em; text-transform: uppercase;
+  }
+  .style-daylight .top::after { content: ""; flex: 1; height: 3px; background: currentColor; }
+  .style-daylight .titleblock { order: 1; --title-max-h: 316px; margin-top: 30px; text-align: left; }
+  .style-daylight h1 {
+    font-family: var(--grotesk); font-weight: 900; line-height: .8; letter-spacing: -.03em;
+  }
+  .style-daylight .tagline {
+    margin-top: 24px; color: var(--accent);
+    font: 800 40px/1.15 var(--grotesk); letter-spacing: .004em; word-spacing: .06em;
+  }
+  .style-daylight .photo { order: 2; margin-top: 30px; box-shadow: 16px 16px 0 var(--accent); margin-right: 16px; }
+  .style-daylight .photo img { filter: url(#duo-daylight); }
+  .style-daylight.tone-natural .photo img { filter: contrast(1.04) saturate(.9) brightness(1.04); }
+  .style-daylight .placeholder { background: linear-gradient(180deg, #d9dcec 0%, #c3c7de 100%); color: #a9aecb; }
+  .style-daylight .placeholder .people-back { fill: #9da3c6; }
+  .style-daylight .placeholder .people-front { fill: #8a91ba; }
+  .style-daylight .photo .wash {
+    background: linear-gradient(200deg, rgba(238,67,24,.16) 0%, rgba(238,67,24,0) 42%, rgba(21,23,59,.22) 100%);
+  }
+  .style-daylight .grain { opacity: .2; }
+  .style-daylight .billing { order: 3; margin-top: 46px; }
+  .style-daylight.size-story { padding-top: 250px; padding-bottom: 296px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- luminance, then a tone curve per channel: cool shadows, warm highlights -->
+    <filter id="duo-noir" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.02 0.19 0.70 1.00"/>
+        <feFuncG type="table" tableValues="0.05 0.25 0.57 0.91"/>
+        <feFuncB type="table" tableValues="0.08 0.30 0.46 0.76"/>
+      </feComponentTransfer>
+    </filter>
+    <!-- indigo ink on warm paper -->
+    <filter id="duo-daylight" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.08 0.50 0.99"/>
+        <feFuncG type="table" tableValues="0.09 0.52 0.96"/>
+        <feFuncB type="table" tableValues="0.30 0.74 0.90"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="grain-f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="11"/>
+      <feColorMatrix type="matrix" values=".5 .5 0 0 0  .5 .5 0 0 0  .5 .5 0 0 0  0 0 0 0 1"/>
+      <feComponentTransfer>
+        <feFuncR type="linear" slope="1.7" intercept="-.35"/>
+        <feFuncG type="linear" slope="1.7" intercept="-.35"/>
+        <feFuncB type="linear" slope="1.7" intercept="-.35"/>
+      </feComponentTransfer>
+    </filter>
+    <pattern id="hatch" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="30" stroke="currentColor" stroke-width="2.5"/>
+    </pattern>
+  </defs>
+</svg>
+
+<main id="poster" class="poster style-noir size-poster">
+  <header class="top"><span id="presents"></span></header>
+
+  <div class="photo">
+    <img id="photo-img" alt="Team photo">
+    <div class="placeholder" id="placeholder">
+      <svg id="ph-art" viewBox="0 0 1080 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="1080" height="900" fill="url(#hatch)" opacity=".45"/>
+      </svg>
+      <div class="ph-frame"></div>
+      <div class="ph-label">TEAM PHOTO HERE<small>--photo team.jpg</small></div>
+    </div>
+    <div class="wash"></div>
+  </div>
+
+  <section class="titleblock">
+    <h1 id="title"></h1>
+    <p class="tagline" id="tagline"></p>
+  </section>
+
+  <footer class="billing">
+    <div class="badge"><svg id="badge" viewBox="0 0 196 104" aria-hidden="true"></svg></div>
+    <div class="credits" id="credits"></div>
+    <div class="rating">
+      <div class="key">ESC</div>
+      <div class="words">HUMAN APPROVAL REQUIRED<span>One approval to start. Esc to stop.</span></div>
+    </div>
+  </footer>
+
+  <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain-f)"/></svg>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var q = new URLSearchParams(location.search);
+  var DEFAULT_TAGLINES = {
+    'ENCORE': 'It knows how this one ends.',
+    'FAST FORWARD': 'One approval. The rest plays itself.'
+  };
+  var title = (q.get('title') || 'ENCORE').trim();
+  var tagline = (q.get('tagline') || DEFAULT_TAGLINES[title.toUpperCase()] || 'You start it. It finishes. You watch.').trim();
+  var credits = q.get('credits') ||
+    'A CON-FUSION PRODUCTION · CSEE × OPENAI HACKATHON · MUNICH 2026 · MARBLE COGNITION CHALLENGE';
+  var style = q.get('style') === 'daylight' ? 'daylight' : 'noir';
+  var size = q.get('size') === 'story' ? 'story' : 'poster';
+  var tone = q.get('tone') === 'natural' ? 'natural' : 'duotone';
+  var presents = q.get('presents') || 'CON-FUSION PRESENTS';
+  var badge = (q.get('badge') || 'BUILT AT|CSEE × OPENAI|HACKATHON|MUNICH 2026').split('|');
+
+  var poster = document.getElementById('poster');
+  poster.className = 'poster style-' + style + ' size-' + size + ' tone-' + tone;
+  if (q.get('focus')) poster.style.setProperty('--focus', q.get('focus'));
+  document.title = title + ' poster';
+
+  function el(tag, attrs, parent) {
+    var node = document.createElementNS(NS, tag);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  /* ---- text ------------------------------------------------------------ */
+  document.getElementById('presents').textContent = presents;
+  document.getElementById('tagline').textContent = tagline;
+
+  /* ---- billing block: fewest lines that fit, as even as possible -------- */
+  function fitCredits() {
+    var box = document.getElementById('credits');
+    var parts = credits.split('·').map(function (s) { return s.trim(); }).filter(Boolean);
+    function row(items) {
+      var div = document.createElement('span');
+      div.className = 'row';
+      items.forEach(function (text, i) {
+        if (i) {
+          var sep = document.createElement('span');
+          sep.className = 'sep'; sep.textContent = '·';
+          div.appendChild(sep);
+        }
+        div.appendChild(document.createTextNode(text));
+      });
+      return div;
+    }
+    function width(items) {
+      var r = row(items);
+      r.style.display = 'inline-block';
+      box.appendChild(r);
+      var w = r.getBoundingClientRect().width;
+      box.removeChild(r);
+      return w;
+    }
+    box.textContent = '';
+    var maxW = box.clientWidth, n = parts.length, best = null;
+    for (var mask = 0; mask < (1 << Math.max(n - 1, 0)); mask++) {
+      var rows = [[parts[0]]];
+      for (var i = 1; i < n; i++) {
+        if (mask & (1 << (i - 1))) rows.push([parts[i]]); else rows[rows.length - 1].push(parts[i]);
+      }
+      var widest = Math.max.apply(null, rows.map(width));
+      var fits = widest <= maxW;
+      var better = !best || (fits && !best.fits) || (fits === best.fits &&
+        (rows.length < best.rows.length || (rows.length === best.rows.length && widest < best.widest)));
+      if (!fits && best && best.fits) better = false;
+      if (!fits && best && !best.fits) better = widest < best.widest;
+      if (better) best = { rows: rows, widest: widest, fits: fits };
+    }
+    best.rows.forEach(function (items) { box.appendChild(row(items)); });
+  }
+
+  /* ---- title: largest size that fills the width, on one line or two ---- */
+  function fitTitle() {
+    var h1 = document.getElementById('title');
+    var block = h1.parentElement;
+    var cs = getComputedStyle(h1);
+    var maxW = block.clientWidth;
+    var maxH = parseFloat(getComputedStyle(block).getPropertyValue('--title-max-h')) || 260;
+    var leftAligned = cs.textAlign === 'left' || cs.textAlign === 'start';
+    h1.textContent = '';
+    h1.style.fontSize = '100px';
+    var lh = parseFloat(cs.lineHeight) / 100;
+    var ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = cs.fontWeight + ' 100px ' + cs.fontFamily;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = cs.letterSpacing;
+
+    // Width at 100px. A left-aligned title is measured by its ink, so that the
+    // first stroke sits on the margin; a centred one by its advance width.
+    function measure(text) {
+      var m = ctx.measureText(text.toUpperCase());
+      var spacing = parseFloat(cs.letterSpacing) || 0;
+      return leftAligned
+        ? { w: m.actualBoundingBoxLeft + m.actualBoundingBoxRight, shift: m.actualBoundingBoxLeft }
+        : { w: m.width - spacing, shift: 0 };
+    }
+
+    var words = title.split(/\s+/);
+    var layouts = [[title]];
+    for (var i = 1; i < words.length; i++) {
+      layouts.push([words.slice(0, i).join(' '), words.slice(i).join(' ')]);
+    }
+    var best = null;
+    layouts.forEach(function (lines) {
+      var sizes = lines.map(measure);
+      var widest = Math.max.apply(null, sizes.map(function (m) { return m.w; }));
+      var fs = Math.min(100 * maxW / widest, maxH / (lines.length * lh));
+      if (!best || fs > best.fs * 1.08) best = { fs: fs, lines: lines, sizes: sizes, widest: widest };
+    });
+
+    var k = best.fs / 100;
+    h1.style.fontSize = (Math.floor(best.fs * 10) / 10) + 'px';
+    best.lines.forEach(function (text, n) {
+      var span = document.createElement('span');
+      span.className = 'line'; span.textContent = text;
+      span.style.marginLeft = (best.sizes[n].shift * k) + 'px';
+      // A short line next to a long one leaves a hole: fill it with a fast-forward mark.
+      var gap = maxW - best.sizes[n].w * k;
+      if (leftAligned && best.lines.length > 1 && gap > maxW * .3 && gap > 1.4 * best.fs) {
+        var ff = el('svg', { 'class': 'ff', viewBox: '0 0 100 60' }, span);
+        el('path', { d: 'M0,0 L47,30 L0,60 Z M53,0 L100,30 L53,60 Z' }, ff);
+      }
+      h1.appendChild(span);
+    });
+  }
+
+  /* ---- tagline: always one line ---------------------------------------- */
+  function fitTagline() {
+    var p = document.getElementById('tagline');
+    p.style.fontSize = '';
+    var fs = parseFloat(getComputedStyle(p).fontSize);
+    while (p.scrollWidth > p.clientWidth && fs > 14) {
+      fs -= 0.5;
+      p.style.fontSize = fs + 'px';
+    }
+  }
+
+  /* ---- laurel badge ---------------------------------------------------- */
+  function drawBadge() {
+    var svg = document.getElementById('badge');
+    var cx = 98, cy = 50, r = 47;
+    var left = el('g', { fill: 'currentColor' }, svg);
+    for (var i = 0; i < 9; i++) {
+      var t = (24 + i * 15.5) * Math.PI / 180;           // angle from straight down
+      var x = cx - r * Math.sin(t) * 1.55, y = cy + r * Math.cos(t);
+      var along = Math.atan2(-Math.sin(t), -Math.cos(t) * 1.55) * 180 / Math.PI;
+      var len = 15 - Math.abs(i - 4) * 0.7;
+      var leaf = 'M0,0 C' + (len * .3) + ',-4.6 ' + (len * .75) + ',-4.2 ' + len + ',0 C' +
+                 (len * .75) + ',3 ' + (len * .3) + ',3.4 0,0 Z';
+      el('path', { d: leaf, transform: 'translate(' + x + ',' + y + ') rotate(' + (along - 38) + ')' }, left);
+      el('path', { d: leaf, transform: 'translate(' + x + ',' + y + ') rotate(' + (along + 30) + ') scale(.72)' }, left);
+    }
+    var right = left.cloneNode(true);
+    right.setAttribute('transform', 'translate(' + (2 * cx) + ',0) scale(-1,1)');
+    svg.appendChild(right);
+
+    var sizes = badge.length > 3 ? [8.5, 13.5, 13.5, 9.5] : [9, 14, 10.5];
+    var lineH = badge.length > 3 ? 15.5 : 17;
+    var y0 = cy - (badge.length - 1) * lineH / 2 + 4;
+    badge.forEach(function (text, n) {
+      var fs = sizes[Math.min(n, sizes.length - 1)];
+      var node = el('text', {
+        x: cx, y: y0 + n * lineH, 'font-size': fs,
+        'font-weight': fs > 12 ? 900 : 700, 'letter-spacing': fs > 12 ? '.04em' : '.16em'
+      }, svg);
+      node.textContent = text.trim();
+    });
+  }
+
+  /* ---- placeholder silhouettes ----------------------------------------- */
+  function drawPlaceholder() {
+    var svg = document.getElementById('ph-art');
+    var people = [[360, 272, 'back'], [720, 262, 'back'], [176, 318, 'front'], [540, 300, 'front'], [904, 322, 'front']];
+    people.forEach(function (p) {
+      var x = p[0], y = p[1];
+      var g = el('g', { 'class': 'people-' + p[2] }, svg);
+      el('circle', { cx: x, cy: y, r: 62 }, g);
+      el('path', { d: 'M' + (x - 136) + ',900 V' + (y + 205) +
+        ' C' + (x - 136) + ',' + (y + 128) + ' ' + (x - 88) + ',' + (y + 92) + ' ' + (x - 34) + ',' + (y + 86) +
+        ' H' + (x + 34) +
+        ' C' + (x + 88) + ',' + (y + 92) + ' ' + (x + 136) + ',' + (y + 128) + ' ' + (x + 136) + ',' + (y + 205) +
+        ' V900 Z' }, g);
+    });
+  }
+
+  /* ---- photo ----------------------------------------------------------- */
+  window.setPhoto = function (src) {
+    var img = document.getElementById('photo-img');
+    return new Promise(function (resolve, reject) {
+      img.onload = function () { poster.classList.add('has-photo'); resolve(true); };
+      img.onerror = function () { poster.classList.remove('has-photo'); reject(new Error('photo failed to load')); };
+      img.src = src;
+    });
+  };
+
+  drawBadge();
+  drawPlaceholder();
+  fitTitle();
+  fitTagline();
+  fitCredits();
+
+  var photoReady = q.get('photo') ? window.setPhoto(q.get('photo')).catch(function () { return false; }) : Promise.resolve(false);
+  window.posterReady = Promise.all([photoReady, document.fonts ? document.fonts.ready : null]).then(function () {
+    fitTitle();
+    fitTagline();
+    fitCredits();
+    return true;
+  });
+})();
+</script>
+</body>
+</html>
