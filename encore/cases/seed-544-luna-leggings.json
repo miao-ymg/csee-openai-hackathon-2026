@@ -1,0 +1,37 @@
+{
+  "case_id": "seed-544-luna-leggings",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": null,
+  "product": {
+    "id": "4120",
+    "sku": "WP03",
+    "name": "Luna Studio Leggings",
+    "short_description": "High-rise leggings with a soft brushed finish."
+  },
+  "reviews": [
+    {
+      "id": "501",
+      "product_id": "4120",
+      "author": "Henrike",
+      "status": "Approved",
+      "text": "These leggings are incredibly comfortable and stay in place."
+    },
+    {
+      "id": "502",
+      "product_id": "4120",
+      "author": "Dalia",
+      "status": "Approved",
+      "text": "Good value for the price."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "quote_spans": [
+      "These leggings are incredibly comfortable and stay in place."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

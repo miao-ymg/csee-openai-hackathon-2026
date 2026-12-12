@@ -1,0 +1,128 @@
+"""Command line: `encore eval`, `encore run`, `encore stats`."""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import json
+import os
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load_env() -> None:
+    """Read KEY=VALUE lines from .env without overriding what is already set."""
+    path = ROOT / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            key, value = line.split("=", 1)
+            if value.strip():
+                os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+
+
+def fitted_path(judge_name: str) -> Path:
+    return ROOT / f"eval/fitted_{judge_name}.json"
+
+
+def load_fitted(judge_name: str):
+    from encore.evalset import Thresholds
+    from encore.judge import PoolConfig
+
+    path = fitted_path(judge_name)
+    if path.exists():
+        data = json.loads(path.read_text())
+        return PoolConfig(**data["pool"]), Thresholds(**data["thresholds"])
+    return PoolConfig(), Thresholds()
+
+
+async def cmd_eval(args: argparse.Namespace) -> None:
+    from encore import evalset
+    from encore.judge import PoolConfig, make_judge
+
+    if args.build or not evalset.EVAL_PATH.exists():
+        rows = evalset.build()
+        evalset.save(rows)
+        print(f"built {len(rows)} rows from {len(evalset.load_cases())} cases -> {evalset.EVAL_PATH.relative_to(ROOT)}")
+    rows = evalset.load()
+    judge = make_judge(args.judge)
+    cfg, thresholds = load_fitted(judge.name)
+
+    decisions = await evalset.judge_rows(judge, rows, cfg)
+    if args.fit:
+        cfg, thresholds, info = evalset.fit(rows, decisions)
+        decisions = {r.id: evalset.repool(decisions[r.id], r.question.kind, cfg.a, cfg.b) for r in rows}
+        fitted_path(judge.name).write_text(
+            json.dumps({"pool": cfg.model_dump(), "thresholds": thresholds.model_dump(), "fit": info}, indent=2) + "\n")
+        print(f"fitted on tune split: pool a={cfg.a} b={cfg.b}, gate={thresholds.gate} p_top={thresholds.p_top} margin={thresholds.margin}")
+
+    rep = evalset.report(rows, decisions, thresholds)
+    print(evalset.format_report(judge.name, rep))
+    latency = sorted(d.latency_ms for d in decisions.values())
+    print(f"\nmedian judge call {latency[len(latency) // 2]:.0f} ms over {len(latency)} questions")
+    if getattr(judge, "calibrated", True) is False:
+        print("WARNING: this judge returned no log-probabilities; its distributions are not calibrated.")
+
+    (ROOT / "out").mkdir(exist_ok=True)
+    (ROOT / f"out/eval_{judge.name}.json").write_text(json.dumps(
+        {"pool": cfg.model_dump(), "thresholds": thresholds.model_dump(), "report": rep,
+         "decisions": {k: v.model_dump() for k, v in decisions.items()}}, indent=2))
+
+    if args.ablate:
+        variants = [
+            ("full", cfg, []),
+            ("no prior from past runs", cfg.model_copy(update={"a": 0.0}), []),
+            ("no order averaging", cfg.model_copy(update={"order_average": False}), []),
+            ("no recent actions", cfg, ["recent_actions"]),
+            ("no visible request", cfg, ["request"]),
+            ("no request, no actions", cfg, ["request", "recent_actions"]),
+        ]
+        print(f"\n{'ablation':<26}{'top-1':>7}{'Brier':>8}{'logloss':>9}{'right':>7}{'wrong':>7}{'missed':>8}")
+        for name, variant_cfg, drop in variants:
+            d = decisions if name == "full" else await evalset.judge_rows(judge, rows, variant_cfg, drop=drop)
+            m = evalset.probability_metrics(rows, d)["all"]
+            p = evalset.policy_metrics(rows, d, thresholds)
+            print(f"{name:<26}{m['top1']:>7.2f}{m['brier']:>8.3f}{m['log_loss']:>9.3f}{p['offers_right']:>7}{p['offers_wrong']:>7}{p['missed']:>8}")
+
+    aclose = getattr(judge, "aclose", None)
+    if aclose:
+        await aclose()
+
+
+def main() -> None:
+    load_env()
+    parser = argparse.ArgumentParser(prog="encore", description=__doc__)
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_eval = sub.add_parser("eval", help="score the judge on eval/decisions.jsonl")
+    p_eval.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_eval.add_argument("--build", action="store_true", help="rebuild eval/decisions.jsonl from cases/")
+    p_eval.add_argument("--fit", action="store_true", help="fit pooling weights and thresholds on the tune split")
+    p_eval.add_argument("--ablate", action="store_true", help="also print the ablation table")
+
+    p_run = sub.add_parser("run", help="open the site with the companion attached")
+    p_run.add_argument("--case", required=True)
+    p_run.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_run.add_argument("--site", default="/site/index.html")
+    p_run.add_argument("--headless", action="store_true")
+
+    sub.add_parser("stats", help="summarise the decision log of the last run")
+
+    args = parser.parse_args()
+    if args.command == "eval":
+        asyncio.run(cmd_eval(args))
+    elif args.command == "run":
+        from encore.companion import run_companion
+
+        asyncio.run(run_companion(args))
+    elif args.command == "stats":
+        from encore.companion import print_stats
+
+        print_stats()
+
+
+if __name__ == "__main__":
+    main()

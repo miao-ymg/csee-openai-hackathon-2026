@@ -1,0 +1,44 @@
+{
+  "case_id": "seed-544-aero-tee",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Feature a customer quote in the short description of the Aero Daily Fitness Tee.",
+  "product": {
+    "id": "2210",
+    "sku": "MS01",
+    "name": "Aero Daily Fitness Tee",
+    "short_description": "A breathable tee for everyday training."
+  },
+  "reviews": [
+    {
+      "id": "311",
+      "product_id": "2210",
+      "author": "Tobias",
+      "status": "Approved",
+      "text": "Great fit and the fabric breathes well. It did shrink a bit after the first wash, though."
+    },
+    {
+      "id": "312",
+      "product_id": "2210",
+      "author": "Imke",
+      "status": "Approved",
+      "text": "This is my favorite tee for long runs."
+    },
+    {
+      "id": "313",
+      "product_id": "2210",
+      "author": "Raoul",
+      "status": "Approved",
+      "text": "Love the cut. I only wish it came in more colors."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "quote_spans": [
+      "This is my favorite tee for long runs."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

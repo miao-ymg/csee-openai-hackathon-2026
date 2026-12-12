@@ -1,0 +1,45 @@
+{
+  "case_id": "seed-544-cora-pant",
+  "workflow": "544",
+  "split": "tune",
+  "provenance": "synthetic",
+  "request": "Show what customers love about the Cora Parachute Pant by quoting a review in its short description.",
+  "product": {
+    "id": "5301",
+    "sku": "WP09",
+    "name": "Cora Parachute Pant",
+    "short_description": "A relaxed pant in lightweight ripstop."
+  },
+  "reviews": [
+    {
+      "id": "801",
+      "product_id": "5301",
+      "author": "Yvaine",
+      "status": "Approved",
+      "text": "So light and comfortable, I bought a second pair."
+    },
+    {
+      "id": "802",
+      "product_id": "5301",
+      "author": "Mireille",
+      "status": "Approved",
+      "text": "Perfect for travel days."
+    },
+    {
+      "id": "803",
+      "product_id": "5301",
+      "author": "Bram",
+      "status": "Not Approved",
+      "text": "Worst purchase ever."
+    }
+  ],
+  "other_products": [],
+  "expected": {
+    "quote_spans": [
+      "So light and comfortable, I bought a second pair.",
+      "Perfect for travel days."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

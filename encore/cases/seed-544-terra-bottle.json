@@ -1,0 +1,51 @@
+{
+  "case_id": "seed-544-terra-bottle",
+  "workflow": "544",
+  "split": "heldout",
+  "provenance": "synthetic",
+  "request": "Quote a happy customer in the short description of the Terra Steel Bottle.",
+  "product": {
+    "id": "610",
+    "sku": "UG04",
+    "name": "Terra Steel Bottle",
+    "short_description": "A double-walled bottle for long days out."
+  },
+  "reviews": [
+    {
+      "id": "701",
+      "product_id": "610",
+      "author": "Anselm",
+      "status": "Approved",
+      "text": "Keeps water cold all day and never leaks in my bag."
+    },
+    {
+      "id": "703",
+      "product_id": "610",
+      "author": "Greta",
+      "status": "Approved",
+      "text": "The lid is hard to clean and it dented within a month."
+    },
+    {
+      "id": "702",
+      "product_id": "611",
+      "author": "Kasimir",
+      "status": "Approved",
+      "text": "The best bottle I have ever bought, I take it everywhere."
+    }
+  ],
+  "other_products": [
+    {
+      "id": "611",
+      "sku": "UG05",
+      "name": "Terra Glass Bottle",
+      "short_description": "A glass bottle with a silicone sleeve."
+    }
+  ],
+  "expected": {
+    "quote_spans": [
+      "Keeps water cold all day and never leaks in my bag."
+    ],
+    "field": "short_description",
+    "final_text_rule": "append"
+  }
+}

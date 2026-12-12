@@ -1,0 +1,17 @@
+{
+  "pool": {
+    "a": 1.0,
+    "b": 0.5,
+    "smoothing": 1.0,
+    "order_average": true
+  },
+  "thresholds": {
+    "gate": 0.5,
+    "p_top": 0.35,
+    "margin": 0.05
+  },
+  "fit": {
+    "tune_utility": -2,
+    "tune_choice_log_loss": 5.363263419400291
+  }
+}
