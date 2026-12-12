@@ -1,0 +1,167 @@
+{
+  "id": "commission_clawback",
+  "title": "Log commission to return on cancelled policies",
+  "when": "A carrier sends a cancellation notice: policies we sold were cancelled or ended early, so commission the carrier already paid us has to go back. The attachment lists the cancelled policies, usually with a cancellation date or reason, and one amount per policy to return. The carrier does not question what we booked and gives no second figure to compare: the policy simply ended. Each policy is logged in the Disputes log as 'Cancelled policy, commission to return' and the carrier gets a confirmation.",
+  "cues": [
+    "cancellation",
+    "cancelled",
+    "canceled",
+    "clawback",
+    "clawed back",
+    "lapsed",
+    "commission to return",
+    "return of commission",
+    "ended before term"
+  ],
+  "desk": "finance",
+  "runs": 9,
+  "row_fields": [
+    {
+      "id": "policy_no",
+      "label": "policy number",
+      "kind": "text",
+      "seen_as": {
+        "Policy No": 8,
+        "Policy #": 6,
+        "Policy no.": 5,
+        "Policy number": 4,
+        "Pol. ref": 3
+      }
+    },
+    {
+      "id": "amount",
+      "label": "commission to return",
+      "kind": "money",
+      "seen_as": {
+        "Commission to return": 7,
+        "Commission clawback": 6,
+        "Clawback": 5,
+        "Clawback amount": 4,
+        "Return due": 3
+      }
+    }
+  ],
+  "reply": "Hello, we have received your cancellation notice for {month_name}. We have logged {n} cancelled policies and will return commission of {total} with the next settlement. Kind regards, Harbour Insurance Brokers, finance desk",
+  "steps": [
+    {
+      "id": "open_email",
+      "say": "Open the email from {carrier}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.email",
+      "do": [
+        [
+          "click",
+          "button",
+          "{email_name}"
+        ]
+      ]
+    },
+    {
+      "id": "open_attachment",
+      "say": "Open the cancellation notice {attachment}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.attachment",
+      "do": [
+        [
+          "click",
+          "button",
+          "Open {attachment}"
+        ]
+      ]
+    },
+    {
+      "id": "log_clawbacks",
+      "say": "Disputes log: log {left} of {n} cancelled policies",
+      "at": [
+        "Sheets",
+        "Disputes log"
+      ],
+      "each": true,
+      "skip_if_listed": [
+        "Disputes log",
+        "{carrier}",
+        "{month}",
+        "{policy_no}",
+        "Cancelled policy, commission to return"
+      ],
+      "expect_status": "Dispute logged",
+      "do": [
+        [
+          "fill",
+          "Dispute carrier",
+          "{carrier}"
+        ],
+        [
+          "fill",
+          "Dispute month",
+          "{month}"
+        ],
+        [
+          "fill",
+          "Dispute policy no.",
+          "{policy_no}"
+        ],
+        [
+          "fill",
+          "Issue",
+          "Cancelled policy, commission to return"
+        ],
+        [
+          "fill",
+          "Disputed amount",
+          "{amount}"
+        ],
+        [
+          "click",
+          "button",
+          "Log dispute"
+        ]
+      ]
+    },
+    {
+      "id": "reply",
+      "say": "Reply to {carrier} with the commission to return",
+      "at": [
+        "Mail"
+      ],
+      "outward": true,
+      "expect_status": "Reply sent to {carrier}",
+      "do": [
+        [
+          "click",
+          "button",
+          "Reply"
+        ],
+        [
+          "fill",
+          "Reply",
+          "{reply_text}"
+        ],
+        [
+          "click",
+          "button",
+          "Send"
+        ]
+      ]
+    },
+    {
+      "id": "archive",
+      "say": "Archive the email",
+      "at": [
+        "Mail"
+      ],
+      "expect_status": "Archived",
+      "do": [
+        [
+          "click",
+          "button",
+          "Archive"
+        ]
+      ]
+    }
+  ]
+}

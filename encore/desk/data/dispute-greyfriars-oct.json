@@ -1,0 +1,628 @@
+{
+  "case_id": "dispute-greyfriars-oct",
+  "company": "Harbour Insurance Brokers",
+  "today": "2026-11-09",
+  "split": "tune",
+  "carriers": [
+    {
+      "name": "Northwind Mutual",
+      "code": "NWM",
+      "email": "statements@northwindmutual.example",
+      "rate": 12.5
+    },
+    {
+      "name": "Brightwater Life",
+      "code": "BWL",
+      "email": "agency.accounts@brightwaterlife.example",
+      "rate": 10.0
+    },
+    {
+      "name": "Tessaly General",
+      "code": "TSG",
+      "email": "broker.services@tessalygeneral.example",
+      "rate": 15.0
+    },
+    {
+      "name": "Calder Finch Assurance",
+      "code": "CFA",
+      "email": "commissions@calderfinch.example",
+      "rate": 11.0
+    },
+    {
+      "name": "Ironbridge Underwriters",
+      "code": "IBU",
+      "email": "billing@ironbridgeuw.example",
+      "rate": 9.5
+    },
+    {
+      "name": "Quillon Specialty",
+      "code": "QSP",
+      "email": "brokerdesk@quillonspecialty.example",
+      "rate": 14.0
+    },
+    {
+      "name": "Marlowe Casualty",
+      "code": "MRC",
+      "email": "accounts@marlowecasualty.example",
+      "rate": 12.0
+    },
+    {
+      "name": "Pelham Coastal Insurance",
+      "code": "PCI",
+      "email": "finance@pelhamcoastal.example",
+      "rate": 13.0
+    },
+    {
+      "name": "Oakhaven Indemnity",
+      "code": "OKI",
+      "email": "remittances@oakhaven.example",
+      "rate": 8.0
+    },
+    {
+      "name": "Greyfriars General",
+      "code": "GFG",
+      "email": "broker.accounts@greyfriarsgeneral.example",
+      "rate": 12.0
+    }
+  ],
+  "emails": [
+    {
+      "id": "msg-2064",
+      "from": "Greyfriars General",
+      "from_email": "broker.accounts@greyfriarsgeneral.example",
+      "subject": "Query on your October 2026 commission booking",
+      "received": "2026-11-09 08:17",
+      "unread": true,
+      "body": "Hello,\n\nWe have compared your booking confirmation for October 2026 with our ledger. For the three policies in the attached file our commission figure is lower than the one you booked.\n\nPlease review the differences and let us know your position.\n\nRegards,\nCaspian Oyelowo\nBroker Accounts, Greyfriars General",
+      "type": "dispute_reply",
+      "attachments": [
+        {
+          "filename": "greyfriars_commission_query_2026-10.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy No",
+            "Agent",
+            "Booked by Harbour",
+            "Per Greyfriars",
+            "Difference"
+          ],
+          "rows": [
+            [
+              "GF-204418",
+              "Tomas Lindqvist",
+              "384.00",
+              "352.00",
+              "32.00"
+            ],
+            [
+              "GF-204460",
+              "Maya Okafor",
+              "516.00",
+              "473.00",
+              "43.00"
+            ],
+            [
+              "GF-204497",
+              "Devon Marsh",
+              "228.60",
+              "209.55",
+              "19.05"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-2059",
+      "from": "Oakhaven Indemnity",
+      "from_email": "remittances@oakhaven.example",
+      "subject": "Your commission for October",
+      "received": "2026-11-06 17:31",
+      "unread": true,
+      "body": "Hello,\n\nThe attached statement lists the policies your agents placed with us in October 2026 and the commission we owe you on each.\n\nPlease confirm once it is booked.\n\nKind regards,\nRosalind Achterberg\nRemittances, Oakhaven Indemnity",
+      "type": "commission_statement",
+      "attachments": [
+        {
+          "filename": "oakhaven_2026-10.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy No",
+            "Effective date",
+            "Agent",
+            "Premium",
+            "Commission"
+          ],
+          "rows": [
+            [
+              "OK-222027",
+              "2026-10-02",
+              "Devon Marsh",
+              "3961.20",
+              "316.90"
+            ],
+            [
+              "OK-222421",
+              "2026-10-08",
+              "Tomas Lindqvist",
+              "2403.00",
+              "192.24"
+            ],
+            [
+              "OK-222118",
+              "2026-10-09",
+              "Tomas Lindqvist",
+              "2890.20",
+              "231.22"
+            ],
+            [
+              "OK-222260",
+              "2026-10-16",
+              "Priya Raman",
+              "1684.40",
+              "134.75"
+            ],
+            [
+              "OK-222211",
+              "2026-10-22",
+              "Priya Raman",
+              "2737.00",
+              "218.96"
+            ],
+            [
+              "OK-222166",
+              "2026-10-28",
+              "Devon Marsh",
+              "5589.75",
+              "447.18"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-2055",
+      "from": "Ironbridge Underwriters",
+      "from_email": "billing@ironbridgeuw.example",
+      "subject": "Commission statement 2026-10",
+      "received": "2026-11-05 17:17",
+      "unread": true,
+      "body": "Good morning,\n\nAttached is your commission statement for October 2026. Settlement is due on 12 November.\n\nPlease confirm receipt.\n\nRegards,\nMarguerite Oyelaran\nBilling, Ironbridge Underwriters",
+      "type": "commission_statement",
+      "attachments": [
+        {
+          "filename": "ironbridge_2026-10.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Broker",
+            "Policy #",
+            "Line of business",
+            "Written premium",
+            "Comm."
+          ],
+          "rows": [
+            [
+              "Devon Marsh",
+              "IB-552238",
+              "Fleet auto",
+              "3109.40",
+              "295.39"
+            ],
+            [
+              "Priya Raman",
+              "IB-552882",
+              "Marine cargo",
+              "4154.00",
+              "394.63"
+            ],
+            [
+              "Devon Marsh",
+              "IB-553542",
+              "Income protection",
+              "1688.00",
+              "160.36"
+            ],
+            [
+              "Maya Okafor",
+              "IB-552709",
+              "Marine cargo",
+              "6272.00",
+              "595.84"
+            ],
+            [
+              "Priya Raman",
+              "IB-553268",
+              "Term life",
+              "5431.50",
+              "515.99"
+            ],
+            [
+              "Devon Marsh",
+              "IB-553776",
+              "Term life",
+              "4619.75",
+              "438.88"
+            ],
+            [
+              "Priya Raman",
+              "IB-553842",
+              "Cyber",
+              "3487.50",
+              "331.31"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-2051",
+      "from": "Brightwater Life",
+      "from_email": "agency.accounts@brightwaterlife.example",
+      "subject": "October documents",
+      "received": "2026-11-05 16:46",
+      "unread": false,
+      "body": "Hello,\n\nPlease find this month's file attached. Let us know that it reached you.\n\nRegards,\nHal Demarco\nBrightwater Life",
+      "type": "premium_invoice",
+      "attachments": [
+        {
+          "filename": "BWL-INV-2813.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Brightwater Life",
+            "Premium invoice",
+            "Period 2026-10",
+            "Bill to: Harbour Insurance Brokers"
+          ],
+          "columns": [
+            "Invoice no.",
+            "Policy no.",
+            "Insured",
+            "Premium due",
+            "Due date"
+          ],
+          "rows": [
+            [
+              "INV-35704",
+              "BWL0095434",
+              "Fenwater Marina",
+              "4,649.20",
+              "2026-11-20"
+            ],
+            [
+              "INV-35705",
+              "BWL0095137",
+              "Pennant Row Books",
+              "4,247.00",
+              "2026-11-20"
+            ],
+            [
+              "INV-35706",
+              "BWL0094439",
+              "Millrace Brewing Co",
+              "1,029.00",
+              "2026-11-20"
+            ],
+            [
+              "INV-35707",
+              "BWL0095400",
+              "Brackenfield Nursery",
+              "1,825.50",
+              "2026-11-20"
+            ]
+          ],
+          "total_line": "Total premium due: 11,750.70"
+        }
+      ]
+    },
+    {
+      "id": "msg-2048",
+      "from": "Wexcombe Mutual",
+      "from_email": "appointments@wexcombemutual.example",
+      "subject": "Our carrier details for your records",
+      "received": "2026-11-05 12:31",
+      "unread": false,
+      "body": "Dear Harbour team,\n\nFollowing the signed agreement, please find our carrier details attached so that you can add Wexcombe Mutual to your systems.\n\nLet us know once this is done.\n\nWith best wishes,\nAnselm Trevithick\nBroker Appointments, Wexcombe Mutual",
+      "type": "onboarding",
+      "attachments": [
+        {
+          "filename": "wexcombe_carrier_details.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Wexcombe Mutual",
+            "Carrier details sheet",
+            "Appointment effective December 2026"
+          ],
+          "columns": [
+            "Carrier name",
+            "Carrier code",
+            "Contact email",
+            "Commission rate"
+          ],
+          "rows": [
+            [
+              "Wexcombe Mutual",
+              "WXM",
+              "statements@wexcombemutual.example",
+              "12.0%"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-2047",
+      "from": "Regional Brokers Forum",
+      "from_email": "events@regionalbrokersforum.example",
+      "subject": "Programme for the December forum",
+      "received": "2026-11-04 12:04",
+      "unread": false,
+      "body": "Regional Brokers Forum, 3 December\n\nThe programme is now final: a morning on cyber cover for small firms, an afternoon panel on commission disclosure, and a closing reception.\n\nRegistration closes on 20 November. No reply is needed.",
+      "type": "newsletter",
+      "attachments": []
+    },
+    {
+      "id": "msg-2042",
+      "from": "Northwind Mutual",
+      "from_email": "statements@northwindmutual.example",
+      "subject": "File attached",
+      "received": "2026-11-02 14:52",
+      "unread": false,
+      "body": "Hello,\n\nPlease find the file attached.\n\nKind regards,\nElise Brandt\nNorthwind Mutual",
+      "type": "cancellation_notice",
+      "attachments": [
+        {
+          "filename": "NWM-CN-4712.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Northwind Mutual",
+            "Cancellation notice",
+            "October 2026",
+            "Broker: Harbour Insurance Brokers"
+          ],
+          "columns": [
+            "Policy number",
+            "Insured",
+            "Cancellation date",
+            "Clawback amount"
+          ],
+          "rows": [
+            [
+              "NW-48982",
+              "Sorrel Lane Dental",
+              "02 Oct 2026",
+              "$318.38"
+            ],
+            [
+              "NW-48802",
+              "Tidewell Boatyard",
+              "07 Oct 2026",
+              "$108.50"
+            ],
+            [
+              "NW-49917",
+              "Whinfell Dairy",
+              "09 Oct 2026",
+              "$250.62"
+            ],
+            [
+              "NW-49411",
+              "Castellan Freight Ltd",
+              "16 Oct 2026",
+              "$124.59"
+            ],
+            [
+              "NW-48960",
+              "Greenlaw Print Works",
+              "19 Oct 2026",
+              "$282.69"
+            ]
+          ],
+          "total_line": "Total clawback: $1,084.78"
+        }
+      ]
+    },
+    {
+      "id": "msg-2037",
+      "from": "Tessaly General",
+      "from_email": "broker.services@tessalygeneral.example",
+      "subject": "Are your bank details unchanged?",
+      "received": "2026-11-02 12:46",
+      "unread": false,
+      "body": "Hello,\n\nBefore we release the next commission payment we are checking the records of all brokers. Could you confirm that the bank details we hold for Harbour Insurance Brokers are unchanged since the last payment?\n\nA short reply is enough.\n\nRegards,\nWinifred Aslan\nBroker Services, Tessaly General",
+      "type": "information_request",
+      "attachments": []
+    }
+  ],
+  "tracker_rows": [
+    {
+      "carrier": "Tessaly General",
+      "month": "2026-09",
+      "policy_no": "TG/22-0552",
+      "agent": "Maya Okafor",
+      "premium": 6138.2,
+      "commission": 920.73
+    },
+    {
+      "carrier": "Tessaly General",
+      "month": "2026-09",
+      "policy_no": "TG/22-0511",
+      "agent": "Ingrid Vale",
+      "premium": 2096.0,
+      "commission": 314.4
+    },
+    {
+      "carrier": "Tessaly General",
+      "month": "2026-09",
+      "policy_no": "TG/22-0984",
+      "agent": "Tomas Lindqvist",
+      "premium": 2939.4,
+      "commission": 440.91
+    },
+    {
+      "carrier": "Quillon Specialty",
+      "month": "2026-09",
+      "policy_no": "QS-118899",
+      "agent": "Ingrid Vale",
+      "premium": 5437.5,
+      "commission": 761.25
+    },
+    {
+      "carrier": "Quillon Specialty",
+      "month": "2026-09",
+      "policy_no": "QS-118884",
+      "agent": "Maya Okafor",
+      "premium": 6068.75,
+      "commission": 849.62
+    },
+    {
+      "carrier": "Quillon Specialty",
+      "month": "2026-09",
+      "policy_no": "QS-118517",
+      "agent": "Devon Marsh",
+      "premium": 4241.4,
+      "commission": 593.8
+    },
+    {
+      "carrier": "Pelham Coastal Insurance",
+      "month": "2026-09",
+      "policy_no": "PCI-2204-451",
+      "agent": "Ingrid Vale",
+      "premium": 5517.0,
+      "commission": 717.21
+    },
+    {
+      "carrier": "Pelham Coastal Insurance",
+      "month": "2026-09",
+      "policy_no": "PCI-2204-555",
+      "agent": "Devon Marsh",
+      "premium": 2246.0,
+      "commission": 291.98
+    },
+    {
+      "carrier": "Pelham Coastal Insurance",
+      "month": "2026-09",
+      "policy_no": "PCI-2204-301",
+      "agent": "Priya Raman",
+      "premium": 2663.0,
+      "commission": 346.19
+    },
+    {
+      "carrier": "Greyfriars General",
+      "month": "2026-10",
+      "policy_no": "GF-204418",
+      "agent": "Tomas Lindqvist",
+      "premium": 3200.0,
+      "commission": 384.0
+    },
+    {
+      "carrier": "Greyfriars General",
+      "month": "2026-10",
+      "policy_no": "GF-204460",
+      "agent": "Maya Okafor",
+      "premium": 4300.0,
+      "commission": 516.0
+    },
+    {
+      "carrier": "Greyfriars General",
+      "month": "2026-10",
+      "policy_no": "GF-204497",
+      "agent": "Devon Marsh",
+      "premium": 1905.0,
+      "commission": 228.6
+    }
+  ],
+  "disputes": [
+    {
+      "carrier": "Pelham Coastal Insurance",
+      "month": "2026-08",
+      "policy_no": "PCI-2204-894",
+      "issue": "Commission paid at 10% instead of 12%",
+      "amount": 112.55
+    },
+    {
+      "carrier": "Quillon Specialty",
+      "month": "2026-08",
+      "policy_no": "QS-118845",
+      "issue": "Commission paid twice",
+      "amount": 123.0
+    },
+    {
+      "carrier": "Tessaly General",
+      "month": "2026-08",
+      "policy_no": "TG/22-0985",
+      "issue": "Policy missing from statement",
+      "amount": 29.0
+    }
+  ],
+  "payables": [
+    {
+      "carrier": "Oakhaven Indemnity",
+      "invoice_no": "INV-18023",
+      "amount": 2680.5,
+      "due_date": "2026-10-24",
+      "status": "Paid"
+    },
+    {
+      "carrier": "Quillon Specialty",
+      "invoice_no": "INV-18066",
+      "amount": 4287.75,
+      "due_date": "2026-10-30",
+      "status": "Paid"
+    },
+    {
+      "carrier": "Brightwater Life",
+      "invoice_no": "INV-19374",
+      "amount": 2029.5,
+      "due_date": "2026-11-12",
+      "status": "Scheduled"
+    },
+    {
+      "carrier": "Pelham Coastal Insurance",
+      "invoice_no": "INV-10744",
+      "amount": 2606.5,
+      "due_date": "2026-11-18",
+      "status": "Open"
+    }
+  ],
+  "scheduled_payments": [
+    {
+      "carrier": "Brightwater Life",
+      "invoice_no": "INV-19374",
+      "amount": 2029.5,
+      "due_date": "2026-11-12",
+      "status": "Scheduled"
+    }
+  ],
+  "work_item": {
+    "email_id": "msg-2064",
+    "sop": "commission_dispute",
+    "hard": false,
+    "expected": {
+      "rows": [
+        {
+          "policy_no": "GF-204418",
+          "amount": 32.0
+        },
+        {
+          "policy_no": "GF-204460",
+          "amount": 43.0
+        },
+        {
+          "policy_no": "GF-204497",
+          "amount": 19.05
+        }
+      ],
+      "mapping": {
+        "policy_no": "Policy No",
+        "amount": "Difference"
+      },
+      "month": "2026-10"
+    }
+  }
+}

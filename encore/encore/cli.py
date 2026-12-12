@@ -24,15 +24,16 @@ def load_env() -> None:
                 os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
-def fitted_path(judge_name: str) -> Path:
-    return ROOT / f"eval/fitted_{judge_name}.json"
+def fitted_path(judge_name: str, kind: str = "") -> Path:
+    """Fitted settings per judge; `kind` is "desk" for the process matcher, empty for task 544."""
+    return ROOT / f"eval/fitted_{kind + '_' if kind else ''}{judge_name}.json"
 
 
-def load_fitted(judge_name: str):
+def load_fitted(judge_name: str, kind: str = ""):
     from encore.evalset import Thresholds
     from encore.judge import PoolConfig
 
-    path = fitted_path(judge_name)
+    path = fitted_path(judge_name, kind)
     if path.exists():
         data = json.loads(path.read_text())
         return PoolConfig(**data["pool"]), Thresholds(**data["thresholds"])
@@ -125,6 +126,16 @@ def main() -> None:
     p_serve.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
     p_serve.add_argument("--port", type=int, default=8770)
 
+    p_desk = sub.add_parser("desk", help="open the finance desk with the handover companion attached")
+    p_desk.add_argument("--case", default="recon-vague-pdf")
+    p_desk.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_desk.add_argument("--headless", action="store_true")
+
+    p_match = sub.add_parser("match", help="score process matching and handovers on recorded desk traces")
+    p_match.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_match.add_argument("--build", action="store_true", help="re-record eval/traces.jsonl by running every desk case")
+    p_match.add_argument("--fit", action="store_true", help="fit pooling weights and thresholds on the tune split")
+
     sub.add_parser("stats", help="summarise the decision log of the last run")
 
     args = parser.parse_args()
@@ -134,6 +145,14 @@ def main() -> None:
         from encore.companion import run_companion
 
         asyncio.run(run_companion(args))
+    elif args.command == "desk":
+        from encore.handover import run_desk
+
+        asyncio.run(run_desk(args))
+    elif args.command == "match":
+        from encore.matcheval import cmd_match
+
+        asyncio.run(cmd_match(args))
     elif args.command == "serve":
         from encore.judge import make_judge
         from encore.serve import make_server

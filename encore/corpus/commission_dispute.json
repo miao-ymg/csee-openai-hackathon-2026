@@ -1,0 +1,167 @@
+{
+  "id": "commission_dispute",
+  "title": "Log a carrier's dispute of booked commission",
+  "when": "A carrier disagrees with commission figures we booked for policies that are still in force. The attachment puts two figures side by side for each policy, the commission we booked and the carrier's own figure, and gives the difference. Nothing was cancelled and nothing has to be paid yet: the two sides hold different numbers for the same policy. Each policy is logged in the Disputes log as 'Carrier disputes booked commission' with the difference as the amount, and the carrier is told the items are under review.",
+  "cues": [
+    "dispute",
+    "query",
+    "discrepancy",
+    "difference",
+    "variance",
+    "differs",
+    "your figure",
+    "our figure",
+    "booked",
+    "our ledger"
+  ],
+  "desk": "finance",
+  "runs": 7,
+  "row_fields": [
+    {
+      "id": "policy_no",
+      "label": "policy number",
+      "kind": "text",
+      "seen_as": {
+        "Policy No": 6,
+        "Policy #": 5,
+        "Policy no.": 4,
+        "PolicyID": 3
+      }
+    },
+    {
+      "id": "amount",
+      "label": "difference",
+      "kind": "money",
+      "seen_as": {
+        "Difference": 7,
+        "Variance": 5,
+        "Diff.": 4,
+        "Amount in dispute": 3,
+        "Disputed amount": 3
+      }
+    }
+  ],
+  "reply": "Hello, we have received your query on the {month_name} commission figures. We have logged {n} policies with a total difference of {total} for review and will come back to you with our findings. Kind regards, Harbour Insurance Brokers, finance desk",
+  "steps": [
+    {
+      "id": "open_email",
+      "say": "Open the email from {carrier}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.email",
+      "do": [
+        [
+          "click",
+          "button",
+          "{email_name}"
+        ]
+      ]
+    },
+    {
+      "id": "open_attachment",
+      "say": "Open the list of disputed policies {attachment}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.attachment",
+      "do": [
+        [
+          "click",
+          "button",
+          "Open {attachment}"
+        ]
+      ]
+    },
+    {
+      "id": "log_disputes",
+      "say": "Disputes log: log {left} of {n} disputed policies",
+      "at": [
+        "Sheets",
+        "Disputes log"
+      ],
+      "each": true,
+      "skip_if_listed": [
+        "Disputes log",
+        "{carrier}",
+        "{month}",
+        "{policy_no}",
+        "Carrier disputes booked commission"
+      ],
+      "expect_status": "Dispute logged",
+      "do": [
+        [
+          "fill",
+          "Dispute carrier",
+          "{carrier}"
+        ],
+        [
+          "fill",
+          "Dispute month",
+          "{month}"
+        ],
+        [
+          "fill",
+          "Dispute policy no.",
+          "{policy_no}"
+        ],
+        [
+          "fill",
+          "Issue",
+          "Carrier disputes booked commission"
+        ],
+        [
+          "fill",
+          "Disputed amount",
+          "{amount}"
+        ],
+        [
+          "click",
+          "button",
+          "Log dispute"
+        ]
+      ]
+    },
+    {
+      "id": "reply",
+      "say": "Reply to {carrier} that the items are under review",
+      "at": [
+        "Mail"
+      ],
+      "outward": true,
+      "expect_status": "Reply sent to {carrier}",
+      "do": [
+        [
+          "click",
+          "button",
+          "Reply"
+        ],
+        [
+          "fill",
+          "Reply",
+          "{reply_text}"
+        ],
+        [
+          "click",
+          "button",
+          "Send"
+        ]
+      ]
+    },
+    {
+      "id": "archive",
+      "say": "Archive the email",
+      "at": [
+        "Mail"
+      ],
+      "expect_status": "Archived",
+      "do": [
+        [
+          "click",
+          "button",
+          "Archive"
+        ]
+      ]
+    }
+  ]
+}

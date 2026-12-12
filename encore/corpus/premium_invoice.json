@@ -1,0 +1,172 @@
+{
+  "id": "premium_invoice",
+  "title": "Schedule payment of a carrier's premium invoices",
+  "when": "A carrier bills us for premiums we collected from clients on its behalf: the attachment is a list of invoices, each with an invoice number, the amount we owe the carrier and a due date. The money goes from us to the carrier. It is not a statement of commission we earned, and no policy was cancelled or questioned. Each invoice is scheduled for payment in the ERP under Payables and the carrier gets a confirmation.",
+  "cues": [
+    "invoice",
+    "invoices",
+    "premium due",
+    "amount due",
+    "due date",
+    "payable",
+    "pay by",
+    "remit",
+    "bill to"
+  ],
+  "desk": "finance",
+  "runs": 21,
+  "row_fields": [
+    {
+      "id": "invoice_no",
+      "label": "invoice number",
+      "kind": "text",
+      "seen_as": {
+        "Invoice no.": 12,
+        "Invoice #": 9,
+        "Invoice number": 6,
+        "Inv. no.": 5,
+        "Reference": 3
+      }
+    },
+    {
+      "id": "amount",
+      "label": "amount due",
+      "kind": "money",
+      "seen_as": {
+        "Amount due": 13,
+        "Premium due": 8,
+        "Amount": 6,
+        "Balance due": 4,
+        "Net payable": 3
+      }
+    },
+    {
+      "id": "due_date",
+      "label": "due date",
+      "kind": "date",
+      "seen_as": {
+        "Due date": 14,
+        "Due": 7,
+        "Payment due": 5,
+        "Pay by": 4
+      }
+    }
+  ],
+  "reply": "Hello, thank you for your premium invoices. We have scheduled {n} invoices for payment on their due dates, {total} in total. Kind regards, Harbour Insurance Brokers, finance desk",
+  "steps": [
+    {
+      "id": "open_email",
+      "say": "Open the email from {carrier}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.email",
+      "do": [
+        [
+          "click",
+          "button",
+          "{email_name}"
+        ]
+      ]
+    },
+    {
+      "id": "open_attachment",
+      "say": "Open the invoice list {attachment}",
+      "at": [
+        "Mail"
+      ],
+      "seen": "mail.attachment",
+      "do": [
+        [
+          "click",
+          "button",
+          "Open {attachment}"
+        ]
+      ]
+    },
+    {
+      "id": "schedule_payments",
+      "say": "ERP payables: schedule {left} of {n} invoices",
+      "at": [
+        "ERP",
+        "Payables"
+      ],
+      "each": true,
+      "outward": true,
+      "skip_if_listed": [
+        "Scheduled payments",
+        "{carrier}",
+        "{invoice_no}"
+      ],
+      "expect_status": "Payment scheduled",
+      "do": [
+        [
+          "fill",
+          "Payable carrier",
+          "{carrier}"
+        ],
+        [
+          "fill",
+          "Invoice no.",
+          "{invoice_no}"
+        ],
+        [
+          "fill",
+          "Amount",
+          "{amount}"
+        ],
+        [
+          "fill",
+          "Due date",
+          "{due_date}"
+        ],
+        [
+          "click",
+          "button",
+          "Schedule payment"
+        ]
+      ]
+    },
+    {
+      "id": "reply",
+      "say": "Reply to {carrier} with the scheduled total",
+      "at": [
+        "Mail"
+      ],
+      "outward": true,
+      "expect_status": "Reply sent to {carrier}",
+      "do": [
+        [
+          "click",
+          "button",
+          "Reply"
+        ],
+        [
+          "fill",
+          "Reply",
+          "{reply_text}"
+        ],
+        [
+          "click",
+          "button",
+          "Send"
+        ]
+      ]
+    },
+    {
+      "id": "archive",
+      "say": "Archive the email",
+      "at": [
+        "Mail"
+      ],
+      "expect_status": "Archived",
+      "do": [
+        [
+          "click",
+          "button",
+          "Archive"
+        ]
+      ]
+    }
+  ]
+}

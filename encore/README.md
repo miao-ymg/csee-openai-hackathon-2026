@@ -2,86 +2,130 @@
 
 The decision core of team Con-Fusion's task autocomplete companion, built for the Marble Cognition track of the CSEE x OpenAI Hackathon.
 
-Encore watches the browser tab where someone is working. It recognises a repeated task in progress, weighs the evidence on screen, and offers to finish the job with real mouse and keyboard input. When part of the answer is a close call it asks about exactly that part. When it has nothing useful to add it says nothing.
+Encore watches the tab where someone is working. From the last minute of their actions and what is on screen, it works out which of the organisation's documented processes they have started and how sure it is. Once the evidence is enough, it shows the remaining steps as one plan. After one approval it carries all of them out with real mouse and keyboard input while the person watches, and it checks every step against what the page says.
 
-## What it does
+It answers two questions the challenge asks: when is there enough confidence to match the work in progress to a known process, and how should the person hand that work over.
 
-The demo task is WONDERBREAD task 544: "Update the description of Selena Yoga Hoodie to highlight the real user positive reviews by quoting the comments." A person opens the product and reads its reviews. Encore then:
+## The demo: a commission statement on a finance desk
 
-1. **Inspects** what is visible: the request, the product, the approved reviews the person has scrolled to.
-2. Decides, excerpt by excerpt, what is worth quoting. If every excerpt is a clear yes or a clear no, it **offers** the set, with the review each quote came from. If one excerpt is a close call it **asks** about that one. If the product name does not quite match the request it asks that first. If nothing fits, or it is not sure the person is on this task, it stays quiet.
-3. On **Tab** it moves its own cursor to Short Description and types the quotes after the existing copy. Nothing is saved.
-4. On **Enter** it clicks Save and **reads the field back** to check the saved text.
-5. **Esc** at any point stops it and silences it for that case. If the person starts typing the description by hand, the offer is withdrawn.
+A finance clerk at an insurance broker gets about fifty commission statements a month, each carrier in its own format. The routine is always the same: open the email and the statement, enter the rows into the Commission tracker, export the month as CSV, import it into the ERP, reply to the carrier, archive. Other emails in the same inbox look alike and start different processes: premium invoices to pay, cancellation notices, disputes, a new carrier's details, a question that only needs an answer.
 
-## How it decides
+`desk/` is a small mock of that desk (Mail, Sheets, ERP in one page) with invented data. In the main case the email says only "October documents, please find the monthly file attached".
 
-Every decision is a probability, and the offer rule is fitted on labelled examples.
+1. **Inbox, then the email.** Nothing is shown. The email could belong to several processes, and the companion knows that it does not know.
+2. **The clerk opens the attachment.** Its columns say what it is. The match is now confident, and the plan appears as a side panel: the five steps left, which columns were read as which value, a check that the rows add up to the attachment's own total, the reply it will send, and which steps leave the desk.
+3. **Tab.** One approval hands over the whole plan: 51 clicks and fields in the main case. The agent's cursor does the work in the page, the panel ticks the steps off, and each step counts as done only when the page confirms it ("Imported 6 rows · total commission 1,866.29").
+4. **Esc** at any moment stops it where it is; the panel says what is left. If the clerk carries on by hand instead of handing over, the plan withdraws on the first keystroke and does not come back for that email.
 
-- **Options are listed in code.** Reviews are cut into excerpts (by sentence, then at "but" and at a comma that joins two statements), because customers often praise and complain in one sentence. The model never writes a quote, so a quote is always the customer's exact words.
-- **[Jev](https://docs.typesafe.ai)** (TypeSafe AI's decision model) returns, in one request per moment: the probability that the person is doing this task, that this is the product the request names, and, for each excerpt, that quoting it would highlight positive feedback about the product.
-- **Past runs supply a prior** for what the person will do next: counts from the recorded demonstrations are pooled with the model as `p ∝ prior^a · judge^b`.
-- **Known weaknesses of the model are handled in code.** It leans toward the first option listed, so each choice is asked twice with the order reversed and averaged. It is poor at "none of these", so that is never asked: each excerpt gets its own yes/no.
-- **The policy** has three fitted thresholds. An excerpt above `include` is quoted, one below `exclude` is left out, and anything in between is a close call that the person is asked about. Both gates must clear `gate`. The thresholds are fitted on the tuning split, where a wrong offer costs three right ones and a question costs a quarter of one.
-- The card shows evidence and counts, never a percentage.
+The same vague subject with an invoice attached gets a different plan (schedule the payments in the ERP). A newsletter gets nothing.
 
-Code: [encore/judge.py](encore/judge.py), [encore/policy.py](encore/policy.py), [encore/wf544.py](encore/wf544.py).
+```sh
+uv run encore desk --case recon-vague-pdf          # do it yourself, in a browser window
+uv run python scripts/record_desk.py               # record the four demo scenes
+```
+
+## How it matches
+
+Code: [encore/matcher.py](encore/matcher.py), [encore/sop.py](encore/sop.py), [corpus/](corpus/).
+
+- **The corpus is given.** `corpus/*.json` holds one file per documented process: when it applies, how often it was carried out, which values it needs from the work item, and its steps as plain UI actions. Adding a process is adding a file; nothing in the code names a process.
+- **What the judge sees** is small on purpose: the open email, the open attachment (header lines, columns, first rows, total line) and the person's actions of the last minute.
+- **Two questions per moment**, both answered as probabilities by [Jev](https://docs.typesafe.ai), TypeSafe AI's decision model. "Which process is this?" is a choice over the corpus, pooled with the run counts as a prior: `p ∝ prior^a · judge^b`. "Has the person started a process, and is it already clear which one?" is a yes/no, because a forced choice cannot say "none of these".
+- **Then the columns.** For the matched process, one choice per value it needs: which column of this attachment holds it. Headers that past runs have seen give the prior; a header never seen before is the model's call, and a close call becomes one question to the person ("Which column is the commission?").
+- **Everything else is code.** Dates, amounts, the sum check against the attachment's total line, how far the person already is, and the remaining steps are computed, not asked. The model never writes a value.
+- **Known weaknesses of the model are handled in code.** It leans toward the first option listed, so each choice is asked twice with the order reversed and averaged.
+
+## When it offers
+
+A plan is offered only when all of this holds, with thresholds fitted on labelled traces:
+
+- the yes/no clears `gate`, the top process clears `include` and leads the runner-up by a margin;
+- every value the process needs was read from the attachment with confidence, or the person answered the one or two close calls (more than two and it stays quiet);
+- the remaining plan is worth an interruption: at least five clicks or fields. A process with two steps left is not offered at all.
+
+Offering earlier hands over more of the work but risks offering the wrong process. The evaluation measures exactly that trade-off.
 
 ## Evaluation
 
-`uv run encore eval --judge jev --build --fit --ablate` expands every case pack in `cases/` into the moments at which the companion consults the judge, and reports:
-
-- accuracy, Brier score, log loss and calibration error per question type;
-- what the policy would have done at each moment where an offer was possible: right offers (the whole set of quotes right), wrong offers, questions asked, moments missed;
-- an ablation table: without the prior from past runs, without order averaging, without the visible request, without the person's recent actions.
-
-Held-out cases are reported separately and are never used for fitting. One of them, `wb-544-selene-hoodie`, is the original task: its reviews and the five excerpts the dataset's own check requires.
-
-To see how a case pack is cut into excerpts and labelled:
-
 ```sh
-uv run python -c "
-from encore import evalset, wf544
-for c in evalset.load_cases():
-    print(c.case_id)
-    for u in wf544.quote_units([r.model_dump() for r in c.reviews if r.product_id == c.product.id]):
-        print('  ', u['id'], evalset._unit_label(c, u['quote']), '|', u['quote'])"
+uv run encore match --judge jev --build --fit
 ```
 
-## Use it from another companion
+`--build` has a scripted clerk carry out every case in `desk/data/` on the real page, recorded through the same capture and state builder as the live loop. Each click is one judged moment. The report gives:
 
-`uv run encore serve` exposes the same judge and policy on `127.0.0.1:8770`. Send what is on screen to `POST /decide` and get back `offer`, `ask` or `quiet` with the exact quotes. See [docs/contracts.md](docs/contracts.md), section 7.
+- for the probabilities: top-1, Brier score and log loss of the process question, the yes/no, and the column questions (columns with a header never seen before are reported separately);
+- for the handover: per trace, at which action the plan would have been offered, whether it was the right process with the right rows, how many questions it took, and what share of the work it took over. Wrong offers cost three right ones when the thresholds are fitted.
+
+Cases are split into tune and held out; fitting uses the tune split only.
+
+<!-- results:start -->
+21 cases, 192 judged moments (one per click of the scripted clerk). Held-out split, settings fitted on the tune split only.
+
+| Judge | Process top-1 | Brier | Under way and clear | Column | Column, header never seen |
+|---|---|---|---|---|---|
+| keyword baseline (no model) | 0.94 | 0.186 | 0.89 | 1.00 | 0.69 |
+
+| Judge | Split | Should hand over | Right | Wrong | Missed | Rightly quiet | Questions | Work handed over | Clicks and fields per handover | Offered after action |
+|---|---|---|---|---|---|---|---|---|---|---|
+| keyword baseline (no model) | tune | 11 of 14 | 7 | 0 | 4 | 3 | 0 | 60% | 37.0 | 2.0 |
+| keyword baseline (no model) | heldout | 5 of 7 | 4 | 0 | 1 | 2 | 1 | 72% | 24.5 | 2.0 |
+
+What each source of evidence is worth (keyword baseline (no model), held out, no extra judge calls):
+
+| Evidence used | Process top-1 | Column | Column, header never seen | Right | Wrong | Missed |
+|---|---|---|---|---|---|---|
+| past runs only (no judge) | 0.27 | 1.00 | 0.69 | 0 | 0 | 5 |
+| judge only (no past runs) | 0.94 | 0.38 | 0.31 | 0 | 0 | 5 |
+| judge and past runs, fitted | 0.94 | 1.00 | 0.69 | 4 | 0 | 1 |
+
+The Jev run is pending a key. The keyword baseline counts cue words and knows nothing about columns, so it is the floor a model has to beat, not a result.
+<!-- results:end -->
+
+## The same core on a second task
+
+The first workflow we built is WONDERBREAD task 544: quote what customers liked in a product's short description, on the team's catalog mockup. There the judgement is which parts of which reviews are worth quoting, one probability per excerpt, with an offer, one question about a close call, or silence. It runs on the mockup page unchanged and has its own evaluation (`uv run encore eval --build --fit --ablate`, 23 cases, 252 labelled rows). Code: [encore/wf544.py](encore/wf544.py), [encore/companion.py](encore/companion.py), [encore/policy.py](encore/policy.py).
+
+`uv run encore serve` exposes that judge and policy on `127.0.0.1:8770` for other companions; see [docs/contracts.md](docs/contracts.md), section 7.
+
+## Traces
+
+With Langfuse keys in `.env`, every judged moment and every handover run is sent as a trace: what was on screen, the probabilities, the decision and its reason, latency and cost of each model call, and evaluation outcomes as scores. See [docs/langfuse.md](docs/langfuse.md).
 
 ## Layout
 
 | Path | What |
 |---|---|
+| `corpus/` | The documented processes, one JSON file each |
+| `desk/` | Mock finance desk (Mail, Sheets, ERP) and its labelled cases |
+| `encore/sop.py` | Process format, values read in code, the remaining plan |
+| `encore/matcher.py` | Questions for the judge and the offer rule |
+| `encore/handover.py` | Live loop on the desk: match, plan card, run, verify |
+| `encore/deskrun.py` | Carries out process steps (scripted clerk and agent) |
+| `encore/matcheval.py` | Traces, scoring, fitting |
 | `encore/judge.py` | Jev, OpenAI and offline judges; pooling; order averaging |
-| `encore/policy.py` | Offer / ask / quiet rule |
-| `encore/wf544.py` | Excerpts and the questions asked for task 544 |
-| `encore/companion.py` | Live loop: events in, cards out |
-| `encore/executor.py` | Mouse and keyboard; save needs the person's confirmation |
-| `encore/browser.py`, `encore/web/` | Browser launch, event capture, fallback card, page adapters |
-| `encore/serve.py` | Local decision endpoint |
-| `encore/evalset.py` | Labelled decision points and scoring |
-| `workflows/544.json` | Checkpoints and counts from the human demonstrations |
-| `cases/` | Case packs: fictional ones plus the original task |
-| `devsite/` | Small catalog site that loads any case pack |
-| `docs/contracts.md` | Interfaces between the parts |
+| `encore/executor.py` | Mouse and keyboard, pointer travel, reach checks |
+| `encore/browser.py`, `encore/web/` | Browser launch, event capture, the card |
+| `encore/tracing.py` | Optional Langfuse traces |
+| `encore/wf544.py`, `companion.py`, `policy.py`, `evalset.py`, `serve.py` | Task 544 |
+| `cases/`, `workflows/544.json`, `devsite/` | Task 544 data |
+| `scripts/` | Demo recorders, the README results filler, data generators (`scripts/gen/`) |
+| `docs/` | Interfaces, demo script, Langfuse notes |
 
 ## Run
 
 ```sh
 uv sync
 uv run playwright install chromium
-cp .env.example .env          # TYPESAFE_API_KEY, OPENAI_API_KEY, ENCORE_JUDGE=jev
+cp .env.example .env          # TYPESAFE_API_KEY (and optionally OPENAI_API_KEY, Langfuse keys)
 uv run pytest
-uv run encore eval --build --fit --ablate
-uv run encore run --case seed-544-selene-hoodie
+uv run encore match --build --fit                  # desk: matching and handover
+uv run encore desk --case recon-vague-pdf          # desk: live
+uv run encore eval --build --fit --ablate          # task 544: excerpt decisions
 uv run encore run --case wb-544-selene-hoodie --root .. --site /webapp-mockup/index.html --adapter webapp_mockup
-uv run encore stats           # what it decided and how fast
 ```
+
+Without a key, `--judge stub` runs everything on a keyword baseline. It is the "no model" row of the tables, not a result.
 
 ## Credits
 
-The interaction loop follows the [Marble Make It Hackathon starter](https://github.com/marble-company/make-it-hackathon): inspect, ask, confirm scope, resume, verify. The task, its reviews and the counts behind the prior come from [WONDERBREAD](https://huggingface.co/datasets/tkukurin/wonderbread) and WebArena. All other case data is fictional.
+The interaction loop follows the [Marble Make It Hackathon starter](https://github.com/marble-company/make-it-hackathon): inspect, ask, confirm scope, resume, verify. Task 544, its reviews and the counts behind its prior come from [WONDERBREAD](https://huggingface.co/datasets/tkukurin/wonderbread) and WebArena. The finance desk, its carriers, people and numbers are invented.

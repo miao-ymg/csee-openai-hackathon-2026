@@ -8,6 +8,7 @@ dependencies = [
   "pydantic>=2.7",
   "openai",
   "typesafe-sdk>=0.7.6",
+  "langfuse>=5.3.0",
 ]
 
 [project.scripts]

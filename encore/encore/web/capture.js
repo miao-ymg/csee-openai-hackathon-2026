@@ -251,6 +251,14 @@
       url: location.href,
       title: document.title,
       visible_text: clip(visibleText(), TEXT_MAX),
+      // What the page itself says is on screen, when it offers that (the finance desk does).
+      context: (() => {
+        try {
+          return typeof window.__encoreContext === 'function' ? window.__encoreContext() : null;
+        } catch (e) {
+          return null;
+        }
+      })(),
     };
   }
 
