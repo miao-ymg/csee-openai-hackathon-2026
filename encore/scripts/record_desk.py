@@ -276,7 +276,8 @@ SCENES = {
 
 def quiet_case() -> str:
     for path in sorted((ROOT / "desk/data").glob("*.json")):
-        if json.loads(path.read_text())["work_item"]["sop"] == "none":
+        case = json.loads(path.read_text())
+        if case["work_item"]["sop"] == "none" and case.get("split") != "fresh":  # fresh cases stay untouched
             return path.stem
     raise SystemExit("no desk case with a work item that starts no process")
 

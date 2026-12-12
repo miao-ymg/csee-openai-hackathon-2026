@@ -99,7 +99,8 @@ synthetic_data/       the 11 labelled email/PDF scenarios
 - The calibrated judge (`use_calibrated_judge=True`, and `sop-match-v3-calibrated`) has never
   been run against a live key — it compiles and its building blocks are sanity-checked offline
   with a stub judge, but the real OpenAI call is untested. Run it once and check the numbers
-  are sane before it's in the pitch.
+  are sane before it's in the pitch. This is about the port in `decision/` only: the original
+  judge in `encore/` has been run against a live OpenAI key, with results in `encore/README.md`.
 - The live demo path (`local_demo.py` without `--statement-pdf`) does not send Langfuse traces
   of its own; only the PDF-to-workbook orb flow (`cedarbridge_tracing.py`) and
   `langfuse_eval/run_eval.py` do.

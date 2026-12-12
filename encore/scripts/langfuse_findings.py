@@ -2,6 +2,7 @@
 
     uv run python scripts/langfuse_findings.py v1            # text report
     uv run python scripts/langfuse_findings.py v1 v2 --json  # also writes out/langfuse_findings_<w>.json
+    uv run python scripts/langfuse_findings.py v5 --run L1 --json   # one tagged run (ENCORE_RUN_TAG=L1), all splits
 
 Everything about the judge's behaviour comes from the Langfuse API: the `eval.moment` traces sent
 by `encore match` (input = what was on screen, output = the probabilities, tags = judge, split,
@@ -16,6 +17,11 @@ Causes of a wrong moment (`correct` false), in this order:
                      (evidence not yet on screen, or an email that needs no process)
   gate no, clear     the right process was on top, but the gate said no although the evidence was clear
 Column mistakes are listed apart: the top column for a field differs from the labelled one.
+
+Live decisions: the judge's answers from each trace are replayed through the live desk policy
+(match verdict, column verdict with the second look, settle) with the thresholds of --settings and
+the screen of that moment from eval/traces.jsonl. A wrong offer, or a question about the wrong
+process, is listed as "live: wrong offer". Only the replay is local; every answer comes from Langfuse.
 """
 
 from __future__ import annotations
@@ -37,9 +43,19 @@ SCORE_NAMES = ("correct", "expected", "believed", "p_working", "working_correct"
 
 
 def _pages(call, **kwargs):
+    import time
+
+    kwargs = {k: v for k, v in kwargs.items() if v is not None}
     cursor = None
     while True:
-        page = call(cursor=cursor, **kwargs)
+        for attempt in range(6):  # a long pull meets the odd network blip; try the same page again
+            try:
+                page = call(cursor=cursor, **kwargs)
+                break
+            except Exception:
+                if attempt == 5:
+                    raise
+                time.sleep(5)
         yield from page.data
         cursor = getattr(page.meta, "cursor", None)
         if not cursor:
@@ -55,12 +71,12 @@ def _json(value: Any) -> Any:
     return value
 
 
-def _scores(client, trace_ids: set[str]) -> dict[str, dict[str, Any]]:
+def _scores(client, trace_ids: set[str], since: dt.datetime = SINCE, until: dt.datetime | None = None) -> dict[str, dict[str, Any]]:
     """Trace scores of the given traces, by trace id and score name (scores API v3)."""
     out: dict[str, dict[str, Any]] = defaultdict(dict)
     for name in SCORE_NAMES:
         for s in _pages(client.api.scores.get_many, name=name, fields="subject", environment="default",
-                        from_timestamp=SINCE, limit=100):
+                        from_timestamp=since, to_timestamp=until, limit=100):
             subject = getattr(s, "subject", None)
             tid = getattr(subject, "id", None) if subject is not None else None
             if isinstance(subject, dict):
@@ -70,30 +86,41 @@ def _scores(client, trace_ids: set[str]) -> dict[str, dict[str, Any]]:
     return out
 
 
-def _generations(client, trace_ids: set[str]) -> dict[str, list[Any]]:
+def _generations(client, trace_ids: set[str], since: dt.datetime = SINCE, until: dt.datetime | None = None) -> dict[str, list[Any]]:
     out: dict[str, list[Any]] = defaultdict(list)
     for o in _pages(client.api.observations.get_many, name="judge.ask", type="GENERATION",
-                    fields="core,basic,usage,metrics,model,trace_context", from_start_time=SINCE, limit=1000):
+                    fields="core,basic,usage,metrics,model,trace_context", from_start_time=since, to_start_time=until,
+                    limit=1000):
         if o.trace_id in trace_ids:
             out[o.trace_id].append(o)
     return out
 
 
-def fetch_moments(client, judge: str, wording: str, with_calls: bool = False) -> list[dict[str, Any]]:
-    """One dict per moment (latest trace per case and action) for this judge and wording tag."""
+def fetch_moments(client, judge: str, wording: str, with_calls: bool = False, run: str | None = None,
+                  since: dt.datetime | None = None, until: dt.datetime | None = None) -> list[dict[str, Any]]:
+    """One dict per moment (latest trace per case and action) for this judge and wording tag.
+
+    With `run`, only the traces of that tagged run (ENCORE_RUN_TAG); without it, untagged ones.
+    `since` skips older traces, which makes the pull much faster."""
+    since = since or SINCE
     latest: dict[tuple[str, int], Any] = {}
     for o in _pages(client.api.observations.get_many, name="eval.moment", is_root_observation=True,
-                    fields="core,basic,io,metadata,trace_context", from_start_time=SINCE, limit=1000):
+                    fields="core,basic,io,metadata,trace_context", from_start_time=since, to_start_time=until, limit=1000):
         tags = set(o.tags or [])
-        if judge not in tags or f"wording:{wording}" not in tags or "ablation" in tags:
+        if judge not in tags or f"wording:{wording}" not in tags:
+            continue
+        if run is not None and f"run:{run}" not in tags:
+            continue
+        if run is None and ("ablation" in tags or any(t.startswith("run:") for t in tags)):
             continue
         meta = o.metadata or {}
         key = (meta.get("case"), int(meta.get("action")))
         if key not in latest or o.start_time > latest[key].start_time:
             latest[key] = o
     trace_ids = {o.trace_id for o in latest.values()}
-    scores = _scores(client, trace_ids)
-    calls = _generations(client, trace_ids) if with_calls else {}
+    scores_until = until + dt.timedelta(minutes=30) if until else None  # scores are written as a moment ends
+    scores = _scores(client, trace_ids, since, scores_until)
+    calls = _generations(client, trace_ids, since, scores_until) if with_calls else {}
     out = []
     for (case, k), o in sorted(latest.items()):
         meta, state, output, sc = o.metadata or {}, _json(o.input) or {}, _json(o.output) or {}, scores.get(o.trace_id, {})
@@ -103,7 +130,8 @@ def fetch_moments(client, judge: str, wording: str, with_calls: bool = False) ->
         gens = calls.get(o.trace_id, [])
         out.append({
             "trace_id": o.trace_id, "case": case, "action": k,
-            "split": "heldout" if "heldout" in tags else "tune",
+            "split": next((sp for sp in ("tune", "heldout", "fresh") if sp in tags), "tune"),
+            "prompt": next((t for t in tags if t.startswith("prompt:")), None),
             "true_process": meta.get("true_process"), "hard": meta.get("hard") in (True, "true", "True"),
             "clear": meta.get("evidence_clear") in (True, "true", "True"),
             "state": state, "top": output.get("top"), "p_top": output.get("p_top"), "p_working": working,
@@ -118,6 +146,37 @@ def fetch_moments(client, judge: str, wording: str, with_calls: bool = False) ->
             "model": next((g.model for g in gens if g.model), None),
         })
     return out
+
+
+_ROWS: dict[tuple[str, int], dict[str, Any]] = {}
+
+
+def live_replay(moments: list[dict[str, Any]], settings: str) -> None:
+    """Add m["live"] = {outcome, reason, right} to every moment: the live desk policy on the traced answers."""
+    from encore import matcheval
+    from encore.judge import top_and_margin
+    from encore.policy import Thresholds
+    from encore.schema import Decision
+
+    if not _ROWS:
+        _ROWS.update({(r["case"], r["k"]): r for r in matcheval.load()})
+    th = Thresholds(**json.loads((ROOT / settings).read_text())["thresholds"])
+    for m in moments:
+        row = _ROWS.get((m["case"], m["action"]))
+        probs = m["probabilities"] or {}
+        if row is None or "process" not in probs or "working" not in probs:
+            m["live"] = None
+            continue
+        decisions = {}
+        for key, dist in probs.items():
+            top, p_top, margin = top_and_margin(dist)
+            decisions[key] = Decision(question_id=key, probabilities=dist, top=top, p_top=p_top, margin=margin)
+        m["live"] = matcheval.live_outcome(row, decisions, th)
+
+
+def live_wrong(m: dict[str, Any]) -> bool:
+    live = m.get("live")
+    return bool(live) and live["outcome"] in ("offer", "ask") and not live["right"]
 
 
 def _bool(v: Any) -> bool | None:
@@ -179,11 +238,16 @@ def summary(moments: list[dict[str, Any]], split: str | None) -> dict[str, Any]:
             "causes": {c: sum(1 for m in ms if cause(m) == c) for c in sorted({cause(m) for m in ms} - {None})}}
 
 
-def report(judge: str, wording: str, moments: list[dict[str, Any]]) -> str:
-    lines = [f"Langfuse findings, judge {judge}, wording {wording}: {len(moments)} moments "
-             f"({sum(1 for m in moments if m['split'] == 'tune')} tune, {sum(1 for m in moments if m['split'] == 'heldout')} held-out)"]
-    for split in ("tune", "heldout"):
+def report(judge: str, wording: str, moments: list[dict[str, Any]], run: str | None = None) -> str:
+    counts = ", ".join(f"{sum(1 for m in moments if m['split'] == sp)} {sp}" for sp in ("tune", "heldout", "fresh"))
+    lines = [f"Langfuse findings, judge {judge}, wording {wording}{f', run {run}' if run else ''}: {len(moments)} moments ({counts})"]
+    prompts = sorted({m.get("prompt") for m in moments if m.get("prompt")})
+    if prompts:
+        lines.append(f"  gate prompt: {', '.join(prompts)}")
+    for split in ("tune", "heldout", "fresh"):
         s = summary(moments, split)
+        if not s["n"]:
+            continue
         lines.append(f"  {split:<8} n={s['n']:<4} correct {s['correct']:.1%}  wrong {s['wrong']:<3} gate right {s['gate_right']:.1%}  "
                      f"gate Brier {s['gate_brier']:.3f}  process top-1 {s['process_top1']:.1%} (n={s['process_n']})  causes {s['causes']}")
     secs = [m["seconds"] for m in moments if m["seconds"] is not None]
@@ -212,6 +276,21 @@ def report(judge: str, wording: str, moments: list[dict[str, Any]]) -> str:
             lines.append(f"      on screen: {on_screen(m['state'])}")
             lines.append(f"      expected {m['expected']}, believed {m['believed']} (top {m['top']} {float(m['p_top'] or 0):.2f}, "
                          f"p_working {float(m['p_working'] or 0):.2f})  trace {m['trace_id']}")
+    if any(m.get("live") for m in moments):
+        lines.append("\nlive decisions (replayed from the traced answers)")
+        for split in ("tune", "heldout", "fresh"):
+            ms = [m for m in moments if m["split"] == split and m.get("live")]
+            if ms:
+                tally = defaultdict(int)
+                for m in ms:
+                    tally[m["live"]["outcome"]] += 1
+                lines.append(f"  {split:<8} {dict(tally)}  wrong offers or asks about the wrong process: {sum(map(live_wrong, ms))}")
+        wrong = [m for m in moments if live_wrong(m)]
+        lines.append(f"\nlive: wrong offer ({len(wrong)})")
+        for m in wrong:
+            lines.append(f"  {m['case']} #{m['action']} [{m['split']}] {m['live']['outcome']} {m['top']} "
+                         f"({m['live']['reason']}); on screen: {on_screen(m['state'])}  trace {m['trace_id']}")
+            lines += [f"      {c}" for c in column_mistakes(m)]
     cols = [(m, column_mistakes(m)) for m in moments]
     cols = [(m, c) for m, c in cols if c]
     lines.append(f"\ncolumn mistakes ({len(cols)} moments)")
@@ -225,6 +304,9 @@ def main() -> None:
     ap.add_argument("wordings", nargs="+")
     ap.add_argument("--judge", default="openai")
     ap.add_argument("--json", action="store_true", help="also write out/langfuse_findings_<wording>.json")
+    ap.add_argument("--run", default=None, help="only the traces of this run tag (ENCORE_RUN_TAG)")
+    ap.add_argument("--settings", default="eval/fitted_desk_openai_v5.json", help="thresholds for the live replay")
+    ap.add_argument("--since", default=None, help="only traces started after this time, e.g. 2026-12-12T19:30:00Z")
     args = ap.parse_args()
     from encore.cli import load_env
 
@@ -233,18 +315,21 @@ def main() -> None:
 
     client = get_client()
     for wording in args.wordings:
-        moments = fetch_moments(client, args.judge, wording, with_calls=True)
+        since = dt.datetime.fromisoformat(args.since.replace("Z", "+00:00")) if args.since else None
+        moments = fetch_moments(client, args.judge, wording, with_calls=True, run=args.run, since=since)
         if not moments:
             print(f"no eval.moment traces for judge {args.judge} with tag wording:{wording}")
             continue
-        print(report(args.judge, wording, moments) + "\n")
+        live_replay(moments, args.settings)
+        print(report(args.judge, wording, moments, args.run) + "\n")
         if args.json:
             slim = [{k: v for k, v in m.items() if k not in ("state", "probabilities")} | {
-                "on_screen": on_screen(m["state"]), "last_click": last_click(m["state"]), "cause": cause(m)}
+                "on_screen": on_screen(m["state"]), "last_click": last_click(m["state"]), "cause": cause(m),
+                "live_wrong": live_wrong(m)}
                 for m in moments]
-            path = ROOT / f"out/langfuse_findings_{wording}.json"
-            path.write_text(json.dumps({"judge": args.judge, "wording": wording,
-                                        "summary": {s: summary(moments, s) for s in ("tune", "heldout")},
+            path = ROOT / f"out/langfuse_findings_{wording}{'_' + args.run if args.run else ''}.json"
+            path.write_text(json.dumps({"judge": args.judge, "wording": wording, "run": args.run,
+                                        "summary": {s: summary(moments, s) for s in ("tune", "heldout", "fresh")},
                                         "moments": slim}, indent=2, default=str))
 
 

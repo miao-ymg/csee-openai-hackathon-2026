@@ -1,0 +1,48 @@
+Elsa's scenarios: 110 (high 79, ambiguous 15, none 16); bootstrap 2000 resamples over scenarios, seed 7
+
+method | top-1 (79) | act: ECE | Brier | log loss | AUROC high vs rest | AUROC right vs wrong | offers right | safe outcome right
+Encore (log-prob, gpt-6-luna) | 79/79 [1.00, 1.00] | 0.08 [0.05, 0.14] | 0.08 [0.04, 0.13] | 0.33 [0.16, 0.56] | 0.94 [0.88, 0.98] | 0.94 [0.87, 0.98] | 0/0 | 31/110
+Encore keyword baseline | 78/79 [0.96, 1.00] | 0.20 [0.15, 0.26] | 0.15 [0.11, 0.19] | 0.44 [0.35, 0.53] | 0.90 [0.83, 0.95] | 0.90 [0.83, 0.95] | 0/0 | 31/110
+Team matcher, verbal (gpt-4.1) | 79/79 [1.00, 1.00] | 0.05 [0.02, 0.09] | 0.04 [0.01, 0.07] | 0.13 [0.06, 0.22] | 0.99 [0.96, 1.00] | 0.99 [0.96, 1.00] | 79/85 | 104/110
+Team matcher, verbal (gpt-6-luna) | 79/79 [1.00, 1.00] | 0.01 [0.01, 0.03] | 0.01 [0.00, 0.02] | 0.03 [0.01, 0.06] | 1.00 [1.00, 1.00] | 1.00 [1.00, 1.00] | 79/80 | 109/110
+Cedarbridge rules (constant 85) | 72/79 [0.85, 0.97] | 0.07 [0.04, 0.10] | 0.03 [0.02, 0.06] | 0.16 [0.11, 0.22] | 0.91 [0.84, 0.96] | 0.96 [0.91, 1.00] | 72/75 | 100/110
+baseline constant_0.718 | - | 0.00 [0.00, 0.10] | 0.20 [0.17, 0.24] | 0.59 [0.52, 0.67] | 0.50 [0.50, 0.50] | - | - | -
+baseline constant_0.85 | - | 0.13 [0.05, 0.21] | 0.22 [0.16, 0.28] | 0.65 [0.51, 0.79] | 0.50 [0.50, 0.50] | - | - | -
+baseline always insurance_commission_reconciliation: top-1 45/79; always quiet: safe outcome right 31/110
+
+Encore (log-prob, gpt-6-luna), P(top) vs top right, 79 with a process: mean p 1.00, rate 79/79, ECE 0.00 [0.00, 0.00], Brier 0.00 [0.00, 0.00], log loss 0.00 [-0.00, 0.00], AUROC high vs rest nan [nan, nan]
+Encore (log-prob, gpt-6-luna), P(top) vs named right, all 110: mean p 0.97, rate 79/110, ECE 0.25 [0.17, 0.33], Brier 0.23 [0.16, 0.30], log loss 1.15 [0.76, 1.59], AUROC high vs rest 0.91 [0.84, 0.98]
+Encore (log-prob, gpt-6-luna), gate P(clear) vs tier high, all 110: mean p 0.74, rate 79/110, ECE 0.09 [0.06, 0.15], Brier 0.09 [0.04, 0.14], log loss 0.38 [0.17, 0.62], AUROC high vs rest 0.92 [0.85, 0.98]
+Encore keyword baseline, P(top) vs top right, 79 with a process: mean p 0.97, rate 78/79, ECE 0.03 [0.02, 0.05], Brier 0.01 [0.00, 0.01], log loss 0.03 [0.02, 0.06], AUROC high vs rest nan [nan, nan]
+Encore keyword baseline, P(top) vs named right, all 110: mean p 0.83, rate 78/110, ECE 0.12 [0.07, 0.17], Brier 0.09 [0.05, 0.13], log loss 0.30 [0.17, 0.46], AUROC high vs rest 0.96 [0.92, 0.99]
+Encore keyword baseline, gate P(clear) vs tier high, all 110: mean p 0.59, rate 79/110, ECE 0.13 [0.09, 0.21], Brier 0.16 [0.13, 0.20], log loss 0.48 [0.40, 0.56], AUROC high vs rest 0.82 [0.75, 0.89]
+Team matcher, verbal (gpt-4.1), confidence vs named right on the 79 with a process: mean p 0.96, rate 79/79, ECE 0.04 [0.04, 0.05], Brier 0.00 [0.00, 0.00]
+Team matcher, verbal (gpt-6-luna), confidence vs named right on the 79 with a process: mean p 0.97, rate 79/79, ECE 0.03 [0.02, 0.04], Brier 0.00 [0.00, 0.01]
+Cedarbridge rules (constant 85), confidence vs named right on the 79 with a process: mean p 0.77, rate 72/79, ECE 0.14 [0.13, 0.15], Brier 0.02 [0.02, 0.02]
+
+outcome vs tier (rows tier, columns offer/ask/quiet)
+Encore (log-prob, gpt-6-luna): high: 0/35/44; ambiguous: 0/1/14; none: 0/0/16
+Encore keyword baseline: high: 0/21/58; ambiguous: 0/0/15; none: 0/0/16
+Team matcher, verbal (gpt-4.1): high: 79/0/0; ambiguous: 6/0/9; none: 0/0/16
+Team matcher, verbal (gpt-6-luna): high: 79/0/0; ambiguous: 1/0/14; none: 0/0/16
+Cedarbridge rules (constant 85): high: 72/0/7; ambiguous: 3/0/12; none: 0/0/16
+Encore (log-prob, gpt-6-luna) [verdict]: high: 69/0/10; ambiguous: 4/0/11; none: 0/0/16; offers right 69/73; safe outcome right 96/110
+Encore (log-prob, gpt-6-luna) [live_none]: high: 0/35/44; ambiguous: 0/1/14; none: 0/0/16; offers right 0/0; safe outcome right 31/110
+Encore (log-prob, gpt-6-luna) [live_minimal]: high: 26/35/18; ambiguous: 2/1/12; none: 0/0/16; offers right 26/28; safe outcome right 55/110
+Encore keyword baseline [verdict]: high: 53/0/26; ambiguous: 2/0/13; none: 0/0/16; offers right 53/55; safe outcome right 82/110
+Encore keyword baseline [live_none]: high: 0/21/58; ambiguous: 0/0/15; none: 0/0/16; offers right 0/0; safe outcome right 31/110
+Encore keyword baseline [live_minimal]: high: 11/21/47; ambiguous: 0/0/15; none: 0/0/16; offers right 11/11; safe outcome right 42/110
+
+by dimension (named right / safe outcome right [Encore: live path; confidence rule] / offers / mean confidence)
+Encore (log-prob, gpt-6-luna): A (n=51): 51 / 0; 43 / 0 / 0.91; B (n=28): 28 / 0; 26 / 0 / 0.98; C (n=31): 0 / 31; 27 / 0 / 0.25
+Encore keyword baseline: A (n=51): 50 / 0; 28 / 0 / 0.59; B (n=28): 28 / 0; 25 / 0 / 0.81; C (n=31): 0 / 31; 29 / 0 / 0.19
+Team matcher, verbal (gpt-4.1): A (n=51): 51 / 51 / 51 / 0.96; B (n=28): 28 / 28 / 28 / 0.95; C (n=31): 0 / 25 / 6 / 0.16
+Team matcher, verbal (gpt-6-luna): A (n=51): 51 / 51 / 51 / 0.98; B (n=28): 28 / 28 / 28 / 0.96; C (n=31): 0 / 30 / 1 / 0.02
+Cedarbridge rules (constant 85): A (n=51): 47 / 47 / 47 / 0.78; B (n=28): 25 / 25 / 25 / 0.76; C (n=31): 0 / 28 / 3 / 0.08
+
+reliability bins of the act confidence (lo-hi: n, mean p, fraction right)
+Encore (log-prob, gpt-6-luna): 0.0-0.1: 20, 0.01, 0.10; 0.1-0.2: 3, 0.14, 0.33; 0.2-0.3: 1, 0.26, 0.00; 0.3-0.4: 2, 0.31, 0.00; 0.4-0.5: 3, 0.47, 0.33; 0.5-0.6: 2, 0.53, 1.00; 0.7-0.8: 2, 0.79, 0.50; 0.8-0.9: 4, 0.85, 0.75; 0.9-1.0: 73, 1.00, 0.95
+Encore keyword baseline: 0.0-0.1: 15, 0.05, 0.00; 0.1-0.2: 3, 0.16, 0.00; 0.2-0.3: 26, 0.25, 0.65; 0.3-0.4: 4, 0.39, 0.50; 0.4-0.5: 7, 0.44, 0.86; 0.6-0.7: 14, 0.63, 0.86; 0.7-0.8: 4, 0.78, 1.00; 0.8-0.9: 12, 0.85, 1.00; 0.9-1.0: 25, 0.95, 1.00
+Team matcher, verbal (gpt-4.1): 0.0-0.1: 25, 0.00, 0.00; 0.7-0.8: 1, 0.70, 0.00; 0.8-0.9: 5, 0.80, 0.20; 0.9-1.0: 79, 0.96, 0.99
+Team matcher, verbal (gpt-6-luna): 0.0-0.1: 30, 0.00, 0.00; 0.7-0.8: 4, 0.74, 0.75; 0.9-1.0: 76, 0.98, 1.00
+Cedarbridge rules (constant 85): 0.0-0.1: 35, 0.00, 0.00; 0.8-0.9: 75, 0.85, 0.96

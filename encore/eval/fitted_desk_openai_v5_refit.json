@@ -1,0 +1,24 @@
+{
+  "pool": {
+    "a": 1.0,
+    "b": 2.0,
+    "smoothing": 1.0,
+    "order_average": true,
+    "cal_scale": 1.0,
+    "cal_shift": 0.0
+  },
+  "pool_columns": {
+    "a": 0.0,
+    "b": 2.0,
+    "smoothing": 1.0,
+    "order_average": true,
+    "cal_scale": 1.0,
+    "cal_shift": 0.0
+  },
+  "thresholds": {
+    "gate": 0.6,
+    "include": 0.9,
+    "exclude": 0.3
+  },
+  "note": "Gate threshold refit on the tune split only, by handover utility summed over four runs of wording v5 (L0 to L3, 2026-12-12; ties go to the stricter setting, as in matcheval.fit). Pooling weights and the include threshold are those of fitted_desk_openai_v5.json. See docs/improvement_log.md, loop 8."
+}

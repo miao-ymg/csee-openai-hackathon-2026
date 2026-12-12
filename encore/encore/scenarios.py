@@ -367,6 +367,8 @@ def fitted_file(judge_name: str) -> Path:
     """
     from encore.cli import fitted_path
 
+    if os.getenv("ENCORE_SETTINGS"):  # a settings file named outright, as `encore match --settings` takes one
+        return Path(os.environ["ENCORE_SETTINGS"]).resolve()
     own = fitted_path(f"{judge_name}_{wording()}", "desk")
     return own if own.exists() else fitted_path(judge_name, "desk")
 
@@ -407,14 +409,13 @@ async def live_moment(judge: Any, state: dict[str, Any], context: dict[str, Any]
     processes, and the process and working answers are passed in, so all modes share one judging.
     Column answers are cached per process for the same reason. No column was chosen by the person yet.
     """
-    from encore.judge import decide
 
     match = matcher.match_verdict(decisions, th)
     sop = corpus.get(match.sop_id) if match.sop_id else None
     attachment = (context.get("mail") or {}).get("attachment")
     if sop and sop.row_fields and attachment and match.outcome == "offer":
         if sop.id not in column_cache:
-            column_cache[sop.id] = await decide(judge, state, matcher.column_questions(sop, attachment), cols)
+            column_cache[sop.id] = await matcher.judge_columns(judge, state, sop, attachment, cols, th)
         match = matcher.column_verdict(match, sop, decisions | column_cache[sop.id], th, {})
     with _looked_up_in(corpus):
         match, pending = matcher.settle(match, context, recent[-10:])
@@ -460,7 +461,8 @@ async def run(judge_name: str | None, data_dir: Path | None = None, mode: str = 
         expected = sc["expected"]
         context, state = sc["context"], sc["state"]
         recent = state["actions_in_the_last_minute"]
-        with tracing.moment("scenario", session="scenarios", input=state, tags=[judge.name, "scenarios"],
+        split = [f"split:{os.environ['ENCORE_RUN_TAG']}"] if os.getenv("ENCORE_RUN_TAG") else []
+        with tracing.moment("scenario", session="scenarios", input=state, tags=[judge.name, "scenarios", *split],
                             metadata={"scenario": sc["id"], "expected": expected, "tier": sc["tier"],
                                       "notes": sc["notes"], "pdf_error": sc["pdf_error"]}) as trace:
             decisions = await decide(judge, state, questions, cfg)

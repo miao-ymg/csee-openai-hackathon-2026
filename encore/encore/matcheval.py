@@ -155,16 +155,21 @@ def load() -> list[dict[str, Any]]:
 # -------------------------------------------------------------------- judging
 
 
-async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dict[str, Any]) -> dict[str, Decision]:
+async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dict[str, Any],
+                       th: Thresholds | None = None) -> dict[str, Decision]:
     """Everything the live loop could ask at this moment: the match, then the columns."""
+    th = th or Thresholds()
     corpus = sops.corpus("finance")
+    wording, _, prompt = matcher.gate_wording()
     with tracing.moment("eval.moment", session=f"eval:{row['case']}", input=row["state"],
-                        tags=[judge.name, "desk", "eval", row["split"],
-                              f"wording:{os.getenv('ENCORE_WORKING_WORDING', 'v5')}"]  # to compare runs side by side
+                        tags=[judge.name, "desk", "eval", row["split"], f"wording:{wording}",  # to compare runs side by side
+                              f"prompt:{prompt['name']}:{prompt['version'] or 'local'}"]
                         + ([f"hide:{os.environ['ENCORE_HIDE']}", "ablation"] if os.getenv("ENCORE_HIDE") else [])
-                        + ([f"run:{os.environ['ENCORE_RUN_TAG']}", "ablation"] if os.getenv("ENCORE_RUN_TAG") else []),
+                        + ([f"run:{os.environ['ENCORE_RUN_TAG']}"] if os.getenv("ENCORE_RUN_TAG") else []),
                         metadata={"case": row["case"], "true_process": row["sop"], "action": row["k"],
-                                  "hard": row["hard"], "evidence_clear": row["clear"]}) as trace:
+                                  "hard": row["hard"], "evidence_clear": row["clear"], "gate_prompt": prompt,
+                                  "second_look": matcher.second_look_on(),
+                                  "run": os.getenv("ENCORE_RUN_TAG", "")}) as trace:
         decisions = await decide(judge, row["state"], matcher.match_questions(corpus), cfg)
         attachment = (row["context"].get("mail") or {}).get("attachment")
         if attachment:
@@ -174,7 +179,7 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dic
             for sop_id in sorted(wanted):
                 sop = sops.by_id(sop_id)
                 if sop.row_fields:
-                    decisions |= await decide(judge, row["state"], matcher.column_questions(sop, attachment), cols)
+                    decisions |= await matcher.judge_columns(judge, row["state"], sop, attachment, cols, th)
         process, working = decisions[matcher.PROCESS], decisions[matcher.WORKING].probabilities.get("yes", 0.0)
         # What the matcher believes at this moment against the label, so wrong moments can be filtered in Langfuse.
         expected = row["sop"] if row["clear"] and row["sop"] != "none" else "quiet"
@@ -184,18 +189,41 @@ async def judge_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, row: dic
         if row["sop"] != "none" and row["clear"]:
             scores |= {"process_correct": process.top == row["sop"],
                        "p_true_process": round(process.probabilities.get(row["sop"], 0.0), 4)}
+        # What the live desk would show at this moment with these thresholds (offer, ask or quiet), and
+        # whether an offer would be the right process with the right columns.
+        live = live_outcome(row, decisions, th)
+        scores |= {"live_outcome": live["outcome"], "live_reason": live["reason"]}
+        if live["outcome"] in ("offer", "ask"):
+            scores["live_right"] = live["right"]
         trace.done(output={"top": process.top, "p_top": round(process.p_top, 4),
                            "probabilities": {k: d.probabilities for k, d in decisions.items()}}, scores=scores)
     return decisions
 
 
+def live_outcome(row: dict[str, Any], decisions: dict[str, Decision], th: Thresholds) -> dict[str, Any]:
+    """The live desk's decision at one moment, as `simulate` makes it, with no column answered by the person."""
+    match = matcher.match_verdict(decisions, th)
+    sop = sops.by_id(match.sop_id) if match.outcome == "offer" else None
+    attachment = (row["context"].get("mail") or {}).get("attachment")
+    if sop and sop.row_fields and attachment:
+        match = matcher.column_verdict(match, sop, decisions, th)
+    if match.outcome != "ask":
+        match, _ = matcher.settle(match, row["context"], row["clicks"])
+    case = json.loads((DATA / f"{row['case']}.json").read_text())
+    truth = (case["work_item"].get("expected") or {}).get("mapping") or {}
+    right = match.sop_id == row["sop"] and all(truth.get(f) == c for f, c in match.mapping.items() if f in truth)
+    if match.outcome == "ask":
+        right = match.sop_id == row["sop"]  # a question about the right process is fine; the clerk answers it
+    return {"outcome": match.outcome, "reason": match.reason, "right": bool(right)}
+
+
 async def judge_rows(judge: Judge, rows: list[dict[str, Any]], cfg: PoolConfig, cols: PoolConfig,
-                     parallel: int = 6) -> list[dict[str, Decision]]:
+                     parallel: int = 6, th: Thresholds | None = None) -> list[dict[str, Decision]]:
     gate = asyncio.Semaphore(parallel)
 
     async def one(row: dict[str, Any]) -> dict[str, Decision]:
         async with gate:
-            return await judge_moment(judge, cfg, cols, row)
+            return await judge_moment(judge, cfg, cols, row, th)
 
     return list(await asyncio.gather(*(one(r) for r in rows)))
 
@@ -211,7 +239,7 @@ def repool(decisions: dict[str, Decision], cfg: PoolConfig, cols: PoolConfig) ->
         if set(d.probabilities) == {"yes", "no"}:
             out[key] = d
             continue
-        weights = cols if key.startswith(matcher.COL) else cfg
+        weights = cols if key.startswith((matcher.COL, matcher.COL2)) else cfg
         final = pool(d.jev, d.prior, weights.a, weights.b)
         top, p_top, margin = top_and_margin(final)
         out[key] = d.model_copy(update={"probabilities": final, "top": top, "p_top": p_top, "margin": margin})
@@ -509,8 +537,10 @@ async def cmd_match(args: Any) -> None:
               f"gate={th.gate} include={th.include}")
     else:
         cfg, cols, th = load_desk_fitted(judge.name)
-    print(f"gate wording {os.getenv('ENCORE_WORKING_WORDING', 'v5')}, {len(rows)} moments")
-    judged = await judge_rows(judge, rows, cfg, cols)
+    wording, _, prompt = matcher.gate_wording()
+    print(f"gate wording {wording} (Langfuse prompt {prompt['name']} version {prompt['version'] or 'local'}), "
+          f"second look {'on' if matcher.second_look_on() else 'off'}, {len(rows)} moments")
+    judged = await judge_rows(judge, rows, cfg, cols, th=th)
     if args.fit:
         cfg, cols, th, sweep = fit(rows, judged)
         judged = [repool(d, cfg, cols) for d in judged]
@@ -536,7 +566,8 @@ async def cmd_match(args: Any) -> None:
     tag = "_".join(t for t in (getattr(args, "tag", None) or split, f"hide-{hide.replace(',', '+')}" if hide else "",
                                os.getenv("ENCORE_RUN_TAG", "")) if t)
     (ROOT / f"out/match_{judge.name}{'_' + tag if tag else ''}.json").write_text(json.dumps(
-        {"judge": judge.name, "wording": os.getenv("ENCORE_WORKING_WORDING", "v5"), "pool": cfg.model_dump(),
+        {"judge": judge.name, "wording": wording, "gate_prompt": prompt, "second_look": matcher.second_look_on(),
+         "run": os.getenv("ENCORE_RUN_TAG", ""), "pool": cfg.model_dump(),
          "pool_columns": cols.model_dump(), "thresholds": th.model_dump(),
          "probabilities": {s: probability_metrics(rows, judged, s) for s in splits}, "ablation": table,
          "gate": {s: gate_metrics(rows, judged, th, s) for s in splits},

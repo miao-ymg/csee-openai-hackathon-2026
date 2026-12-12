@@ -17,6 +17,7 @@ from typing import Any
 from pydantic import BaseModel, Field
 
 from encore import sop as sops
+from encore import tracing
 from encore.deskrun import work_values
 from encore.policy import MAX_QUESTIONS, Thresholds
 from encore.schema import Decision, Option, Question
@@ -72,6 +73,16 @@ WORKING_WORDINGS = {
            "the work. Answer yes when the subject, the text or the attachment's columns point to one process. Answer "
            "no only if no email is open, the email asks for nothing (for example a newsletter), or what is visible "
            "still fits several processes, for example a vague subject with the attachment not opened yet."),
+    # v5 plus one sentence, from the Langfuse traces of the misses where the file was open and plain but the
+    # subject was vague or named other paperwork (Thornbury on tune, Quarrington and Corriemoor on fresh).
+    "v6": ("Look at the open email and, if one is open, the open attachment. Do they identify exactly one of the "
+           "organisation's documented processes as the work this email needs? It does not matter whether the person "
+           "has started yet, has only opened the email or the attachment, or is already in Sheets or the ERP doing "
+           "the work. Answer yes when the subject, the text or the attachment's columns point to one process. Once "
+           "the attachment is open, its columns decide: a vague subject such as \"Documents attached\", or a subject "
+           "that names other paperwork, does not make it unclear when the columns point to one process. Answer "
+           "no only if no email is open, the email asks for nothing (for example a newsletter), or what is visible "
+           "still fits several processes, for example a vague subject with the attachment not opened yet."),
 }
 # For wordings that describe the two answers instead of packing everything into the question.
 WORKING_OUTCOMES = {
@@ -82,12 +93,26 @@ WORKING_OUTCOMES = {
 }
 
 
-def q_working() -> Question:
-    import os
+GATE_PROMPT = "gate-question"  # the wordings live in Langfuse prompt management as versions of this prompt
+DEFAULT_WORDING = "v5"  # the local fallback when no wording is named and Langfuse is not reachable
 
-    wording = os.getenv("ENCORE_WORKING_WORDING", "v5")
-    return Question(id=WORKING, kind="noul", instructions=WORKING_WORDINGS.get(wording, WORKING_WORDINGS["v1"]),
-                    payload=WORKING_OUTCOMES.get(wording, {}))
+
+def gate_wording() -> tuple[str, str, dict[str, Any]]:
+    """The gate wording in use: (wording label, text, note of the Langfuse prompt version).
+
+    ENCORE_WORKING_WORDING=vN asks for the version labelled vN; without it the version labelled
+    `production` in Langfuse is used. The local text in WORKING_WORDINGS is the fallback.
+    """
+    wording = os.getenv("ENCORE_WORKING_WORDING")
+    local = wording or DEFAULT_WORDING
+    text, ref = tracing.prompt(GATE_PROMPT, wording or "production",
+                               WORKING_WORDINGS.get(local, WORKING_WORDINGS["v1"]))
+    return local, text, ref
+
+
+def q_working() -> Question:
+    wording, text, ref = gate_wording()
+    return Question(id=WORKING, kind="noul", instructions=text, payload=WORKING_OUTCOMES.get(wording, {}) | {"prompt": ref})
 
 
 def match_questions(corpus: tuple[sops.Sop, ...]) -> list[Question]:
@@ -120,6 +145,85 @@ def column_questions(sop: sops.Sop, attachment: dict[str, Any]) -> list[Question
                           f"holds the {field.label} of each row?"),
         ))
     return out
+
+
+COL2 = "col2:"  # the second look at a column: the same question with the chosen column left out
+SECOND_LOOK_PROMPT = "column-second-look"  # its wordings, as versions of a Langfuse prompt
+DEFAULT_SECOND_LOOK = "v2"
+# {{process}}, {{column}} and {{value}} are filled in per question (Langfuse's variable syntax).
+SECOND_LOOK_WORDINGS = {
+    "v1": ("The person is carrying out this process: {{process}}. Suppose the column “{{column}}” were not in the "
+           "file. Would one of the remaining columns of the open attachment hold the {{value}} of each row? If none "
+           "of them would, answer None of these columns."),
+    "v2": ("The person is carrying out this process: {{process}}. The column “{{column}}” seems to hold the {{value}} "
+           "of each row. Is there another column in the open attachment that could hold that very same value "
+           "instead, so that a careful clerk would have to ask which of the two is meant, for example a gross and a "
+           "net amount of the same thing? A column with a different kind of value does not count: a premium is not "
+           "a commission, a name is not a code, an address is not a name. If there is such a column, choose it; "
+           "otherwise answer None of these columns."),
+    "v3": ("The person is carrying out this process: {{process}}. The column “{{column}}” seems to hold the {{value}} "
+           "of each row. Is there another column in the open attachment that could hold that very same value "
+           "instead, so that a careful clerk would have to ask which of the two is meant, for example a gross and a "
+           "net amount of the same thing? A column that holds a different quantity does not count, even when some "
+           "of its numbers happen to be equal: an amount already paid is not an amount still to return, a premium "
+           "is not a commission, a name is not a code. If there is such a column, choose it; otherwise answer None "
+           "of these columns."),
+}
+
+
+def second_look_on() -> bool:
+    # Needs the "none of these columns" answer: without it the second look must always name some column.
+    return os.getenv("ENCORE_SECOND_LOOK", "1") == "1" and os.getenv("ENCORE_COLUMN_ABSENT", "1") == "1"
+
+
+def second_look_wording() -> tuple[str, str, dict[str, Any]]:
+    """(wording label, template, note of the Langfuse prompt version); ENCORE_SECOND_LOOK_WORDING picks one."""
+    wording = os.getenv("ENCORE_SECOND_LOOK_WORDING")
+    local = wording or DEFAULT_SECOND_LOOK
+    text, ref = tracing.prompt(SECOND_LOOK_PROMPT, wording or "production",
+                               SECOND_LOOK_WORDINGS.get(local, SECOND_LOOK_WORDINGS[DEFAULT_SECOND_LOOK]))
+    return local, text, ref
+
+
+
+def second_look_questions(sop: sops.Sop, attachment: dict[str, Any], decisions: dict[str, Decision],
+                          th: Thresholds) -> list[Question]:
+    """For every value whose column the judge is sure of, ask again with that column left out.
+
+    If the judge is just as sure that another column holds the value (gross and net earnings, say),
+    two columns could hold it, and the clerk should be asked instead of trusting the first answer.
+    Only fields that would otherwise be filled in get a second look.
+    """
+    if not second_look_on():
+        return []
+    labels = {f.id: f.label for f in sop.row_fields}
+    _, template, ref = second_look_wording()
+    out = []
+    for q in column_questions(sop, attachment):
+        d = decisions.get(q.id)
+        if d is None or d.top == ABSENT or d.p_top < th.include:
+            continue
+        rest = [o for o in q.options if o.id != d.top]
+        if not any(o.id != ABSENT for o in rest):
+            continue
+        field = q.payload["field"]
+        text = (template.replace("{{process}}", sop.title).replace("{{column}}", d.top)
+                .replace("{{value}}", labels.get(field, field)))
+        out.append(Question(id=COL2 + q.id[len(COL):], kind="choice", options=rest, instructions=text,
+                            payload={"field": field, "left_out": d.top, "prompt": ref}))
+    return out
+
+
+async def judge_columns(judge: Any, state: dict[str, Any], sop: sops.Sop, attachment: dict[str, Any],
+                        cols: Any, th: Thresholds) -> dict[str, Decision]:
+    """The column questions for one process, then a second look at every column the judge was sure of."""
+    from encore.judge import decide
+
+    decisions = await decide(judge, state, column_questions(sop, attachment), cols)
+    second = second_look_questions(sop, attachment, decisions, th)
+    if second:
+        decisions |= await decide(judge, state, second, cols)
+    return decisions
 
 
 class Match(BaseModel):
@@ -156,7 +260,7 @@ def column_verdict(match: Match, sop: sops.Sop, decisions: dict[str, Decision], 
         d = decisions.get(f"{COL}{sop.id}:{field.id}")
         if field.id in resolved:
             mapping[field.id], confidence[field.id] = resolved[field.id], 1.0
-        elif d is not None and d.p_top >= th.include and d.top != ABSENT:
+        elif d is not None and d.p_top >= th.include and d.top != ABSENT and not _another_column(sop, field.id, decisions, th):
             mapping[field.id], confidence[field.id] = d.top, d.p_top
         else:
             unsure.append(field.id)
@@ -173,6 +277,12 @@ def column_verdict(match: Match, sop: sops.Sop, decisions: dict[str, Decision], 
     if unsure:
         return match.model_copy(update=update | {"outcome": "ask", "reason": "close_call_column"})
     return match.model_copy(update=update | {"outcome": "offer", "reason": "matched"})
+
+
+def _another_column(sop: sops.Sop, field: str, decisions: dict[str, Decision], th: Thresholds) -> bool:
+    """The second look found a different column the judge would accept just as readily: a near-synonym."""
+    d = decisions.get(f"{COL2}{sop.id}:{field}")
+    return d is not None and d.top != ABSENT and d.p_top >= th.include
 
 
 def missing_values(sop: sops.Sop, values: dict[str, Any]) -> list[str]:

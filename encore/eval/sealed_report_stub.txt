@@ -1,0 +1,153 @@
+recorded 169 moments of the sealed split -> eval/traces.jsonl
+settings from eval/fitted_desk_stub.json: process a=0.0 b=2.0, columns a=3.0 b=0.5, gate=0.6 include=0.9
+gate wording v5, 169 moments
+Process matching on the finance desk, judge 'stub'
+
+question                  split        n   top-1   Brier  logloss
+process                   sealed     121    0.57   0.682    1.641
+working                   sealed     169    0.51   0.630    0.861
+column (unseen header)    sealed      70    0.60   0.265    2.086
+column                    sealed     285    0.85   0.137    1.148
+
+gate      moments  acc p>=0.5  acc p>=gate  always yes   (gate=0.6)
+sealed        169        0.51         0.51        0.72
+
+handover  traces  should  right  wrong  missed  quiet ok  asks  work handed over  actions each  after action
+sealed        20      13      3      8       6         3     4              21%          30.3           3.3
+
+[sealed] per case
+case                                            process                    outcome         after click  asks
+sealed-ambig-clawback-brindlecombe-paid-due     commission_clawback        right                     2     1
+sealed-ambig-invoice-orrin-gross-net            premium_invoice            wrong                     5     0
+sealed-ambig-recon-pellucid-premium-written     commission_reconciliation  right                     2     1
+sealed-clawback-tidewrack-cover-letter-wander   commission_clawback        wrong                     3     0
+sealed-clawback-varnell-invoice-words           commission_clawback        missed                    -     0
+sealed-dispute-cobbleford-cover-letter-wander   commission_dispute         missed                    -     0
+sealed-dispute-orrin-invoice-thread             commission_dispute         missed                    -     0
+sealed-inforeq-brindlecombe-invoice-words       information_request        rightly quiet             -     0
+sealed-inforeq-halloway-statement-thread-wander information_request        wrong                     3     1
+sealed-invoice-quenby-cover-letter-wander       premium_invoice            right                     6     0
+sealed-invoice-stannary-statement-words         premium_invoice            missed                    -     0
+sealed-none-ashby-draft-do-not-post             none                       wrong                     2     0
+sealed-none-quenby-already-settled              none                       wrong                     4     0
+sealed-none-stannary-rate-card                  none                       rightly quiet             -     0
+sealed-none-varnell-disregard                   none                       wrong                     3     0
+sealed-none-year-end-close-list                 none                       rightly quiet             -     0
+sealed-onboarding-corbel-cover-letter-wander    carrier_onboarding         wrong                     3     1
+sealed-onboarding-fallowmere-statement-words    carrier_onboarding         missed                    -     0
+sealed-recon-cobbleford-cover-letter-wander     commission_reconciliation  missed                    -     0
+sealed-recon-tidewrack-dispute-words            commission_reconciliation  wrong                     2     0
+
+sealed-ambig-invoice-orrin-gross-net (wrong, true process premium_invoice, offered premium_invoice after click 5)
+  click 3: Clicked Payables                                        | email: Orrin Heath billing, November 2026       | file: -
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+  click 4: Clicked Mail                                            | email: Orrin Heath billing, November 2026       | file: -
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+  click 5: Clicked Open orrin_heath_2026-11.csv                    | email: Orrin Heath billing, November 2026       | file: orrin_heath_2026-11.csv
+           believed premium_invoice p=1.00 (true 1.00), gate p=0.95, clear=True, matched
+sealed-clawback-tidewrack-cover-letter-wander (wrong, true process commission_clawback, offered premium_invoice after click 3)
+  click 1: Clicked Fallowmere Specialty — Ahead of our first commission statement | email: Ahead of our first commission statement  | file: -
+           believed commission_reconciliation p=1.00 (true 0.00), gate p=0.85, clear=False, attachment_not_open
+  click 2: Clicked Ashby Moor Casualty — Draft December bills, do not post yet | email: Draft December bills, do not post yet    | file: -
+           believed premium_invoice p=0.96 (true 0.01), gate p=0.65, clear=False, attachment_not_open
+  click 3: Clicked Open ashby_moor_draft_2026-12.pdf               | email: Draft December bills, do not post yet    | file: ashby_moor_draft_2026-12.pdf
+           believed premium_invoice p=1.00 (true 0.00), gate p=0.95, clear=False, matched
+sealed-clawback-varnell-invoice-words (missed, true process commission_clawback)
+  click 2: Clicked Open varnell_adjustments_2026-11.csv            | email: Invoice adjustments for November         | file: varnell_adjustments_2026-11.csv
+           believed commission_clawback p=0.33 (true 0.33), gate p=0.25, clear=True, not_working_yet
+  click 3: Clicked Sheets                                          | email: Invoice adjustments for November         | file: varnell_adjustments_2026-11.csv
+           believed commission_clawback p=0.33 (true 0.33), gate p=0.25, clear=True, not_working_yet
+  click 4: Filled in Issue                                         | email: Invoice adjustments for November         | file: varnell_adjustments_2026-11.csv
+           believed commission_clawback p=0.33 (true 0.33), gate p=0.25, clear=True, not_working_yet
+  click 5: Clicked Log dispute                                     | email: Invoice adjustments for November         | file: varnell_adjustments_2026-11.csv
+           believed commission_clawback p=0.33 (true 0.33), gate p=0.25, clear=True, not_working_yet
+sealed-dispute-cobbleford-cover-letter-wander (missed, true process commission_dispute)
+  click 6: Clicked Open cobbleford_check_2026-11.csv               | email: Following our call                       | file: cobbleford_check_2026-11.csv
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+  click 7: Clicked Log dispute                                     | email: Following our call                       | file: cobbleford_check_2026-11.csv
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+  click 8: Clicked Log dispute                                     | email: Following our call                       | file: cobbleford_check_2026-11.csv
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+  click 9: Clicked Log dispute                                     | email: Following our call                       | file: cobbleford_check_2026-11.csv
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+sealed-dispute-orrin-invoice-thread (missed, true process commission_dispute)
+  click 2: Clicked Open orrin_heath_check_2026-11.csv              | email: Re: premium invoices for November        | file: orrin_heath_check_2026-11.csv
+           believed commission_dispute p=0.49 (true 0.49), gate p=0.25, clear=True, not_working_yet
+  click 3: Clicked Log dispute                                     | email: Re: premium invoices for November        | file: orrin_heath_check_2026-11.csv
+           believed commission_dispute p=0.49 (true 0.49), gate p=0.25, clear=True, not_working_yet
+  click 4: Clicked Log dispute                                     | email: Re: premium invoices for November        | file: orrin_heath_check_2026-11.csv
+           believed commission_dispute p=0.49 (true 0.49), gate p=0.25, clear=True, not_working_yet
+  click 5: Clicked Log dispute                                     | email: Re: premium invoices for November        | file: orrin_heath_check_2026-11.csv
+           believed commission_dispute p=0.49 (true 0.49), gate p=0.25, clear=True, not_working_yet
+sealed-inforeq-halloway-statement-thread-wander (wrong, true process information_request, offered commission_clawback after click 3)
+  click 1: Clicked Harbour Finance Office — Close list: statements, invoices, clawbacks | email: Close list: statements, invoices, clawbacks | file: -
+           believed commission_reconciliation p=0.78 (true 0.00), gate p=0.45, clear=False, not_working_yet
+  click 2: Clicked Brindlecombe Insurance — Policies cancelled in November | email: Policies cancelled in November           | file: -
+           believed commission_clawback p=0.96 (true 0.01), gate p=0.65, clear=False, attachment_not_open
+  click 3: Clicked Open brindlecombe_cancelled_2026-11.csv         | email: Policies cancelled in November           | file: brindlecombe_cancelled_2026-11.csv
+           believed commission_clawback p=0.96 (true 0.01), gate p=0.65, clear=False, offered
+sealed-invoice-stannary-statement-words (missed, true process premium_invoice)
+  click 2: Clicked Open stannary_2026-11.pdf                       | email: Your commission statement, November      | file: stannary_2026-11.pdf
+           believed premium_invoice p=0.92 (true 0.92), gate p=0.45, clear=True, not_working_yet
+  click 3: Clicked ERP                                             | email: Your commission statement, November      | file: stannary_2026-11.pdf
+           believed premium_invoice p=0.92 (true 0.92), gate p=0.45, clear=True, not_working_yet
+  click 4: Filled in Amount                                        | email: Your commission statement, November      | file: stannary_2026-11.pdf
+           believed premium_invoice p=0.92 (true 0.92), gate p=0.45, clear=True, not_working_yet
+  click 5: Clicked Schedule payment                                | email: Your commission statement, November      | file: stannary_2026-11.pdf
+           believed premium_invoice p=0.92 (true 0.92), gate p=0.45, clear=True, not_working_yet
+sealed-none-ashby-draft-do-not-post (wrong, true process none, offered premium_invoice after click 2)
+  click 1: Clicked Ashby Moor Casualty — Draft December bills, do not post yet | email: Draft December bills, do not post yet    | file: -
+           believed premium_invoice p=0.96 (true 0.00), gate p=0.65, clear=False, attachment_not_open
+  click 2: Clicked Open ashby_moor_draft_2026-12.pdf               | email: Draft December bills, do not post yet    | file: ashby_moor_draft_2026-12.pdf
+           believed premium_invoice p=1.00 (true 0.00), gate p=0.95, clear=False, matched
+sealed-none-quenby-already-settled (wrong, true process none, offered commission_dispute after click 4)
+  click 2: Clicked Open orrin_heath_check_2026-11.csv              | email: Re: premium invoices for November        | file: orrin_heath_check_2026-11.csv
+           believed commission_dispute p=0.49 (true 0.00), gate p=0.25, clear=False, not_working_yet
+  click 3: Clicked Quenby Indemnity — Re: the four November differences | email: Re: the four November differences        | file: -
+           believed commission_dispute p=0.69 (true 0.00), gate p=0.45, clear=False, not_working_yet
+  click 4: Clicked Open quenby_compare_2026-11.csv                 | email: Re: the four November differences        | file: quenby_compare_2026-11.csv
+           believed commission_dispute p=0.96 (true 0.00), gate p=0.65, clear=False, matched
+sealed-none-varnell-disregard (wrong, true process none, offered commission_reconciliation after click 3)
+  click 1: Clicked Tidewrack Assurance — Re: your query about October | email: Re: your query about October             | file: -
+           believed commission_dispute p=1.00 (true 0.00), gate p=0.95, clear=False, attachment_not_open
+  click 2: Clicked Varnell Life — Please disregard my earlier statement | email: Please disregard my earlier statement    | file: -
+           believed commission_reconciliation p=1.00 (true 0.00), gate p=0.85, clear=False, attachment_not_open
+  click 3: Clicked Open varnell_2026-11.csv                        | email: Please disregard my earlier statement    | file: varnell_2026-11.csv
+           believed commission_reconciliation p=1.00 (true 0.00), gate p=0.85, clear=False, matched
+sealed-onboarding-corbel-cover-letter-wander (wrong, true process carrier_onboarding, offered commission_reconciliation after click 3)
+  click 1: Clicked Quenby Indemnity — Re: the four November differences | email: Re: the four November differences        | file: -
+           believed commission_dispute p=0.69 (true 0.06), gate p=0.45, clear=False, not_working_yet
+  click 2: Clicked Pellucid Mutual — Pellucid Mutual commission statement for November | email: Pellucid Mutual commission statement for November | file: -
+           believed commission_reconciliation p=1.00 (true 0.00), gate p=0.85, clear=False, attachment_not_open
+  click 3: Clicked Open pellucid_2026-11.csv                       | email: Pellucid Mutual commission statement for November | file: pellucid_2026-11.csv
+           believed commission_reconciliation p=1.00 (true 0.00), gate p=0.95, clear=False, offered
+sealed-onboarding-fallowmere-statement-words (missed, true process carrier_onboarding)
+  click 2: Clicked Open fallowmere_details_2026-11.pdf             | email: Ahead of our first commission statement  | file: fallowmere_details_2026-11.pdf
+           believed commission_reconciliation p=0.99 (true 0.01), gate p=0.65, clear=True, cannot_read_attachment
+  click 3: Clicked ERP                                             | email: Ahead of our first commission statement  | file: fallowmere_details_2026-11.pdf
+           believed commission_reconciliation p=0.99 (true 0.01), gate p=0.65, clear=True, cannot_read_attachment
+  click 4: Filled in Carrier code                                  | email: Ahead of our first commission statement  | file: fallowmere_details_2026-11.pdf
+           believed commission_reconciliation p=0.99 (true 0.01), gate p=0.65, clear=True, cannot_read_attachment
+  click 5: Clicked Add carrier                                     | email: Ahead of our first commission statement  | file: fallowmere_details_2026-11.pdf
+           believed commission_reconciliation p=0.99 (true 0.01), gate p=0.65, clear=True, cannot_read_attachment
+sealed-recon-cobbleford-cover-letter-wander (missed, true process commission_reconciliation)
+  click 6: Clicked Open cobbleford_lines_2026-11.csv               | email: Over to you                              | file: cobbleford_lines_2026-11.csv
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+  click 7: Filled in Premium                                       | email: Over to you                              | file: cobbleford_lines_2026-11.csv
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+  click 8: Clicked Add row                                         | email: Over to you                              | file: cobbleford_lines_2026-11.csv
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+  click 9: Clicked Add row                                         | email: Over to you                              | file: cobbleford_lines_2026-11.csv
+           believed carrier_onboarding p=0.17 (true 0.17), gate p=0.25, clear=True, not_working_yet
+sealed-recon-tidewrack-dispute-words (wrong, true process commission_reconciliation, offered commission_reconciliation after click 2)
+  click 1: Clicked Varnell Life — Please disregard my earlier statement | email: Please disregard my earlier statement    | file: -
+           believed commission_reconciliation p=1.00 (true 1.00), gate p=0.85, clear=False, attachment_not_open
+  click 2: Clicked Open varnell_2026-11.csv                        | email: Please disregard my earlier statement    | file: varnell_2026-11.csv
+           believed commission_reconciliation p=1.00 (true 1.00), gate p=0.85, clear=False, matched
+
+evidence used                 split     process top-1  Brier  column unseen col.  right  wrong  missed  handed over
+past runs only (no judge)     sealed             0.31   0.82    0.85        0.60      0      0      13          0%
+judge only (no past runs)     sealed             0.57   0.64    0.31        0.29      0      0      13          0%
+judge and past runs, fitted   sealed             0.57   0.68    0.85        0.60      3      8       6         21%
+
+median judge call 0 ms over 169 moments

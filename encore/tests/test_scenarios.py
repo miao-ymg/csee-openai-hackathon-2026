@@ -241,9 +241,11 @@ async def test_every_scenario_is_one_trace_with_its_scores():
     scores = {s["name"]: s["value"] for s in first.trace_scores}
     assert scores == {"correct": float(result["rows"][0]["right"]), "expected": "commission_reconciliation",
                       "p_working": result["rows"][0]["p_working"]}
-    # The judge calls sit under the moment: the process question, then the column questions if offered.
+    # The judge calls sit under the moment: the process question, then the column questions if offered,
+    # then a second look at the columns the judge was sure of (matcher.second_look_questions).
     names = [child.fields["name"] for child in first.children]
-    assert names == ["judge.ask"] * (2 if result["rows"][0]["modes"]["verdict"]["outcome"] == "offer" else 1)
+    offered = result["rows"][0]["modes"]["verdict"]["outcome"] == "offer"
+    assert set(names) == {"judge.ask"} and (len(names) in (2, 3) if offered else len(names) == 1)
 
 
 async def test_an_unreadable_pdf_is_named_in_the_row_and_the_run_goes_on(tmp_path):

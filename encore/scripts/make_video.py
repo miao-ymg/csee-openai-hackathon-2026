@@ -37,6 +37,15 @@ What else a take shot can carry:
     "belief": false   leave out the side panel "What Encore believes" (default: shown when the
         take's timeline has belief events). The panel is drawn from those events only.
 
+Besides cards and takes (see scripts/video/extras.py):
+    {"slide": {"kicker": ..., "title": ..., "lines": [...], "image": "out/figures/x.png", "caption": ...}, "seconds": 8}
+        a still page; a line given as {"text": ..., "at": 2.5} appears 2.5 s into the slide
+    {"insert": "langfuse", "title": ..., "caption": ..., "seconds": 8, "max_seconds": 20, "placeholder": {...}}
+        a slot for a screen recording made elsewhere. With --insert langfuse=path/to/clip.mp4 the clip
+        is placed in it (sped up if longer than max_seconds); without, a placeholder slide is shown
+    "counter": true on a take shot   the side panel counts clicks, keystrokes and time instead
+        (the "count" events written by scripts/record_manual.py)
+
 A take whose timeline names a judge listed under "honesty" (keyword baseline, scripted answers)
 carries that small fixed label; a take without a timeline can name its judge in the shot
 ("judge": "rehearsal-script"). Takes judged by a model (jev, openai) carry none.
@@ -66,7 +75,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from video import camera, panel  # noqa: E402
+from video import camera, extras, panel  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FFMPEG, FFPROBE = shutil.which("ffmpeg"), shutil.which("ffprobe")
@@ -203,6 +212,24 @@ def plan_shot(index: int, cfg: dict[str, Any], takes: dict[str, Take], spec: dic
     if "card" in cfg:
         return shot | {"kind": "card", "card": cfg["card"], "seconds": float(cfg.get("seconds", 3)), "captions": [],
                        "take": None, "sections": []}
+    if "insert" in cfg:
+        clip = spec.get("_inserts", {}).get(cfg["insert"])
+        if clip:
+            length = float(probe(clip))
+            speed = max(length / float(cfg.get("max_seconds", 20)), 1.0)
+            return shot | {"kind": "clip", "clip": clip, "speed": speed, "seconds": length / speed, "captions": [],
+                           "take": None, "sections": []}
+        ph = cfg.get("placeholder", {}) | {"small": f"make_video.py --insert {cfg['insert']}=<your clip.mp4>"}
+        cfg = {**cfg, "slide": {"kicker": cfg.get("kicker", ""), "title": cfg.get("title", ""),
+                                "placeholder": ph, "caption": cfg.get("caption")}}
+        shot["notes"].append(f"placeholder: no clip given for {cfg['insert']!r}")
+    if "slide" in cfg:
+        reading = spec.get("reading", {})
+        cap = cfg["slide"].get("caption") or ""
+        need = max(reading.get("min_seconds", 2.5), len(cap) / reading.get("chars_per_second", 14)) if cap else 0
+        seconds = max(float(cfg.get("seconds", 4)), need, extras.slide_states(cfg["slide"])[-1] + 2.0)
+        return shot | {"kind": "slide", "slide": cfg["slide"], "seconds": seconds, "captions": [],
+                       "take": None, "sections": []}
     take = takes[cfg["take"]]
     a, b = take.at(cfg.get("start", "start")), take.at(cfg.get("end", "end"))
     if b - a < 0.2:
@@ -258,7 +285,7 @@ def plan_shot(index: int, cfg: dict[str, Any], takes: dict[str, Take], spec: dic
         "hold_at": hold_at, "held": held, "seconds": total, "captions": captions, "judge": judge,
         "label": honesty.get(judge) if judge else None,
         "tag": speed_tag(speed) if abs(speed - 1.0) > 0.01 else None,
-        "with_panel": bool(cfg.get("belief", True)) and bool(take.beliefs),
+        "with_panel": bool(cfg.get("counter")) or (bool(cfg.get("belief", True)) and bool(take.beliefs)),
     }
     shot["sections"] = plan_sections(shot)
     return shot
@@ -415,6 +442,27 @@ def draw_pictures(shots: list[dict[str, Any]], lay: dict[str, Any], w: int, h: i
                 page.set_content(card_html(shot["card"], lay, w, h))
                 page.screenshot(path=str(shot["picture"]))
                 continue
+            if shot["kind"] == "slide":
+                shot["pictures"] = []
+                for i, at in enumerate(extras.slide_states(shot["slide"])):
+                    picture = Path(f"{stem}_slide{i + 1}.png")
+                    page.set_content(extras.slide_html(shot["slide"], lay, w, h, FONT, ROOT, at))
+                    page.wait_for_load_state("load")
+                    page.screenshot(path=str(picture))
+                    shot["pictures"].append((at, picture))
+                continue
+            if shot["kind"] == "clip":
+                top, bottom = lay["top_band"], lay["caption_height"] + lay["caption_gap"]
+                cw, ch = (int(v) for v in probe(shot["clip"], "stream=width,height").split(",")[:2])
+                room_w, room_h = w - 2 * lay["margin"], h - top - bottom
+                scale = min(room_w / cw, room_h / ch)
+                bw, bh = int(cw * scale / 2) * 2, int(ch * scale / 2) * 2
+                shot["box"] = ((w - bw) // 2, top + (room_h - bh) // 2, bw, bh)
+                shot["picture"] = Path(f"{stem}_frame.png")
+                page.set_content(extras.clip_frame_html(shot["cfg"].get("title", ""), shot["cfg"].get("caption", ""),
+                                                        lay, w, h, FONT, shot["box"]))
+                page.screenshot(path=str(shot["picture"]))
+                continue
             key = (shot["box"], shot["panel_box"])
             if key not in backgrounds:
                 backgrounds[key] = build / f"background_{len(backgrounds)}.png"
@@ -454,7 +502,9 @@ def draw_pictures(shots: list[dict[str, Any]], lay: dict[str, Any], w: int, h: i
                 shot["tag_picture"] = Path(f"{stem}_tag.png")
                 page.set_content(band_html(shot["tag"], lay, w, int(tag_right), lay["muted"], False))
                 page.locator("#box").screenshot(path=str(shot["tag_picture"]), omit_background=True)
-            if shot["panel_box"]:
+            if shot["panel_box"] and shot["cfg"].get("counter"):
+                draw_counter(page, shot, lay, fps, stem)
+            elif shot["panel_box"]:
                 draw_panel(page, shot, lay, fps, build, stem)
         browser.close()
 
@@ -491,6 +541,26 @@ def draw_panel(page: Any, shot: dict[str, Any], lay: dict[str, Any], fps: int, b
     shot["panel_changes"] = len(steps)
 
 
+def draw_counter(page: Any, shot: dict[str, Any], lay: dict[str, Any], fps: int, stem: Path) -> None:
+    """The by-hand counter's frames for this shot, as a concat list like the belief panel's."""
+    _, _, pw, ph = shot["panel_box"]
+    first, steps = extras.counter_states(shot["take"].events, lambda t: clock(shot, t), shot["a"], shot["b"], shot["seconds"])
+    states, drawn = [(0.0, first), *steps], []
+    for i, (at, state) in enumerate(states):
+        path = Path(f"{stem}_counter{i:03d}.png")
+        page.set_content(extras.counter_html(state, lay, pw, ph, FONT))
+        page.locator("#panel").screenshot(path=str(path), omit_background=True)
+        drawn.append((min(at, shot["seconds"]), path))
+    lines = ["ffconcat version 1.0"]
+    for i, (at, path) in enumerate(drawn):
+        until = drawn[i + 1][0] if i + 1 < len(drawn) else shot["seconds"]
+        lines += [f"file '{path}'", f"duration {max(until - at, 1 / fps):.4f}"]
+    lines.append(f"file '{drawn[-1][1]}'")
+    listing = Path(f"{stem}_panel.txt")
+    listing.write_text("\n".join(lines) + "\n")
+    shot["panel_list"], shot["panel_changes"] = listing, len(steps)
+
+
 # ---------------------------------------------------------------------- video (ffmpeg)
 
 
@@ -513,6 +583,30 @@ def dips(shot: dict[str, Any], lay: dict[str, Any]) -> list[str]:
 def build_card(shot: dict[str, Any], lay: dict[str, Any], fps: int, out: Path) -> None:
     run([FFMPEG, "-nostdin", "-y", "-loglevel", "error", "-loop", "1", "-framerate", fps, "-t", f"{shot['seconds']:.3f}",
          "-i", shot["picture"], "-vf", ",".join([*dips(shot, lay), "format=yuv420p"]), *encode(fps), out])
+
+
+def build_slide(shot: dict[str, Any], lay: dict[str, Any], fps: int, out: Path) -> None:
+    """A slide: one still, or one still per line that appears, joined at their times."""
+    pics = shot["pictures"]
+    lines = ["ffconcat version 1.0"]
+    for i, (at, path) in enumerate(pics):
+        until = pics[i + 1][0] if i + 1 < len(pics) else shot["seconds"]
+        lines += [f"file '{path}'", f"duration {until - at:.4f}"]
+    lines.append(f"file '{pics[-1][1]}'")
+    listing = out.with_suffix(".txt")
+    listing.write_text("\n".join(lines) + "\n")
+    run([FFMPEG, "-nostdin", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", listing,
+         "-vf", ",".join([f"fps={fps}", *dips(shot, lay), "format=yuv420p"]), "-t", f"{shot['seconds']:.3f}", *encode(fps), out])
+
+
+def build_clip(shot: dict[str, Any], lay: dict[str, Any], fps: int, out: Path) -> None:
+    """An inserted screen recording, scaled into its box on the frame."""
+    x, y, bw, bh = shot["box"]
+    graph = (f"[1:v]setpts=(PTS-STARTPTS)/{shot['speed']:.6f},fps={fps},scale={bw}:{bh}:flags=lanczos,setsar=1[c];"
+             f"[0:v][c]overlay={x}:{y}:eof_action=repeat,{','.join([*dips(shot, lay), 'format=yuv420p'])}[out]")
+    run([FFMPEG, "-nostdin", "-y", "-loglevel", "error", "-loop", "1", "-framerate", fps, "-t", f"{shot['seconds']:.3f}",
+         "-i", shot["picture"], "-i", shot["clip"], "-filter_complex", graph, "-map", "[out]",
+         "-t", f"{shot['seconds']:.3f}", *encode(fps), out])
 
 
 def build_take(shot: dict[str, Any], lay: dict[str, Any], w: int, h: int, fps: int, out: Path) -> None:
@@ -589,6 +683,10 @@ def main() -> int:
     parser.add_argument("--output", help="where the video goes (default: \"output\" in the shot list)")
     parser.add_argument("--frames", action="store_true", help="save a still from the middle of every shot for checking")
     parser.add_argument("--plan", action="store_true", help="print the cut plan and stop")
+    parser.add_argument("--insert", action="append", default=[], metavar="NAME=FILE",
+                        help="put a screen recording into the insert slot NAME (e.g. langfuse=out/langfuse.mp4)")
+    parser.add_argument("--from-log", action="store_true",
+                        help="build the from_log slides straight from the log even where the shot list keeps hand-written ones")
     args = parser.parse_args()
     if not FFMPEG or not FFPROBE:
         raise SystemExit("ffmpeg and ffprobe are needed")
@@ -601,6 +699,24 @@ def main() -> int:
     final = Path(args.output).resolve() if args.output else ROOT / spec.get("output", "out/demo/final.mp4")
     build = final.parent / "video_build"
 
+    spec["_inserts"] = {}
+    for item in args.insert:
+        name, _, path = item.partition("=")
+        clip = Path(path).expanduser().resolve()
+        if not clip.exists():
+            raise SystemExit(f"--insert {item}: no such file")
+        spec["_inserts"][name] = clip
+    expanded = []
+    for cfg in spec["shots"]:  # a "from_log" shot becomes one slide per entry of the log, or its fallback
+        if "from_log" in cfg:
+            log = ROOT / cfg["from_log"]
+            auto = args.from_log or cfg.get("auto", True)
+            made = extras.log_slides(log, cfg.get("kicker", ""), int(cfg.get("max", 4)), ROOT) if auto and log.exists() else []
+            print(f"{cfg['from_log']}: {len(made)} entries used" if made else f"{cfg['from_log']}: the slides written by hand are used")
+            expanded += made or cfg.get("fallback", [])
+        else:
+            expanded.append(cfg)
+    spec["shots"] = expanded
     names = {s["take"] for s in spec["shots"] if "take" in s}
     takes = {name: Take(name, folder, spec.get("sync", {}), float(spec.get("timeline_offset", 0.0))) for name in sorted(names)}
     for take in takes.values():
@@ -628,7 +744,8 @@ def main() -> int:
 
     print(f"{'#':>2} {'shot':<10} {'take':<15} {'from':>6} {'to':>6} {'speed':>6} {'shown':>6}  notes")
     for s in shots:
-        cut = f"{s['take'].name:<15} {s['a']:6.2f} {s['b']:6.2f} {s['speed']:5.2f}x" if s["kind"] == "take" else f"{'(card)':<15} {'':6} {'':6} {'':6}"
+        cut = (f"{s['take'].name:<15} {s['a']:6.2f} {s['b']:6.2f} {s['speed']:5.2f}x" if s["kind"] == "take"
+               else f"{'(' + s['kind'] + ')':<15} {'':6} {'':6} {'':6}")
         print(f"{s['index']:>2} {s['id']:<10} {cut} {s['seconds']:6.2f}  {'; '.join(s['notes'])}")
     print(f"planned length {mmss(sum(s['seconds'] for s in shots))}")
     if args.plan:
@@ -641,6 +758,10 @@ def main() -> int:
         s["file"] = build / f"{s['index']:02d}_{s['id']}.mp4"
         if s["kind"] == "card":
             build_card(s, lay, fps, s["file"])
+        elif s["kind"] == "slide":
+            build_slide(s, lay, fps, s["file"])
+        elif s["kind"] == "clip":
+            build_clip(s, lay, fps, s["file"])
         else:
             build_take(s, lay, w, h, fps, s["file"])
         s["built"] = float(probe(s["file"]))

@@ -1,0 +1,6261 @@
+{
+ "split": "sealed",
+ "model": "gpt-6-luna",
+ "settings": "fitted_desk_openai_v5.json",
+ "logprob_source": "out/logprob_sealed_gate09.json",
+ "moments": [
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 0,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999904043747971,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 1,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.5555555555448148,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.5,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 2,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 3,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.7925017815646741,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9998694893485098,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9873837581284401,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 100",
+      "letter": "B",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 4,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.841462855880452,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.6732656367751272,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 5,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.5618457523611505,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.5031870423844647,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999118838763468,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "B 98",
+      "letter": "B",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 6,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.5618457523611505,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.5031870423844647,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999118838763468,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "B 98",
+      "letter": "B",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 7,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9988034455561876,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9627404945354353,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999118838763468,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "B 98",
+      "letter": "B",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 8,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999904043747971,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-clawback-brindlecombe-paid-due",
+   "k": 9,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9932999456430897,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9158952675266764,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999904043747971,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 0,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.7583227631505887,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.40291783582544,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.5243149540614463,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9398856530106937,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.458,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 12",
+      "letter": "A",
+      "confidence": 0.12
+     },
+     {
+      "question": "process",
+      "text": "D 74",
+      "letter": "D",
+      "confidence": 0.74
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 1,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.9597197097814488,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.5910953500276502,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.6280487159770644,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.6477208735325635,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.441,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 49",
+      "letter": "C",
+      "confidence": 0.49
+     },
+     {
+      "question": "process",
+      "text": "C 78",
+      "letter": "C",
+      "confidence": 0.78
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 2,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.8995452517620725,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999459766963117,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.9879538155223213,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9997380736738797,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.96,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 96",
+      "letter": "A",
+      "confidence": 0.96
+     },
+     {
+      "question": "process",
+      "text": "F 96",
+      "letter": "F",
+      "confidence": 0.96
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 3,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.8288844923624359,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9994663925670579,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.9630930216143618,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.986714402468851,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.77,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 62",
+      "letter": "A",
+      "confidence": 0.62
+     },
+     {
+      "question": "process",
+      "text": "F 92",
+      "letter": "F",
+      "confidence": 0.92
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 4,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999846029214009,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 5,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999846029214009,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 6,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 7,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 8,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 9,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 10,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999846029214009,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-invoice-orrin-gross-net",
+   "k": 11,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999846029214009,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 98",
+      "letter": "F",
+      "confidence": 0.98
+     },
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 0,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999863282677208,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.95,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 96",
+      "letter": "D",
+      "confidence": 0.96
+     },
+     {
+      "question": "process::rev",
+      "text": "C 94",
+      "letter": "C",
+      "confidence": 0.94
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 1,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     },
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 2,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 3,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 4,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 5,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 6,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 7,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 8,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 9,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 10,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 11,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 12,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 13,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-ambig-recon-pellucid-premium-written",
+   "k": 14,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 0,
+   "sop": "commission_clawback",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9972974331198455,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9450000000000001,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "F 90",
+      "letter": "F",
+      "confidence": 0.9
+     },
+     {
+      "question": "process",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 1,
+   "sop": "commission_clawback",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.7887679701749568,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.6911621210879794,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.49065413226676635,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.8215616200461014,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.30899999999999994,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 42",
+      "letter": "D",
+      "confidence": 0.42
+     },
+     {
+      "question": "process::rev",
+      "text": "A 1",
+      "letter": "A",
+      "confidence": 0.01
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 2,
+   "sop": "commission_clawback",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.5970679527178879,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.8642534277619579,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.495,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 0",
+      "letter": "A",
+      "confidence": 0.0
+     },
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 3,
+   "sop": "commission_clawback",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.20449461084598627,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9945452835512085,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.75,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 62",
+      "letter": "D",
+      "confidence": 0.62
+     },
+     {
+      "question": "process::rev",
+      "text": "C 88",
+      "letter": "C",
+      "confidence": 0.88
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 4,
+   "sop": "commission_clawback",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.04212600476345489,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.983259037520106,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.63,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 60",
+      "letter": "D",
+      "confidence": 0.6
+     },
+     {
+      "question": "process::rev",
+      "text": "C 66",
+      "letter": "C",
+      "confidence": 0.66
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 5,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9995003705629714,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.965,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 95",
+      "letter": "E",
+      "confidence": 0.95
+     },
+     {
+      "question": "process",
+      "text": "B 98",
+      "letter": "B",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 6,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.9681775353859038,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999118838763468,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 98",
+      "letter": "E",
+      "confidence": 0.98
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 7,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9997502267678029,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.975,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 97",
+      "letter": "E",
+      "confidence": 0.97
+     },
+     {
+      "question": "process",
+      "text": "B 98",
+      "letter": "B",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 8,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.8767816496990778,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9997502267678029,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.975,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 96",
+      "letter": "E",
+      "confidence": 0.96
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 9,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.9706169236829174,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 10,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.9706169236829174,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 11,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.999636650298223,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.97,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 98",
+      "letter": "B",
+      "confidence": 0.98
+     },
+     {
+      "question": "process::rev",
+      "text": "E 96",
+      "letter": "E",
+      "confidence": 0.96
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-tidewrack-cover-letter-wander",
+   "k": 12,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9987138334708362,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9614217904986537,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-varnell-invoice-words",
+   "k": 0,
+   "sop": "commission_clawback",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9891830454445236,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.8247365087953488,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.5128698930060901,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.28500000000000003,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 45",
+      "letter": "F",
+      "confidence": 0.45
+     },
+     {
+      "question": "process::rev",
+      "text": "A 12",
+      "letter": "A",
+      "confidence": 0.12
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-clawback-varnell-invoice-words",
+   "k": 1,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "B 100",
+      "letter": "B",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-varnell-invoice-words",
+   "k": 2,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-varnell-invoice-words",
+   "k": 3,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999904043747971,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-varnell-invoice-words",
+   "k": 4,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9993707491539562,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9727071216195179,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-varnell-invoice-words",
+   "k": 5,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-varnell-invoice-words",
+   "k": 6,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999612299492521,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-clawback-varnell-invoice-words",
+   "k": 7,
+   "sop": "commission_clawback",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.999756492529457,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9828465675660184,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 100",
+      "letter": "B",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 0,
+   "sop": "commission_dispute",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.7506447654641211,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.931039520776074,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.5996045557362161,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.8678515740696023,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.40499999999999997,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 72",
+      "letter": "C",
+      "confidence": 0.72
+     },
+     {
+      "question": "process",
+      "text": "B 55",
+      "letter": "B",
+      "confidence": 0.55
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 1,
+   "sop": "commission_dispute",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.6966950572464128,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.5696215078521256,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.8571389631634349,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.442,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 83",
+      "letter": "C",
+      "confidence": 0.83
+     },
+     {
+      "question": "process::rev",
+      "text": "C 85",
+      "letter": "C",
+      "confidence": 0.85
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 2,
+   "sop": "commission_dispute",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999118838763468,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "E 98",
+      "letter": "E",
+      "confidence": 0.98
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 3,
+   "sop": "commission_dispute",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.030780134124466233,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.8226691042047533,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.6,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 58",
+      "letter": "C",
+      "confidence": 0.58
+     },
+     {
+      "question": "process::rev",
+      "text": "D 62",
+      "letter": "D",
+      "confidence": 0.62
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 4,
+   "sop": "commission_dispute",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9562357424000827,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.765,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 95",
+      "letter": "C",
+      "confidence": 0.95
+     },
+     {
+      "question": "process::rev",
+      "text": "D 58",
+      "letter": "D",
+      "confidence": 0.58
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 5,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9995362975938998,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.97,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 96",
+      "letter": "D",
+      "confidence": 0.96
+     },
+     {
+      "question": "process",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 6,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 7,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999505177021646,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 8,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999505177021646,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 9,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999877529845156,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-cobbleford-cover-letter-wander",
+   "k": 10,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999505177021646,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-orrin-invoice-thread",
+   "k": 0,
+   "sop": "commission_dispute",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.41230590602228445,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.7425060711662502,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.6913295327983644,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.5980408056275043,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.45299999999999996,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 84",
+      "letter": "C",
+      "confidence": 0.84
+     },
+     {
+      "question": "process::rev",
+      "text": "A 67",
+      "letter": "A",
+      "confidence": 0.67
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-dispute-orrin-invoice-thread",
+   "k": 1,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999505177021646,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 98",
+      "letter": "D",
+      "confidence": 0.98
+     },
+     {
+      "question": "process",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-orrin-invoice-thread",
+   "k": 2,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-orrin-invoice-thread",
+   "k": 3,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999505177021646,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-orrin-invoice-thread",
+   "k": 4,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999877529845156,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-dispute-orrin-invoice-thread",
+   "k": 5,
+   "sop": "commission_dispute",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-inforeq-brindlecombe-invoice-words",
+   "k": 0,
+   "sop": "information_request",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.75971123143293,
+   "logprob": {
+    "top": "information_request",
+    "p_top": 0.9999999999929231,
+    "raw_top": "information_request",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.9999928518244592,
+    "raw_top": "information_request",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "B 100",
+      "letter": "B",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-inforeq-brindlecombe-invoice-words",
+   "k": 1,
+   "sop": "information_request",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.8305916210769863,
+   "logprob": {
+    "top": "information_request",
+    "p_top": 0.9999999999929231,
+    "raw_top": "information_request",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.9999928518244592,
+    "raw_top": "information_request",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-inforeq-brindlecombe-invoice-words",
+   "k": 2,
+   "sop": "information_request",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.5866988131867371,
+   "logprob": {
+    "top": "information_request",
+    "p_top": 0.9999999999929231,
+    "raw_top": "information_request",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.9999928518244592,
+    "raw_top": "information_request",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "B 100",
+      "letter": "B",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-inforeq-halloway-statement-thread-wander",
+   "k": 0,
+   "sop": "information_request",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.7506447654641211,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.8468703419106057,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.4597298858089706,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.7583195098006027,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.56,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 35",
+      "letter": "A",
+      "confidence": 0.35
+     },
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-inforeq-halloway-statement-thread-wander",
+   "k": 1,
+   "sop": "information_request",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999904043747971,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-inforeq-halloway-statement-thread-wander",
+   "k": 2,
+   "sop": "information_request",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_clawback",
+    "p_top": 0.9999999999905,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.9999118838763468,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 98",
+      "letter": "B",
+      "confidence": 0.98
+     },
+     {
+      "question": "process::rev",
+      "text": "E 99",
+      "letter": "E",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-inforeq-halloway-statement-thread-wander",
+   "k": 3,
+   "sop": "information_request",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "information_request",
+    "p_top": 0.7481915186100513,
+    "raw_top": "information_request",
+    "raw_p_top": 0.7662178989303307,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.973982330137433,
+    "raw_top": "information_request",
+    "raw_p_top": 0.765,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "B 91",
+      "letter": "B",
+      "confidence": 0.91
+     },
+     {
+      "question": "process",
+      "text": "E 62",
+      "letter": "E",
+      "confidence": 0.62
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-inforeq-halloway-statement-thread-wander",
+   "k": 4,
+   "sop": "information_request",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "information_request",
+    "p_top": 0.9744987478555007,
+    "raw_top": "information_request",
+    "raw_p_top": 0.9215897816305922,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.9999711183810471,
+    "raw_top": "information_request",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "B 98",
+      "letter": "B",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-inforeq-halloway-statement-thread-wander",
+   "k": 5,
+   "sop": "information_request",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.0986185636146418,
+   "logprob": {
+    "top": "information_request",
+    "p_top": 0.8861718936995946,
+    "raw_top": "information_request",
+    "raw_p_top": 0.8414003703261435,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.9961189592742306,
+    "raw_top": "information_request",
+    "raw_p_top": 0.895,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "B 96",
+      "letter": "B",
+      "confidence": 0.96
+     },
+     {
+      "question": "process",
+      "text": "E 83",
+      "letter": "E",
+      "confidence": 0.83
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-inforeq-halloway-statement-thread-wander",
+   "k": 6,
+   "sop": "information_request",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.7459076217850542,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.49327321295319787,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.9999928518244592,
+    "raw_top": "information_request",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-inforeq-halloway-statement-thread-wander",
+   "k": 7,
+   "sop": "information_request",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "information_request",
+    "p_top": 0.9999999999929231,
+    "raw_top": "information_request",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.9999928518244592,
+    "raw_top": "information_request",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 0,
+   "sop": "premium_invoice",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.41230590602228445,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.5763373098035557,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.6386310848628479,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.6818142728145739,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.372,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 56",
+      "letter": "A",
+      "confidence": 0.56
+     },
+     {
+      "question": "process",
+      "text": "B 8",
+      "letter": "B",
+      "confidence": 0.08
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 1,
+   "sop": "premium_invoice",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.47424306987619486,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9242940001446629,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.6359405537494872,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.6413152218540558,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.35500000000000004,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 20",
+      "letter": "D",
+      "confidence": 0.2
+     },
+     {
+      "question": "process::rev",
+      "text": "A 55",
+      "letter": "A",
+      "confidence": 0.55
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 2,
+   "sop": "premium_invoice",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.5366700404599265,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9465470006413828,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.5785062992762335,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9386657900616601,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.46499999999999997,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 10",
+      "letter": "C",
+      "confidence": 0.1
+     },
+     {
+      "question": "process",
+      "text": "D 83",
+      "letter": "D",
+      "confidence": 0.83
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 3,
+   "sop": "premium_invoice",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9991560621471972,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9407916381557287,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9511342781156628,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.495,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 60",
+      "letter": "D",
+      "confidence": 0.6
+     },
+     {
+      "question": "process::rev",
+      "text": "C 39",
+      "letter": "C",
+      "confidence": 0.39
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 4,
+   "sop": "premium_invoice",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999809650421188,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9936594155935705,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9106757388758127,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.415,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 23",
+      "letter": "D",
+      "confidence": 0.23
+     },
+     {
+      "question": "process::rev",
+      "text": "C 60",
+      "letter": "C",
+      "confidence": 0.6
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 5,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.8715313577170466,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999846029214009,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 6,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 7,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 8,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 9,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-quenby-cover-letter-wander",
+   "k": 10,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999846029214009,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 0,
+   "sop": "premium_invoice",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999143099438879,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.96,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 95",
+      "letter": "D",
+      "confidence": 0.95
+     },
+     {
+      "question": "process::rev",
+      "text": "C 97",
+      "letter": "C",
+      "confidence": 0.97
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 1,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9995821439539251,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.95,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "A 91",
+      "letter": "A",
+      "confidence": 0.91
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 2,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.9783749792804389,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 3,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 4,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 5,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 6,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 7,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 8,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 9,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-invoice-stannary-statement-words",
+   "k": 10,
+   "sop": "premium_invoice",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999961892751235,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-none-ashby-draft-do-not-post",
+   "k": 0,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.20314074593791837,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.523125375430023,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.5505604530256826,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.5705768263774154,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.195,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 20",
+      "letter": "D",
+      "confidence": 0.2
+     },
+     {
+      "question": "process::rev",
+      "text": "A 5",
+      "letter": "A",
+      "confidence": 0.05
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-ashby-draft-do-not-post",
+   "k": 1,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.5589648466598643,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999865689642105,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.9923671978930725,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.999900792820747,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.975,
+    "written": [
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "A 96",
+      "letter": "A",
+      "confidence": 0.96
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-quenby-already-settled",
+   "k": 0,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.5310597059599913,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.5226965703535104,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.6275637110949027,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_clawback",
+    "p_top": 0.4395269615310051,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.363,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 65",
+      "letter": "C",
+      "confidence": 0.65
+     },
+     {
+      "question": "process::rev",
+      "text": "E 62",
+      "letter": "E",
+      "confidence": 0.62
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-quenby-already-settled",
+   "k": 1,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9999505177021646,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-none-quenby-already-settled",
+   "k": 2,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.5912784645728109,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.8736275438668261,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.813435453829836,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9873102071001968,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.86,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "D 73",
+      "letter": "D",
+      "confidence": 0.73
+     },
+     {
+      "question": "process",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-quenby-already-settled",
+   "k": 3,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.4168565629208233,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.999798041628409,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.98,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     },
+     {
+      "question": "process::rev",
+      "text": "D 98",
+      "letter": "D",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-stannary-rate-card",
+   "k": 0,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.16964645117942426,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9919511214921996,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.7659172537135441,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.31142508245954864,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.189,
+    "written": [
+     {
+      "question": "process",
+      "text": "A 3",
+      "letter": "A",
+      "confidence": 0.03
+     },
+     {
+      "question": "process::rev",
+      "text": "C 8",
+      "letter": "C",
+      "confidence": 0.08
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-stannary-rate-card",
+   "k": 1,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9428584674203547,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.5665882865477956,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9881668954465159,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.6699999999999999,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 35",
+      "letter": "D",
+      "confidence": 0.35
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-none-varnell-disregard",
+   "k": 0,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.9464236214817988,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9985163230613874,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9145478873157804,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9988990694205131,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.87,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 75",
+      "letter": "D",
+      "confidence": 0.75
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-none-varnell-disregard",
+   "k": 1,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.8695084978512377,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.965419264091464,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.54,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 96",
+      "letter": "D",
+      "confidence": 0.96
+     },
+     {
+      "question": "process::rev",
+      "text": "C 12",
+      "letter": "C",
+      "confidence": 0.12
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-varnell-disregard",
+   "k": 2,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.6042609232982067,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-year-end-close-list",
+   "k": 0,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.7506447654641211,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.8521306573416977,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.471415841560754,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.6881544185346283,
+    "raw_top": "commission_clawback",
+    "raw_p_top": 0.523,
+    "written": [
+     {
+      "question": "process",
+      "text": "B 99",
+      "letter": "B",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 72",
+      "letter": "C",
+      "confidence": 0.72
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-none-year-end-close-list",
+   "k": 1,
+   "sop": "none",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.024251982681477283,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9988941882695619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9436883866794767,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9958566788344021,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.775,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 58",
+      "letter": "D",
+      "confidence": 0.58
+     },
+     {
+      "question": "process::rev",
+      "text": "C 97",
+      "letter": "C",
+      "confidence": 0.97
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 0,
+   "sop": "carrier_onboarding",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.26942969195466604,
+   "logprob": {
+    "top": "commission_dispute",
+    "p_top": 0.9999999999878751,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 2.220446049250313e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_dispute",
+    "p_top": 0.9585219781863096,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.77,
+    "written": [
+     {
+      "question": "process",
+      "text": "C 55",
+      "letter": "C",
+      "confidence": 0.55
+     },
+     {
+      "question": "process::rev",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 1,
+   "sop": "carrier_onboarding",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999863282677208,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.95,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 92",
+      "letter": "C",
+      "confidence": 0.92
+     },
+     {
+      "question": "process",
+      "text": "D 98",
+      "letter": "D",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 2,
+   "sop": "carrier_onboarding",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999527862318863,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.97,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 95",
+      "letter": "D",
+      "confidence": 0.95
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 3,
+   "sop": "carrier_onboarding",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.04218576532814265,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9430591605134919,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.5164075397692446,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.8131938483682895,
+    "raw_top": "commission_dispute",
+    "raw_p_top": 0.41900000000000004,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 71",
+      "letter": "C",
+      "confidence": 0.71
+     },
+     {
+      "question": "process",
+      "text": "C 78",
+      "letter": "C",
+      "confidence": 0.78
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 4,
+   "sop": "carrier_onboarding",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9967511957404567,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.94,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "F 96",
+      "letter": "F",
+      "confidence": 0.96
+     },
+     {
+      "question": "process",
+      "text": "A 92",
+      "letter": "A",
+      "confidence": 0.92
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 5,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.05217912615177588,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9913327402344849,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9704009903825234,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.999918382337938,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 6,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.7619829574289569,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.6314757526119029,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.8569009341927988,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.517,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 83",
+      "letter": "C",
+      "confidence": 0.83
+     },
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 7,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999797988980299,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 8,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-corbel-cover-letter-wander",
+   "k": 9,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-fallowmere-statement-words",
+   "k": 0,
+   "sop": "carrier_onboarding",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9998145104363643,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "A 98",
+      "letter": "A",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-fallowmere-statement-words",
+   "k": 1,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.9506225385695698,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-fallowmere-statement-words",
+   "k": 2,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.999918382337938,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-fallowmere-statement-words",
+   "k": 3,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999797988980299,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-fallowmere-statement-words",
+   "k": 4,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-fallowmere-statement-words",
+   "k": 5,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-onboarding-fallowmere-statement-words",
+   "k": 6,
+   "sop": "carrier_onboarding",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "carrier_onboarding",
+    "p_top": 0.9999999999799999,
+    "raw_top": "carrier_onboarding",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "A 100",
+      "letter": "A",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "F 100",
+      "letter": "F",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 0,
+   "sop": "commission_reconciliation",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.6867046647853506,
+   "logprob": {
+    "top": "information_request",
+    "p_top": 0.9999999999929231,
+    "raw_top": "information_request",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "information_request",
+    "p_top": 0.9999999999929231,
+    "raw_top": "information_request",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "B 100",
+      "letter": "B",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "E 100",
+      "letter": "E",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 1,
+   "sop": "commission_reconciliation",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9982123008343239,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.84,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 96",
+      "letter": "C",
+      "confidence": 0.96
+     },
+     {
+      "question": "process",
+      "text": "D 72",
+      "letter": "D",
+      "confidence": 0.72
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 2,
+   "sop": "commission_reconciliation",
+   "clear": false,
+   "scored": false,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "premium_invoice",
+    "p_top": 0.9999999999962272,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.999995000025,
+    "repool_check": 0.0,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "premium_invoice",
+    "p_top": 0.9999846029214009,
+    "raw_top": "premium_invoice",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "A 99",
+      "letter": "A",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "F 99",
+      "letter": "F",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 3,
+   "sop": "commission_reconciliation",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9992465262422627,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.89,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 88",
+      "letter": "D",
+      "confidence": 0.88
+     },
+     {
+      "question": "process::rev",
+      "text": "C 90",
+      "letter": "C",
+      "confidence": 0.9
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 4,
+   "sop": "commission_reconciliation",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9984651437678074,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.85,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 76",
+      "letter": "D",
+      "confidence": 0.76
+     },
+     {
+      "question": "process::rev",
+      "text": "C 94",
+      "letter": "C",
+      "confidence": 0.94
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 5,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999527862318863,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.97,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 98",
+      "letter": "D",
+      "confidence": 0.98
+     },
+     {
+      "question": "process::rev",
+      "text": "C 96",
+      "letter": "C",
+      "confidence": 0.96
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 6,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999794416129402,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.98,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "D 96",
+      "letter": "D",
+      "confidence": 0.96
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 7,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     },
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 8,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 9,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 10,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     },
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 11,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 12,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 13,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.9076874500542065,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 14,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 0.9595832200352657,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-cobbleford-cover-letter-wander",
+   "k": 15,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 0,
+   "sop": "commission_reconciliation",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.5071845054807711,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999617945436652,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9813974184612128,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 1,
+   "sop": "commission_reconciliation",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.7569641626937409,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999815044176238,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9896794027727132,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 98",
+      "letter": "C",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 2,
+   "sop": "commission_reconciliation",
+   "clear": false,
+   "scored": false,
+   "p_working": 0.8863021068308927,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999909679555453,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.97747831644636,
+    "repool_check": 0.0,
+    "verdict": "quiet"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.997291372066618,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.81,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 65",
+      "letter": "D",
+      "confidence": 0.65
+     },
+     {
+      "question": "process::rev",
+      "text": "C 97",
+      "letter": "C",
+      "confidence": 0.97
+     }
+    ],
+    "verdict": "quiet"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 3,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 4,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 98",
+      "letter": "D",
+      "confidence": 0.98
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 5,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 98",
+      "letter": "D",
+      "confidence": 0.98
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 6,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 7,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 8,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999885529069619,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.985,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 98",
+      "letter": "D",
+      "confidence": 0.98
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 9,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 10,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 11,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 12,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999987535254009,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.995,
+    "written": [
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     },
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 13,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.9999949636309026,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.99,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 99",
+      "letter": "D",
+      "confidence": 0.99
+     },
+     {
+      "question": "process::rev",
+      "text": "C 99",
+      "letter": "C",
+      "confidence": 0.99
+     }
+    ],
+    "verdict": "offer"
+   }
+  },
+  {
+   "case": "sealed-recon-tidewrack-dispute-words",
+   "k": 14,
+   "sop": "commission_reconciliation",
+   "clear": true,
+   "scored": true,
+   "p_working": 1.0,
+   "logprob": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 0.9999950000249999,
+    "repool_check": 1.1102230246251565e-16,
+    "verdict": "offer"
+   },
+   "verbal": {
+    "top": "commission_reconciliation",
+    "p_top": 0.999999999998766,
+    "raw_top": "commission_reconciliation",
+    "raw_p_top": 1.0,
+    "written": [
+     {
+      "question": "process",
+      "text": "D 100",
+      "letter": "D",
+      "confidence": 1.0
+     },
+     {
+      "question": "process::rev",
+      "text": "C 100",
+      "letter": "C",
+      "confidence": 1.0
+     }
+    ],
+    "verdict": "offer"
+   }
+  }
+ ]
+}

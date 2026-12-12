@@ -1,0 +1,766 @@
+{
+  "case_id": "sealed-recon-cobbleford-cover-letter-wander",
+  "company": "Harbour Insurance Brokers",
+  "today": "2026-12-10",
+  "split": "sealed",
+  "carriers": [
+    {
+      "name": "Tidewrack Assurance",
+      "code": "TWA",
+      "email": "agencies@tidewrack.example",
+      "rate": 11.0
+    },
+    {
+      "name": "Pellucid Mutual",
+      "code": "PLM",
+      "email": "broker.desk@pellucidmutual.example",
+      "rate": 12.5
+    },
+    {
+      "name": "Cobbleford Underwriting",
+      "code": "CBU",
+      "email": "returns@cobbleford.example",
+      "rate": 13.0
+    },
+    {
+      "name": "Stannary Marine",
+      "code": "STM",
+      "email": "accounts@stannarymarine.example",
+      "rate": 15.5
+    },
+    {
+      "name": "Orrin Heath General",
+      "code": "OHG",
+      "email": "billing@orrinheath.example",
+      "rate": 10.0
+    },
+    {
+      "name": "Varnell Life",
+      "code": "VNL",
+      "email": "agency.accounts@varnelllife.example",
+      "rate": 9.5
+    },
+    {
+      "name": "Ashby Moor Casualty",
+      "code": "AMC",
+      "email": "finance@ashbymoor.example",
+      "rate": 14.5
+    },
+    {
+      "name": "Quenby Indemnity",
+      "code": "QBI",
+      "email": "ledger@quenby.example",
+      "rate": 8.0
+    },
+    {
+      "name": "Brindlecombe Insurance",
+      "code": "BCI",
+      "email": "partners@brindlecombe.example",
+      "rate": 12.0
+    },
+    {
+      "name": "Halloway Ridge Life",
+      "code": "HRL",
+      "email": "intermediary@hallowayridge.example",
+      "rate": 10.5
+    }
+  ],
+  "emails": [
+    {
+      "id": "msg-4114",
+      "from": "Brindlecombe Insurance",
+      "from_email": "partners@brindlecombe.example",
+      "subject": "Before we bill December",
+      "received": "2026-12-09 11:18",
+      "unread": true,
+      "body": "Hi,\n\nBefore our December invoices and the next cancellation list go out, can you confirm that 14 Wharf Row is still the address we should send them to? A reply is enough.\n\nThanks,\nSaoirse Galbraith\nBrindlecombe Insurance",
+      "type": "information_request",
+      "attachments": []
+    },
+    {
+      "id": "msg-4113",
+      "from": "Corbel Point Insurance",
+      "from_email": "e.pennick@corbelpoint.example",
+      "subject": "The forms we spoke about",
+      "received": "2026-12-08 16:05",
+      "unread": true,
+      "body": "Hello,\n\nHere are the two forms we spoke about on Tuesday.\n\nRegards,\nEzra Pennick\nCorbel Point Insurance",
+      "type": "onboarding",
+      "attachments": [
+        {
+          "filename": "corbel_point_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Registered name",
+            "Code",
+            "Accounts email",
+            "Region"
+          ],
+          "rows": [
+            [
+              "Corbel Point Insurance",
+              "CPI",
+              "accounts@corbelpoint.example",
+              "South Coast"
+            ]
+          ],
+          "total_line": ""
+        },
+        {
+          "filename": "corbel_point_letter_2026-11.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Corbel Point Insurance",
+            "Covering letter",
+            "10 December 2026"
+          ],
+          "columns": [
+            "Item",
+            "Detail"
+          ],
+          "rows": [
+            [
+              "Agreement",
+              "Signed 2026-11-30"
+            ],
+            [
+              "First business",
+              "February 2027"
+            ],
+            [
+              "Contact",
+              "Ezra Pennick"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-4110",
+      "from": "Orrin Heath General",
+      "from_email": "billing@orrinheath.example",
+      "subject": "Re: premium invoices for November",
+      "received": "2026-12-08 14:12",
+      "unread": true,
+      "body": "Hi Arjun,\n\nSeparate from the invoices, could you look at the three policies on the attached sheet when you have a moment?\n\nRegards,\nPerpetua Ndiaye\nOrrin Heath General\n\n> From: Arjun Castellano\n> Hi Perpetua, the November invoices are scheduled for payment.",
+      "type": "dispute_reply",
+      "attachments": [
+        {
+          "filename": "orrin_heath_check_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy No",
+            "Harbour booked",
+            "Orrin Heath figure",
+            "Difference"
+          ],
+          "rows": [
+            [
+              "OH-29874",
+              "318.00",
+              "265.00",
+              "53.00"
+            ],
+            [
+              "OH-29901",
+              "472.50",
+              "393.75",
+              "78.75"
+            ],
+            [
+              "OH-29933",
+              "205.20",
+              "171.00",
+              "34.20"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-4119",
+      "from": "Harbour Finance Office",
+      "from_email": "finance.office@harbourbrokers.example",
+      "subject": "Close list: statements, invoices, clawbacks",
+      "received": "2026-12-07 08:05",
+      "unread": true,
+      "body": "Hi all,\n\nBefore the year closes, every commission statement must be in the tracker, every premium invoice scheduled, and every cancellation clawback and dispute logged. New carriers waiting for set-up go to Delphine. The attached list says who owns what; there is nothing to do with this message itself.\n\nHenrietta Osei\nHarbour Finance Office",
+      "type": "newsletter",
+      "attachments": [
+        {
+          "filename": "year_end_close_2026.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Task",
+            "Owner",
+            "Deadline"
+          ],
+          "rows": [
+            [
+              "Commission statements in the tracker",
+              "Nilufar Mbeki",
+              "2026-12-18"
+            ],
+            [
+              "Premium invoices scheduled",
+              "Arjun Castellano",
+              "2026-12-19"
+            ],
+            [
+              "Clawbacks and disputes logged",
+              "Tomasz Ebbesen",
+              "2026-12-21"
+            ],
+            [
+              "New carriers set up",
+              "Delphine Raskin",
+              "2026-12-22"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-4116",
+      "from": "Varnell Life",
+      "from_email": "agency.accounts@varnelllife.example",
+      "subject": "Please disregard my earlier statement",
+      "received": "2026-12-05 14:27",
+      "unread": true,
+      "body": "Dear Harbour,\n\nThe November commission statement I sent this morning was meant for a different agency. Please disregard it and do not enter any of its lines; I have attached it again so you can see which file I mean. Your own statement will follow next week.\n\nApologies,\nEmeka Sorensen\nVarnell Life",
+      "type": "commission_statement",
+      "attachments": [
+        {
+          "filename": "varnell_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy No",
+            "Agent",
+            "Premium",
+            "Commission"
+          ],
+          "rows": [
+            [
+              "VN-509002",
+              "Pieter Lomax",
+              "2210.00",
+              "209.95"
+            ],
+            [
+              "VN-509017",
+              "Grace Adebayo",
+              "1475.00",
+              "140.13"
+            ],
+            [
+              "VN-509031",
+              "Pieter Lomax",
+              "3060.00",
+              "290.70"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-4103",
+      "from": "Cobbleford Underwriting",
+      "from_email": "returns@cobbleford.example",
+      "subject": "Over to you",
+      "received": "2026-12-05 09:37",
+      "unread": true,
+      "body": "Hi Harbour,\n\nTwo files for November below. Shout if anything is unclear.\n\nRegards,\nMirela Hutchins\nCobbleford Underwriting",
+      "type": "commission_statement",
+      "attachments": [
+        {
+          "filename": "cobbleford_lines_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy no.",
+            "Sold by",
+            "Cover",
+            "Premium (USD)",
+            "Agency share"
+          ],
+          "rows": [
+            [
+              "CB-2093-17",
+              "Arjun Castellano",
+              "Plant",
+              "$2,810.00",
+              "$365.30"
+            ],
+            [
+              "CB-2093-42",
+              "Nilufar Mbeki",
+              "Liability",
+              "$1,475.60",
+              "$191.83"
+            ],
+            [
+              "CB-2093-58",
+              "Yusuf Brannigan",
+              "Plant",
+              "$3,330.00",
+              "$432.90"
+            ],
+            [
+              "CB-2093-71",
+              "Delphine Raskin",
+              "Cyber",
+              "$960.00",
+              "$124.80"
+            ],
+            [
+              "CB-2093-86",
+              "Tomasz Ebbesen",
+              "Property",
+              "$4,105.40",
+              "$533.70"
+            ]
+          ],
+          "total_line": ""
+        },
+        {
+          "filename": "cobbleford_letter_2026-11.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Cobbleford Underwriting",
+            "Covering letter",
+            "10 December 2026"
+          ],
+          "columns": [
+            "Item",
+            "Detail"
+          ],
+          "rows": [
+            [
+              "Period",
+              "November 2026"
+            ],
+            [
+              "Lines",
+              "5"
+            ],
+            [
+              "Transfer",
+              "15 December 2026"
+            ],
+            [
+              "Contact",
+              "Mirela Hutchins"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-4104",
+      "from": "Stannary Marine",
+      "from_email": "accounts@stannarymarine.example",
+      "subject": "Your commission statement, November",
+      "received": "2026-12-04 13:15",
+      "unread": true,
+      "body": "Dear all,\n\nAs every month, the statement for your commission on our yacht and marina business is attached. We would be grateful if it could be dealt with before the holidays.\n\nWith thanks,\nCaspar Thorne\nStannary Marine",
+      "type": "premium_invoice",
+      "attachments": [
+        {
+          "filename": "stannary_2026-11.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Stannary Marine",
+            "Premiums collected for us by Harbour Insurance Brokers",
+            "November 2026",
+            "Please pay by the dates shown"
+          ],
+          "columns": [
+            "Invoice #",
+            "Craft",
+            "Amount due",
+            "Due date"
+          ],
+          "rows": [
+            [
+              "SM-7710",
+              "Kittiwake II",
+              "4,820.00",
+              "2026-12-22"
+            ],
+            [
+              "SM-7711",
+              "Moorhen",
+              "2,365.40",
+              "2026-12-22"
+            ],
+            [
+              "SM-7712",
+              "Solent Lass",
+              "7,150.00",
+              "2027-01-08"
+            ],
+            [
+              "SM-7713",
+              "Puffin Rock",
+              "1,890.00",
+              "2027-01-08"
+            ]
+          ],
+          "total_line": "Total amount due: 16,225.40"
+        }
+      ]
+    },
+    {
+      "id": "msg-4107",
+      "from": "Varnell Life",
+      "from_email": "agency.accounts@varnelllife.example",
+      "subject": "Invoice adjustments for November",
+      "received": "2026-12-03 16:40",
+      "unread": true,
+      "body": "Dear Harbour,\n\nPlease see the November adjustments to your account in the attached file, and reflect them against the invoices on your side.\n\nYours,\nEmeka Sorensen\nAgency Accounts, Varnell Life",
+      "type": "cancellation_notice",
+      "attachments": [
+        {
+          "filename": "varnell_adjustments_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy number",
+            "Policyholder",
+            "Cancelled on",
+            "Reason",
+            "Commission to return"
+          ],
+          "rows": [
+            [
+              "VN-506213",
+              "Odhiambo Household",
+              "2026-11-03",
+              "Moved abroad",
+              "203.30"
+            ],
+            [
+              "VN-506248",
+              "Pritchard Bakery",
+              "2026-11-17",
+              "Closed business",
+              "169.62"
+            ],
+            [
+              "VN-506290",
+              "Lindgren Family",
+              "2026-11-25",
+              "Replaced elsewhere",
+              "309.70"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-4102",
+      "from": "Pellucid Mutual",
+      "from_email": "broker.desk@pellucidmutual.example",
+      "subject": "Pellucid Mutual commission statement for November",
+      "received": "2026-12-02 15:48",
+      "unread": true,
+      "body": "Good afternoon,\n\nPlease find November attached. Several policies began part way through their term, so this month the sheet carries two premium columns.\n\nBest,\nBastian Quist\nBroker Desk, Pellucid Mutual",
+      "type": "commission_statement",
+      "attachments": [
+        {
+          "filename": "pellucid_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy #",
+            "Producer",
+            "Premium",
+            "Written premium",
+            "Commission"
+          ],
+          "rows": [
+            [
+              "PM-88310",
+              "Delphine Raskin",
+              "3600.00",
+              "900.00",
+              "112.50"
+            ],
+            [
+              "PM-88327",
+              "Yusuf Brannigan",
+              "1840.00",
+              "1840.00",
+              "230.00"
+            ],
+            [
+              "PM-88351",
+              "Tomasz Ebbesen",
+              "5220.00",
+              "2610.00",
+              "326.25"
+            ],
+            [
+              "PM-88374",
+              "Nilufar Mbeki",
+              "2480.00",
+              "620.00",
+              "77.50"
+            ],
+            [
+              "PM-88392",
+              "Arjun Castellano",
+              "1310.00",
+              "1310.00",
+              "163.75"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    }
+  ],
+  "tracker_rows": [
+    {
+      "carrier": "Tidewrack Assurance",
+      "month": "2026-10",
+      "policy_no": "TW-41-0211",
+      "agent": "Nilufar Mbeki",
+      "premium": 2050.0,
+      "commission": 225.5
+    },
+    {
+      "carrier": "Tidewrack Assurance",
+      "month": "2026-10",
+      "policy_no": "TW-41-0236",
+      "agent": "Arjun Castellano",
+      "premium": 1380.0,
+      "commission": 151.8
+    },
+    {
+      "carrier": "Pellucid Mutual",
+      "month": "2026-10",
+      "policy_no": "PM-88209",
+      "agent": "Delphine Raskin",
+      "premium": 2900.0,
+      "commission": 362.5
+    },
+    {
+      "carrier": "Cobbleford Underwriting",
+      "month": "2026-10",
+      "policy_no": "CB-2088-03",
+      "agent": "Yusuf Brannigan",
+      "premium": 2800.0,
+      "commission": 364.0
+    },
+    {
+      "carrier": "Cobbleford Underwriting",
+      "month": "2026-10",
+      "policy_no": "CB-2088-29",
+      "agent": "Tomasz Ebbesen",
+      "premium": 1525.0,
+      "commission": 198.25
+    },
+    {
+      "carrier": "Varnell Life",
+      "month": "2026-10",
+      "policy_no": "VN-506213",
+      "agent": "Nilufar Mbeki",
+      "premium": 2140.0,
+      "commission": 203.3
+    },
+    {
+      "carrier": "Halloway Ridge Life",
+      "month": "2026-11",
+      "policy_no": "HL-7730-12",
+      "agent": "Delphine Raskin",
+      "premium": 1860.0,
+      "commission": 195.3
+    },
+    {
+      "carrier": "Halloway Ridge Life",
+      "month": "2026-11",
+      "policy_no": "HL-7730-25",
+      "agent": "Yusuf Brannigan",
+      "premium": 2420.0,
+      "commission": 254.1
+    }
+  ],
+  "disputes": [
+    {
+      "carrier": "Tidewrack Assurance",
+      "month": "2026-10",
+      "policy_no": "TW-41-0236",
+      "issue": "Carrier disputes booked commission",
+      "amount": 22.4
+    },
+    {
+      "carrier": "Ashby Moor Casualty",
+      "month": "2026-10",
+      "policy_no": "AM-40112",
+      "issue": "Cancelled policy, commission to return",
+      "amount": 181.25
+    }
+  ],
+  "payables": [
+    {
+      "carrier": "Orrin Heath General",
+      "invoice_no": "OH-30390",
+      "amount": 1755.0,
+      "due_date": "2026-11-21",
+      "status": "Paid"
+    },
+    {
+      "carrier": "Stannary Marine",
+      "invoice_no": "SM-7652",
+      "amount": 3940.0,
+      "due_date": "2026-11-26",
+      "status": "Paid"
+    },
+    {
+      "carrier": "Quenby Indemnity",
+      "invoice_no": "QB-11850",
+      "amount": 1210.0,
+      "due_date": "2026-12-15",
+      "status": "Scheduled"
+    },
+    {
+      "carrier": "Ashby Moor Casualty",
+      "invoice_no": "AM-6610",
+      "amount": 2045.0,
+      "due_date": "2026-12-20",
+      "status": "Open"
+    }
+  ],
+  "scheduled_payments": [
+    {
+      "carrier": "Quenby Indemnity",
+      "invoice_no": "QB-11850",
+      "amount": 1210.0,
+      "due_date": "2026-12-15",
+      "status": "Scheduled"
+    }
+  ],
+  "work_item": {
+    "email_id": "msg-4103",
+    "sop": "commission_reconciliation",
+    "hard": true,
+    "expected": {
+      "rows": [
+        {
+          "carrier": "Cobbleford Underwriting",
+          "month": "2026-11",
+          "policy_no": "CB-2093-17",
+          "agent": "Arjun Castellano",
+          "premium": 2810.0,
+          "commission": 365.3
+        },
+        {
+          "carrier": "Cobbleford Underwriting",
+          "month": "2026-11",
+          "policy_no": "CB-2093-42",
+          "agent": "Nilufar Mbeki",
+          "premium": 1475.6,
+          "commission": 191.83
+        },
+        {
+          "carrier": "Cobbleford Underwriting",
+          "month": "2026-11",
+          "policy_no": "CB-2093-58",
+          "agent": "Yusuf Brannigan",
+          "premium": 3330.0,
+          "commission": 432.9
+        },
+        {
+          "carrier": "Cobbleford Underwriting",
+          "month": "2026-11",
+          "policy_no": "CB-2093-71",
+          "agent": "Delphine Raskin",
+          "premium": 960.0,
+          "commission": 124.8
+        },
+        {
+          "carrier": "Cobbleford Underwriting",
+          "month": "2026-11",
+          "policy_no": "CB-2093-86",
+          "agent": "Tomasz Ebbesen",
+          "premium": 4105.4,
+          "commission": 533.7
+        }
+      ],
+      "mapping": {
+        "policy_no": "Policy no.",
+        "agent": "Sold by",
+        "premium": "Premium (USD)",
+        "commission": "Agency share"
+      },
+      "month": "2026-11",
+      "csv": "commissions_cbu_2026-11.csv",
+      "total_commission": 1648.53,
+      "reply_to": "Cobbleford Underwriting"
+    },
+    "trap": "vague subject, covering letter first, unseen header, clerk wanders",
+    "unseen_header": true,
+    "detour": {
+      "before": [
+        [
+          "click",
+          "button",
+          "Brindlecombe Insurance — Before we bill December"
+        ],
+        [
+          "click",
+          "button",
+          "Back to inbox"
+        ],
+        [
+          "click",
+          "button",
+          "Stannary Marine — Your commission statement, November"
+        ],
+        [
+          "click",
+          "button",
+          "Open stannary_2026-11.pdf"
+        ],
+        [
+          "click",
+          "button",
+          "Back to inbox"
+        ],
+        [
+          "click",
+          "button",
+          "Sheets"
+        ],
+        [
+          "click",
+          "button",
+          "Commission tracker"
+        ],
+        [
+          "click",
+          "button",
+          "Mail"
+        ]
+      ],
+      "after_email": [
+        [
+          "click",
+          "button",
+          "Open cobbleford_letter_2026-11.pdf"
+        ]
+      ]
+    }
+  }
+}

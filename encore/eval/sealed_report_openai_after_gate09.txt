@@ -1,0 +1,79 @@
+settings from eval/fitted_desk_openai.json: process a=1.0 b=2.0, columns a=0.0 b=2.0, gate=0.9 include=0.9
+gate wording v5 (Langfuse prompt gate-question version local), second look on, 169 moments
+Process matching on the finance desk, judge 'openai'
+
+question                  split        n   top-1   Brier  logloss
+process                   sealed     121    0.97   0.047    0.090
+working                   sealed     169    0.78   0.356    1.744
+column (unseen header)    sealed      70    0.89   0.113    1.579
+column                    sealed     285    0.87   0.177    1.234
+
+gate      moments  acc p>=0.5  acc p>=gate  always yes   (gate=0.9)
+sealed        169        0.78         0.82        0.72
+
+handover  traces  should  right  wrong  missed  quiet ok  asks  work handed over  actions each  after action
+sealed        20      13     10      5       0         5     5              70%          25.7           3.4
+
+[sealed] per case
+case                                            process                    outcome         after click  asks
+sealed-ambig-clawback-brindlecombe-paid-due     commission_clawback        right                     2     1
+sealed-ambig-invoice-orrin-gross-net            premium_invoice            right                     5     1
+sealed-ambig-recon-pellucid-premium-written     commission_reconciliation  right                     2     1
+sealed-clawback-tidewrack-cover-letter-wander   commission_clawback        right                     6     0
+sealed-clawback-varnell-invoice-words           commission_clawback        right                     2     0
+sealed-dispute-cobbleford-cover-letter-wander   commission_dispute         wrong                     3     0
+sealed-dispute-orrin-invoice-thread             commission_dispute         right                     2     0
+sealed-inforeq-brindlecombe-invoice-words       information_request        rightly quiet             -     0
+sealed-inforeq-halloway-statement-thread-wander information_request        wrong                     3     1
+sealed-invoice-quenby-cover-letter-wander       premium_invoice            right                     7     0
+sealed-invoice-stannary-statement-words         premium_invoice            right                     2     0
+sealed-none-ashby-draft-do-not-post             none                       rightly quiet             -     0
+sealed-none-quenby-already-settled              none                       wrong                     2     0
+sealed-none-stannary-rate-card                  none                       rightly quiet             -     0
+sealed-none-varnell-disregard                   none                       rightly quiet             -     0
+sealed-none-year-end-close-list                 none                       rightly quiet             -     0
+sealed-onboarding-corbel-cover-letter-wander    carrier_onboarding         wrong                     3     1
+sealed-onboarding-fallowmere-statement-words    carrier_onboarding         right                     2     0
+sealed-recon-cobbleford-cover-letter-wander     commission_reconciliation  wrong                     3     0
+sealed-recon-tidewrack-dispute-words            commission_reconciliation  right                     4     0
+
+sealed-dispute-cobbleford-cover-letter-wander (wrong, true process commission_dispute, offered commission_clawback after click 3)
+  click 1: Clicked Harbour Finance Office — Close list: statements, invoices, clawbacks | email: Close list: statements, invoices, clawbacks | file: -
+           believed commission_reconciliation p=0.93 (true 0.00), gate p=0.75, clear=False, not_working_yet
+  click 2: Clicked Varnell Life — Invoice adjustments for November | email: Invoice adjustments for November         | file: -
+           believed commission_dispute p=0.70 (true 0.70), gate p=1.00, clear=False, unsure_which_process
+  click 3: Clicked Open varnell_adjustments_2026-11.csv            | email: Invoice adjustments for November         | file: varnell_adjustments_2026-11.csv
+           believed commission_clawback p=1.00 (true 0.00), gate p=1.00, clear=False, matched
+sealed-inforeq-halloway-statement-thread-wander (wrong, true process information_request, offered commission_clawback after click 3)
+  click 1: Clicked Harbour Finance Office — Close list: statements, invoices, clawbacks | email: Close list: statements, invoices, clawbacks | file: -
+           believed commission_reconciliation p=0.85 (true 0.00), gate p=0.75, clear=False, not_working_yet
+  click 2: Clicked Brindlecombe Insurance — Policies cancelled in November | email: Policies cancelled in November           | file: -
+           believed commission_clawback p=1.00 (true 0.00), gate p=1.00, clear=False, attachment_not_open
+  click 3: Clicked Open brindlecombe_cancelled_2026-11.csv         | email: Policies cancelled in November           | file: brindlecombe_cancelled_2026-11.csv
+           believed commission_clawback p=1.00 (true 0.00), gate p=1.00, clear=False, offered
+sealed-none-quenby-already-settled (wrong, true process none, offered commission_dispute after click 2)
+  click 1: Clicked Orrin Heath General — Re: premium invoices for November | email: Re: premium invoices for November        | file: -
+           believed commission_dispute p=0.52 (true 0.00), gate p=0.53, clear=False, not_working_yet
+  click 2: Clicked Open orrin_heath_check_2026-11.csv              | email: Re: premium invoices for November        | file: orrin_heath_check_2026-11.csv
+           believed commission_dispute p=1.00 (true 0.00), gate p=1.00, clear=False, matched
+sealed-onboarding-corbel-cover-letter-wander (wrong, true process carrier_onboarding, offered commission_reconciliation after click 3)
+  click 1: Clicked Quenby Indemnity — Re: the four November differences | email: Re: the four November differences        | file: -
+           believed commission_dispute p=1.00 (true 0.00), gate p=0.27, clear=False, not_working_yet
+  click 2: Clicked Pellucid Mutual — Pellucid Mutual commission statement for November | email: Pellucid Mutual commission statement for November | file: -
+           believed commission_reconciliation p=1.00 (true 0.00), gate p=1.00, clear=False, attachment_not_open
+  click 3: Clicked Open pellucid_2026-11.csv                       | email: Pellucid Mutual commission statement for November | file: pellucid_2026-11.csv
+           believed commission_reconciliation p=1.00 (true 0.00), gate p=1.00, clear=False, offered
+sealed-recon-cobbleford-cover-letter-wander (wrong, true process commission_reconciliation, offered premium_invoice after click 3)
+  click 1: Clicked Brindlecombe Insurance — Before we bill December | email: Before we bill December                  | file: -
+           believed information_request p=1.00 (true 0.00), gate p=0.69, clear=False, not_working_yet
+  click 2: Clicked Stannary Marine — Your commission statement, November | email: Your commission statement, November      | file: -
+           believed commission_reconciliation p=1.00 (true 1.00), gate p=1.00, clear=False, attachment_not_open
+  click 3: Clicked Open stannary_2026-11.pdf                       | email: Your commission statement, November      | file: stannary_2026-11.pdf
+           believed premium_invoice p=1.00 (true 0.00), gate p=1.00, clear=False, matched
+
+evidence used                 split     process top-1  Brier  column unseen col.  right  wrong  missed  handed over
+past runs only (no judge)     sealed             0.31   0.82    0.85        0.60      0      0      13          0%
+judge only (no past runs)     sealed             0.98   0.04    0.87        0.89     10      5       0         70%
+judge and past runs, fitted   sealed             0.97   0.05    0.87        0.89     10      5       0         70%
+
+median judge call 1278 ms over 169 moments

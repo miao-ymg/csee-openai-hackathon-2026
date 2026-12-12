@@ -31,6 +31,7 @@ REASONS = {  # matcher reasons in plain words
     "cannot_read_attachment": "Too many columns are close calls.",
     "close_call_column": "One column is a close call, so it asks.",
     "matched": "One process clearly ahead and every value read from the screen.",
+    "single_policy_notice": "One policy and one amount is not a statement, so it asks first.",
 }
 JUDGES = {
     "rehearsal-script": "scripted answers, no model",
@@ -53,7 +54,10 @@ def compose(belief: dict[str, Any] | None, click: str | None, moment: int, phase
     """The panel as the template draws it."""
     state: dict[str, Any] = {"foot": judge_line(judge), "stat": None, "rows": [], "working": None, "gate": None,
                              "other": None, "lead": False}
-    if belief is None:
+    if belief is None and click:
+        state |= {"after": f"Judging the click on “{short(click)}”", "word": "Quiet", "tone": "ink",
+                  "detail": "Nothing is shown while the first moment is judged."}
+    elif belief is None:
         state |= {"after": "No email open yet.", "word": "Quiet", "tone": "ink",
                   "detail": "Nothing to judge until a work item is open."}
     else:
@@ -108,6 +112,7 @@ def changes(events: list[dict[str, Any]], judge: str | None, clock: Callable[[fl
         text, changed = e["text"], False
         if text.startswith("clerk clicks "):
             click = text.removeprefix("clerk clicks ")
+            changed = belief is None  # before the first judged moment the panel says what is being judged
         elif text == "belief" and isinstance(e.get("belief"), dict):
             belief, moment, changed = e["belief"], moment + 1, True
         elif text.startswith("clerk presses Tab") or (text.startswith("mode -> running") and not phase):

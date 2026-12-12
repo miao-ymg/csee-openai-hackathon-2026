@@ -1,7 +1,7 @@
 {
   "id": "commission_clawback",
   "title": "Log commission to return on cancelled policies",
-  "when": "A carrier sends a cancellation notice: policies we sold were cancelled or ended early, so commission the carrier already paid us has to go back. The attachment lists the cancelled policies, usually with a cancellation date or reason, and one amount per policy to return. The carrier does not question what we booked and gives no second figure to compare: the policy simply ended. Each policy is logged in the Disputes log as 'Cancelled policy, commission to return' and the carrier gets a confirmation.",
+  "when": "A carrier sends a cancellation notice: policies we sold were cancelled or ended early, so commission the carrier already paid us has to go back. The attachment lists the cancelled policies, usually with a cancellation date or reason, and one amount per policy to return. The carrier does not question what we booked and gives no second figure to compare: the policy simply ended. Each policy is logged in the Disputes log as 'Cancelled policy, commission to return' and the carrier gets a confirmation. The rows go into the same Disputes log as real disputes, through the same form and its 'Log dispute' button, so a click on 'Log dispute' does not make this a dispute: the Issue text 'Cancelled policy, commission to return' and the cancellation notice in the email mark this process.",
   "cues": [
     "cancellation",
     "cancelled",
