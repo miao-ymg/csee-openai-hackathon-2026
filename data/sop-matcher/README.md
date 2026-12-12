@@ -33,6 +33,26 @@ choose **Open reconciliation**, and go to **Policy Lines**. Edit a row or use
 values. **Activity** records the operator's save and **Source Email** takes
 you back to the original message.
 
+### Manual walkthrough for all ten emails
+
+Start in **Mail** and search for the subject shown below. For every commission
+statement, use **Open reconciliation → Policy Lines → Save statement**.
+Check the source first, correct any values in the table, and reload after
+saving. **Activity** should show **Saved by Operator**.
+
+| Case | Search for this subject | What to do by hand |
+|---|---|---|
+| 01 | November 2026 Commission Statement | Expand **Attachment preview**. Check the 15 rows and **$2,442.69** total, then save `LM-2026-11-184`. |
+| 02 | Invoice INV-88213 for PO-55210 | Click **Open invoice**. Check the supplier, PO `PO-55210`, and **$2,495.36**. This demo's invoice workflow ends at review. |
+| 03 | Refund request - broken blender | Click **Open refund request**. Check order `58291`, the damage reason, and **$86.39**. This demo's refund workflow ends at review. |
+| 04 | Agency production and commission summary | Compare the PDF with the 12 rows and **$2,052.53** total in `PP-113026-CB`, then save. |
+| 05 | comission report attached | Read the uneven PDF one row at a time. Check 8 rows and **$1,008.32** in `STM-2026-11`, then save. |
+| 06 | Oct commission figures | Use the 5 rows in the email body and check **$562.75** in `HI-2026-10`. Leave the missing premium and rate fields blank. Save and confirm the status remains **Needs review**. |
+| 07 | Producer compensation ledger export | Match the ledger columns to the policy table. Check 9 rows and **$1,453.76** in `NG-2026-11`, then save. |
+| 08 | New Partner Rewards Program | Preview the brochure to identify it as marketing, then move to the next email. |
+| 09 | Policy Renewal Notice | Preview the notice and check that the amount is a renewal premium for one policy. Return to the inbox after reviewing it. |
+| 10 | Reminder: Submit your timesheet | Read the HR reminder and move to the next email. |
+
 For **assisted entry**, open an unsaved statement email, such as **Agency
 production and commission summary | Nov 2026**. Review the proposed rows
 in Mail, then choose **Accept**, **Edit** and confirm, or **Reject**. Playwright
@@ -47,10 +67,12 @@ Run the browser checks headlessly from the repository root.
 python3 -B data/sop-matcher/local_demo.py --replay
 ```
 
-The replay covers cross-module navigation, retained list filters and selection,
-manual and assisted edits, rejection, stale approval and a save acknowledgement
-without a persisted revision. The demo and browser replay use the offline
-matcher without API or observability credentials.
+The replay covers reaching the tenth unread email after a refresh, scrolling
+through expanded mail on desktop and narrow screens, cross-module navigation,
+retained list filters and selection, manual and assisted edits, rejection,
+stale approval and a save acknowledgement without a persisted revision. The
+demo and browser replay use the offline matcher without API or observability
+credentials.
 
 ## Run the offline regression replay
 

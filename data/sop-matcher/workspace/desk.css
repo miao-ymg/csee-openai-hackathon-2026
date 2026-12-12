@@ -99,10 +99,18 @@ tfoot { background: #f6f8f6; }
 .attachment, .csv-import { border: 1px solid var(--line); border-radius: .4rem; margin-top: .75rem; padding: .6rem .7rem; }
 summary { cursor: pointer; font-weight: 660; }
 .attachment-link { display: inline-block; margin: .45rem 0 0; }
-.attachment pre { margin: .5rem 0 0; padding: .55rem; background: #f3f5f2; max-height: 15rem; overflow: auto; font-size: .84rem; }
+.attachment pre {
+  margin: .5rem 0 0;
+  padding: .55rem;
+  background: #f3f5f2;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: .84rem;
+}
 .suggestion { margin-top: 1.15rem; padding: .85rem; background: #f2f7f3; border: 1px solid #a9c6b6; border-left: 3px solid #3b795d; border-radius: .45rem; }
 .suggestion p, .suggestion details, .suggestion .actions { margin-top: .46rem; }
-.suggestion .table-scroll { margin-top: .5rem; max-height: 19rem; }
+.suggestion .table-scroll { margin-top: .5rem; }
+.inbox-link { display: none; }
 
 .back-link { display: inline-block; margin: 0 0 .8rem; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: .75rem 1rem; margin: 0; }
@@ -131,7 +139,7 @@ td.num input { text-align: right; font-variant-numeric: tabular-nums; }
 @media (max-width: 960px) {
   .shell { grid-template-columns: 182px minmax(0, 1fr); }
   .mail-layout { grid-template-columns: 1fr; }
-  .mail-results { max-height: 18rem; overflow-y: auto; }
+  .inbox-link { display: inline-block; margin-bottom: .65rem; }
 }
 @media (max-width: 620px) {
   .shell { grid-template-columns: 1fr; }

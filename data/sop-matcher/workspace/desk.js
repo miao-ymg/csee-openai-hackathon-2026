@@ -144,7 +144,7 @@ function mail(data) {
     results();
   }
 
-  const queue = el('section', { class: 'panel mail-queue', 'aria-label': 'Shared inbox' },
+  const queue = el('section', { id: 'inbox', class: 'panel mail-queue', 'aria-label': 'Shared inbox', tabindex: '-1' },
     toolbar(filters, [['q', 'Search subject or sender'], ['read', 'Messages', [['unread', 'Unread'], ['read', 'Read']]]], applyFilters),
     resultBox);
   applyFilters();
@@ -162,7 +162,8 @@ function mail(data) {
       mark.textContent = read.has(email.id) ? 'Mark as unread' : 'Mark as read';
       results();
     };
-    reader = el('article', { class: 'panel message', 'aria-label': 'Message' },
+    reader = el('article', { id: 'mail-message', class: 'panel message', 'aria-label': 'Message' },
+      link('Back to inbox', '#inbox', 'inbox-link'),
       el('header', {}, el('h2', {}, email.subject),
         facts([['From', email.from], ['To', email.to || 'Shared inbox'], ['Received', dateLabel(email.date, true)]])),
       el('div', { class: 'actions message-actions' },
@@ -293,6 +294,9 @@ try {
     config ? business(data) : [pageHeading('Page not found'), link('Return to My Work', '/')];
   updateNavigation();
   main.replaceChildren(...view);
+  if (section === 'mail' && recordId && matchMedia('(max-width: 960px)').matches) {
+    document.getElementById('mail-message')?.scrollIntoView();
+  }
 } catch (error) {
   main.replaceChildren(pageHeading('Workspace unavailable'), el('p', { role: 'alert' }, error.message));
 }

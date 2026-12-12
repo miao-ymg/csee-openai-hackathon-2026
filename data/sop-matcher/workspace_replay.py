@@ -30,6 +30,7 @@ async def manual_work(page, origin):
     await expect(page.get_by_role("link", name=SAMPLE_RECORD, exact=True)).to_be_hidden()
 
     await navigation(page).get_by_role("link", name="Mail", exact=True).click()
+    await page.get_by_label("Messages", exact=True).select_option(value="")
     await page.get_by_role("searchbox", name="Search subject or sender").fill("libertymutual-partners.com")
     await email(page, SAMPLE_EMAIL)
     await page.get_by_text("Attachment preview", exact=True).click()
@@ -167,7 +168,67 @@ async def missing_persistence(page, origin):
     print("PASS save acknowledgement without persistence is reported as failure")
 
 
+async def scroll_full_inbox(page, origin):
+    for width in (1024, 390):
+        await page.set_viewport_size({"width": width, "height": 560})
+        await page.goto(origin + "/mail?read=unread")
+        await page.reload()
+        queue = page.get_by_role("region", name="Shared inbox")
+        messages = queue.get_by_role("list")
+        await expect(queue.get_by_text("10 messages", exact=True)).to_be_visible()
+        await expect(messages.get_by_text("Unread", exact=True)).to_have_count(10)
+
+        last = messages.get_by_role("listitem").last.get_by_role("link")
+        await expect(last).to_contain_text("Oct commission figures")
+        await expect(last).not_to_be_in_viewport()
+        await queue.get_by_role("searchbox").hover()
+        await page.mouse.wheel(0, 3200)
+        await expect(last).to_be_in_viewport(ratio=1)
+        await last.click()
+        await expect(page.get_by_role("heading", name="Oct commission figures", exact=True)).to_be_visible()
+        await page.get_by_role("button", name="Mark as unread", exact=True).click()
+
+    print("PASS refreshed unread inbox scrolls to and opens the 10th email on both widths")
+
+
+async def scroll_long_email(page, origin):
+    for width in (1200, 390):
+        await page.set_viewport_size({"width": width, "height": 620})
+        await page.goto(origin + "/mail/scenario_01")
+        await page.get_by_text("Attachment preview", exact=True).click()
+        await page.get_by_text("Review proposed policy lines", exact=True).click()
+
+        for selector in (".mail-results", ".attachment pre", "#preview-lines"):
+            panel = page.locator(selector)
+            assert await panel.evaluate(
+                "element => element.scrollHeight <= element.clientHeight + 1"
+            ), f"{selector} clips vertical content at width {width}"
+
+        preview = page.locator(".attachment pre")
+        assert await preview.evaluate(
+            "element => element.scrollWidth <= element.clientWidth + 1"
+        ), f"Attachment text overflows horizontally at width {width}"
+        await preview.evaluate("element => element.scrollIntoView({block: 'start'})")
+        bounds = await preview.bounding_box()
+        assert bounds is not None
+        await page.mouse.move(bounds["x"] + 20, bounds["y"] + 50)
+        before = await page.evaluate("window.scrollY")
+        await page.mouse.wheel(0, 240)
+        await page.wait_for_function("before => window.scrollY > before", arg=before)
+        await page.mouse.wheel(0, 3200)
+        await expect(page.get_by_role("button", name="Accept", exact=True)).to_be_in_viewport()
+        if width == 390:
+            await page.get_by_role("link", name="Back to inbox").click()
+            await expect(page.get_by_role("searchbox", name="Search subject or sender")).to_be_in_viewport()
+
+    print("PASS desktop and narrow mail scroll from open attachment through the full proposal")
+
+
 async def replay(page, origin):
+    await scroll_full_inbox(page, origin)
+    await scroll_long_email(page, origin)
+    await page.set_viewport_size({"width": 1280, "height": 720})
+    await page.goto(origin + "/")
     await manual_work(page, origin)
     await other_modules(page)
     await approve_work(page, origin)

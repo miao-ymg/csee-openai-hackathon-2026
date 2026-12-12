@@ -220,7 +220,8 @@ async def run(browser_channel, replay_mode, origin, workspace):
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(channel=browser_channel, headless=replay_mode)
         try:
-            context = await browser.new_context(viewport=None if replay_mode else {"width": 1440, "height": 940})
+            # A fixed viewport can extend past the visible native window when it is resized.
+            context = await browser.new_context(no_viewport=not replay_mode)
             desk = await open_desk(context, origin, workspace)
             if replay_mode:
                 from workspace_replay import replay
