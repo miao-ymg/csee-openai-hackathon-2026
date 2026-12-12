@@ -127,7 +127,7 @@
         ],
         "caption": "The subject does not tell you which. The attachment usually does."
       },
-      "seconds": 11
+      "seconds": 13
     },
     {
       "id": "p_brief",
@@ -152,7 +152,7 @@
         ],
         "caption": "That is our reading of the brief: autocomplete the task, not just the sentence."
       },
-      "seconds": 10
+      "seconds": 12
     },
     {
       "id": "m_intro",
@@ -213,9 +213,9 @@
         },
         {
           "at": {
-            "event": "row 6 of"
+            "event": "row 11 of"
           },
-          "text": "{clicks} clicks and {keys} keystrokes for one statement of twelve lines.",
+          "text": "Saved at last: {clicks} clicks and {keys} keystrokes for one statement of twelve lines.",
           "fill": {
             "clicks": {
               "event": "by hand:",
@@ -241,7 +241,7 @@
           "Every decision in them, to speak, ask or stay quiet, is the model's."
         ]
       },
-      "seconds": 6
+      "seconds": 7
     },
     {
       "id": "inbox",
@@ -550,7 +550,7 @@
         ],
         "caption": "All three clear: it offers a plan. A near miss: one question. Anything else: quiet."
       },
-      "seconds": 12
+      "seconds": 15
     },
     {
       "id": "q_belief",
@@ -561,7 +561,7 @@
       },
       "end": {
         "event": "mode -> offer",
-        "offset": 2.5
+        "offset": 5.0
       },
       "section": [
         "Timing",
@@ -582,17 +582,23 @@
           "at": {
             "event": "belief"
           },
-          "text": "Sure of the process, but this one needs the PDF and the PDF is closed. Quiet."
+          "text": "Sure of the process, but the values it would type are in the PDF. Quiet."
+        },
+        {
+          "at": {
+            "event": "clerk clicks Attachment preview"
+          },
+          "text": "The clerk opens the PDF, and the model reads it."
         },
         {
           "at": {
             "event": "mode -> offer"
           },
-          "text": "PDF open, every value on screen: now it offers the plan."
+          "text": "Every value is on screen now, so it offers the plan."
         }
       ],
-      "hold": 5.0,
-      "min_seconds": 15
+      "hold": 3.9,
+      "min_seconds": 17
     },
     {
       "id": "q_ask",
@@ -603,7 +609,7 @@
       },
       "end": {
         "event": "mode -> ask",
-        "offset": 2.5
+        "offset": 5.5
       },
       "section": [
         "Timing",
@@ -630,11 +636,11 @@
           "at": {
             "event": "mode -> ask"
           },
-          "text": "With the notice open it leans to reconciliation, but one policy is not a statement. It asks."
+          "text": "Now it leans to reconciliation, but one policy is not a statement. It asks."
         }
       ],
-      "hold": 4.0,
-      "min_seconds": 16.5
+      "hold": 3.3,
+      "min_seconds": 13.5
     },
     {
       "id": "q_clicks",
@@ -642,10 +648,24 @@
         "kicker": "4 · When to step in",
         "title": "It usually knows the process by the first or second click",
         "image": "out/figures/belief_over_clicks.png",
-        "image_height": 700,
-        "caption": "The gate rises with it, and the plan comes once the attachment is open."
+        "image_height": 720,
+        "caption": "The eight held-back desk cases. Orange is the right process, dark blue the gate. The plan comes at click 2, once the attachment is open.",
+        "image_parts": [
+          [
+            0,
+            105,
+            1950,
+            607
+          ],
+          [
+            1340,
+            1782,
+            610,
+            106
+          ]
+        ]
       },
-      "seconds": 9
+      "seconds": 10
     },
     {
       "id": "q_fresh",
@@ -656,7 +676,7 @@
         "image_height": 560,
         "caption": "Keywords fall from 96% to 69% on process. The model stays at 100% and hands over 15 of 18."
       },
-      "seconds": 10
+      "seconds": 14
     },
     {
       "id": "l_loop",
@@ -691,14 +711,14 @@
       "id": "langfuse",
       "insert": "langfuse",
       "title": "Langfuse: traces filtered to wrong moments",
-      "slide_title": "Langfuse: traces filtered to wrong moments",
       "placeholder": {
         "text": "Langfuse screen recording goes here (6 to 10 s)",
         "height": 560
       },
       "caption": "Each judged moment is a trace with what was on screen, what the model said, and whether it was right.",
       "seconds": 8,
-      "max_seconds": 12
+      "max_seconds": 12,
+      "kicker": "5 · Getting better"
     },
     {
       "id": "fixes",
@@ -709,52 +729,54 @@
         {
           "id": "l_gate",
           "slide": {
-            "kicker": "5 · Fix 1: the gate question",
-            "title": "The gate was answering “has the clerk started?” instead of “is it clear which process?”",
+            "kicker": "5 · Loop 1: the gate question",
+            "title": "Langfuse showed the gate answering “has the clerk started?” instead of “is it clear which process?”",
             "title_px": 52,
             "image": "out/figures/wording_v1_to_v5.png",
             "image_height": 600,
             "caption": "Three rewrites made it worse. A fifth, written from the traced failures, cut calibration error from 0.24 to 0.03."
           },
-          "seconds": 11
+          "seconds": 16
         },
         {
           "id": "l_live",
           "slide": {
-            "kicker": "5 · Fix 2: score it the way it runs",
-            "title": "A strict referee said our 10 of 10 skipped the checks the live companion runs",
+            "kicker": "5 · Loop 2: score it the way it runs",
+            "title": "A referee said our scenario score skipped the checks the live companion runs",
             "title_px": 52,
             "lines": [
               {
-                "text": "Elsa's outside scenarios, scored by the eval: 10 of 10"
+                "text": "Scored on the process verdict alone, almost every outside scenario looked right"
               },
               {
-                "text": "Through the full pipeline the companion runs: 7 of 11",
+                "text": "Run through the same steps the live companion takes: 7 of 11",
                 "at": 2.0
               },
               {
-                "text": "Three of those offers would have typed the policyholder's name into the Agent field: 4 of 11",
+                "text": "Three of those offers put the policyholder's name in the Agent field. Counted as wrong: 4 of 11",
                 "at": 4.0,
                 "weight": 700
               }
             ],
-            "caption": "The honest number went down, and it showed us the next thing to fix."
+            "caption": "The honest number went down, and it showed us what to fix next."
           },
-          "seconds": 11
+          "seconds": 16
         },
         {
           "id": "l_absent",
           "slide": {
-            "kicker": "5 · Fix 3: allow “none of these columns”",
-            "title": "The column question may now answer that the file has no such column",
+            "kicker": "5 · Loop 3: a way out for the column question",
+            "title": "A forced choice always names some column. Now it can answer “none of these columns”.",
             "title_px": 52,
             "image": "out/figures/column_absent_tradeoff.png",
             "image_height": 520,
             "caption": "The three wrong fills became questions for the clerk, at the cost of one extra question on our own desk."
           },
-          "seconds": 10
+          "seconds": 12
         }
-      ]
+      ],
+      "auto": false,
+      "about": "Written by hand from loops 1 to 3 of docs/improvement_log.md. make_video.py --from-log builds rough slides from the log instead."
     },
     {
       "id": "l_next",
@@ -776,7 +798,7 @@
           }
         ]
       },
-      "seconds": 9
+      "seconds": 14
     },
     {
       "id": "end",

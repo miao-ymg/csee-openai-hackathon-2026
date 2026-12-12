@@ -220,7 +220,7 @@ def plan_shot(index: int, cfg: dict[str, Any], takes: dict[str, Take], spec: dic
             return shot | {"kind": "clip", "clip": clip, "speed": speed, "seconds": length / speed, "captions": [],
                            "take": None, "sections": []}
         ph = cfg.get("placeholder", {}) | {"small": f"make_video.py --insert {cfg['insert']}=<your clip.mp4>"}
-        cfg = {**cfg, "slide": {"kicker": cfg.get("title", ""), "title": cfg.get("slide_title", ""),
+        cfg = {**cfg, "slide": {"kicker": cfg.get("kicker", ""), "title": cfg.get("title", ""),
                                 "placeholder": ph, "caption": cfg.get("caption")}}
         shot["notes"].append(f"placeholder: no clip given for {cfg['insert']!r}")
     if "slide" in cfg:
@@ -685,6 +685,8 @@ def main() -> int:
     parser.add_argument("--plan", action="store_true", help="print the cut plan and stop")
     parser.add_argument("--insert", action="append", default=[], metavar="NAME=FILE",
                         help="put a screen recording into the insert slot NAME (e.g. langfuse=out/langfuse.mp4)")
+    parser.add_argument("--from-log", action="store_true",
+                        help="build the from_log slides straight from the log even where the shot list keeps hand-written ones")
     args = parser.parse_args()
     if not FFMPEG or not FFPROBE:
         raise SystemExit("ffmpeg and ffprobe are needed")
@@ -708,8 +710,9 @@ def main() -> int:
     for cfg in spec["shots"]:  # a "from_log" shot becomes one slide per entry of the log, or its fallback
         if "from_log" in cfg:
             log = ROOT / cfg["from_log"]
-            made = extras.log_slides(log, cfg.get("kicker", ""), int(cfg.get("max", 4)), ROOT) if log.exists() else []
-            print(f"{cfg['from_log']}: {len(made)} entries used" if made else f"{cfg['from_log']}: not there or no entries, fallback used")
+            auto = args.from_log or cfg.get("auto", True)
+            made = extras.log_slides(log, cfg.get("kicker", ""), int(cfg.get("max", 4)), ROOT) if auto and log.exists() else []
+            print(f"{cfg['from_log']}: {len(made)} entries used" if made else f"{cfg['from_log']}: the slides written by hand are used")
             expanded += made or cfg.get("fallback", [])
         else:
             expanded.append(cfg)

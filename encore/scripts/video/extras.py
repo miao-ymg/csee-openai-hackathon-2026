@@ -10,6 +10,7 @@ scripts/record_manual.py: clicks, keystrokes, rows typed and the clerk's time, f
 
 from __future__ import annotations
 
+import base64
 import html
 import re
 from pathlib import Path
@@ -59,11 +60,25 @@ def slide_html(slide: dict[str, Any], lay: dict[str, Any], w: int, h: int, font:
             items.append(f'<div style="display:flex;gap:18px;margin-top:{int(slide.get("line_gap", 30))}px;'
                          f'opacity:{1 if visible else 0}">{num}<div style="flex:1">{text}{sub}</div></div>')
         parts.append(f'<div style="margin-top:26px;max-width:{w - 2 * m}px">{"".join(items)}</div>')
-    if slide.get("image"):
+    if slide.get("image") and slide.get("image_parts"):
+        # pieces of one figure, stacked (e.g. two rows of a tall grid and its legend), cut with CSS
+        path = (root / slide["image"]).resolve()
+        raw = path.read_bytes()
+        iw = int.from_bytes(raw[16:20], "big")  # PNG header: width
+        data = "data:image/png;base64," + base64.b64encode(raw).decode()
+        pieces = slide["image_parts"]
+        k = min((w - 2 * m - 28) / max(p[2] for p in pieces), int(slide.get("image_height", 640)) / sum(p[3] for p in pieces))
+        divs = "".join(f'<div style="width:{p[2] * k:.0f}px;height:{p[3] * k:.0f}px;background:url({data}) no-repeat;'
+                       f'background-size:{iw * k:.1f}px auto;background-position:{-p[0] * k:.1f}px {-p[1] * k:.1f}px;margin:0 auto"></div>'
+                       for p in pieces)
+        parts.append(f'<div style="margin-top:30px;display:flex;justify-content:center"><div style="background:#fff;'
+                     f'border:1px solid {lay["line"]};border-radius:10px;padding:14px">{divs}</div></div>')
+    elif slide.get("image"):
         path = (root / slide["image"]).resolve()
         ih = int(slide.get("image_height", 640))
+        data = "data:image/png;base64," + base64.b64encode(path.read_bytes()).decode()  # the page is about:blank
         parts.append(f'<div style="margin-top:30px;display:flex;justify-content:center">'
-                     f'<img src="{path.as_uri()}" style="max-width:{w - 2 * m}px;max-height:{ih}px;object-fit:contain;'
+                     f'<img src="{data}" style="max-width:{w - 2 * m}px;max-height:{ih}px;object-fit:contain;'
                      f'background:#fff;border:1px solid {lay["line"]};border-radius:10px;padding:14px"></div>')
     if slide.get("placeholder"):
         ph = slide["placeholder"]
@@ -79,7 +94,9 @@ def slide_html(slide: dict[str, Any], lay: dict[str, Any], w: int, h: int, font:
                 f'font:400 {lay["caption_px"]}px/1.3 {e(font)};text-align:center;text-wrap:balance">{e(cap)}</div></div>')
     source = (f'<div style="position:absolute;right:{m}px;top:62px;font-size:20px;color:{lay["grey"]}">{e(slide["source"])}</div>'
               if slide.get("source") else "")
-    body = f'<div style="position:absolute;left:{m}px;right:{m}px;top:70px">{"".join(parts)}</div>{source}{foot}'
+    bottom = lay["caption_height"] if cap else 70
+    body = (f'<div style="position:absolute;left:{m}px;right:{m}px;top:60px;bottom:{bottom}px;display:flex;flex-direction:column;'
+            f'justify-content:center"><div>{"".join(parts)}</div></div>{source}{foot}')
     return _page(body, lay, w, h, font, lay["background"])
 
 
@@ -160,19 +177,26 @@ def counter_html(state: dict[str, Any], lay: dict[str, Any], pw: int, ph: int, f
 
 # ---------------------------------------------------------------------- slides from the improvement log
 
-FIELDS = {  # label in the log (lower case, start of it) -> our key
-    "problem": "problem", "the problem": "problem",
-    "how the idea formed": "idea", "idea": "idea", "how the idea": "idea",
-    "method": "method", "fix": "method", "what we changed": "method",
-    "before/after": "result", "before / after": "result", "before and after": "result", "result": "result",
-    "measured": "result", "before → after": "result", "before -> after": "result",
-}
-LABEL = re.compile(r"^\s*(?:[-*]\s*)?(?:#{3,5}\s*)?\**\s*([A-Za-z /→>-]+?)\s*\**\s*[:.]?\s*\**\s*[:.]?\s*(.*)$")
+BOLD = re.compile(r"^\s*(?:[-*]\s*)?\*\*(.+?)\*\*\s*(.*)$")
+
+
+def field_of(label: str) -> str | None:
+    """Which part of an entry a bold label in the log starts: problem, idea, method or result."""
+    label = label.lower().strip(" .:")
+    if "before" in label and "after" in label or label in ("result", "measured", "measured change"):
+        return "result"
+    if "idea" in label:
+        return "idea"
+    if "problem" in label or "langfuse showed" in label or "failure" in label:
+        return "problem"
+    if label in ("steps", "method", "fix", "what we changed"):
+        return "method"
+    return "other"  # cost, change, what it does not fix: kept out of the slide
 
 
 def _sentences(text: str, limit: int) -> str:
     """The first sentences of text that fit in limit characters (at least the first, cut if it must be)."""
-    text = re.sub(r"\s+", " ", re.sub(r"[`*_]", "", text)).strip()
+    text = re.sub(r"\s+", " ", re.sub(r"[`*]", "", text)).strip()
     out = ""
     for part in re.split(r"(?<=[.!?])\s+", text):
         if len(out) + len(part) + 1 > limit:
@@ -182,14 +206,16 @@ def _sentences(text: str, limit: int) -> str:
 
 
 def log_entries(path: Path) -> list[dict[str, str]]:
-    """Entries of docs/improvement_log.md: a heading each, then problem / idea / method / before-after."""
+    """Entries of docs/improvement_log.md: "## Loop N. Title", then bold-labelled paragraphs
+    (what Langfuse showed / the problem, how the idea formed, steps, before and after, ...)."""
     entries: list[dict[str, str]] = []
     current: dict[str, str] | None = None
     key = None
     for line in path.read_text().splitlines():
-        heading = re.match(r"^##\s+(.*)", line)
-        if heading and not line.startswith("###"):
-            current, key = {"title": re.sub(r"^[\d.\s]*", "", heading.group(1)).strip()}, None
+        heading = re.match(r"^##\s+(?!#)(.*)", line)
+        if heading:
+            title = re.sub(r"^(loop|entry|step)?\s*\d+[.:)]?\s*", "", heading.group(1).strip(), flags=re.I)
+            current, key = {"title": title}, None
             entries.append(current)
             continue
         if current is None:
@@ -198,16 +224,14 @@ def log_entries(path: Path) -> list[dict[str, str]]:
         if image:
             current.setdefault("image", image.group(1))
             continue
-        found = LABEL.match(line)
-        label = found.group(1).strip().lower() if found else ""
-        hit = next((v for k, v in FIELDS.items() if label == k or label.startswith(k)), None) if found else None
-        if hit and (found.group(0).lstrip().startswith(("*", "#", "-")) or ":" in line[:40]):
-            key = hit
+        found = BOLD.match(line)
+        if found:
+            key = field_of(found.group(1))
+            if key and key != "other" and key in current:
+                key = "other"  # the first paragraph of each kind is the one shown
             current[key] = (current.get(key, "") + " " + found.group(2)).strip()
         elif key and line.strip():
             current[key] = (current.get(key, "") + " " + line.strip()).strip()
-        elif not line.strip():
-            pass
     return [e for e in entries if e.get("problem") and e.get("result")]
 
 
