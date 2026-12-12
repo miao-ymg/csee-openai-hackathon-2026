@@ -68,7 +68,53 @@ async def decide_moment(judge: Judge, cfg: PoolConfig, th: Thresholds, body: dic
     }
 
 
-def make_server(judge: Judge, cfg: PoolConfig, th: Thresholds, port: int = 8770) -> ThreadingHTTPServer:
+async def match_moment(judge: Judge, cfg: PoolConfig, cols: PoolConfig, th: Thresholds,
+                       body: dict[str, Any]) -> dict[str, Any]:
+    """POST /match: which documented process the open work item belongs to, how sure, and the plan left.
+
+    Body: {"context": <what window.__encoreContext() returns>, "recent": ["Clicked ...", ...],
+           "resolved": {"<field id>": "<column the person chose>"}}. Same code path as the desk companion.
+    """
+    from encore import matcher
+    from encore import sop as sops
+
+    started = time.perf_counter()
+    context = body.get("context") or {}
+    recent = [str(a) for a in body.get("recent") or []][-10:]
+    resolved = {str(k): str(v) for k, v in (body.get("resolved") or {}).items()}
+    state = matcher.build_state(context, recent)
+    decisions = await decide(judge, state, matcher.match_questions(sops.corpus("finance")), cfg)
+    match = matcher.match_verdict(decisions, th)
+    sop = sops.by_id(match.sop_id) if match.sop_id else None
+    attachment = (context.get("mail") or {}).get("attachment")
+    if sop and sop.row_fields and attachment and match.outcome == "offer":
+        decisions |= await decide(judge, state, matcher.column_questions(sop, attachment), cols)
+        match = matcher.column_verdict(match, sop, decisions, th, resolved)
+    match, pending = matcher.settle(match, context, recent)
+    ask = None
+    if match.outcome == "ask" and sop and match.unsure:
+        field = next(f for f in sop.row_fields if f.id == match.unsure[0])
+        d = decisions[f"{matcher.COL}{sop.id}:{field.id}"]
+        ask = {"field": field.id, "question": f"Which column is the {field.label}?",
+               "options": [k for k, _ in sorted(d.probabilities.items(), key=lambda kv: -kv[1])[:3]]}
+    process = decisions[matcher.PROCESS].probabilities
+    values = pending.get("values") or {}
+    return {
+        "outcome": match.outcome, "reason": match.reason, "process": match.sop_id,
+        "title": sop.title if sop else None,
+        "p_process": round(match.p, 4), "p_working": round(match.p_working, 4),
+        "probabilities": {k: round(v, 4) for k, v in sorted(process.items(), key=lambda kv: -kv[1])},
+        "columns": match.mapping, "ask": ask,
+        "plan": [{"id": st.id, "say": st.say, "state": st.state, "actions": len(st.actions), "outward": st.outward}
+                 for st in pending.get("steps", [])],
+        "actions_left": pending.get("left", 0), "rows": pending.get("rows", []),
+        "reply": values.get("reply_text"), "reply_to": values.get("carrier"), "total": values.get("total"),
+        "latency_ms": round((time.perf_counter() - started) * 1000),
+    }
+
+
+def make_server(judge: Judge, cfg: PoolConfig, th: Thresholds, port: int = 8770,
+                desk: tuple[PoolConfig, PoolConfig, Thresholds] | None = None) -> ThreadingHTTPServer:
     """The server plus its own event loop thread (the judge clients are async)."""
     loop = asyncio.new_event_loop()
     threading.Thread(target=loop.run_forever, name="encore-judge-loop", daemon=True).start()
@@ -94,11 +140,16 @@ def make_server(judge: Judge, cfg: PoolConfig, th: Thresholds, port: int = 8770)
                 self._send(404, {"error": "unknown path"})
 
         def do_POST(self) -> None:  # noqa: N802
-            if self.path.rstrip("/") != "/decide":
+            path = self.path.rstrip("/")
+            if path not in ("/decide", "/match"):
                 return self._send(404, {"error": "unknown path"})
             try:
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
-                future = asyncio.run_coroutine_threadsafe(decide_moment(judge, cfg, th, body), loop)
+                if path == "/match":
+                    work = match_moment(judge, *(desk or (PoolConfig(), PoolConfig(a=1.0), Thresholds())), body)
+                else:
+                    work = decide_moment(judge, cfg, th, body)
+                future = asyncio.run_coroutine_threadsafe(work, loop)
                 self._send(200, future.result(timeout=30))
             except Exception as error:  # the caller should stay quiet when the judge cannot answer
                 self._send(500, {"outcome": "quiet", "reason": "judge_error", "error": repr(error)})

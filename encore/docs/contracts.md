@@ -200,3 +200,41 @@ One file per documented process. The matcher, the plan card, the agent's run and
 ## 9. What a page must expose for process matching
 
 `window.__encoreContext()` returns plain JSON describing what is on screen: the tool in front, the open email, the open attachment as text (header lines, columns, rows, total line), and the visible status message. `encore/web/capture.js` attaches it to every event as `facts.context`. The finance desk (`desk/desk.js`) is the reference. Each desk case (`desk/data/<case_id>.json`) names its work item, the process it belongs to (`work_item.sop`, or `none`), and the expected rows and column mapping the evaluation scores against.
+
+## 10. Process matching endpoint (for Fast Forward or any other companion)
+
+`uv run encore serve --judge jev` also answers `POST http://127.0.0.1:8770/match`. It runs the same matcher, offer rule and plan as the desk companion, so another front end only has to send what is on screen and draw the answer.
+
+Request:
+
+```json
+{"context": {"tool": "mail", "mail": {"email": {"id": "e1", "from": "Brightwater Life", "subject": "October documents",
+             "body": "...", "attachments": [{"filename": "BWL-0001182.pdf"}]},
+             "attachment": {"filename": "BWL-0001182.pdf", "kind": "pdf", "title_lines": ["Producer compensation summary"],
+                            "columns": ["Producer", "PolicyID", "Line of business", "GWP", "Comm amt"],
+                            "rows": [["Priya Raman", "BWL0093417", "Term life", "2,450.00", "245.00"]],
+                            "total_line": "Total comm amt: 1,866.29"}}},
+ "recent": ["Clicked Brightwater Life — October documents", "Clicked Open BWL-0001182.pdf"],
+ "resolved": {}}
+```
+
+`context` has the shape of `window.__encoreContext()` on the desk (section 9); `attachment` is null until the person opens it. `recent` holds the person's last actions, oldest first. `resolved` carries the person's answer to an earlier question (`{"commission": "Earned comm."}`).
+
+Reply:
+
+```json
+{"outcome": "offer", "reason": "matched", "process": "commission_reconciliation",
+ "title": "Reconcile a carrier's commission statement", "p_process": 0.95, "p_working": 0.95,
+ "probabilities": {"commission_reconciliation": 0.95, "premium_invoice": 0.01, "...": 0.0},
+ "columns": {"policy_no": "PolicyID", "agent": "Producer", "premium": "GWP", "commission": "Comm amt"},
+ "ask": null,
+ "plan": [{"id": "open_email", "say": "Open the email from Brightwater Life", "state": "done", "actions": 1, "outward": false},
+          {"id": "enter_rows", "say": "Commission tracker: enter 6 of 6 rows", "state": "todo", "actions": 42, "outward": false}],
+ "actions_left": 51, "rows": [{"policy_no": "BWL0093417", "agent": "Priya Raman", "premium": "2450.00", "commission": "245.00"}],
+ "reply": "Hello, thank you for the October 2026 commission statement. ...", "reply_to": "Brightwater Life",
+ "total": 1866.29, "latency_ms": 420}
+```
+
+- `outcome`: `offer` (show the plan; one approval hands over every `todo` step), `ask` (show `ask.question` with `ask.options`, then call again with the answer in `resolved`), `quiet` (show nothing; `reason` says why, for example `not_working_yet`, `unsure_which_process`, `too_little_left`, `missing_value`).
+- Show the person facts, not percentages: what was read (`columns`, `rows`), the sum check against the attachment's total line, the reply and who gets it. The probabilities are there for logs and traces.
+- On a judge failure the reply is HTTP 500 with `"outcome": "quiet"`.
