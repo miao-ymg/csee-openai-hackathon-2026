@@ -26,7 +26,7 @@ def _extract_pdf_text(path: str) -> str:
     return "\n".join(page.extract_text() or "" for page in reader.pages).strip()
 
 
-def load_scenario(scenario_dir: str) -> dict:
+def load_scenario(scenario_dir: str, *, include_envelope: bool = False) -> dict:
     with open(os.path.join(scenario_dir, "email.json")) as f:
         email = json.load(f)
 
@@ -35,20 +35,23 @@ def load_scenario(scenario_dir: str) -> dict:
     if os.path.exists(attachment_path):
         attachment_summary = _extract_pdf_text(attachment_path)
 
-    return {
+    item = {
         "from": email["from"],
         "subject": email["subject"],
         "body": email["body"],
         "attachment_summary": attachment_summary,
     }
+    if include_envelope:
+        item.update(date=email.get("date"), to=email.get("to"))
+    return item
 
 
-def load_all_scenarios(data_dir: str = DATA_DIR) -> dict[str, dict]:
+def load_all_scenarios(data_dir: str = DATA_DIR, *, include_envelope: bool = False) -> dict[str, dict]:
     """Returns {scenario_id: email_dict} for every scenario_* folder found."""
     scenarios = {}
     for d in sorted(glob.glob(os.path.join(data_dir, "scenario_*"))):
         scenario_id = os.path.basename(d)
-        scenarios[scenario_id] = load_scenario(d)
+        scenarios[scenario_id] = load_scenario(d, include_envelope=include_envelope)
     return scenarios
 
 

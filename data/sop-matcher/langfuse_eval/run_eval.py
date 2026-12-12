@@ -1,31 +1,14 @@
-"""
-Runs the 10 synthetic scenarios through the matcher and scores them against
-manifest.json's ground truth, then runs it again with a deliberately naive
-prompt (no ambiguity-gap logic, no explicit "say none rather than guess"
-instruction) so the two runs can be compared in the Langfuse UI -- that
-comparison is the "found a weakness, measured the fix" story for the
-Langfuse challenge.
-
-Usage:
-  cd sop-matcher
-  set -a; source .env; set +a
-  python langfuse_eval/run_eval.py
-"""
-import os
+"""Replay the labeled scenarios locally or compare OpenAI matchers in Langfuse."""
+import argparse
+from pathlib import Path
 import sys
 
-sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "agent"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "agent"))
 
-from langfuse import get_client, Evaluation
-from openai import OpenAI
 import data_loader
 import matcher
+import offline
 
-
-# A deliberately weaker prompt: no instruction to flag ambiguity, no
-# instruction to prefer "none" over a low-confidence guess, no not_this_when
-# emphasis. This is what v1 looks like before you notice the failure mode --
-# write it once, don't iterate on it, it's supposed to be the "before".
 NAIVE_SYSTEM_PROMPT = """You are a workplace agent. Given a corpus of known SOPs and a live
 incoming email, decide which SOP it belongs to and propose a plan.
 
@@ -39,95 +22,115 @@ Return ONLY valid JSON matching this schema, no other text:
 }
 """
 
+DECISIONS = {"high": "offer", "ambiguous": "ask", "none": "quiet"}
+LEGACY_MIN_SCORE = 40
+LEGACY_AMBIGUITY_GAP = 15
 
-def run_naive(email: dict, client: OpenAI) -> dict:
-    """v1: same mechanics as matcher.match_and_plan but with the weaker prompt."""
-    import json
 
-    corpus = matcher.load_corpus()
-    response = client.chat.completions.create(
-        model=matcher.MODEL,
-        messages=[
-            {"role": "system", "content": NAIVE_SYSTEM_PROMPT},
-            {"role": "user", "content": json.dumps({"sop_corpus": corpus, "live_item": email}, indent=2)},
-        ],
-        response_format={"type": "json_object"},
-        temperature=0,
-    )
-    result = json.loads(response.choices[0].message.content)
-    conf = result.get("confidence", 0)
-    alt_conf = (result.get("alternative") or {}).get("confidence", 0)
-    gap = abs(conf - alt_conf)
-    result["ambiguous_gap"] = gap <= matcher.AMBIGUOUS_GAP_THRESHOLD and alt_conf > 0
-    if result.get("matched_sop") is None or conf < matcher.LOW_CONFIDENCE_FLOOR:
-        result["tier"] = "none"
-    elif result["ambiguous_gap"]:
-        result["tier"] = "ambiguous"
+def legacy_decide(response: dict) -> dict:
+    """Preserve the previous decision logic as a comparison baseline."""
+    candidate = response.get("matched_sop")
+    score = response.get("confidence", 0)
+    other_score = (response.get("alternative") or {}).get("confidence", 0)
+    if candidate is None or score < LEGACY_MIN_SCORE:
+        decision = "quiet"
+    elif abs(score - other_score) <= LEGACY_AMBIGUITY_GAP and other_score > 0:
+        decision = "ask"
     else:
-        result["tier"] = "high"
-    return result
+        decision = "offer"
+    return {**response, "decision": decision}
 
 
-def correct_sop_evaluator(*, input, output, expected_output, **kwargs):
-    ok = output.get("matched_sop") == expected_output.get("expected_sop")
-    return Evaluation(name="correct_sop", value=1.0 if ok else 0.0,
-                       comment=f"got {output.get('matched_sop')!r}, expected {expected_output.get('expected_sop')!r}")
-
-
-def correct_tier_evaluator(*, input, output, expected_output, **kwargs):
-    ok = output.get("tier") == expected_output.get("expected_confidence_tier")
-    return Evaluation(name="correct_tier", value=1.0 if ok else 0.0,
-                       comment=f"got tier {output.get('tier')!r}, expected {expected_output.get('expected_confidence_tier')!r}")
-
-
-def no_false_positive_evaluator(*, input, output, expected_output, **kwargs):
-    """The headline metric: did it wrongly act confident on a negative-control/ambiguous case?"""
-    if expected_output.get("expected_confidence_tier") == "high":
-        return Evaluation(name="no_false_positive", value=1.0, comment="not applicable (expected a real match)")
-    wrongly_confident = output.get("tier") == "high"
-    return Evaluation(name="no_false_positive", value=0.0 if wrongly_confident else 1.0)
-
-
-def build_dataset():
+def build_dataset() -> list[dict]:
     scenarios = data_loader.load_all_scenarios()
     manifest = data_loader.load_manifest()
-    return [{"input": scenarios[sid], "expected_output": manifest[sid], "scenario_id": sid} for sid in scenarios]
+    if scenarios.keys() != manifest.keys() or not scenarios:
+        raise ValueError("The manifest and available scenarios must have the same nonempty set of IDs")
+    return [
+        {"input": email, "expected_output": manifest[scenario_id], "metadata": {"scenario_id": scenario_id}}
+        for scenario_id, email in scenarios.items()
+    ]
 
 
-def main():
-    langfuse = get_client()
-    langfuse.auth_check()
+def metrics(output: dict, expected: dict) -> dict[str, bool]:
+    actual_decision = output["decision"]
+    expected_decision = DECISIONS[expected["expected_confidence_tier"]]
+    correct_sop = output.get("recognized_sop", output.get("matched_sop")) == expected["expected_sop"]
+    return {
+        "correct_sop": correct_sop,
+        "correct_decision": actual_decision == expected_decision,
+        "false_offer": actual_decision == "offer" and (expected_decision != "offer" or not correct_sop),
+        "missed_offer": actual_decision != "offer" and expected_decision == "offer",
+        "false_ask": actual_decision == "ask" and expected_decision != "ask",
+    }
+
+
+def run_offline(data: list[dict], corpus: list[dict]) -> int:
+    totals = {"legacy": {}, "updated": {}}
+    print("Offline replay using email and attachment evidence with the same candidates for both policies")
+    for item in data:
+        raw = offline.assess(item["input"], corpus)
+        old, new = legacy_decide(raw), matcher.decide(raw, corpus)
+        expected = item["expected_output"]
+        results = {"legacy": metrics(old, expected), "updated": metrics(new, expected)}
+
+        for version, scores in results.items():
+            for name, value in scores.items():
+                totals[version][name] = totals[version].get(name, 0) + int(value)
+
+        case = item["metadata"]["scenario_id"]
+        target = DECISIONS[expected["expected_confidence_tier"]]
+        sop = new["matched_sop"] or "—"
+        passed = results["updated"]["correct_sop"] and results["updated"]["correct_decision"]
+        print(f"{case}  expected={target:<5} legacy={old['decision']:<5} updated={new['decision']:<5}"
+              f"  sop={sop}  {'PASS' if passed else 'FAIL'}")
+        if new["clarification_question"]:
+            print(f"  {new['clarification_question']}")
+
+    for version, scores in totals.items():
+        print(f"{version}: " + ", ".join(f"{name}={count}/{len(data)}" for name, count in scores.items()))
+    return int(any(totals["updated"][name] != len(data) for name in ("correct_sop", "correct_decision")))
+
+
+def run_langfuse(data: list[dict], corpus: list[dict]) -> None:
+    from langfuse import Evaluation, get_client
+    from openai import OpenAI
+
     client = OpenAI()
-    data = build_dataset()
+    langfuse = get_client()
+    if not langfuse.auth_check():
+        raise RuntimeError("Langfuse authentication failed")
 
-    def task_v2_careful(*, item, **kwargs):
-        return matcher.match_and_plan(item["input"], client=client)
+    def task_v1(*, item, **kwargs):
+        raw = matcher.assess(item["input"], corpus, client, matcher.MODEL, NAIVE_SYSTEM_PROMPT)
+        return legacy_decide(raw)
 
-    def task_v1_naive(*, item, **kwargs):
-        return run_naive(item["input"], client)
+    def task_v2(*, item, **kwargs):
+        raw = matcher.assess(item["input"], corpus, client, matcher.MODEL, matcher.SYSTEM_PROMPT)
+        return matcher.decide(raw, corpus)
 
-    evaluators = [correct_sop_evaluator, correct_tier_evaluator, no_false_positive_evaluator]
+    def evaluate(*, output, expected_output, **kwargs):
+        return [
+            Evaluation(name=name, value=float(value), data_type="BOOLEAN")
+            for name, value in metrics(output, expected_output).items()
+        ]
 
-    print("Running v1 (naive prompt)...")
-    result_v1 = langfuse.run_experiment(
-        name="sop-match-v1-naive",
-        data=data,
-        task=task_v1_naive,
-        evaluators=evaluators,
-    )
-    print(result_v1.format())
-
-    print("\nRunning v2 (careful prompt, with ambiguity-gap + not_this_when)...")
-    result_v2 = langfuse.run_experiment(
-        name="sop-match-v2-careful",
-        data=data,
-        task=task_v2_careful,
-        evaluators=evaluators,
-    )
-    print(result_v2.format())
-
+    for name, task in (("sop-match-v1-naive", task_v1), ("sop-match-v2-careful", task_v2)):
+        result = langfuse.run_experiment(name=name, data=data, task=task, evaluators=[evaluate])
+        print(result.format())
     langfuse.flush()
 
 
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--offline", action="store_true", help="use local evidence rules without API keys")
+    args = parser.parse_args()
+    data, corpus = build_dataset(), matcher.load_corpus()
+    if args.offline:
+        return run_offline(data, corpus)
+    run_langfuse(data, corpus)
+    return 0
+
+
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
