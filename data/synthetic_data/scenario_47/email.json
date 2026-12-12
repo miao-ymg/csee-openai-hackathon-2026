@@ -1,0 +1,7 @@
+{
+  "from": "reports@redwoodcompassassurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Month-end remittance detail",
+  "date": "2026-12-11T13:48:00-05:00",
+  "body": "Enclosed is the remittance breakdown for your agency. The report lists policy premiums and the related commissions."
+}

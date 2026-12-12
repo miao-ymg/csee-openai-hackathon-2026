@@ -1,0 +1,7 @@
+{
+  "from": "finance@crescentvalemutual.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "nov payout detail",
+  "date": "2026-12-04T10:11:00-05:00",
+  "body": "hey, the printer made this look a bit weird. it is still the policy commission list for nov."
+}

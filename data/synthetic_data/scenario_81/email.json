@@ -1,0 +1,7 @@
+{
+  "from": "producer.accounting@crescentvalemutual.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "October adjustment run",
+  "date": "2026-12-07T10:10:00-05:00",
+  "body": "Attached is the revised October commission ledger. Negative entries are cancellations and should remain signed."
+}

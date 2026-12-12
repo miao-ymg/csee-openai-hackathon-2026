@@ -1,0 +1,7 @@
+{
+  "from": "support@cedarbridge-services.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Your password has been reset",
+  "date": "2026-12-02T11:35:00-05:00",
+  "body": "Your account password was reset successfully. If you did not request this change, contact the help desk."
+}

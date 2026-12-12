@@ -1,0 +1,7 @@
+{
+  "from": "billing@clearwaterlabsupply.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Delivery note for PO-56681",
+  "date": "2026-12-10T08:42:00-05:00",
+  "body": "The items for your PO have been delivered. Please confirm whether your receiving team has signed off."
+}

@@ -1,0 +1,7 @@
+{
+  "from": "billing@sundialnetworksupply.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Payment schedule enclosed",
+  "date": "2026-12-06T16:40:00-05:00",
+  "body": "Please find the November billing statement attached for PO-55351. The listed goods have been delivered."
+}

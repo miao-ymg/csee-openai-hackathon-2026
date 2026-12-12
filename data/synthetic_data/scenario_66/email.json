@@ -1,0 +1,7 @@
+{
+  "from": "producer.accounting@summitwreninsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November carrier account extract",
+  "date": "2026-12-01T08:45:00-05:00",
+  "body": "Please upload the enclosed producer earnings breakdown. This is the export from our replacement policy system."
+}

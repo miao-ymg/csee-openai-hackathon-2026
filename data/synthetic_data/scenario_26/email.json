@@ -1,0 +1,7 @@
+{
+  "from": "accounting@cobaltharborassurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Re: amounts posted last month",
+  "date": "2026-12-07T17:25:00-05:00",
+  "body": "Here are the amounts we discussed on Friday. The attachment has the individual policy lines and producer share."
+}

@@ -1,0 +1,7 @@
+{
+  "from": "billing@clearwaterlabsupply.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Billing document for November",
+  "date": "2026-12-05T15:59:00-05:00",
+  "body": "Attached is our invoice for PO-55324. Please arrange payment within 30 days."
+}

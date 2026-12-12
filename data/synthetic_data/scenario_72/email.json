@@ -1,0 +1,7 @@
+{
+  "from": "producer.accounting@cobaltharborassurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Amounts for Nov close",
+  "date": "2026-12-10T13:03:00-05:00",
+  "body": "Please see the commission lines below. There is no separate report this month.\n\nPolicy ID | Policyholder | Premium | Rate | Commission\nCHA-072001 | Hannah Hassan | $2,188.78 | 17% | $372.09\nCHA-072002 | Avery Ward | $1,727.02 | 12% | $207.24\nCHA-072003 | Morgan Reed | $1,626.73 | 20% | $325.35\nCHA-072004 | Amelia Morgan | $1,782.62 | 17% | $303.05\nCHA-072005 | Ravi Shaw | $1,477.66 | 10% | $147.77\nCHA-072006 | Morgan Shaw | $2,646.36 | 10% | $264.64\nTotal commission: $1,620.14"
+}

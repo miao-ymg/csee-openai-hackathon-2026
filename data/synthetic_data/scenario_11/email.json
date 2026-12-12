@@ -1,7 +1,7 @@
 {
-  "from": "finance@cedarbridge-services.com",
-  "to": "commissions@cedarbridge-services.com",
-  "subject": "November closeout — two items ready",
-  "date": "2026-12-11T08:30:00-05:00",
-  "body": "Two items are ready for month-end close. Pick whichever you want to handle first.\n\nReconcile the November Heritage Insurance commission report:\nPolicy No. | Policyholder | Commission\nHI-408120 | Alex Bell | $108.20\nHI-408233 | Avery Reed | $93.95\nTOTAL $202.15 USD\n\nOr review the Northstar Supplies invoice INV-88213 against purchase order PO-55210."
+  "from": "reports@libertymutual-partners.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Statement for your records",
+  "date": "2026-12-01T16:00:00-05:00",
+  "body": "Attached is the statement for November. Please confirm when the figures are posted."
 }

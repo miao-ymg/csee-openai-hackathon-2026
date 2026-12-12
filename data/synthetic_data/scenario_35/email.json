@@ -1,0 +1,7 @@
+{
+  "from": "reports@meridianfinchassurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November transaction detail",
+  "date": "2026-12-04T14:32:00-05:00",
+  "body": "Attached is our November transaction detail. Please include it in your regular month-end reconciliation."
+}

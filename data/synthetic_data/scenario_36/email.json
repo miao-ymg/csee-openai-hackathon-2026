@@ -1,0 +1,7 @@
+{
+  "from": "billing@brightlinesafety.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November transaction detail",
+  "date": "2026-12-11T15:15:00-05:00",
+  "body": "Attached is our invoice for PO-55336. Please arrange payment within 30 days."
+}

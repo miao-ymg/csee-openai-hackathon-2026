@@ -1,0 +1,7 @@
+{
+  "from": "ops@bluealderinsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November statement (revised)",
+  "date": "2026-12-01T11:39:00-05:00",
+  "body": "Please replace the earlier November statement with this corrected version. The attached lines reflect the final commission calculation."
+}

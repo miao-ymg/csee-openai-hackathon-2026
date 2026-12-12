@@ -1,0 +1,7 @@
+{
+  "from": "billing@northstar-supplies.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Pricing for PO-56102",
+  "date": "2026-12-02T13:02:00-05:00",
+  "body": "Please find the attached pricing sheet for the items we discussed. Can you confirm whether we should proceed with the order?"
+}

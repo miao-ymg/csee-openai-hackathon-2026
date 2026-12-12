@@ -1,0 +1,7 @@
+{
+  "from": "finance@silverbasinmutual.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Statement of agency compensation",
+  "date": "2026-12-01T16:38:00-05:00",
+  "body": "Please find enclosed the agency compensation statement for November. Non-commissionable policies are included at zero percent."
+}

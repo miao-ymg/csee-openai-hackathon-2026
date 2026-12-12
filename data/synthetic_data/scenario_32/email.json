@@ -1,0 +1,7 @@
+{
+  "from": "ops@juniperridgeinsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Monthly account statement",
+  "date": "2026-12-05T12:23:00-05:00",
+  "body": "The monthly account statement is attached. It covers the November policy book and corresponding commissions."
+}

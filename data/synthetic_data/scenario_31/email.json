@@ -1,0 +1,7 @@
+{
+  "from": "morgan.hall31@example.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Purchase receipt enclosed",
+  "date": "2026-12-09T11:40:00-05:00",
+  "body": "Hi, I bought a floor fan on order #58403, but the blades hit the housing when it runs. Could you refund the $79.49 I paid? I attached my receipt."
+}

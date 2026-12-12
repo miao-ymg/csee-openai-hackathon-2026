@@ -1,0 +1,7 @@
+{
+  "from": "zoe.miller16@example.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November purchase statement",
+  "date": "2026-12-03T10:15:00-05:00",
+  "body": "I am contacting you about order #58208 for the desk lamp; the switch will not turn on. Please issue a refund of $48.65 to my original payment method. The receipt is attached."
+}

@@ -1,0 +1,7 @@
+{
+  "from": "operations@juniperridgeinsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Nov amounts (no file)",
+  "date": "2026-12-10T14:30:00-05:00",
+  "body": "Our export is down, so I have pasted the November policy figures below. Please confirm receipt.\n\nPolicy ID | Policyholder | Premium | Rate | Commission\nJRI-061001 | Grace Khan | $901.37 | 15% | $135.21\nJRI-061002 | Tessa Bennett | $1,048.99 | 12% | $125.88\nJRI-061003 | Noah Ito | $920.17 | 12% | $110.42\nJRI-061004 | Theo Morgan | $1,469.32 | 8% | $117.55\nJRI-061005 | Morgan Khan | $1,641.20 | 8% | $131.30\nJRI-061006 | Jordan Kim | $325.04 | 8% | $26.00\nJRI-061007 | Arjun Shaw | $901.15 | 20% | $180.23\nTotal commission: $826.59"
+}

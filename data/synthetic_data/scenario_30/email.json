@@ -1,0 +1,7 @@
+{
+  "from": "billing@cedarpeakelectronics.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Accounts payable - PO-55330",
+  "date": "2026-12-07T10:57:00-05:00",
+  "body": "Our invoice INV-88210 is attached. Please route it to accounts payable for the purchase order shown."
+}

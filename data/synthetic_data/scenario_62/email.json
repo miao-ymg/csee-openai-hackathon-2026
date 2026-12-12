@@ -1,0 +1,7 @@
+{
+  "from": "finance@meridianfinchassurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November reversals and earnings",
+  "date": "2026-12-06T15:13:00-05:00",
+  "body": "Please reconcile the attached November report. Cancelled policies appear as negative premiums and commissions."
+}

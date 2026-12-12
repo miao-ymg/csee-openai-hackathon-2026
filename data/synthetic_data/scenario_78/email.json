@@ -1,0 +1,7 @@
+{
+  "from": "producer.accounting@bluealderinsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Nov statement - scanned copy",
+  "date": "2026-12-08T17:21:00-05:00",
+  "body": "We can only provide the paper statement today. Please reconcile the November policy commission values from the attached scan."
+}

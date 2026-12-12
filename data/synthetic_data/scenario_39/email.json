@@ -1,0 +1,7 @@
+{
+  "from": "billing@granitedeskworks.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Billing system export",
+  "date": "2026-12-10T17:24:00-05:00",
+  "body": "Please find the November billing statement attached for PO-55339. The listed goods have been delivered."
+}

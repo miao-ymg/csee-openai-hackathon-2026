@@ -1,0 +1,7 @@
+{
+  "from": "producer.accounting@prairielanternmutual.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "comish numbers nov - sry",
+  "date": "2026-12-03T13:47:00-05:00",
+  "body": "sorry this is late, had to pull it by hand. all the policy amounts are on the attached sheet, pls confirm."
+}

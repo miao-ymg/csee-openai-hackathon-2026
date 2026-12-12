@@ -1,0 +1,7 @@
+{
+  "from": "billing@foxglovefurniture.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November balance due",
+  "date": "2026-12-05T09:29:00-05:00",
+  "body": "Our invoice INV-88378 is attached. Please route it to accounts payable for the purchase order shown."
+}

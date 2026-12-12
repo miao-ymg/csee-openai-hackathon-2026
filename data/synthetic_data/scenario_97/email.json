@@ -1,0 +1,7 @@
+{
+  "from": "billing@rivetbeamtools.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Credit note CN-4408",
+  "date": "2026-12-09T12:18:00-05:00",
+  "body": "Attached is the credit note related to your last order. Could you confirm how your team wants to apply it?"
+}

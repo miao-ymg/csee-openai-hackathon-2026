@@ -1,0 +1,7 @@
+{
+  "from": "finance@orchardgateassurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November commission report",
+  "date": "2026-12-07T13:04:00-05:00",
+  "body": "Please find the attached agency commission statement. This is the first report from our new accounting platform."
+}
