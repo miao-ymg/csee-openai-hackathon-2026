@@ -79,3 +79,24 @@ Elsa's tier ambiguous means "ask which process". No method ever asks that on thi
 The gpt-6-luna run of the team matcher drops `temperature=0` because the model refuses it, so that run is sampled. Each method ran once, and the bootstrap only covers scenario sampling, not run-to-run noise.
 
 There are only 31 cases that should not be acted on, and most bins of the reliability diagram hold fewer than 5 scenarios. Nearly all of the ECE comes from the two ends.
+
+## Log-probabilities against a written number, with everything else held fixed
+
+The comparison above is confounded: the team matcher picks from 3 processes and Encore from 8, and its prompt was written alongside Elsa's data. So we ran Encore's own process question a second time and changed only how the confidence is read out. Same model (gpt-6-luna), same state, same six look-alike finance processes, same recorded moments, same order reversal, same pooling with the frozen settings (`eval/fitted_desk_openai_v5.json`). `judge.VerbalJudge` uses the log-prob judge's prompt, except the model answers "letter, space, confidence 0 to 100". The number goes to the answered option and the rest is shared evenly. The log-probability side is the saved run on the same moments: fresh from `match_openai_fresh_v5.json` and sealed from `match_openai_sealed_after_gate09.json`, copied to `out/logprob_*.json`. Its answer before pooling is recovered exactly by undoing the pooling (re-pooling it reproduces the saved P(top) to 2e-16). Langfuse tracing was off. Each moment was asked once. Two of the 812 written answers (406 moments, two orders each) could not be parsed and count as a flat answer. Scored moments are those with a process and clear evidence. Intervals come from a bootstrap over cases. Code: `scripts/verbal_vs_logprob.py` for the run and `scripts/calibration_verbal.py` for the analysis. Output: `out/verbal_vs_logprob_{fresh,sealed}.json` and `out/calibration_verbal.txt`.
+
+| split, level | method | top-1 | ECE | Brier | AUROC right vs wrong | share at P >= 0.999 |
+|---|---|---|---|---|---|---|
+| fresh, before pooling | log-prob | 220/220 | 0.01 [0.00, 0.03] | 0.00 | n/a (no errors) | 90% [80, 97] |
+| fresh, before pooling | written | 220/220 | 0.01 [0.01, 0.02] | 0.00 | n/a | 37% [27, 46] |
+| fresh, after pooling | log-prob | 220/220 | 0.00 | 0.00 | n/a | 92% |
+| fresh, after pooling | written | 220/220 | 0.00 | 0.00 | n/a | 98% |
+| sealed, before pooling | log-prob | 118/121 | 0.01 [0.01, 0.05] | 0.01 | 0.99 [0.96, 1.00] | 84% [71, 95] |
+| sealed, before pooling | written | 119/121 | 0.03 [0.01, 0.05] | 0.01 | 1.00 [1.00, 1.00] | 18% [8, 31] |
+| sealed, after pooling | log-prob | 117/121 | 0.02 [0.01, 0.05] | 0.02 | 0.99 [0.95, 1.00] | 88% |
+| sealed, after pooling | written | 118/121 | 0.02 [0.00, 0.06] | 0.02 | 0.99 [0.97, 1.00] | 94% |
+
+Next we kept the frozen gate (the saved log-prob gate for both methods) and the include threshold of 0.9, and let only P(top process) change. On fresh, log-prob makes 200 offers with 1 for the wrong process, and the written number makes 202 offers, also with 1 wrong. On sealed, log-prob makes 115 offers (9 wrong process, 3 where no process applies) and the written number makes 116 (8 wrong, 3). Both reach a right offer in the same cases (20 on fresh, 13 on sealed).
+
+![log-prob vs written number](../out/figures/calibration_verbal_vs_logprob.png)
+
+On a fair footing the two are indistinguishable. Accuracy, calibration error, Brier, AUROC and the offers all agree within a moment or two, and every interval overlaps. The process question is too easy for either method on these splits. Fresh has no process errors at all, and sealed has 2 to 4, so a calibration difference could not show up even if one existed. The one clear difference is saturation. The bare log-probabilities sit at 0.999 or above on 84 to 90% of moments, while the written number does so on only 18 to 37%. So the written number keeps more room to rank moments. That advantage disappears once the desk pools with the prior (the judged answer is squared), which pushes the written number to 94 to 98% saturation, more than the log-probabilities. We therefore cannot claim log-probabilities are more honest than a written number for this question. What we can claim is that the log-probability confidence is well calibrated where it has been tested. The only real calibration problems we found are on Elsa's set: the gate's domain mismatch on refunds and the forced-choice P(top), not the process confidence itself.
