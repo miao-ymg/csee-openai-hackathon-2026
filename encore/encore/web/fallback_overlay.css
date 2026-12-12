@@ -396,3 +396,8 @@ html.encore-docked body { margin-right: 364px !important; transition: margin-rig
   bottom: 8px;
   max-height: none;
 }
+
+/* A card replacing a card (progress updates, the answer to Tab) appears without the entrance animation. */
+#encore-root.efb .efb-card.efb-steady { animation: none; }
+/* A run that was stopped is not "done": amber, labelled Stopped. */
+#encore-root.efb .efb-card.efb-mode-done.efb-stopped { border-top-color: #b7791f; }

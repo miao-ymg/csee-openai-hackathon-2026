@@ -259,3 +259,12 @@ input[type="text"], select {
 .export-list ul { list-style: none; margin: 0; padding: 0; font-size: 13px; font-variant-numeric: tabular-nums; }
 .export-list li { padding: 1px 0; }
 .export-list .empty { padding: 1px 0; }
+
+/* While the Encore panel is docked the page is 364px narrower. Give the attachment the room, so every
+   column the plan names stays in view next to the plan. */
+html.encore-docked .message-layout.with-viewer { grid-template-columns: 236px minmax(0, 1fr); }
+html.encore-docked .paper { padding: 12px 10px; }
+html.encore-docked .paper table, html.encore-docked .kind-csv .paper table,
+html.encore-docked .kind-scan .paper table { font-size: 11.5px; }
+html.encore-docked .paper th, html.encore-docked .paper td { padding: 3px 5px; }
+html.encore-docked .paper th { white-space: normal; }
