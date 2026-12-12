@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mail — Finance desk</title>
+  <!-- An empty icon, so the browser does not ask the server for one. -->
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Left rail: the three tools. -->
+  <nav class="rail" aria-label="Tools">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">H</span>
+      <span class="brand-text"><strong>Harbour</strong><span>Insurance Brokers</span></span>
+    </div>
+    <button type="button" class="rail-btn" id="nav-mail" data-tool="mail" aria-label="Mail">
+      <svg class="rail-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4.5" width="15" height="11" rx="1.5"/><path d="M3 5.5l7 5.5 7-5.5"/></svg>
+      <span>Mail</span>
+      <span class="rail-count" id="mail-count" aria-hidden="true" hidden></span>
+    </button>
+    <button type="button" class="rail-btn" id="nav-sheets" data-tool="sheets" aria-label="Sheets">
+      <svg class="rail-icon" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M2.5 8h15M2.5 12h15M8 3.5v13"/></svg>
+      <span>Sheets</span>
+    </button>
+    <button type="button" class="rail-btn" id="nav-erp" data-tool="erp" aria-label="ERP">
+      <svg class="rail-icon" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10" cy="5.5" rx="6.5" ry="2.5"/><path d="M3.5 5.5v9c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5v-9M3.5 10c0 1.4 2.9 2.5 6.5 2.5s6.5-1.1 6.5-2.5"/></svg>
+      <span>ERP</span>
+    </button>
+    <p class="rail-foot">Finance desk<br>Internal use only</p>
+  </nav>
+
+  <main class="main">
+    <header class="topbar">
+      <h1 id="tool-title">Mail</h1>
+      <!-- The one status message. It stays until the next one replaces it. -->
+      <div id="status" class="status" role="status" hidden></div>
+      <div class="who"><span id="today"></span><span class="who-name">Finance clerk</span></div>
+    </header>
+
+    <!-- ================================ Mail ================================ -->
+    <section id="tool-mail" class="tool">
+      <div id="mail-inbox">
+        <div class="view-head">
+          <h2>Inbox</h2>
+          <span id="inbox-summary" class="muted"></span>
+        </div>
+        <ul id="inbox-list" class="inbox"></ul>
+        <p id="inbox-empty" class="empty" hidden>Loading…</p>
+      </div>
+
+      <div id="mail-message" hidden>
+        <div class="toolbar">
+          <button type="button" id="btn-back">Back to inbox</button>
+          <span class="toolbar-gap"></span>
+          <button type="button" id="btn-reply">Reply</button>
+          <button type="button" id="btn-archive">Archive</button>
+        </div>
+        <div id="message-layout" class="message-layout">
+          <article class="message">
+            <h2 id="msg-subject"></h2>
+            <p class="msg-from"><strong id="msg-from"></strong> <span id="msg-email"></span></p>
+            <p class="msg-date" id="msg-date"></p>
+            <div class="msg-body" id="msg-body"></div>
+            <div class="attachments" id="msg-attachments"></div>
+            <div id="sent-reply" class="sent-reply" hidden>
+              <p class="sent-reply-head">Your reply</p>
+              <div id="sent-reply-text" class="msg-body"></div>
+            </div>
+            <div id="reply-box" class="reply-box" hidden>
+              <textarea id="reply-text" aria-label="Reply" rows="5" placeholder="Write your reply"></textarea>
+              <button type="button" id="btn-send" class="primary">Send</button>
+            </div>
+          </article>
+          <section id="viewer" class="viewer" hidden></section>
+        </div>
+      </div>
+    </section>
+
+    <!-- =============================== Sheets =============================== -->
+    <section id="tool-sheets" class="tool" hidden>
+      <div class="tabs" id="sheet-tabs">
+        <button type="button" data-sheet="Commission tracker">Commission tracker</button>
+        <button type="button" data-sheet="Disputes log">Disputes log</button>
+        <button type="button" data-sheet="Payables schedule">Payables schedule</button>
+      </div>
+
+      <div class="panel" data-sheet-panel="Commission tracker">
+        <p class="caption" id="tracker-caption"></p>
+        <table class="grid" id="tracker-table" aria-label="Commission tracker">
+          <thead><tr>
+            <th>Carrier</th><th>Month</th><th>Policy no.</th><th>Agent</th>
+            <th class="num">Premium</th><th class="num">Commission</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <form id="add-row-form" class="entry entry-6" novalidate autocomplete="off">
+          <label><span>Carrier</span><input type="text" id="row-carrier" aria-label="Carrier"></label>
+          <label><span>Month</span><input type="text" id="row-month" aria-label="Month" placeholder="YYYY-MM"></label>
+          <label><span>Policy no.</span><input type="text" id="row-policy" aria-label="Policy no."></label>
+          <label><span>Agent</span><input type="text" id="row-agent" aria-label="Agent"></label>
+          <label><span>Premium</span><input type="text" id="row-premium" class="num" aria-label="Premium" inputmode="decimal"></label>
+          <label><span>Commission</span><input type="text" id="row-commission" class="num" aria-label="Commission" inputmode="decimal"></label>
+          <button type="submit" class="primary">Add row</button>
+        </form>
+
+        <div class="export">
+          <div class="export-controls">
+            <label><span>Export carrier</span><select id="export-carrier" aria-label="Export carrier"></select></label>
+            <label><span>Export month</span><select id="export-month" aria-label="Export month"></select></label>
+            <button type="button" id="btn-export">Export as CSV</button>
+          </div>
+          <div class="export-list">
+            <h3>Exports</h3>
+            <ul id="exports-list"></ul>
+            <p id="exports-empty" class="empty">No exports yet.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" data-sheet-panel="Disputes log" hidden>
+        <p class="caption" id="disputes-caption"></p>
+        <table class="grid" id="disputes-table" aria-label="Disputes log">
+          <thead><tr>
+            <th>Carrier</th><th>Month</th><th>Policy no.</th><th>Issue</th><th class="num">Amount</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <form id="dispute-form" class="entry entry-5" novalidate autocomplete="off">
+          <label><span>Dispute carrier</span><input type="text" id="dispute-carrier" aria-label="Dispute carrier"></label>
+          <label><span>Dispute month</span><input type="text" id="dispute-month" aria-label="Dispute month" placeholder="YYYY-MM"></label>
+          <label><span>Dispute policy no.</span><input type="text" id="dispute-policy" aria-label="Dispute policy no."></label>
+          <label class="wide"><span>Issue</span><input type="text" id="dispute-issue" aria-label="Issue"></label>
+          <label><span>Disputed amount</span><input type="text" id="dispute-amount" class="num" aria-label="Disputed amount" inputmode="decimal"></label>
+          <button type="submit" class="primary">Log dispute</button>
+        </form>
+      </div>
+
+      <div class="panel" data-sheet-panel="Payables schedule" hidden>
+        <p class="caption" id="payables-caption"></p>
+        <table class="grid" id="payables-table" aria-label="Payables schedule">
+          <thead><tr>
+            <th>Carrier</th><th>Invoice no.</th><th class="num">Amount</th><th>Due date</th><th>Status</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="note">Read only. Payments are scheduled in the ERP.</p>
+      </div>
+    </section>
+
+    <!-- ================================ ERP ================================ -->
+    <section id="tool-erp" class="tool" hidden>
+      <div class="tabs" id="erp-tabs">
+        <button type="button" data-screen="Commission import">Commission import</button>
+        <button type="button" data-screen="Payables">Payables</button>
+        <button type="button" data-screen="Carriers">Carriers</button>
+      </div>
+
+      <div class="panel" data-screen-panel="Commission import">
+        <div class="entry entry-upload">
+          <label class="wide"><span>Export file</span><select id="export-file" aria-label="Export file"></select></label>
+          <button type="button" id="btn-upload" class="primary">Upload</button>
+        </div>
+        <h3>Import batches</h3>
+        <table class="grid" id="batches-table" aria-label="Import batches">
+          <thead><tr>
+            <th>File</th><th class="num">Rows</th><th class="num">Total commission</th><th>Status</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="batches-empty" class="empty">No batches imported yet.</p>
+      </div>
+
+      <div class="panel" data-screen-panel="Payables" hidden>
+        <form id="payment-form" class="entry entry-4" novalidate autocomplete="off">
+          <label><span>Payable carrier</span><input type="text" id="pay-carrier" aria-label="Payable carrier"></label>
+          <label><span>Invoice no.</span><input type="text" id="pay-invoice" aria-label="Invoice no."></label>
+          <label><span>Amount</span><input type="text" id="pay-amount" class="num" aria-label="Amount" inputmode="decimal"></label>
+          <label><span>Due date</span><input type="text" id="pay-due" aria-label="Due date" placeholder="YYYY-MM-DD"></label>
+          <button type="submit" class="primary">Schedule payment</button>
+        </form>
+        <h3>Scheduled payments</h3>
+        <table class="grid" id="payments-table" aria-label="Scheduled payments">
+          <thead><tr>
+            <th>Carrier</th><th>Invoice no.</th><th class="num">Amount</th><th>Due date</th><th>Status</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="panel" data-screen-panel="Carriers" hidden>
+        <table class="grid" id="carriers-table" aria-label="Carriers">
+          <thead><tr>
+            <th>Name</th><th>Code</th><th>Contact email</th><th class="num">Commission rate</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+        <form id="carrier-form" class="entry entry-3" novalidate autocomplete="off">
+          <label class="wide"><span>Carrier name</span><input type="text" id="carrier-name" aria-label="Carrier name"></label>
+          <label><span>Carrier code</span><input type="text" id="carrier-code" aria-label="Carrier code"></label>
+          <label class="wide"><span>Contact email</span><input type="text" id="carrier-email" aria-label="Contact email"></label>
+          <button type="submit" class="primary">Add carrier</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="desk.js"></script>
+</body>
+</html>
