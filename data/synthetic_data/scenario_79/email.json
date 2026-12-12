@@ -1,0 +1,7 @@
+{
+  "from": "operations@redwoodcompassassurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Policy production summary",
+  "date": "2026-12-04T08:44:00-05:00",
+  "body": "Please reconcile the November production figures attached. The premium and producer share columns are in US dollars."
+}

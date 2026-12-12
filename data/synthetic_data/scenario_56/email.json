@@ -1,0 +1,7 @@
+{
+  "from": "ops@maplecircuitinsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Accounting document enclosed",
+  "date": "2026-12-08T10:55:00-05:00",
+  "body": "Please see the attached accounting document for November. Let us know if there is anything else you need for the close."
+}

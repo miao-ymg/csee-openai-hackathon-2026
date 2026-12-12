@@ -1,0 +1,7 @@
+{
+  "from": "operations@harborstonecasualty.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Corrected October statement",
+  "date": "2026-12-08T09:28:00-05:00",
+  "body": "The October report contained a duplicate line. Please use this replacement statement for the October reconciliation."
+}

@@ -4,7 +4,7 @@
   "trigger": "An email arrives, often from an insurance carrier (but sometimes with the figures pasted directly in the body instead of an attachment), containing monthly sales or commission figures: policy numbers, policyholder names, premiums, and commission amounts. The attachment format varies widely -- clean PDF, messy/scanned-looking PDF, CSV, or no attachment at all with the numbers in the email text. The sender domain varies across many different carriers, including ones never seen before.",
   "not_this_when": [
     "The email is from a known carrier domain but is a marketing/newsletter message with no policy-level figures (e.g. a rewards-program promo, a brochure attachment with no table of numbers).",
-    "The email is a single consumer policy renewal/notice (one premium amount, one policyholder) rather than a multi-policy commission report -- superficially similar (insurance + a dollar figure) but a different process. Flag as ambiguous rather than silently matching or silently ignoring.",
+    "The email is a single consumer policy renewal/notice (one premium amount, one policyholder) rather than a multi-policy commission report -- superficially similar (insurance + a dollar figure) but a different process. Stay quiet unless the email independently supports another known workflow.",
     "The email references a PO number and line items/quantities -- that is vendor invoice processing, not this."
   ],
   "steps": [

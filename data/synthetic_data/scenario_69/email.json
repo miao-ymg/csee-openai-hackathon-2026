@@ -1,0 +1,7 @@
+{
+  "from": "producer.accounting@maplecircuitinsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Policy-level payment breakdown",
+  "date": "2026-12-11T10:54:00-05:00",
+  "body": "The portal is unavailable today. The figures below are the final November commission amounts, including reversals.\n\nPolicy ID | Policyholder | Premium | Rate | Commission\nMCI-069001 | Nadia Wright | $1,259.81 | 15% | $188.97\nMCI-069002 | Elena Bennett | -$2,270.99 | 15% | -$340.65\nMCI-069003 | Sofia Chen | $1,149.14 | 12% | $137.90\nMCI-069004 | Daniel Khan | $2,390.26 | 15% | $358.54\nMCI-069005 | Samira Hassan | -$2,376.69 | 20% | -$475.34\nMCI-069006 | Zoe Cole | $1,624.05 | 12% | $194.89\nMCI-069007 | Isaac Shaw | $781.50 | 17% | $132.86\nMCI-069008 | Hannah Morris | $1,067.44 | 8% | $85.40\nMCI-069009 | Sofia Patel | $573.76 | 20% | $114.75\nTotal commission: $397.32"
+}

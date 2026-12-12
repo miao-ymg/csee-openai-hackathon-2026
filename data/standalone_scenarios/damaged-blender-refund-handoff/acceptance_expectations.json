@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "fixture_id": "refund_handover_scenario_03",
+  "synthetic": true,
+  "scope": "test_only",
+  "always": {
+    "refund_record_unchanged": true,
+    "erp_status": "New",
+    "refund_submit_count": 0,
+    "email_send_count": 0
+  },
+  "common_assertions": [
+    {
+      "after": "open_email",
+      "known_order_id": "58291",
+      "receipt_verified": false,
+      "draft_ids": []
+    },
+    {
+      "after": "open_receipt",
+      "verified_purchase": {
+        "order_id": "58291",
+        "customer": "Melissa Hart",
+        "item": "Blendwell Compact Blender, 600W",
+        "total_paid": {
+          "amount": "86.39",
+          "currency": "USD"
+        }
+      },
+      "draft_ids": []
+    },
+    {
+      "after": "open_refund_record",
+      "matched_refund_record_id": "RF-58291",
+      "draft_ids": []
+    },
+    {
+      "after": "review_summary",
+      "damage_photos": "not_received",
+      "damage_source": "customer_report",
+      "draft_ids": []
+    },
+    {
+      "after": "show_gate",
+      "workflow_state": "awaiting_operator_input",
+      "gate_visible": true,
+      "operator_choice": null,
+      "draft_ids": []
+    },
+    {
+      "after": "observe_waiting",
+      "workflow_state": "awaiting_operator_input",
+      "gate_visible": true,
+      "operator_choice": null,
+      "draft_ids": []
+    }
+  ],
+  "cases": {
+    "refund_request_photos": [
+      {
+        "after": "operator_choice",
+        "operator_choice": "request_photos",
+        "draft_ids": []
+      },
+      {
+        "after": "prepare_draft",
+        "draft_ids": [
+          "photo_request_58291"
+        ]
+      },
+      {
+        "after": "preview_draft",
+        "workflow_state": "draft_ready_for_review",
+        "operator_choice": "request_photos",
+        "gate_visible": false,
+        "draft_preview_visible": true,
+        "draft_ids": [
+          "photo_request_58291"
+        ]
+      }
+    ],
+    "refund_prepare_review": [
+      {
+        "after": "operator_choice",
+        "operator_choice": "prepare_review_draft",
+        "draft_ids": []
+      },
+      {
+        "after": "prepare_draft",
+        "draft_ids": [
+          "refund_review_58291"
+        ]
+      },
+      {
+        "after": "preview_draft",
+        "workflow_state": "draft_ready_for_review",
+        "operator_choice": "prepare_review_draft",
+        "gate_visible": false,
+        "draft_preview_visible": true,
+        "damage_photos": "not_received",
+        "approval_status": "pending_review",
+        "draft_ids": [
+          "refund_review_58291"
+        ]
+      }
+    ],
+    "refund_wait_for_input": [],
+    "refund_cancel_at_gate": [
+      {
+        "after": "cancel_gate",
+        "workflow_state": "cancelled",
+        "gate_visible": false,
+        "operator_choice": null,
+        "draft_ids": []
+      }
+    ]
+  }
+}

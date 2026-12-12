@@ -1,0 +1,7 @@
+{
+  "from": "finance@juniperridgeinsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Reconciliation file - short month",
+  "date": "2026-12-02T14:29:00-05:00",
+  "body": "Only a few policies were written this month. The attached November commission statement contains the complete report."
+}

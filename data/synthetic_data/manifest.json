@@ -58,9 +58,9 @@
   {
     "scenario_id": "scenario_09",
     "expected_sop": "none",
-    "expected_confidence_tier": "none",
+    "expected_confidence_tier": "ambiguous",
     "dimension": "C",
-    "notes": "The policy renewal contains a premium and no commission figures. No supported workflow applies. Stay quiet."
+    "notes": "Same carrier domain, a single-policy renewal and premium but no commission or sales report. No SOP is correct; ask for clarification instead of auto-matching or proposing reconciliation."
   },
   {
     "scenario_id": "scenario_10",
@@ -71,9 +71,702 @@
   },
   {
     "scenario_id": "scenario_11",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 6 policy-level premium and commission lines; generic subject, match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_12",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55312, 3 purchased line items and total due $6,472.39. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_13",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $137.79 for a broken/returned espresso machine; receipt matches order #58169. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_14",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 7 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_15",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55315, 3 purchased line items and total due $3,804.90. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_16",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $48.65 for a broken/returned desk lamp; receipt matches order #58208. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_17",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 8 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_18",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55318, 3 purchased line items and total due $5,484.67. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_19",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $83.69 for a broken/returned wireless keyboard; receipt matches order #58247. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_20",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 9 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_21",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55321, 3 purchased line items and total due $16,121.32. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_22",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $68.79 for a broken/returned ceramic dinner set; receipt matches order #58286. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_23",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 10 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_24",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55324, 3 purchased line items and total due $10,915.92. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_25",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $95.39 for a broken/returned portable speaker; receipt matches order #58325. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_26",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 11 policy-level premium and commission lines; generic subject, match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_27",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55327, 3 purchased line items and total due $12,099.03. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_28",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $126.14 for a broken/returned running jacket; receipt matches order #58364. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_29",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 12 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_30",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55330, 3 purchased line items and total due $5,117.77. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_31",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $79.49 for a broken/returned floor fan; receipt matches order #58403. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_32",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 6 policy-level premium and commission lines; generic subject, match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_33",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55333, 3 purchased line items and total due $2,805.01. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_34",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $62.49 for a broken/returned coffee grinder; receipt matches order #58442. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_35",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 7 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_36",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55336, 3 purchased line items and total due $5,888.42. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_37",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $157.94 for a broken/returned carry-on suitcase; receipt matches order #58481. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_38",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 8 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_39",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55339, 3 purchased line items and total due $9,373.66. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_40",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $42.35 for a broken/returned electric kettle; receipt matches order #58520. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_41",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 9 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_42",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55342, 3 purchased line items and total due $8,499.79. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_43",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $58.29 for a broken/returned monitor stand; receipt matches order #58559. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_44",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 10 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_45",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55345, 3 purchased line items and total due $5,161.11. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_46",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $148.35 for a broken/returned air fryer; receipt matches order #58598. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_47",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 11 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_48",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55348, 3 purchased line items and total due $7,531.96. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_49",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $200.34 for a broken/returned reading chair; receipt matches order #58637. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_50",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 12 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_51",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55351, 3 purchased line items and total due $5,210.49. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_52",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $116.07 for a broken/returned headphones; receipt matches order #58676. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_53",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 6 policy-level premium and commission lines; match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_54",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55354, 3 purchased line items and total due $5,677.89. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_55",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $264.99 for a broken/returned robot vacuum; receipt matches order #58715. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_56",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Financial PDF from carrier: 7 policy-level premium and commission lines; generic subject, match reconciliation, not accounts payable."
+  },
+  {
+    "scenario_id": "scenario_57",
+    "expected_sop": "vendor_invoice_processing",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Supplier invoice with PO-55357, 3 purchased line items and total due $7,685.40. Similar surface wording to carrier reports, but no producer commissions."
+  },
+  {
+    "scenario_id": "scenario_58",
+    "expected_sop": "customer_refund_request",
+    "expected_confidence_tier": "high",
+    "dimension": "A",
+    "notes": "Customer requests $34.93 for a broken/returned glass food containers; receipt matches order #58754. Not a supplier invoice or carrier report."
+  },
+  {
+    "scenario_id": "scenario_59",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Unfamiliar carrier; spreadsheet-export grid. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_60",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Typos and uneven handwritten-style typesetting; selectable text. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_61",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "No attachment; complete figures in email body. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_62",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Negative chargebacks mixed with positive commissions. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_63",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Unfamiliar column aliases for policy and commission. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_64",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Image-only scanned PDF; OCR or vision needed. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_65",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Inline table includes zero commission. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_66",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Spreadsheet grid with unfamiliar field aliases. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_67",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Correction to previous month; clear commission report. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_68",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Casual tone and uneven columns. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_69",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Body-only data with signed reversals. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_70",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Uses remuneration / earnings terminology rather than commission in subject. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_71",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Image-only scanned financial statement. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_72",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Plain email with monetary rows and no PDF. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_73",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Different report vocabulary and table headers. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_74",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Small report with only three policy lines. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_75",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Typo-heavy note and imperfect report alignment. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_76",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Manual-entry request but same target SOP. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_77",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Zero-rate lines alongside paid commissions. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_78",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Image-only scan with negative adjustment lines. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_79",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Grid layout with written-premium and producer-share aliases. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_80",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Forwarded-style inline report. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_81",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Rough document with negative amounts and prior-month correction. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_82",
+    "expected_sop": "insurance_commission_reconciliation",
+    "expected_confidence_tier": "high",
+    "dimension": "B",
+    "notes": "Larger report with fifteen policy rows. Clear reconciliation match."
+  },
+  {
+    "scenario_id": "scenario_83",
     "expected_sop": "none",
     "expected_confidence_tier": "ambiguous",
     "dimension": "C",
-    "notes": "The closeout email supports both commission reconciliation and linked invoice review. Offer the two supported choices."
+    "notes": "Single policy renewal, no commission or sales report. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_84",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Carrier marketing brochure; no financial or policy data. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_85",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Quote references a PO and prices but is not an invoice. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_86",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Internal HR scheduling reminder. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_87",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Receipt and charge question; no damaged/returned item or explicit refund request. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_88",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Supplier catalog without PO, invoice or total due. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_89",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Carrier payment total without policy or commission detail. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_90",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Carrier training guide, no actual financial report. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_91",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Vendor balance statement, not an itemized invoice or known PO. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_92",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Internal IT maintenance notice. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_93",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Return acknowledgement but no receipt or explicit refund request. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_94",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Insurance carrier promotional content without financial records. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_95",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Policy premium report only; missing commission data and no reconciliation instruction. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_96",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Automated account notification, not customer refund. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_97",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Supplier credit note against PO, not a payable invoice. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_98",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Customer feedback, no refund or damaged item. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_99",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Damaged item and receipt, but customer explicitly has not chosen refund. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_100",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Carrier compliance handbook, no commission figures. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_101",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Likely commission-related, but the referenced attachment and figures are absent; ask for the missing report. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_102",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Internal facilities update. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_103",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Aggregate commission and premium totals only; required policy detail absent. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_104",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Carrier event invite, not an accounting report. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_105",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "PO and quantities but delivery confirmation, no prices or invoice. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_106",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Vendor operational announcement; no invoice. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_107",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Payment dispute, not the defined damaged/returned-item refund SOP. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_108",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Internal survey document, unrelated to all SOPs. Stay silent."
+  },
+  {
+    "scenario_id": "scenario_109",
+    "expected_sop": "none",
+    "expected_confidence_tier": "ambiguous",
+    "dimension": "C",
+    "notes": "Single policy premium adjustment; commission effect is unknown. Ask for clarification; no automatic SOP match."
+  },
+  {
+    "scenario_id": "scenario_110",
+    "expected_sop": "none",
+    "expected_confidence_tier": "none",
+    "dimension": "C",
+    "notes": "Same carrier domain as scenario 01; greeting only. Stay silent."
   }
 ]

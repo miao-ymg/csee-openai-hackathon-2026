@@ -1,0 +1,7 @@
+{
+  "from": "operations@evergreenquayunderwriters.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November close: manual entry",
+  "date": "2026-12-05T15:55:00-05:00",
+  "body": "Could you enter the below policy records manually? Our monthly commission PDF generator is not working.\n\nPolicy ID | Policyholder | Premium | Rate | Commission\nEQU-076001 | Jordan Hayes | $2,357.38 | 12% | $282.89\nEQU-076002 | Grace Park | $1,431.82 | 15% | $214.77\nEQU-076003 | Morgan Ibrahim | $1,263.68 | 20% | $252.74\nEQU-076004 | Isaac Diaz | $1,294.01 | 10% | $129.40\nEQU-076005 | Lena Bennett | $589.86 | 15% | $88.48\nEQU-076006 | Grace Wright | $2,820.76 | 10% | $282.08\nEQU-076007 | Theo Park | $1,886.24 | 20% | $377.25\nEQU-076008 | Elena Brooks | $2,195.69 | 20% | $439.14\nEQU-076009 | Elena Morgan | $1,113.96 | 12% | $133.68\nEQU-076010 | Rosa Singh | $1,276.79 | 15% | $191.52\nTotal commission: $2,391.95"
+}

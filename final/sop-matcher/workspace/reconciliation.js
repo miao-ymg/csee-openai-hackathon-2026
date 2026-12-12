@@ -192,10 +192,6 @@ function historyReplace(path, params) {
 }
 
 export function proposal(email, record, recordHref) {
-  if (email.decision === 'ask') {
-    return el('section', { id: 'handover', class: 'suggestion', 'aria-label': 'Clarification needed' },
-      el('h3', {}, 'Clarification needed'), el('p', {}, email.clarification_question));
-  }
   if (email.decision !== 'offer' || record?.module !== 'reconciliation' || record.revision || !record.sheet.rows) return null;
 
   const preview = rowTable(record.sheet.entries, 'preview-lines', false);

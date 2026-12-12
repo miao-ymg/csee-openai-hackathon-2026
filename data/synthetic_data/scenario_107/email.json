@@ -1,0 +1,7 @@
+{
+  "from": "eliot.morris@example.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Order #64901 - duplicate payment",
+  "date": "2026-12-02T10:08:00-05:00",
+  "body": "My card appears to have been charged twice for this order. Can you investigate whether one payment should be reversed?"
+}

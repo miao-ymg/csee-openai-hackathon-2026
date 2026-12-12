@@ -1,0 +1,7 @@
+{
+  "from": "elliot.reyes49@example.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Receipt for returned purchase",
+  "date": "2026-12-03T15:14:00-05:00",
+  "body": "Hi, I bought a reading chair on order #58637, but a leg was split when delivered. Could you refund the $200.34 I paid? I attached my receipt."
+}

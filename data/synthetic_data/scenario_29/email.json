@@ -1,0 +1,7 @@
+{
+  "from": "finance@prairielanternmutual.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Agency earnings - Nov close",
+  "date": "2026-12-06T10:14:00-05:00",
+  "body": "We have finalized November agency earnings. Please confirm receipt of the attached schedule."
+}

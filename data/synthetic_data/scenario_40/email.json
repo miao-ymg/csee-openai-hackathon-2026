@@ -1,0 +1,7 @@
+{
+  "from": "tessa.morris40@example.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Online order receipt",
+  "date": "2026-12-06T08:47:00-05:00",
+  "body": "Hi, I bought a electric kettle on order #58520, but water leaks from the base. Could you refund the $42.35 I paid? I attached my receipt."
+}

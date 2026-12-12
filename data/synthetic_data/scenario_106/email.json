@@ -1,0 +1,7 @@
+{
+  "from": "dispatch@atlasfacilitysupply.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Warehouse closure notice",
+  "date": "2026-12-06T09:25:00-05:00",
+  "body": "Our warehouse will be closed for a staff event next week. Orders will resume after the closure."
+}

@@ -1,0 +1,7 @@
+{
+  "from": "finance@crescentvalemutual.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "November earned commissions",
+  "date": "2026-12-09T08:46:00-05:00",
+  "body": "November earned commissions are now available. The enclosed statement includes the policy-level premium basis."
+}

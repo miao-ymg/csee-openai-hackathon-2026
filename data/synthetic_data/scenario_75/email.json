@@ -1,0 +1,7 @@
+{
+  "from": "producer.accounting@meridianfinchassurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "sory missed last email",
+  "date": "2026-12-09T15:12:00-05:00",
+  "body": "here is the nov comm report, finally. pls use this copy for the upload."
+}

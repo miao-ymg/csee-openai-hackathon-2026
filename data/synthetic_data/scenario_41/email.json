@@ -1,0 +1,7 @@
+{
+  "from": "finance@silverbasinmutual.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Fwd: November carrier figures",
+  "date": "2026-12-02T09:30:00-05:00",
+  "body": "Forwarding the carrier figures from our finance desk. The attachment contains the final November amounts by policy."
+}

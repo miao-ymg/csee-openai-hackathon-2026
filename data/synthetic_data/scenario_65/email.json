@@ -1,0 +1,7 @@
+{
+  "from": "finance@bluealderinsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Re: month end close",
+  "date": "2026-12-05T17:22:00-05:00",
+  "body": "As requested, here are the final November policy amounts. We included the zero-rate policy for completeness.\n\nPolicy ID | Policyholder | Premium | Rate | Commission\nBAI-065001 | Theo Ibrahim | $512.41 | 8% | $40.99\nBAI-065002 | Nadia Fischer | $2,674.72 | 10% | $267.47\nBAI-065003 | Adrian Hassan | $347.87 | 0% | $0.00\nBAI-065004 | Elliot Brooks | $2,394.66 | 10% | $239.47\nBAI-065005 | Lucas Kim | $444.37 | 8% | $35.55\nTotal commission: $583.48"
+}

@@ -1,0 +1,7 @@
+{
+  "from": "operations@silverbasinmutual.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Scan from accounting",
+  "date": "2026-12-09T16:39:00-05:00",
+  "body": "The original spreadsheet was lost, but accounting scanned the printed November commission sheet. Please use the scan for the close."
+}

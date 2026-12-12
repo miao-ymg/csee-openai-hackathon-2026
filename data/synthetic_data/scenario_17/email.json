@@ -1,0 +1,7 @@
+{
+  "from": "finance@smalltown-mutual.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Payment detail - November",
+  "date": "2026-12-10T10:58:00-05:00",
+  "body": "The November payment detail is attached. Please use the policy breakdown rather than the bank deposit total."
+}

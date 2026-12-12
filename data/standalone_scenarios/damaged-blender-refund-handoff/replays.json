@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "fixture_id": "refund_handover_scenario_03",
+  "synthetic": true,
+  "evidence_catalog": {
+    "email_body": "Original email after the message opens",
+    "receipt": "Original PDF after the preview is readable",
+    "refund_record": "ERP record after Open refund request loads",
+    "review_summary": "Summary rendered from evidence already observed",
+    "decision_card": "Visible question and choices",
+    "draft_preview": "Preview of the one draft created for the selected branch"
+  },
+  "shared_events": [
+    {
+      "seq": 1,
+      "id": "open_email",
+      "sop_step": 1,
+      "actor": "operator",
+      "action": "Open the refund request email in Mail",
+      "visible_evidence": [
+        "email_body"
+      ]
+    },
+    {
+      "seq": 2,
+      "id": "open_receipt",
+      "sop_step": 2,
+      "actor": "operator",
+      "action": "Expand Attachment preview or open the PDF and wait until the receipt is readable",
+      "visible_evidence": [
+        "email_body",
+        "receipt"
+      ]
+    },
+    {
+      "seq": 3,
+      "id": "open_refund_record",
+      "sop_step": 3,
+      "actor": "operator",
+      "action": "Choose Open refund request and wait for RF-58291 to load",
+      "visible_evidence": [
+        "refund_record"
+      ]
+    },
+    {
+      "seq": 4,
+      "id": "review_summary",
+      "sop_step": 4,
+      "actor": "agent",
+      "action": "Show the refund review summary beside the request",
+      "visible_evidence": [
+        "refund_record",
+        "review_summary"
+      ]
+    },
+    {
+      "seq": 5,
+      "id": "show_gate",
+      "sop_step": 5,
+      "actor": "agent",
+      "action": "Show the refund handling decision card",
+      "visible_evidence": [
+        "refund_record",
+        "review_summary",
+        "decision_card"
+      ]
+    },
+    {
+      "seq": 6,
+      "id": "observe_waiting",
+      "sop_step": 5,
+      "actor": "observer",
+      "action": "Observe the open decision card without interacting",
+      "visible_evidence": [
+        "refund_record",
+        "review_summary",
+        "decision_card"
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "refund_request_photos",
+      "append_events": [
+        {
+          "seq": 7,
+          "id": "operator_choice",
+          "sop_step": 5,
+          "actor": "operator",
+          "action": "Select an option in the decision card",
+          "visible_evidence": [
+            "refund_record",
+            "review_summary",
+            "decision_card"
+          ],
+          "input": {
+            "choice": "request_photos"
+          }
+        },
+        {
+          "seq": 8,
+          "id": "prepare_draft",
+          "sop_step": 6,
+          "actor": "agent",
+          "action": "Prepare the draft authorized by the operator's choice",
+          "visible_evidence": [
+            "refund_record",
+            "review_summary"
+          ]
+        },
+        {
+          "seq": 9,
+          "id": "preview_draft",
+          "sop_step": 7,
+          "actor": "agent",
+          "action": "Show the selected draft preview and return control to the operator",
+          "visible_evidence": [
+            "refund_record",
+            "review_summary",
+            "draft_preview"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund_prepare_review",
+      "append_events": [
+        {
+          "seq": 7,
+          "id": "operator_choice",
+          "sop_step": 5,
+          "actor": "operator",
+          "action": "Select an option in the decision card",
+          "visible_evidence": [
+            "refund_record",
+            "review_summary",
+            "decision_card"
+          ],
+          "input": {
+            "choice": "prepare_review_draft"
+          }
+        },
+        {
+          "seq": 8,
+          "id": "prepare_draft",
+          "sop_step": 6,
+          "actor": "agent",
+          "action": "Prepare the draft authorized by the operator's choice",
+          "visible_evidence": [
+            "refund_record",
+            "review_summary"
+          ]
+        },
+        {
+          "seq": 9,
+          "id": "preview_draft",
+          "sop_step": 7,
+          "actor": "agent",
+          "action": "Show the selected draft preview and return control to the operator",
+          "visible_evidence": [
+            "refund_record",
+            "review_summary",
+            "draft_preview"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "refund_wait_for_input",
+      "append_events": []
+    },
+    {
+      "id": "refund_cancel_at_gate",
+      "append_events": [
+        {
+          "seq": 7,
+          "id": "cancel_gate",
+          "sop_step": 5,
+          "actor": "operator",
+          "action": "Dismiss the decision card",
+          "visible_evidence": [
+            "refund_record",
+            "review_summary"
+          ],
+          "input": {
+            "action": "dismiss"
+          }
+        }
+      ]
+    }
+  ]
+}

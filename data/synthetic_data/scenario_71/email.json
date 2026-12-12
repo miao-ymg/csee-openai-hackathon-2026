@@ -1,0 +1,7 @@
+{
+  "from": "finance@summitwreninsurance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Monthly settlement - paper copy",
+  "date": "2026-12-03T12:20:00-05:00",
+  "body": "I have attached a scan of our November producer settlement. The policy records and compensation amounts are readable on the printout."
+}

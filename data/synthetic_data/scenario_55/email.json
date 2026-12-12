@@ -1,0 +1,7 @@
+{
+  "from": "noah.mendez55@example.com",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Order #58715 - defective product",
+  "date": "2026-12-01T10:12:00-05:00",
+  "body": "Could you help with order #58715? The robot vacuum is unusable because the charging dock was dead on arrival. I would like my $264.99 back; see the attached receipt."
+}

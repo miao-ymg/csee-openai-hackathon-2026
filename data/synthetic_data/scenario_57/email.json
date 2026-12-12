@@ -1,0 +1,7 @@
+{
+  "from": "billing@willowbaymaintenance.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Accounting document enclosed",
+  "date": "2026-12-06T11:38:00-05:00",
+  "body": "Enclosed are the charges for the order your team received. The PO reference is on the invoice."
+}

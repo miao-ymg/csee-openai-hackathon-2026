@@ -1,0 +1,7 @@
+{
+  "from": "billing@atlasfacilitysupply.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Payment detail - INV-88126",
+  "date": "2026-12-06T11:41:00-05:00",
+  "body": "Our invoice INV-88126 is attached. Please route it to accounts payable for the purchase order shown."
+}

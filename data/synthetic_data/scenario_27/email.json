@@ -1,0 +1,7 @@
+{
+  "from": "billing@westfieldpackaging.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Re: amounts posted last month",
+  "date": "2026-12-06T08:48:00-05:00",
+  "body": "Please find the November billing statement attached for PO-55327. The listed goods have been delivered."
+}

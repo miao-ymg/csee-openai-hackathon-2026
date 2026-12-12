@@ -1,0 +1,7 @@
+{
+  "from": "billing@hearthsidecateringsupply.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Fwd: November supplier figures",
+  "date": "2026-12-09T10:13:00-05:00",
+  "body": "Our invoice INV-88294 is attached. Please route it to accounts payable for the purchase order shown."
+}

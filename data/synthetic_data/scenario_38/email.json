@@ -1,0 +1,7 @@
+{
+  "from": "accounting@evergreenquayunderwriters.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Producer ledger extract",
+  "date": "2026-12-03T16:41:00-05:00",
+  "body": "The producer ledger has been exported from our accounting system. Please confirm it imported correctly on your side."
+}

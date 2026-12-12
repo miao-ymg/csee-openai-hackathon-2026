@@ -1,0 +1,7 @@
+{
+  "from": "accounting@harborstonecasualty.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Broker compensation schedule",
+  "date": "2026-12-10T15:57:00-05:00",
+  "body": "Kindly find our broker compensation schedule attached. Please acknowledge once the data has been recorded."
+}

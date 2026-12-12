@@ -1,0 +1,7 @@
+{
+  "from": "finance@harborstonecasualty.example",
+  "to": "operations@cedarbridge-services.com",
+  "subject": "Fwd: commissions from carrier finance",
+  "date": "2026-12-11T09:27:00-05:00",
+  "body": "Forwarding the figures I received from carrier finance. Please process the policy amounts shown below for November.\n\nPolicy ID | Policyholder | Premium | Rate | Commission\nHC-080001 | Lucas Fischer | $2,572.15 | 20% | $514.43\nHC-080002 | Nadia Nolan | $1,405.23 | 15% | $210.78\nHC-080003 | Nadia Morgan | $2,453.43 | 8% | $196.27\nHC-080004 | Amelia Reed | $1,449.37 | 12% | $173.92\nHC-080005 | Sofia Ibrahim | $2,452.60 | 17% | $416.94\nHC-080006 | Rosa Nguyen | $2,711.53 | 17% | $460.96\nHC-080007 | Noah Khan | $1,884.52 | 17% | $320.37\nHC-080008 | Samira Carter | $1,303.60 | 15% | $195.54\nTotal commission: $2,489.21"
+}
