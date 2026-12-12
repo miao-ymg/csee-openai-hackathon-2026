@@ -245,6 +245,38 @@ def moment(name: str, *, session: str | None = None, input: Any = None, metadata
                  around, root=True)
 
 
+# ------------------------------------------------------------------------- prompts
+
+_prompts: dict[tuple[str, int], Any] = {}  # prompt clients fetched so far, so a judge call can be linked to one
+
+
+def prompt(name: str, label: str, fallback: str) -> tuple[str, dict[str, Any]]:
+    """The text of a prompt kept in Langfuse prompt management, and a note of which version it was.
+
+    With tracing off, or if the prompt cannot be fetched, the local text is used and the note says
+    so (`source: local`). The SDK caches a fetched prompt, so this costs a network call only now and then.
+    """
+    ref: dict[str, Any] = {"name": name, "label": label, "version": None, "source": "local"}
+    if not enabled():
+        return fallback, ref
+    get = getattr(_client, "get_prompt", None)
+    if get is None:
+        return fallback, ref
+    found = _try(lambda: get(name, label=label, fallback=fallback, cache_ttl_seconds=300, max_retries=1,
+                             fetch_timeout_seconds=5))
+    if found is None or getattr(found, "is_fallback", False) or not isinstance(getattr(found, "prompt", None), str):
+        return fallback, ref
+    _prompts[(name, found.version)] = found
+    return found.prompt, ref | {"version": found.version, "source": "langfuse"}
+
+
+def prompt_client(ref: dict[str, Any] | None) -> Any:
+    """The fetched prompt a note from `prompt()` points at, or None."""
+    if not ref or ref.get("source") != "langfuse":
+        return None
+    return _prompts.get((ref.get("name"), ref.get("version")))
+
+
 # --------------------------------------------------------------------------- judge
 
 
@@ -297,10 +329,18 @@ class _TracedJudge:
         judge, client = self._judge, _client
         if client is None:
             return await judge.ask(state, questions)
+        # A question whose text came from Langfuse prompt management links this call to that prompt version.
+        refs = [q.payload["prompt"] for q in questions if isinstance(getattr(q, "payload", None), dict)
+                and isinstance(q.payload.get("prompt"), dict)]
+        linked = next((p for p in map(prompt_client, refs) if p is not None), None)
+        extra: dict[str, Any] = {"prompt": linked} if linked is not None else {}
+        metadata: dict[str, Any] = {"judge": self.name, "questions": len(questions)}
+        if refs:
+            metadata["prompts"] = [f"{r['name']}:{r['version'] or 'local'}" for r in refs]
         span = _Span(lambda: client.start_as_current_observation(
             name="judge.ask", as_type="generation", model=str(getattr(judge, "model", judge.name)),
             input={"state": state, "questions": [_question(q) for q in questions]},
-            metadata={"judge": self.name, "questions": len(questions)}))
+            metadata=metadata, **extra))
         with span:
             out = await judge.ask(state, questions)
             usage = _try(lambda: _usage(getattr(judge, "last_usage", None)))

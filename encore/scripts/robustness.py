@@ -404,7 +404,8 @@ def cmd_encore(judge_name: str, concurrency: int) -> None:
     for key in [k for k in os.environ if k.startswith("LANGFUSE_")]:
         os.environ.pop(key)  # keep these runs out of the team's Langfuse project
     rows = asyncio.run(_encore(judge_name, concurrency))
-    (OUT / f"results_{judge_name}.json").write_text(json.dumps(rows, indent=2) + "\n")
+    tag = os.getenv("ENCORE_RUN_TAG")  # a variant run never replaces the main results
+    (OUT / f"results_{judge_name}{'_' + tag if tag else ''}.json").write_text(json.dumps(rows, indent=2) + "\n")
     print(f"{judge_name}: {len(rows)} decisions written")
 
 
