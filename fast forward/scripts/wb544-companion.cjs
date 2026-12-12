@@ -300,7 +300,7 @@ function createCompanion(page, url, { render, renderPointer, publish, paceMs = 0
 function nativeExecutable() {
   const build = path.resolve(__dirname, '../.langfuse/native');
   const sources = ['FastForwardPanel.swift', 'FastForwardMotion.swift', 'FastForwardOrb.swift',
-    'FastForwardSurface.swift', 'CommissionPDF.swift'].map(name => path.join(__dirname, name));
+    'FastForwardSurface.swift', 'CommissionPDF.swift', 'FastForwardRows.swift'].map(name => path.join(__dirname, name));
   const binary = path.join(build, 'fast-forward-panel');
   mkdirSync(build, { recursive: true });
   if (!existsSync(binary) || sources.some(source => statSync(binary).mtimeMs < statSync(source).mtimeMs)) {

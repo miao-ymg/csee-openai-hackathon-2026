@@ -1,0 +1,7 @@
+{
+  "from": "billing@northstar-supplies.com",
+  "to": "accounts.payable@cedarbridge-services.com",
+  "subject": "Invoice INV-88213 for PO-55210",
+  "date": "2026-12-04T10:22:00-06:00",
+  "body": "Attached is our invoice for the recent purchase order. Please process payment within 30 days."
+}
