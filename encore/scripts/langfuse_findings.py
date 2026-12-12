@@ -43,9 +43,19 @@ SCORE_NAMES = ("correct", "expected", "believed", "p_working", "working_correct"
 
 
 def _pages(call, **kwargs):
+    import time
+
+    kwargs = {k: v for k, v in kwargs.items() if v is not None}
     cursor = None
     while True:
-        page = call(cursor=cursor, **kwargs)
+        for attempt in range(6):  # a long pull meets the odd network blip; try the same page again
+            try:
+                page = call(cursor=cursor, **kwargs)
+                break
+            except Exception:
+                if attempt == 5:
+                    raise
+                time.sleep(5)
         yield from page.data
         cursor = getattr(page.meta, "cursor", None)
         if not cursor:
@@ -61,12 +71,12 @@ def _json(value: Any) -> Any:
     return value
 
 
-def _scores(client, trace_ids: set[str], since: dt.datetime = SINCE) -> dict[str, dict[str, Any]]:
+def _scores(client, trace_ids: set[str], since: dt.datetime = SINCE, until: dt.datetime | None = None) -> dict[str, dict[str, Any]]:
     """Trace scores of the given traces, by trace id and score name (scores API v3)."""
     out: dict[str, dict[str, Any]] = defaultdict(dict)
     for name in SCORE_NAMES:
         for s in _pages(client.api.scores.get_many, name=name, fields="subject", environment="default",
-                        from_timestamp=since, limit=100):
+                        from_timestamp=since, to_timestamp=until, limit=100):
             subject = getattr(s, "subject", None)
             tid = getattr(subject, "id", None) if subject is not None else None
             if isinstance(subject, dict):
@@ -76,17 +86,18 @@ def _scores(client, trace_ids: set[str], since: dt.datetime = SINCE) -> dict[str
     return out
 
 
-def _generations(client, trace_ids: set[str], since: dt.datetime = SINCE) -> dict[str, list[Any]]:
+def _generations(client, trace_ids: set[str], since: dt.datetime = SINCE, until: dt.datetime | None = None) -> dict[str, list[Any]]:
     out: dict[str, list[Any]] = defaultdict(list)
     for o in _pages(client.api.observations.get_many, name="judge.ask", type="GENERATION",
-                    fields="core,basic,usage,metrics,model,trace_context", from_start_time=since, limit=1000):
+                    fields="core,basic,usage,metrics,model,trace_context", from_start_time=since, to_start_time=until,
+                    limit=1000):
         if o.trace_id in trace_ids:
             out[o.trace_id].append(o)
     return out
 
 
 def fetch_moments(client, judge: str, wording: str, with_calls: bool = False, run: str | None = None,
-                  since: dt.datetime | None = None) -> list[dict[str, Any]]:
+                  since: dt.datetime | None = None, until: dt.datetime | None = None) -> list[dict[str, Any]]:
     """One dict per moment (latest trace per case and action) for this judge and wording tag.
 
     With `run`, only the traces of that tagged run (ENCORE_RUN_TAG); without it, untagged ones.
@@ -94,7 +105,7 @@ def fetch_moments(client, judge: str, wording: str, with_calls: bool = False, ru
     since = since or SINCE
     latest: dict[tuple[str, int], Any] = {}
     for o in _pages(client.api.observations.get_many, name="eval.moment", is_root_observation=True,
-                    fields="core,basic,io,metadata,trace_context", from_start_time=since, limit=1000):
+                    fields="core,basic,io,metadata,trace_context", from_start_time=since, to_start_time=until, limit=1000):
         tags = set(o.tags or [])
         if judge not in tags or f"wording:{wording}" not in tags:
             continue
@@ -107,8 +118,9 @@ def fetch_moments(client, judge: str, wording: str, with_calls: bool = False, ru
         if key not in latest or o.start_time > latest[key].start_time:
             latest[key] = o
     trace_ids = {o.trace_id for o in latest.values()}
-    scores = _scores(client, trace_ids, since)
-    calls = _generations(client, trace_ids, since) if with_calls else {}
+    scores_until = until + dt.timedelta(minutes=30) if until else None  # scores are written as a moment ends
+    scores = _scores(client, trace_ids, since, scores_until)
+    calls = _generations(client, trace_ids, since, scores_until) if with_calls else {}
     out = []
     for (case, k), o in sorted(latest.items()):
         meta, state, output, sc = o.metadata or {}, _json(o.input) or {}, _json(o.output) or {}, scores.get(o.trace_id, {})

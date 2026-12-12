@@ -96,7 +96,7 @@ def ev_process(*, output, expected_output, **_):
 
 
 def run(client, judge: str, wording: str, force: bool, tag: str | None = None, name: str | None = None,
-        settings: str = "eval/fitted_desk_openai_v5.json", note: str = "", since=None) -> None:
+        settings: str = "eval/fitted_desk_openai_v5.json", note: str = "", since=None, until=None) -> None:
     from langfuse_findings import fetch_moments, live_replay
 
     run_name = name or f"{judge}-{wording}"
@@ -106,7 +106,7 @@ def run(client, judge: str, wording: str, force: bool, tag: str | None = None, n
     if existing is not None and existing.data:
         print(f"run {run_name}: already in Langfuse, skipped (use --force to add it again)")
         return
-    fetched = fetch_moments(client, judge, wording, run=tag, since=since)
+    fetched = fetch_moments(client, judge, wording, run=tag, since=since, until=until)
     live_replay(fetched, settings)
     moments = {item_id(m["case"], m["action"]): m for m in fetched}
     items = [it for it in dataset.items if it.id in moments]
@@ -141,6 +141,7 @@ def main() -> None:
     ap.add_argument("--settings", default="eval/fitted_desk_openai_v5.json")
     ap.add_argument("--since", default=None, help="only traces started after this time (faster), e.g. 2026-12-12T19:30:00Z")
     ap.add_argument("--skip-upload", action="store_true", help="do not upsert the dataset items first")
+    ap.add_argument("--until", default=None, help="only traces started before this time (faster)")
     args = ap.parse_args()
     load_env()
     from langfuse import get_client
@@ -156,8 +157,9 @@ def main() -> None:
     if args.run_tag:
         import datetime as dt
         since = dt.datetime.fromisoformat(args.since.replace("Z", "+00:00")) if args.since else None
+        until = dt.datetime.fromisoformat(args.until.replace("Z", "+00:00")) if args.until else None
         run(client, args.judge, args.wording, args.force, tag=args.run_tag, name=args.name or args.run_tag,
-            settings=args.settings, note=args.note, since=since)
+            settings=args.settings, note=args.note, since=since, until=until)
 
 
 if __name__ == "__main__":
