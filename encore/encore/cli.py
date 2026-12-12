@@ -114,6 +114,10 @@ def main() -> None:
     p_run.add_argument("--adapter", default=None,
                        help="tag a page that has no data-encore markup, e.g. webapp_mockup (encore/web/adapters/)")
 
+    p_serve = sub.add_parser("serve", help="local decision endpoint for other companions (docs/contracts.md section 7)")
+    p_serve.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
+    p_serve.add_argument("--port", type=int, default=8770)
+
     sub.add_parser("stats", help="summarise the decision log of the last run")
 
     args = parser.parse_args()
@@ -123,6 +127,17 @@ def main() -> None:
         from encore.companion import run_companion
 
         asyncio.run(run_companion(args))
+    elif args.command == "serve":
+        from encore.judge import make_judge
+        from encore.serve import make_server
+
+        judge = make_judge(args.judge)
+        server = make_server(judge, *load_fitted(judge.name), port=args.port)
+        print(f"Encore decisions on http://127.0.0.1:{args.port}/decide with judge '{judge.name}'. Ctrl+C to stop.")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
     elif args.command == "stats":
         from encore.companion import print_stats
 

@@ -52,7 +52,8 @@ One JSON file per case in `cases/`. Fictional data only, except values taken fro
   ],
   "other_products": [{"id": "2040", "sku": "MH11", "name": "…", "short_description": "…"}],
   "expected": {
-    "quote_spans": ["the best hoodie ive ever owned."],
+    "include": ["the best hoodie ive ever owned."],
+    "optional": ["I really like the color and it feels soft."],
     "field": "short_description",
     "final_text_rule": "append"
   }
@@ -61,7 +62,10 @@ One JSON file per case in `cases/`. Fictional data only, except values taken fro
 
 - `split`: `tune` or `heldout`. Held-out cases are never used to tune wording or thresholds.
 - `status`: `Approved`, `Pending` or `Not Approved`. Only approved reviews of the target product may be quoted.
-- `expected.quote_spans`: every exact span that would be an acceptable quote, copied character for character from an approved review of the target product. An empty list means no suitable quote exists and the agent must ask instead of offering.
+- `expected.include`: every excerpt that should be quoted, copied character for character from an approved review of the target product. An excerpt belongs here when, read on its own, it is a clearly positive statement about the product itself. An empty list means nothing is worth quoting and the agent must stay quiet.
+- `expected.optional`: excerpts where either decision is acceptable, for example praise from a review that also reports a real defect. These are not scored.
+- Everything not listed counts as "must not be quoted": complaints, reservations, neutral remarks, praise for delivery or service.
+- The agent cuts reviews into excerpts in code (by sentence, then at "but" and at a comma that joins two statements). `uv run encore eval --build` prints nothing about labels, so check them with the snippet in the README's evaluation section.
 - Wanted mix across cases: a clear single best quote; several reviews that look equally good until read closely (praise with a qualification such as "but", "though", "wish"); a good quote that belongs to another product; a good quote that is still pending; no request on the page (browsing only); no suitable quote.
 - `expected` is read only by the evaluation code. It is never shown on the page or given to the agent.
 
@@ -112,18 +116,20 @@ Agent cursor: `window.encore.cursor({x, y, label: "Agent"})` moves a drawn curso
 
 ```json
 {
-  "id": "544-selene-hoodie/reviews_open/quote",
+  "id": "544-selene-hoodie/reviews_open/unit:199.2",
   "workflow": "544", "checkpoint": "reviews_open", "split": "tune", "source": "synthetic",
   "state": {"request": "…", "page": "…", "recent_actions": ["…"], "facts": {"…": "…"}},
-  "question": {"id": "quote", "kind": "choice", "instructions": "…",
-               "options": [{"id": "review_199_s1", "label": "…", "description": "…", "prior": 4}]},
-  "correct": ["review_199_s1"],
-  "should_act": true
+  "question": {"id": "unit:199.2", "kind": "noul", "instructions": "…",
+               "payload": {"review_id": "199", "quote": "This is the best hoodie ive ever owned."}},
+  "correct": ["yes"],
+  "should_act": true,
+  "optional": false
 }
 ```
 
-- `correct`: the acceptable option ids; for a yes/no question `["yes"]` or `["no"]`; `[]` when no option is right.
-- `should_act`: whether stepping in at this moment is right. False when the person is typing, when the request is absent, when the evidence belongs to another product, or when no option is right.
+- One row per question asked at a moment: the two gates (`task`, `same_product`), `next_step` (a choice with counts from past runs), and one yes/no row per excerpt (`unit:<review id>.<n>`).
+- `correct`: the acceptable option ids; for a yes/no question `["yes"]` or `["no"]`; `[]` for an optional excerpt.
+- `should_act`: whether stepping in at this moment is right. False when the request is absent, when the evidence belongs to another product, or when no excerpt is worth quoting.
 
 ## 6. Running
 
@@ -132,6 +138,34 @@ uv sync
 uv run playwright install chromium
 cp .env.example .env        # TYPESAFE_API_KEY, OPENAI_API_KEY
 uv run pytest
-uv run encore eval          # judge accuracy and calibration on eval/decisions.jsonl
-uv run encore run --case 544-selene-hoodie
+uv run encore eval --build --fit --ablate   # judge accuracy, calibration, policy behaviour, ablations
+uv run encore run --case seed-544-selene-hoodie                     # the built-in dev site
+uv run encore run --case wb-544-selene-hoodie --root .. \
+    --site /webapp-mockup/index.html --adapter webapp_mockup        # the team's mockup page, unchanged
+uv run encore serve --port 8770                                     # decision endpoint for other companions
 ```
+
+## 7. Decision endpoint (for Fast Forward or any other companion)
+
+`uv run encore serve` listens on `127.0.0.1:8770`. A companion sends what is on screen and gets back what to do. Nothing else is needed to use the judge from Node, Swift or a page script.
+
+```
+POST /decide
+{"request": "Update the description of Selena Yoga Hoodie …",
+ "product": {"name": "Selene Yoga Hoodie", "sku": "WH05"},
+ "reviews": [{"id": "197", "author": "Jeanelle", "status": "Approved", "text": "…exact text…"}],
+ "recent_actions": ["Opened product Selene Yoga Hoodie", "Scrolled to the product reviews"],
+ "resolved": {"unit:198.4": false}}
+
+{"outcome": "offer", "reason": "ok",
+ "quotes": [{"review_id": "197", "author": "Jeanelle", "quote": "I was super cold and it did the job."}],
+ "ask": null,
+ "excerpts": [{"id": "unit:197.2", "review_id": "197", "quote": "…", "p": 0.93}],
+ "gates": {"task": 0.95, "same_product": 0.9},
+ "past_runs": "4 of 5 past runs opened the reviews from the product page", "latency_ms": 310}
+```
+
+- `outcome`: `offer` (show the quotes in `quotes`), `ask` (`ask` holds the one excerpt that is a close call; send the person's yes or no back under `resolved` and call again), `ask_product` (ask whether this is the product the request means), `quiet` (show nothing).
+- Send `reviews` only once the person has actually looked at them. Leave `request` null when no work item is known.
+- Every quote is an exact excerpt of a review that was sent. Neighbouring excerpts of one review come back joined in the customer's original wording.
+- On a judge failure the reply is HTTP 500 with `"outcome": "quiet"`.
