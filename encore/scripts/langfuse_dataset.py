@@ -140,6 +140,7 @@ def main() -> None:
     ap.add_argument("--note", default="", help="what changed in this run, for the run description")
     ap.add_argument("--settings", default="eval/fitted_desk_openai_v5.json")
     ap.add_argument("--since", default=None, help="only traces started after this time (faster), e.g. 2026-12-12T19:30:00Z")
+    ap.add_argument("--skip-upload", action="store_true", help="do not upsert the dataset items first")
     args = ap.parse_args()
     load_env()
     from langfuse import get_client
@@ -148,7 +149,8 @@ def main() -> None:
     if not client.auth_check():
         sys.exit("Langfuse keys are not accepted; nothing uploaded.")
     rows = [json.loads(line) for line in (ROOT / "eval/traces.jsonl").read_text().splitlines() if line.strip()]
-    upload(client, rows)
+    if not args.skip_upload:
+        upload(client, rows)
     for wording in args.runs:
         run(client, args.judge, wording, args.force)
     if args.run_tag:
