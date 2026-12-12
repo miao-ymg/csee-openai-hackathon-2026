@@ -270,6 +270,28 @@ def read_pdf(path: Path | bytes) -> dict[str, Any]:
     return out | {"lines": joined, "title_lines": title, "columns": block[0], "rows": block[1:], "total_line": total}
 
 
+def body_table(body: str) -> dict[str, Any] | None:
+    """A statement pasted into the email body, read like an attachment, or None if there is no table.
+
+    Cells are split on "|", tabs or runs of two or more spaces; the table is found with the same rule
+    as in a PDF (`_table`: at least three lines of the same three or more cells). Only used when the
+    email has no readable attachment, and only with ENCORE_BODY_TABLE=1 (the default).
+    """
+    lines = []
+    for raw in (body or "").splitlines():
+        cells = [c.strip() for c in re.split(r"\s*\|\s*|\t+|\s{2,}", raw.strip().strip("|"))]
+        cells = [c for c in cells if c]
+        if cells:
+            lines.append(cells)
+    head, end = _table(lines)
+    if not end:
+        return None
+    joined = ["  ".join(line) for line in lines]
+    total = next((text for text in joined[end:] if re.search(r"\btotal\b", text, re.I)), "")
+    return {"filename": "table in the email body", "kind": "email_body", "title_lines": joined[:head],
+            "columns": lines[head], "rows": lines[head + 1:end], "total_line": total}
+
+
 # ------------------------------------------------------- scenarios and options
 
 
@@ -295,11 +317,15 @@ def load_scenarios(data_dir: Path | None = None) -> list[dict[str, Any]]:
         if read and not read["error"]:  # a PDF we cannot read stays closed: the email is judged alone
             attachment = {"filename": pdf.name, "kind": "pdf",
                           **{k: read[k] for k in ("title_lines", "columns", "rows", "total_line")}}
+        elif not read and os.getenv("ENCORE_BODY_TABLE", "1") == "1":
+            # No file at all: a statement pasted into the body is read from there. A scanned or
+            # unreadable PDF is not replaced by anything; that stays a question for the clerk.
+            attachment = body_table(email["body"])
         context = {"tool": "mail", "mail": {"view": "message", "email": email, "attachment": attachment}}
         out.append({"id": folder.name, "expected": SAME.get(entry["expected_sop"], entry["expected_sop"]),
                     "tier": entry.get("expected_confidence_tier", ""), "notes": entry.get("notes", ""),
                     "context": context, "pdf_error": read["error"] if read else None,
-                    "state": matcher.build_state(context, recent_actions(email, attachment and pdf.name))})
+                    "state": matcher.build_state(context, recent_actions(email, attachment and read and pdf.name))})
     return out
 
 
@@ -309,7 +335,7 @@ def minimal_steps(raw: dict[str, Any]) -> list[sops.Step]:
     Her files describe each step in a sentence and give no screens, fields or clicks, so the plan
     cannot count real actions. This is the smallest honest stand-in: one action per sentence, and
     her first sentence ("Open the email ...") counts as done once the email is open, as ours does.
-    Used only for the "minimal steps" numbers; the headline keeps her processes without steps.
+    The default since the live path was fixed on her dev half; `--her-steps none` gives the old numbers.
     """
     out = []
     for i, sentence in enumerate(raw.get("steps") or []):
@@ -439,7 +465,7 @@ def _score(expected: str, outcome: str, sop_id: str | None, strict: bool) -> dic
 
 
 async def run(judge_name: str | None, data_dir: Path | None = None, mode: str = "live",
-              her_steps: str = "none") -> dict[str, Any]:
+              her_steps: str = "minimal") -> dict[str, Any]:
     """Judge every scenario once and score it in every mode; `mode` and `her_steps` pick the headline.
 
     Modes: "verdict" scores `matcher.match_verdict` alone (the old evaluation); "live" sends the
@@ -457,7 +483,11 @@ async def run(judge_name: str | None, data_dir: Path | None = None, mode: str = 
     from encore.judge import decide
 
     rows = []
+    split = os.getenv("ENCORE_ELSA_SPLIT")  # dev or test, from eval/elsa_split.json
+    keep = set(json.loads((ROOT / "eval/elsa_split.json").read_text())[split]) if split else None
     for sc in load_scenarios(data_dir):
+        if keep is not None and sc["id"] not in keep:
+            continue
         expected = sc["expected"]
         context, state = sc["context"], sc["state"]
         recent = state["actions_in_the_last_minute"]
@@ -557,7 +587,7 @@ def cmd_scenarios(args: Any) -> None:
     that wording exists. The default wording also writes out/scenarios_<judge>.json.
     """
     data = getattr(args, "data", None)
-    mode, her_steps = getattr(args, "mode", "live"), getattr(args, "her_steps", "none")
+    mode, her_steps = getattr(args, "mode", "live"), getattr(args, "her_steps", "minimal")
     result = asyncio.run(run(args.judge, Path(data) if data else None, mode, her_steps))
     cfg, cols, thresholds, fitted = load_fitted(result["judge"])
     with_process = [r for r in result["rows"] if r["expected"] != "none"]
@@ -599,8 +629,8 @@ if __name__ == "__main__":
     parser.add_argument("--judge", choices=["jev", "openai", "stub"], default=None)
     parser.add_argument("--mode", choices=MODES, default="live",
                         help="headline score: the live desk path (default) or the verdict alone (the old evaluation)")
-    parser.add_argument("--her-steps", choices=HER_STEPS, default="none",
-                        help="her two processes in the live path: as her files give them, or with minimal_steps")
+    parser.add_argument("--her-steps", choices=HER_STEPS, default="minimal",
+                        help="her two processes in the live path: one step per sentence of her SOP (default), or none")
     parser.add_argument("--data", default=None, help="scenario folder (default: data/synthetic_data in the repository)")
     parser.add_argument("--text", action="store_true", help="only print the text read from every PDF")
     arguments = parser.parse_args()

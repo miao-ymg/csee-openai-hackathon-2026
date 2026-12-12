@@ -197,9 +197,16 @@ async def test_the_live_path_stops_what_the_verdict_alone_would_offer():
     # With our minimal stand-in steps (one action per sentence, the open email done) it is offered.
     match, pending = await live("scenario_02", "vendor_invoice_processing", "minimal")
     assert (match.outcome, match.reason) == ("offer", "matched") and pending["left"] == 7
-    # Figures in the body and no attachment: our reconciliation needs one.
-    match, _ = await live("scenario_06", "commission_reconciliation", "none")
-    assert (match.outcome, match.reason) == ("quiet", "attachment_not_open")
+    # Figures in the body and no attachment: read from the body (ENCORE_BODY_TABLE, on by default).
+    assert loaded["scenario_06"]["context"]["mail"]["attachment"]["kind"] == "email_body"
+    os.environ["ENCORE_BODY_TABLE"] = "0"
+    try:  # switched off, the body is not read and our reconciliation still needs an attachment
+        sc6 = next(sc for sc in scenarios.load_scenarios() if sc["id"] == "scenario_06")
+        loaded["scenario_06"] = sc6
+        match, _ = await live("scenario_06", "commission_reconciliation", "none")
+        assert (match.outcome, match.reason) == ("quiet", "attachment_not_open")
+    finally:
+        del os.environ["ENCORE_BODY_TABLE"]
     assert scenarios.sops.by_id.__module__ == "encore.sop"  # the lookup is restored afterwards
 
 
@@ -257,3 +264,47 @@ async def test_an_unreadable_pdf_is_named_in_the_row_and_the_run_goes_on(tmp_pat
     assert result["total"] == 11 and row["id"] == "scenario_04" and row["pdf_error"]
     assert "scenario_04: the PDF could not be read" in scenarios.format_table(result)
     assert [r["pdf_error"] for r in result["rows"] if r["id"] != "scenario_04"] == [None] * 10
+
+
+def test_a_statement_pasted_into_the_body_is_read_as_a_table():
+    body = ("Figures below.\n\nPolicy ID | Holder | Premium | Commission\nA-1 | Ann Lee | $100.00 | $10.00\n"
+            "A-2 | Bo Kim | $200.00 | $20.00\nA-3 | Cy Ito | $300.00 | $30.00\nTotal commission: $60.00")
+    table = scenarios.body_table(body)
+    assert table["columns"] == ["Policy ID", "Holder", "Premium", "Commission"] and len(table["rows"]) == 3
+    assert table["total_line"] == "Total commission: $60.00"
+    assert scenarios.body_table("Hello, see you on Monday.") is None
+
+
+def test_a_month_without_a_year_takes_the_year_of_the_email(monkeypatch):
+    assert sops.month_without_year(["the November figures"], "2026-12-10T14:30:00-05:00") == "2026-11"
+    assert sops.month_without_year(["the December figures"], "2027-01-03T09:00:00") == "2026-12"
+    assert sops.month_without_year(["you may find it below"], "2026-12-10") is None
+    assert sops.month_without_year(["the November figures"], "") is None
+    context = {"mail": {"email": {"subject": "November amounts", "received": "2026-12-10T14:30:00"}}}
+    monkeypatch.setenv("ENCORE_MONTH_FROM_DATE", "0")
+    assert "month" not in sops.base_values(context)
+    monkeypatch.delenv("ENCORE_MONTH_FROM_DATE")
+    assert sops.base_values(context)["month"] == "2026-11"  # on by default
+
+
+def test_an_optional_value_the_file_lacks_is_left_empty_unless_switched_off(monkeypatch):
+    from encore import matcher
+    from encore.policy import Thresholds
+    from encore.schema import Decision
+
+    sop = sops.by_id("commission_reconciliation")
+    th = Thresholds(gate=0.9, include=0.9)
+    sure = {"policy_no": "Policy ID", "premium": "Premium", "commission": "Commission"}
+    decisions = {f"{matcher.COL}{sop.id}:{f}": Decision(question_id=f, probabilities={c: 0.99}, top=c, p_top=0.99, margin=0.98)
+                 for f, c in sure.items()}
+    decisions[f"{matcher.COL}{sop.id}:agent"] = Decision(question_id="agent", probabilities={matcher.ABSENT: 0.99},
+                                                         top=matcher.ABSENT, p_top=0.99, margin=0.98)
+    match = matcher.Match(outcome="offer", reason="matched", sop_id=sop.id)
+    monkeypatch.setenv("ENCORE_OPTIONAL_ABSENT", "0")
+    assert matcher.column_verdict(match, sop, decisions, th).outcome == "ask"
+    monkeypatch.delenv("ENCORE_OPTIONAL_ABSENT")
+    got = matcher.column_verdict(match, sop, decisions, th)
+    assert got.outcome == "offer" and "agent" not in got.mapping
+    rows = sops.rows_from({"columns": ["Policy ID", "Premium", "Commission"], "rows": [["A-1", "$100.00", "$10.00"]]},
+                          got.mapping, sop.row_fields)
+    assert rows[0]["agent"] == ""
