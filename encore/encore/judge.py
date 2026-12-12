@@ -299,9 +299,17 @@ class StubJudge:
                 hits = sum(1 for w in words if w in request)
                 p = 0.9 if words and hits == len(words) else (0.5 if hits >= max(len(words) - 1, 1) else 0.1)
             elif base == "working":
-                # How much of the work item is on screen: nothing, the email, the attachment.
-                p = 0.1 + (0.3 if state.get("open_email") else 0.0) + (0.4 if state.get("open_attachment") else 0.0) \
-                    + 0.04 * min(len(state.get("actions_in_the_last_minute") or []), 4)
+                # Clear when the visible email and attachment single out one process: the lead in keyword hits
+                # of the best process over the runner-up. A vague email with nothing opened has no lead.
+                if not state.get("open_email"):
+                    p = 0.05
+                else:
+                    from encore import sop as sops
+
+                    text = json.dumps([state.get("open_email"), state.get("open_attachment")], ensure_ascii=False).lower()
+                    hits = sorted((sum(1 for cue in s.cues if cue.lower() in text) for s in sops.corpus("finance")),
+                                  reverse=True) + [0, 0]
+                    p = min(0.25 + 0.2 * (hits[0] - hits[1]), 0.95)
             else:
                 p = 0.5
             return {YES: p, NO: 1 - p}
