@@ -92,8 +92,10 @@ async def test_typing_withdraws_the_offer_and_nothing_pops_up(session):
     await until(lambda: companion.mode == "offer")
     field = page.locator('[data-encore="short-description"]')
     await field.click()
-    await page.keyboard.type(" My own words", delay=20)
-    await until(lambda: any(h["kind"] == "withdrawn" for h in companion.history))
+    await page.keyboard.press("M")
+    await until(lambda: any(h["kind"] == "withdrawn" for h in companion.history), timeout=0.25)  # on the first key
+    await page.keyboard.type("y own words", delay=20)
+    await asyncio.sleep(0.5)
     assert companion.mode == "idle"
     assert (await field.input_value()).endswith("My own words")
 

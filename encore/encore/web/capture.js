@@ -396,6 +396,15 @@
     if (el.tagName === 'SELECT' || (el.tagName === 'INPUT' && ['checkbox', 'radio', 'file'].includes(inputType(el)))) return;
     const prev = pendingInputs.get(el);
     if (prev) clearTimeout(prev.timer);
+    if (!prev) {
+      // First keystroke of a burst: report it at once, without waiting for the pause that ends
+      // the burst, so an open offer disappears the moment the person starts typing.
+      try {
+        const first = describe('typing', el, null);
+        first.typing = true;
+        window.__encoreSend(first);
+      } catch (err) { /* never break the page */ }
+    }
     const p = { actor: actorNow(), t: performance.now(), typing: isTyping(), timer: null };
     p.timer = setTimeout(() => {
       if (pendingInputs.get(el) !== p) return;
