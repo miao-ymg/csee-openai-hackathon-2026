@@ -29,6 +29,7 @@ DESK_CASES = {"recon-northwind-oct", "recon-vague-pdf", "recon-scan-alt", "invoi
 
 # Values a step may use: read off the open email (sop.base_values) and counted from the rows
 # (deskrun.work_values, sop.plan).
+SPLITS = {"tune", "heldout", "fresh"}  # fresh: written after the settings were fitted, never tuned on
 BASE_NAMES = {"carrier", "email_name", "attachment", "month", "month_name"}
 WORK_NAMES = {"n", "left", "total", "reply_text"}
 # Where a finished process leaves one entry per row, in the desk's own state.
@@ -196,10 +197,10 @@ def test_case_file_is_labelled(path):
         assert case.get("split", "tune") in {"tune", "heldout"}
         return  # a desk case as it came: the tests below read its attachment instead
 
-    assert case["split"] in {"tune", "heldout"}
+    assert case["split"] in SPLITS
     assert isinstance(item["hard"], bool)
     expected = item["expected"]
-    if item["hard"]:
+    if item["hard"] and not item.get("misleading"):
         # Subject, body and file name do not say what the email is: no keyword of any process.
         told = " ".join([email["subject"], email["body"]] + [a["filename"] for a in email["attachments"]]).lower()
         assert not [cue for other in SOPS.values() for cue in other.cues if cue in told]
@@ -225,14 +226,15 @@ def test_case_file_is_labelled(path):
 
 
 def test_the_case_set_covers_every_process():
-    cases = [load(path) for path in CASE_FILES]
+    # The tune and held-out cases as they were when the settings were fitted; the fresh ones are checked below.
+    cases = [load(path) for path in CASE_FILES if load(path).get("split") != "fresh"]
     for sop in SOPS.values():
         own = [case for case in cases if case["work_item"]["sop"] == sop.id]
         assert len(own) >= 3, sop.id
         assert any(case.get("split") == "heldout" for case in own), sop.id
         assert any(case.get("split", "tune") == "tune" for case in own), sop.id
-    assert len(NO_PROCESS_CASES) >= 2
-    assert 2 <= len(UNSEEN_CASES) <= 3
+    assert len([c for c in cases if c["work_item"]["sop"] == "none"]) >= 2
+    assert 2 <= len([c for c in cases if c["work_item"].get("unseen_header")]) <= 3
     labelled = [case for case in cases if "split" in case]
     hard = [case for case in labelled if case["work_item"].get("hard", False)]
     assert len(labelled) / 3 <= len(hard) <= 2 * len(labelled) / 3  # about half
@@ -241,6 +243,28 @@ def test_the_case_set_covers_every_process():
     for case in hard:
         by_subject.setdefault(work_email(case)["subject"], set()).add(case["work_item"]["sop"])
     assert all(len(kinds) >= 2 for kinds in by_subject.values()), by_subject
+
+
+def test_the_fresh_cases_cover_every_process_and_stay_new():
+    fresh = [load(path) for path in CASE_FILES if load(path).get("split") == "fresh"]
+    old = [load(path) for path in CASE_FILES if load(path).get("split") != "fresh"]
+    for sop in SOPS.values():
+        assert len([c for c in fresh if c["work_item"]["sop"] == sop.id]) >= 2, sop.id
+    assert len([c for c in fresh if c["work_item"]["sop"] == "none"]) >= 2
+    assert len([c for c in fresh if c["work_item"].get("detour")]) >= len(fresh) / 3
+    assert len([c for c in fresh if c["work_item"].get("misleading")]) >= 3
+    # No carrier that sends a fresh work item appears anywhere in the older cases.
+    old_text = json.dumps(old)
+    for case in fresh:
+        assert work_email(case)["from"] not in old_text, case["case_id"]
+    # A detour only clicks emails that are in the case's own inbox.
+    for case in fresh:
+        names = {inbox_name(e) for e in case["emails"]}
+        for clicks in (case["work_item"].get("detour") or {}).values():
+            for verb, role, name in clicks:
+                assert verb == "click" and role == "button"
+                assert name in names or name.startswith("Open ") or name in {
+                    "Back to inbox", "Mail", "Sheets", "ERP", "Commission tracker", "Disputes log", "Payables", "Carriers"}
 
 
 @pytest.mark.parametrize("path", NO_PROCESS_CASES, ids=stem)

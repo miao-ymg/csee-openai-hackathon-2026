@@ -1,0 +1,665 @@
+{
+  "case_id": "fresh-ambig-clawback-kestrel-two-amounts",
+  "company": "Harbour Insurance Brokers",
+  "today": "2026-12-09",
+  "split": "fresh",
+  "carriers": [
+    {
+      "name": "Fernhollow Assurance",
+      "code": "FHA",
+      "email": "agency@fernhollow.example",
+      "rate": 11.5
+    },
+    {
+      "name": "Kestrel Point Mutual",
+      "code": "KPM",
+      "email": "intermediaries@kestrelpoint.example",
+      "rate": 12.0
+    },
+    {
+      "name": "Bramblecote General",
+      "code": "BCG",
+      "email": "brokers@bramblecote.example",
+      "rate": 10.5
+    },
+    {
+      "name": "Sablewood Life",
+      "code": "SWL",
+      "email": "finance.team@sablewoodlife.example",
+      "rate": 9.0
+    },
+    {
+      "name": "Duncliff Underwriting",
+      "code": "DCU",
+      "email": "ledger@duncliffuw.example",
+      "rate": 13.5
+    },
+    {
+      "name": "Merrow Bay Insurance",
+      "code": "MBI",
+      "email": "partners@merrowbay.example",
+      "rate": 12.5
+    },
+    {
+      "name": "Hollins Reach Casualty",
+      "code": "HRC",
+      "email": "accounts@hollinsreach.example",
+      "rate": 14.0
+    },
+    {
+      "name": "Westmere Life",
+      "code": "WML",
+      "email": "broker.support@westmerelife.example",
+      "rate": 10.0
+    },
+    {
+      "name": "Corriemoor Marine",
+      "code": "CMM",
+      "email": "billing@corriemoor.example",
+      "rate": 15.0
+    },
+    {
+      "name": "Linnet Vale Indemnity",
+      "code": "LVI",
+      "email": "returns@linnetvale.example",
+      "rate": 8.5
+    }
+  ],
+  "emails": [
+    {
+      "id": "msg-3115",
+      "from": "Corriemoor Marine",
+      "from_email": "billing@corriemoor.example",
+      "subject": "Quick question on three November risks",
+      "received": "2026-12-08 15:41",
+      "unread": true,
+      "body": "Hello,\n\nCould you confirm what you have down for the three hull risks in the attached? Our numbers come out lower than yours and none of them has been cancelled.\n\nRegards,\nFinlay Rourke\nCorriemoor Marine",
+      "type": "dispute_reply",
+      "attachments": [
+        {
+          "filename": "corriemoor_check_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy no.",
+            "Booked by you",
+            "Our figure",
+            "Difference"
+          ],
+          "rows": [
+            [
+              "CM-4502",
+              "882.00",
+              "735.00",
+              "147.00"
+            ],
+            [
+              "CM-4517",
+              "516.75",
+              "430.62",
+              "86.13"
+            ],
+            [
+              "CM-4533",
+              "1104.00",
+              "920.00",
+              "184.00"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-3121",
+      "from": "Sablewood Life",
+      "from_email": "finance.team@sablewoodlife.example",
+      "subject": "Qucik check on you're bank detials",
+      "received": "2026-12-08 10:25",
+      "unread": true,
+      "body": "Hi,\n\nWe are tidying up our records befor year end. Are the bank detials we hold for Harbour stil correct? Nothing else needed, just a yes or no.\n\nThx,\nRuth Abernethy\nSablewood Life",
+      "type": "information_request",
+      "attachments": []
+    },
+    {
+      "id": "msg-3124",
+      "from": "Corriemoor Marine",
+      "from_email": "billing@corriemoor.example",
+      "subject": "Automatic reply: Commission statement November 2026",
+      "received": "2026-12-06 18:22",
+      "unread": true,
+      "body": "Thank you for your message. I am out of the office until 14 December with limited access to messages. For anything urgent please call our main line.\n\nFinlay Rourke\nCorriemoor Marine",
+      "type": "newsletter",
+      "attachments": []
+    },
+    {
+      "id": "msg-3111",
+      "from": "Kestrel Point Mutual",
+      "from_email": "intermediaries@kestrelpoint.example",
+      "subject": "Cancellations in November",
+      "received": "2026-12-06 15:20",
+      "unread": true,
+      "body": "Hi all,\n\nThree November cancellations are listed in the attached file, with the commission that comes back to us.\n\nThanks,\nGreta Lindholm\nIntermediary Accounts, Kestrel Point Mutual",
+      "type": "cancellation_notice",
+      "attachments": [
+        {
+          "filename": "kestrel_cancellations_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy no.",
+            "Cancelled on",
+            "Annual premium",
+            "To return (pro rata)",
+            "To return (full)"
+          ],
+          "rows": [
+            [
+              "KP-602840",
+              "2026-11-10",
+              "2450.00",
+              "220.50",
+              "294.00"
+            ],
+            [
+              "KP-602877",
+              "2026-11-17",
+              "1310.00",
+              "78.60",
+              "157.20"
+            ],
+            [
+              "KP-602915",
+              "2026-11-24",
+              "3640.00",
+              "109.20",
+              "436.80"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-3118",
+      "from": "Gullstone Specialty",
+      "from_email": "m.szabo@gullstone.example",
+      "subject": "Our invoicing details",
+      "received": "2026-12-05 16:03",
+      "unread": true,
+      "body": "Hello Harbour,\n\nOur invoicing details are attached. Please use them for everything you invoice to us or pay to us from now on.\n\nBest wishes,\nMarta Szabo\nGullstone Specialty",
+      "type": "onboarding",
+      "attachments": [
+        {
+          "filename": "gullstone_form_2026-11.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Gullstone Specialty",
+            "Carrier record",
+            "Prepared 2026-11-30"
+          ],
+          "columns": [
+            "Legal name",
+            "Short code",
+            "Statements email",
+            "Invoicing address"
+          ],
+          "rows": [
+            [
+              "Gullstone Specialty",
+              "GSS",
+              "statements@gullstone.example",
+              "4 Quarry Lane, Stourport"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-3103",
+      "from": "Duncliff Underwriting",
+      "from_email": "ledger@duncliffuw.example",
+      "subject": "Documents attached",
+      "received": "2026-12-05 11:20",
+      "unread": true,
+      "body": "Hello Harbour,\n\nAttached for November.\n\nBest,\nPetra Vasko\nDuncliff Underwriting",
+      "type": "commission_statement",
+      "attachments": [
+        {
+          "filename": "DCU_2026-11_export.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy no.",
+            "Broker",
+            "Risk",
+            "Premium (USD)",
+            "Payout to agency"
+          ],
+          "rows": [
+            [
+              "DU-77-4410",
+              "Henrik Dahl",
+              "Cargo",
+              "$2,640.00",
+              "$356.40"
+            ],
+            [
+              "DU-77-4438",
+              "Amara Singh",
+              "Liability",
+              "$1,190.00",
+              "$160.65"
+            ],
+            [
+              "DU-77-4452",
+              "Rosalind Achebe",
+              "Cargo",
+              "$3,875.60",
+              "$523.21"
+            ],
+            [
+              "DU-77-4497",
+              "Kwame Thorsen",
+              "Engineering",
+              "$720.00",
+              "$97.20"
+            ],
+            [
+              "DU-77-4503",
+              "Lucia Ferreira",
+              "Property",
+              "$4,410.00",
+              "$595.35"
+            ]
+          ],
+          "total_line": ""
+        },
+        {
+          "filename": "DCU_cover_note.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Duncliff Underwriting",
+            "Cover note"
+          ],
+          "columns": [
+            "Item",
+            "Detail"
+          ],
+          "rows": [
+            [
+              "Period",
+              "November 2026"
+            ],
+            [
+              "Lines",
+              "5"
+            ],
+            [
+              "Transfer date",
+              "16 December 2026"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-3112",
+      "from": "Sablewood Life",
+      "from_email": "finance.team@sablewoodlife.example",
+      "subject": "Discrepancy in booked commission for November",
+      "received": "2026-12-04 12:26",
+      "unread": true,
+      "body": "Hello,\n\nOur reconciliation shows that for three November policies the commission you booked is higher than what we hold. The policies are all still in force; we just disagree on the rate. Could you look into the attached list?\n\nMany thanks,\nRuth Abernethy\nFinance Team, Sablewood Life",
+      "type": "dispute_reply",
+      "attachments": [
+        {
+          "filename": "sablewood_discrepancies_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy No",
+            "Booked by you",
+            "Our figure",
+            "Variance"
+          ],
+          "rows": [
+            [
+              "SW-77120",
+              "248.40",
+              "220.80",
+              "27.60"
+            ],
+            [
+              "SW-77158",
+              "312.00",
+              "273.00",
+              "39.00"
+            ],
+            [
+              "SW-77203",
+              "96.30",
+              "85.60",
+              "10.70"
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-3109",
+      "from": "Westmere Life",
+      "from_email": "broker.support@westmerelife.example",
+      "subject": "Cancelled policies, November 2026",
+      "received": "2026-12-02 10:11",
+      "unread": true,
+      "body": "Dear Harbour team,\n\nFour policies placed through you were cancelled during November 2026. The commission we paid on them will be deducted from the December payment; the list is attached.\n\nKind regards,\nHamish Okoro\nBroker Support, Westmere Life",
+      "type": "cancellation_notice",
+      "attachments": [
+        {
+          "filename": "westmere_cancelled_2026-11.csv",
+          "kind": "csv",
+          "title_lines": [],
+          "columns": [
+            "Policy no.",
+            "Agent",
+            "Cancelled",
+            "Premium refunded",
+            "Clawback amount"
+          ],
+          "rows": [
+            [
+              "WL-310772",
+              "Kwame Thorsen",
+              "2026-11-04",
+              "1840.00",
+              "184.00"
+            ],
+            [
+              "WL-310805",
+              "Amara Singh",
+              "2026-11-12",
+              "925.00",
+              "92.50"
+            ],
+            [
+              "WL-310839",
+              "Rosalind Achebe",
+              "2026-11-19",
+              "2410.60",
+              "241.06"
+            ],
+            [
+              "WL-310851",
+              "Henrik Dahl",
+              "2026-11-27",
+              "1305.00",
+              "130.50"
+            ]
+          ],
+          "total_line": ""
+        },
+        {
+          "filename": "westmere_letter_1126.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Westmere Life",
+            "Letter to Harbour Insurance Brokers",
+            "2 December 2026"
+          ],
+          "columns": [
+            "Section",
+            "Text"
+          ],
+          "rows": [
+            [
+              "Basis",
+              "Commission is returned in full for policies cancelled in the first year."
+            ],
+            [
+              "Deduction",
+              "From the December payment run."
+            ]
+          ],
+          "total_line": ""
+        }
+      ]
+    },
+    {
+      "id": "msg-3106",
+      "from": "Sablewood Life",
+      "from_email": "finance.team@sablewoodlife.example",
+      "subject": "Premium invoices for November 2026",
+      "received": "2026-12-01 15:33",
+      "unread": true,
+      "body": "Hello,\n\nPlease find our invoices for the November premiums you collected on our behalf. Two fall due on 18 December and two on 23 December.\n\nMany thanks,\nRuth Abernethy\nFinance Team, Sablewood Life",
+      "type": "premium_invoice",
+      "attachments": [
+        {
+          "filename": "sablewood_invoices_2026-11.pdf",
+          "kind": "pdf",
+          "title_lines": [
+            "Sablewood Life",
+            "Premium invoices",
+            "Billing period 2026-11"
+          ],
+          "columns": [
+            "Invoice #",
+            "Policyholder",
+            "Amount due",
+            "Due date"
+          ],
+          "rows": [
+            [
+              "SW-INV-40211",
+              "Okonedo Family Trust",
+              "1,840.00",
+              "2026-12-18"
+            ],
+            [
+              "SW-INV-40212",
+              "Brennan Joinery",
+              "2,675.25",
+              "2026-12-18"
+            ],
+            [
+              "SW-INV-40213",
+              "Halcyon Yoga Studio",
+              "990.00",
+              "2026-12-23"
+            ],
+            [
+              "SW-INV-40214",
+              "Varga Dental",
+              "3,120.50",
+              "2026-12-23"
+            ]
+          ],
+          "total_line": "Total amount due: 8,625.75"
+        }
+      ]
+    }
+  ],
+  "tracker_rows": [
+    {
+      "carrier": "Westmere Life",
+      "month": "2026-10",
+      "policy_no": "WL-309914",
+      "agent": "Amara Singh",
+      "premium": 2140.0,
+      "commission": 214.0
+    },
+    {
+      "carrier": "Westmere Life",
+      "month": "2026-10",
+      "policy_no": "WL-309962",
+      "agent": "Henrik Dahl",
+      "premium": 1385.0,
+      "commission": 138.5
+    },
+    {
+      "carrier": "Kestrel Point Mutual",
+      "month": "2026-10",
+      "policy_no": "KP-602840",
+      "agent": "Kwame Thorsen",
+      "premium": 2450.0,
+      "commission": 294.0
+    },
+    {
+      "carrier": "Kestrel Point Mutual",
+      "month": "2026-10",
+      "policy_no": "KP-602877",
+      "agent": "Lucia Ferreira",
+      "premium": 1310.0,
+      "commission": 157.2
+    },
+    {
+      "carrier": "Sablewood Life",
+      "month": "2026-10",
+      "policy_no": "SW-77120",
+      "agent": "Rosalind Achebe",
+      "premium": 2208.0,
+      "commission": 198.72
+    },
+    {
+      "carrier": "Sablewood Life",
+      "month": "2026-10",
+      "policy_no": "SW-77158",
+      "agent": "Amara Singh",
+      "premium": 2730.0,
+      "commission": 245.7
+    },
+    {
+      "carrier": "Bramblecote General",
+      "month": "2026-11",
+      "policy_no": "BC-71-0093",
+      "agent": "Lucia Ferreira",
+      "premium": 3020.0,
+      "commission": 317.1
+    },
+    {
+      "carrier": "Bramblecote General",
+      "month": "2026-11",
+      "policy_no": "BC-71-0118",
+      "agent": "Kwame Thorsen",
+      "premium": 1475.4,
+      "commission": 154.92
+    },
+    {
+      "carrier": "Bramblecote General",
+      "month": "2026-11",
+      "policy_no": "BC-71-0126",
+      "agent": "Henrik Dahl",
+      "premium": 2260.0,
+      "commission": 237.3
+    },
+    {
+      "carrier": "Linnet Vale Indemnity",
+      "month": "2026-10",
+      "policy_no": "LV-2290-11",
+      "agent": "Rosalind Achebe",
+      "premium": 2785.0,
+      "commission": 236.73
+    },
+    {
+      "carrier": "Merrow Bay Insurance",
+      "month": "2026-10",
+      "policy_no": "MB-219610",
+      "agent": "Henrik Dahl",
+      "premium": 2200.0,
+      "commission": 275.0
+    }
+  ],
+  "disputes": [
+    {
+      "carrier": "Duncliff Underwriting",
+      "month": "2026-10",
+      "policy_no": "DU-77-4102",
+      "issue": "Policy missing from statement",
+      "amount": 118.8
+    },
+    {
+      "carrier": "Corriemoor Marine",
+      "month": "2026-10",
+      "policy_no": "CM-4471",
+      "issue": "Commission paid twice",
+      "amount": 402.0
+    }
+  ],
+  "payables": [
+    {
+      "carrier": "Sablewood Life",
+      "invoice_no": "SW-INV-39870",
+      "amount": 2210.0,
+      "due_date": "2026-11-20",
+      "status": "Paid"
+    },
+    {
+      "carrier": "Corriemoor Marine",
+      "invoice_no": "CM-5391",
+      "amount": 5480.0,
+      "due_date": "2026-11-28",
+      "status": "Paid"
+    },
+    {
+      "carrier": "Hollins Reach Casualty",
+      "invoice_no": "HRC-8790",
+      "amount": 1945.0,
+      "due_date": "2026-12-14",
+      "status": "Scheduled"
+    },
+    {
+      "carrier": "Linnet Vale Indemnity",
+      "invoice_no": "LVI-1180",
+      "amount": 760.0,
+      "due_date": "2026-12-19",
+      "status": "Open"
+    }
+  ],
+  "scheduled_payments": [
+    {
+      "carrier": "Hollins Reach Casualty",
+      "invoice_no": "HRC-8790",
+      "amount": 1945.0,
+      "due_date": "2026-12-14",
+      "status": "Scheduled"
+    }
+  ],
+  "work_item": {
+    "email_id": "msg-3111",
+    "sop": "commission_clawback",
+    "hard": false,
+    "expected": {
+      "rows": [
+        {
+          "carrier": "Kestrel Point Mutual",
+          "month": "2026-11",
+          "policy_no": "KP-602840",
+          "amount": 220.5
+        },
+        {
+          "carrier": "Kestrel Point Mutual",
+          "month": "2026-11",
+          "policy_no": "KP-602877",
+          "amount": 78.6
+        },
+        {
+          "carrier": "Kestrel Point Mutual",
+          "month": "2026-11",
+          "policy_no": "KP-602915",
+          "amount": 109.2
+        }
+      ],
+      "mapping": {
+        "policy_no": "Policy no.",
+        "amount": "To return (pro rata)"
+      },
+      "month": "2026-11"
+    },
+    "unseen_header": true,
+    "ambiguous": true
+  }
+}
