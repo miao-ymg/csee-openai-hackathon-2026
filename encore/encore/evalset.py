@@ -211,7 +211,7 @@ def policy_metrics(rows: list[DecisionPoint], decisions: dict[str, Decision], th
     groups: dict[str, list[tuple[DecisionPoint, Decision]]] = defaultdict(list)
     for row in rows:
         groups[group_of(row)].append((row, decisions[row.id]))
-    stats = {"moments": 0, "offers": 0, "offers_right": 0, "offers_wrong": 0, "asks": 0, "quiet": 0,
+    stats = {"moments": 0, "offers": 0, "offers_right": 0, "offers_wrong": 0, "asks": 0, "questions": 0, "quiet": 0,
              "missed": 0, "should_act": 0}
     for members in groups.values():
         units = [r for r, _ in members if r.question.id.startswith(UNIT)]
@@ -231,10 +231,11 @@ def policy_metrics(rows: list[DecisionPoint], decisions: dict[str, Decision], th
             stats["offers_wrong"] += not right
         elif v.simple == "ask":
             stats["asks"] += 1
+            stats["questions"] += len(v.unsure) if v.outcome == "ask" else 1
         else:
             stats["quiet"] += 1
             stats["missed"] += should
-    stats["utility"] = stats["offers_right"] - WRONG_COST * stats["offers_wrong"] - stats["missed"] - ASK_COST * stats["asks"]
+    stats["utility"] = stats["offers_right"] - WRONG_COST * stats["offers_wrong"] - stats["missed"] - ASK_COST * stats["questions"]
     return stats
 
 
@@ -290,6 +291,7 @@ def format_report(name: str, rep: dict[str, Any]) -> str:
         p = body["policy"]
         lines.append(
             f"  offer moments {p['moments']} (should act {p['should_act']}): offers {p['offers']} "
-            f"(right {p['offers_right']}, wrong {p['offers_wrong']}), asks {p['asks']}, quiet {p['quiet']}, missed {p['missed']}"
+            f"(right {p['offers_right']}, wrong {p['offers_wrong']}), asks {p['asks']} ({p['questions']} questions), "
+            f"quiet {p['quiet']}, missed {p['missed']}"
         )
     return "\n".join(lines)

@@ -10,10 +10,10 @@
   "thresholds": {
     "gate": 0.8,
     "include": 0.9,
-    "exclude": 0.1
+    "exclude": 0.5
   },
   "fit": {
-    "tune_utility": -3.0,
+    "tune_utility": -5.75,
     "tune_excerpt_log_loss_raw": 0.5445057989602426,
     "tune_excerpt_log_loss_calibrated": 0.5445057989602426
   }

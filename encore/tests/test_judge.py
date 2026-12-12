@@ -116,6 +116,8 @@ def test_policy_offers_asks_or_stays_quiet():
     assert evalset.policy_outcome(_moment(0.5, 0.9, clear), th) == "quiet"  # unsure it is the task: wait
     assert evalset.policy_outcome(_moment(0.1, 0.9, clear), th) == "quiet"  # not doing the task
     assert evalset.policy_outcome(_moment(0.9, 0.9, {"a": (0.2, NO), "b": (0.1, NO)}), th) == "quiet"  # nothing fits
+    many = {name: (0.5, YES) for name in "cde"}
+    assert evalset.policy_outcome(_moment(0.9, 0.9, clear | many), th) == "quiet"  # three close calls: too unsure to step in
 
 
 def test_an_offer_is_right_only_if_the_whole_set_is_right():
