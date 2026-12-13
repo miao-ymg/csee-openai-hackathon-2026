@@ -16,7 +16,7 @@ A companion that watches the last minute of a finance clerk's work, works out wh
 CSEE x OpenAI Hackathon, Munich, December 2026 · Marble Cognition track and Langfuse bonus
 
 ![Marble track](https://img.shields.io/badge/Marble-Cognition%20track-1f2937?style=flat-square)
-![Langfuse](https://img.shields.io/badge/Langfuse-traces%20%C2%B7%20datasets%20%C2%B7%20experiments-e11d48?style=flat-square)
+[![Langfuse](https://img.shields.io/badge/Langfuse-traces%20%C2%B7%20datasets%20%C2%B7%20experiments-e11d48?style=flat-square)](https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d)
 ![OpenAI](https://img.shields.io/badge/judge-OpenAI%20log--probabilities-111111?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.12%2B%20%C2%B7%20uv%20%C2%B7%20Playwright-3776ab?style=flat-square)
 
@@ -186,6 +186,13 @@ It is easy to put "95 % confident" next to an answer in a demo, and on a hand-pi
 | Datasets and experiments | `desk-moments` (429 moments) and `elsa-scenarios` (110); 12 experiment runs compared side by side |
 | Prompt management | The gate question in six versions; the matcher loads whichever one carries `production` |
 | API | An agent pulled the wrong moments through the API to group failures before each fix |
+
+All of it lives in our Langfuse project: the traces, both datasets, every experiment run and each version of the gate prompt.
+
+<div align="center">
+<a href="https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d"><img src="docs/showcase/langfuse-project.jpg" alt="Our Langfuse project home: 10.95K traces, datasets of 429 moments and 110 scenarios, 12 experiment runs, gate prompt v1 to v6. Click to open it in Langfuse." width="860"></a>
+<br><sub>Click to open <a href="https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d">the project in Langfuse</a>. Langfuse asks for a login with access to the project.</sub>
+</div>
 
 The full log of every loop, with what Langfuse showed, the idea, the change and the before and after, is in [encore/docs/improvement_log.md](encore/docs/improvement_log.md).
 
