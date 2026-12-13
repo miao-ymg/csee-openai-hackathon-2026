@@ -108,8 +108,60 @@ The harder the cases get, the further a keyword matcher falls behind. On cases w
 | 20 sealed hard cases, scored once | Whether the improvements carry over | right handovers 8 → 10, wrong ones 7 → 5 |
 | 110 scenarios written by a teammate | Someone else's cases | right process 79 of 79, silent on all 16 "nothing to do" emails |
 | The held-back half of those 110 | The live desk path on unfamiliar files | right offers 0 → 32, wrong offers 0 |
-| Confidence on the same 110 | Is the stated confidence honest? | calibration error 0.08, AUROC 0.94 for clear against unclear cases |
 | 40 hand-reworded emails | Robustness to wording | 34 right against 28 for hand-written rules; all 4 refusals ("we will not issue a refund") understood, rules 0 of 4 |
+
+## Can you trust its confidence?
+
+Encore acts on a number, so the number has to mean something. An offer threshold of 0.9 is only a promise if "0.9" is right about nine times in ten on cases nobody picked for the demo, and if it drops when the evidence does. We treated the confidence as a claim to be tested, and fixed how we would test it before looking at the answers.
+
+### How the tests were set up
+
+**The confidence is measured, then scored like a forecast.** Each probability comes from the model's token log-probabilities over the options, asked twice with the options reversed so their order cannot tilt it. We score it with calibration error (does 0.9 mean 90 %?), Brier score, AUROC (are clear cases ranked above unclear ones?) and reliability curves, with 95 % bootstrap intervals over cases. Accuracy alone cannot tell a lucky guess from a justified one.
+
+**A wrong handover counts for more than a missed one.** A wrong one types the wrong rows into the ERP; a missed one costs the clerk a couple of minutes. Results are counted as right, wrong and missed handovers, and the thresholds were fitted with one wrong offer costing as much as three right ones save.
+
+**Each test set is harder, and less seen, than the one before.**
+
+| Set | What it is | How it was used |
+|---|---|---|
+| tune, 13 cases | our first cases | the only place thresholds are fitted |
+| dev, 8 cases | cases like the first | we read its failures while rewording the gate, so it no longer counts as held out |
+| fresh, 24 cases | new carriers, look-alike subjects and distractor emails, written after the wording was frozen | scored once |
+| sealed, 20 cases | keyword traps, near-synonym columns, covering letters opened first; written by a separate writer before the improvement loop, traces never sent to Langfuse | scored once per configuration |
+| 110 scenarios | written by a teammate who did not build the matcher, each tagged with the confidence a person would expect: high, ambiguous or none | scored once with frozen settings |
+
+**Unseen data gets the last word.** A lower gate threshold of 0.6 looked better on the tuning cases. On the sealed set it gave 9 right and 7 wrong handovers against 10 and 5 for 0.9, so we dropped it. When the live desk path made no offers at all on the 110 scenarios, we committed an odd/even split first, fixed things on the odd half only, and scored the even half once.
+
+**Every result sits next to something that could beat it:** the keyword baseline, constant confidences, the team's hand-written rules, and the team's other matcher, which asks the model to write its confidence down as a number. One constant shows why a single metric is not enough: always saying 0.72 gets a perfect calibration error on the 110 scenarios and ranks nothing (AUROC 0.50). So calibration error never appears here without a ranking measure next to it.
+
+### What came out
+
+<div align="center">
+<img src="docs/showcase/chart-tiers.png" alt="Encore's confidence on 110 scenarios by expected tier: 69 of 79 clear cases above 0.9, 4 of 15 ambiguous, 0 of 16 with nothing to do" width="860">
+</div>
+
+On the 110 scenarios that none of our tuning had seen, the confidence lands where it should. 69 of the 79 clear cases are above the 0.9 line, 4 of the 15 ambiguous ones, and none of the 16 emails with nothing to do. Above the line it named the right process 69 times out of 73.
+
+<div align="center">
+<img src="docs/showcase/chart-calibration.png" alt="Gate calibration error on tune, dev and fresh: keyword baseline 0.391, 0.279, 0.407; first wording 0.240, 0.149, 0.312; wording written from the traces 0.030, 0.015, 0.032" width="860">
+</div>
+
+The yes/no gate ("is it clear which process?") was badly calibrated at first: it said no on moments that were already clear. The wording we rewrote after reading those moments in the traces cut its calibration error from 0.31 to 0.03 on the 24 fresh cases, which were written after that wording was frozen.
+
+| Question | How it was tested | Result |
+|---|---|---|
+| Does 0.9 mean about 90 %? | The gate on 24 fresh cases, scored once | calibration error 0.032 (first wording 0.312, keyword baseline 0.407) |
+| Does it rank cases someone else wrote? | 110 scenarios, settings frozen, scored once | AUROC 0.94 [0.88, 0.98], calibration error 0.08 [0.05, 0.14]; keyword baseline 0.90 and 0.20 |
+| Does it stay out when there is nothing to do? | The 16 "none" scenarios | quiet on all 16 |
+| Does a threshold tuned on easy cases hold up? | Gate 0.6 against 0.9 on the sealed set | 0.6 dropped: 9 right / 7 wrong against 10 / 5 |
+| Was the live-path fix real? | Fixed on the odd half, the even half scored once | right offers 0 → 32, wrong offers 0, quiet on 16 of 16 "none" |
+| Are log-probabilities more honest than a written number? | Same model, same 121 sealed moments, only the source of the confidence changed | level: 117 and 118 right, calibration error 0.02 for both, so we claim neither is better |
+
+The same tests show where the confidence should not be trusted yet. The log-probabilities saturate (63 of the 79 clear cases sit at exactly 1.000, so a threshold cannot rank inside that group), 4 ambiguous cases still got offers, and refund emails come in under-confident because the judge is told it works on an insurance finance desk. The full analysis is in [encore/docs/calibration.md](encore/docs/calibration.md).
+
+### Why we spent so much of the hackathon here
+
+It is easy to put "95 % confident" next to an answer in a demo, and on a hand-picked example it will look right. That number tells a reviewer nothing until it has been checked on cases nobody chose, written by someone else, with the settings fixed before anyone saw the answers. We put a large part of our time into that checking instead of into bigger headline numbers, and it changed what we built: it threw out a threshold we liked, it found why the companion stayed silent on a whole data set, and it stopped us from claiming that our way of reading confidence beats the simpler one. Every number in this README has a saved run in the repository behind it and was scored the way it is described here.
 
 ## Langfuse made it better, not just measured it
 
@@ -137,23 +189,16 @@ The harder the cases get, the further a keyword matcher falls behind. On cases w
 
 The full log of every loop, with what Langfuse showed, the idea, the change and the before and after, is in [encore/docs/improvement_log.md](encore/docs/improvement_log.md).
 
-## Honest limits
-
-- Five wrong handovers remain on the sealed set, mostly when a covering letter is opened before the real file.
-- Reading log-probabilities is not more honest than asking the model to write a confidence number: on the same cases and the same model the two came out level. Both are close to how often the model is right.
-- Scanned PDFs get no offer; the clerk is asked instead.
-- The judge was built for TypeSafe's Jev. No Jev key was available during the hackathon, so every model number here comes from the OpenAI stand-in behind the same interface.
-
 ## What is in this repository
 
-| Folder | What it is | Mainly by |
-|---|---|---|
-| [`encore/`](encore) | The decision core: state, judge, pooling, policy, executor with read-back, evaluation, Langfuse loop, videos | Ruiyao Jiang |
-| [`fast forward/`](fast%20forward) | Fast Forward, the native macOS orb that shows the offer and drives the browser | Elhassan Ould El Moustapha |
-| [`data/sop-matcher/`](data/sop-matcher) | Cedarbridge, the practice ERP with a shared inbox, reconciliation, payables and refunds | MaxEntGirl |
-| [`data/synthetic_data/`](data/synthetic_data) | 110 labelled email scenarios with expected process and confidence tier | Elsa Fernanda |
-| [`final/`](final) | The merged build: the Marble Corp. workspace with the Fast Forward flows | Elsa Fernanda, Elhassan Ould El Moustapha |
-| [`webapp-mockup/`](webapp-mockup) | A catalog site for the second task (quote a review in a product description) | Sam Miao |
+| Folder | What it is |
+|---|---|
+| [`encore/`](encore) | The decision core: state, judge, pooling, policy, executor with read-back, evaluation, Langfuse loop, videos |
+| [`fast forward/`](fast%20forward) | Fast Forward, the native macOS orb that shows the offer and drives the browser |
+| [`data/sop-matcher/`](data/sop-matcher) | Cedarbridge, the practice ERP with a shared inbox, reconciliation, payables and refunds |
+| [`data/synthetic_data/`](data/synthetic_data) | 110 labelled email scenarios with expected process and confidence tier |
+| [`final/`](final) | The merged build: the Marble Corp. workspace with the Fast Forward flows |
+| [`webapp-mockup/`](webapp-mockup) | A catalog site for the second task (quote a review in a product description) |
 
 ## Run the Fast Forward demo
 
