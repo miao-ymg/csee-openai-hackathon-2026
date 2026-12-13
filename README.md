@@ -301,6 +301,6 @@ The Fast Forward orb and the ERP have their own instructions above: [Run the Fas
 
 ## Team Con-Fusion
 
-Ruiyao Jiang · Elhassan Ould El Moustapha · Elsa Fernanda · MaxEntGirl · Sam Miao
+Elsa Fernanda · Ruiyao Jiang · MaxEntGirl · Sam Miao · Elhassan Ould El Moustapha
 
 Built at the CSEE x OpenAI Hackathon in Munich for Marble's track "Autocomplete the task, not just the sentence", with observability and evaluation in [Langfuse](https://langfuse.com).
