@@ -174,6 +174,21 @@ It is easy to put "95 % confident" next to an answer in a demo, and on a hand-pi
 3. **The traces showed why.** Every "no" came while the clerk had only opened the file. Our question asked "has the clerk started?" instead of "is it clear which process?".
 4. **We fixed it and measured it.** A gate wording written from those traces, stored as version 5 of a Langfuse prompt with the `production` label, cut wrong moments from 32 to 5. The same loop then caught a column read 99.9 % sure but wrong (gross instead of net), which the second look fixed, and evaluation rejected two changes that only looked better.
 
+#### See one of these moments for yourself
+
+This trace is public, so it opens without a Langfuse login. It is the Northwind Mutual October commission statement at the clerk's third click: the CSV is open and Sheets is in front, so everything needed to step in is on screen. Under the first gate wording this exact moment was one of the 32 wrong ones.
+
+<div align="center">
+<a href="https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d/traces/1adc75a0a9b3a00031f05db98689682f"><img src="docs/showcase/langfuse-trace.jpg" alt="The public Langfuse trace of the Northwind Mutual moment: scores live_outcome offer, p_working 1.00, correct True, and the gate answer working yes 1. Click to open it." width="860"></a>
+</div>
+
+| The same moment | Which process? | Clear enough to step in? | What the companion did | Scored |
+|---|---|---|---|---|
+| First gate wording | commission reconciliation, 1.00 | 0.02 | stayed silent | wrong |
+| Final configuration, [the public trace](https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d/traces/1adc75a0a9b3a00031f05db98689682f) | commission reconciliation, 1.00 | 1.00 | offered the plan | right |
+
+What to look at in the trace: **Input** is exactly what the model saw (the email, the open file and its columns, the last three clicks). **Output** holds the probabilities, where `working` is the gate and the `col:` and `col2:` rows are the column questions and their second look. The `judge.ask` generations underneath are the single model calls with their latency. The scores along the top (`p_working`, `correct`, `live_outcome`) are what we filtered on to find the wrong moments, and the tags record that it ran with version 5 of the `gate-question` prompt in the final run.
+
 <div align="center">
 <img src="docs/showcase/chart-sealed.png" alt="On 20 sealed cases: right handovers 3 for the keyword baseline, 8 before the loop, 10 after; wrong handovers 8, 7 and 5" width="860">
 </div>
@@ -191,7 +206,7 @@ All of it lives in our Langfuse project: the traces, both datasets, every experi
 
 <div align="center">
 <a href="https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d"><img src="docs/showcase/langfuse-project.jpg" alt="Our Langfuse project home: 10.95K traces, datasets of 429 moments and 110 scenarios, 12 experiment runs, gate prompt v1 to v6. Click to open it in Langfuse." width="860"></a>
-<br><sub>Click to open <a href="https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d">the project in Langfuse</a>. Langfuse asks for a login with access to the project.</sub>
+<br><sub>Click to open <a href="https://cloud.langfuse.com/project/cmxkod7vw016mad0jyokwuy3d">the project in Langfuse</a>. Langfuse asks for a login with access to the project; the trace above opens for everyone.</sub>
 </div>
 
 The full log of every loop, with what Langfuse showed, the idea, the change and the before and after, is in [encore/docs/improvement_log.md](encore/docs/improvement_log.md).
@@ -308,6 +323,6 @@ The Fast Forward orb and the ERP have their own instructions above: [Run the Fas
 
 ## Team Con-Fusion
 
-Elsa Fernanda · Ruiyao Jiang · MaxEntGirl · Sam Miao · Elhassan Ould El Moustapha
+[Elsa Fernanda](https://github.com/els-if-else) · [Ruiyao Jiang](https://github.com/Xtraordinaire9911) · [Sam Miao](https://github.com/miao-ymg) · [Elhassan Ould El Moustapha](https://github.com/elhould) · [Di Wu](https://github.com/MaxEntGirl)
 
 Built at the CSEE x OpenAI Hackathon in Munich for Marble's track "Autocomplete the task, not just the sentence", with observability and evaluation in [Langfuse](https://langfuse.com).
